@@ -1,9 +1,8 @@
 var searchData=
 [
-  ['phoneconfig_0',['PhoneConfig',['../structtinysip_1_1PhoneConfig.html',1,'tinysip']]],
-  ['phonecontact_1',['PhoneContact',['../structtinysip_1_1PhoneContact.html',1,'tinysip']]],
-  ['phoneinfo_2',['PhoneInfo',['../structtinysip_1_1PhoneInfo.html',1,'tinysip']]],
-  ['phonepage_3',['PhonePage',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
-  ['phonepage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_4',['PhonePage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
-  ['presenceicon_5',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]]
+  ['onentry_0',['OnEntry',['../structtinysip_1_1DirectoryReader_1_1OnEntry.html',1,'tinysip::DirectoryReader']]],
+  ['onname_1',['OnName',['../structtinysip_1_1DirectoryReader_1_1OnName.html',1,'tinysip::DirectoryReader']]],
+  ['onnumber_2',['OnNumber',['../structtinysip_1_1DirectoryReader_1_1OnNumber.html',1,'tinysip::DirectoryReader']]],
+  ['ononline_3',['OnOnline',['../structtinysip_1_1DirectoryReader_1_1OnOnline.html',1,'tinysip::DirectoryReader']]],
+  ['onversion_4',['OnVersion',['../structtinysip_1_1DirectoryReader_1_1OnVersion.html',1,'tinysip::DirectoryReader']]]
 ];

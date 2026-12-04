@@ -15,6 +15,7 @@ var hierarchy =
     [ "tinysip::ContactsPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1ContactsPage.html", null ],
     [ "tinysip::DeleteContactDialog< RGB_T >", "classtinysip_1_1DeleteContactDialog.html", null ],
     [ "tinysip::DeleteContactDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1DeleteContactDialog.html", null ],
+    [ "tinysip::DirectoryReader", "structtinysip_1_1DirectoryReader.html", null ],
     [ "tinysip::DirectoryUser", "structtinysip_1_1DirectoryUser.html", null ],
     [ "audio_tools::I2SStream", null, [
       [ "tinysip::GuitionI2SStream", "classtinysip_1_1GuitionI2SStream.html", null ]
@@ -32,16 +33,25 @@ var hierarchy =
     [ "tinysip::LogPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1LogPage.html", null ],
     [ "tinysip::NumberChooserDialog< RGB_T >", "classtinysip_1_1NumberChooserDialog.html", null ],
     [ "tinysip::NumberChooserDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1NumberChooserDialog.html", null ],
+    [ "tinysip::DirectoryReader::OnEntry", "structtinysip_1_1DirectoryReader_1_1OnEntry.html", null ],
+    [ "tinysip::DirectoryReader::OnName", "structtinysip_1_1DirectoryReader_1_1OnName.html", null ],
+    [ "tinysip::DirectoryReader::OnNumber", "structtinysip_1_1DirectoryReader_1_1OnNumber.html", null ],
+    [ "tinysip::DirectoryReader::OnOnline", "structtinysip_1_1DirectoryReader_1_1OnOnline.html", null ],
+    [ "tinysip::DirectoryReader::OnVersion", "structtinysip_1_1DirectoryReader_1_1OnVersion.html", null ],
     [ "tinysip::PhoneConfig", "structtinysip_1_1PhoneConfig.html", null ],
     [ "tinysip::PhoneContact", "structtinysip_1_1PhoneContact.html", null ],
     [ "tinysip::PhoneInfo", "structtinysip_1_1PhoneInfo.html", null ],
     [ "tinysip::PhonePage< RGB_T >", "classtinysip_1_1PhonePage.html", null ],
     [ "tinysip::PhonePage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1PhonePage.html", null ],
     [ "Print", null, [
-      [ "tinysip::SipLogBuffer", "classtinysip_1_1SipLogBuffer.html", null ]
+      [ "tinysip::SipLogBuffer", "classtinysip_1_1SipLogBuffer.html", null ],
+      [ "tinysip::StringPrint", "classtinysip_1_1StringPrint.html", null ]
     ] ],
     [ "tinysip::SettingsPage< RGB_T >", "classtinysip_1_1SettingsPage.html", null ],
     [ "tinysip::SettingsPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1SettingsPage.html", null ],
+    [ "TinyJSON::Sink", null, [
+      [ "tinysip::PrintJsonSink", "classtinysip_1_1PrintJsonSink.html", null ]
+    ] ],
     [ "tinysip::SipAuthorization", "structtinysip_1_1SipAuthorization.html", null ],
     [ "tinysip::SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
     [ "tinysip::SipClient", "classtinysip_1_1SipClient.html", null ],

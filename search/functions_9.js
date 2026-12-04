@@ -5,7 +5,11 @@ var searchData=
   ['level_2',['level',['../classtinysip_1_1SipLogger.html#a33a6e97acd388f631cc5a311c78e042b',1,'tinysip::SipLogger']]],
   ['lines_3',['lines',['../classtinysip_1_1SipLogBuffer.html#a2937b51305979607ad6460b65e674fc2',1,'tinysip::SipLogBuffer']]],
   ['listenport_4',['listenPort',['../classtinysip_1_1SipServer.html#ac18e47777c60c9a587a27a2232a9ff55',1,'tinysip::SipServer']]],
-  ['logpage_5',['LogPage',['../classtinysip_1_1LogPage.html#a3383b6af72b86cac847c9d99c344834d',1,'tinysip::LogPage']]],
-  ['lookup_6',['lookup',['../classtinysip_1_1SipServer.html#a49b1220d0367855ab8a853d96b07fb2b',1,'tinysip::SipServer']]],
-  ['loop_7',['loop',['../classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e',1,'tinysip::SipClient::loop()'],['../classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3',1,'tinysip::Telephone::loop()'],['../classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55',1,'tinysip::SipServer::loop()']]]
+  ['loadconfig_5',['loadconfig',['../classtinysip_1_1TelephoneGUI.html#a9a4a73958a2b56d489a9ca3a39268187',1,'tinysip::TelephoneGUI::loadConfig(const char *json, size_t length)'],['../classtinysip_1_1TelephoneGUI.html#ab0e7b70960ac9b734b474e4482fd8c74',1,'tinysip::TelephoneGUI::loadConfig(const String &amp;json)']]],
+  ['loadcontacts_6',['loadcontacts',['../classtinysip_1_1TelephoneGUI.html#a218943ab2ec8c2ecc2d7f3e02f83f3d8',1,'tinysip::TelephoneGUI::loadContacts(const String &amp;json)'],['../classtinysip_1_1TelephoneGUI.html#a99ddfb55cec5fde74f2ac2d311c83ead',1,'tinysip::TelephoneGUI::loadContacts(const char *json, size_t length)']]],
+  ['loadsettings_7',['loadSettings',['../classtinysip_1_1SipServer.html#a7e8315494b6a682851e7578b3dd920cc',1,'tinysip::SipServer']]],
+  ['loadusers_8',['loadusers',['../classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e',1,'tinysip::SipServer::loadUsers(const char *json, size_t length)'],['../classtinysip_1_1SipServer.html#abb0b04f6c7ac2475bea440a951579fd0',1,'tinysip::SipServer::loadUsers(const String &amp;json)']]],
+  ['logpage_9',['LogPage',['../classtinysip_1_1LogPage.html#a3383b6af72b86cac847c9d99c344834d',1,'tinysip::LogPage']]],
+  ['lookup_10',['lookup',['../classtinysip_1_1SipServer.html#a49b1220d0367855ab8a853d96b07fb2b',1,'tinysip::SipServer']]],
+  ['loop_11',['loop',['../classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e',1,'tinysip::SipClient::loop()'],['../classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3',1,'tinysip::Telephone::loop()'],['../classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55',1,'tinysip::SipServer::loop()']]]
 ];
