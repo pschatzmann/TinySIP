@@ -222,10 +222,10 @@ $(document).ready(function(){initNavTree('Telephone_8h_source.html',''); initRes
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment">  /// Finds the SIP server on the network by mDNS (up to 5 s). Returns its address as &quot;ip:port&quot; in</span></div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment">  /// address, or false when none answers. Needs the WiFi.</span></div>
 <div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classtinysip_1_1Telephone.html#abc580e91c5f1f2e45fec9e28aafc8193">  113</a></span><span class="comment"></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1Telephone.html#abc580e91c5f1f2e45fec9e28aafc8193">discoverServer</a>(String&amp; address) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">  113</a></span><span class="comment"></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">discoverServer</a>(String&amp; address, uint32_t timeoutMs = 5000) {</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    IPAddress server;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    uint16_t port = 0;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">if</span> (!findServer(server, port)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">if</span> (!findServer(server, port, timeoutMs)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    address = server.toString() + <span class="stringliteral">&quot;:&quot;</span> + String(port);</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  }</div>
@@ -291,7 +291,7 @@ $(document).ready(function(){initNavTree('Telephone_8h_source.html',''); initRes
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordflow">if</span> (found) {</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>      SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>, <span class="stringliteral">&quot;SIP server from config: &quot;</span> + server.toString() + <span class="stringliteral">&quot;:&quot;</span> + String(serverPort));</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordflow">if</span> (!found) found = findServer(server, serverPort);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordflow">if</span> (!found) found = findServer(server, serverPort, 5000);</div>
 <div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">if</span> (!found &amp;&amp; fallbackServer_[0] != <span class="charliteral">&#39;\0&#39;</span>) found = server.fromString(fallbackServer_);</div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">if</span> (!host.length() &amp;&amp; found) {</div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>      SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>, <span class="stringliteral">&quot;SIP server selected by discovery/fallback: &quot;</span> + server.toString() + <span class="stringliteral">&quot;:&quot;</span> +</div>
@@ -323,7 +323,7 @@ $(document).ready(function(){initNavTree('Telephone_8h_source.html',''); initRes
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="comment"></span> </div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="comment">  /// Finds the SIP server advertised as &quot;tinysip&quot; (SipServer::advertise), searching up to 5 s in</span></div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="comment">  /// 1 s queries. Returns as soon as the server is found.</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="comment"></span>  <span class="keywordtype">bool</span> findServer(IPAddress&amp; server, uint16_t&amp; port) {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="comment"></span>  <span class="keywordtype">bool</span> findServer(IPAddress&amp; server, uint16_t&amp; port, uint32_t timeoutMs) {</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="comment">// the querier needs our address to join the multicast group: 0.0.0.0 (no WiFi) makes begin() fail</span></div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    TinyMDNS finder(mdnsUdp_, WiFi.localIP());</div>
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordflow">if</span> (!finder.begin(<span class="stringliteral">&quot;tinysip-finder&quot;</span>)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -337,88 +337,93 @@ $(document).ready(function(){initNavTree('Telephone_8h_source.html',''); initRes
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      }</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    };</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> attempt = 0; attempt &lt; 5; attempt++) {</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> n = finder.queryService(<span class="stringliteral">&quot;sip&quot;</span>, <span class="stringliteral">&quot;udp&quot;</span>, 1000);</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++) {</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keyword">const</span> String instance = finder.instanceName(i);</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keyword">const</span> String hostName = finder.hostname(i);</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> instanceOk = instance.equalsIgnoreCase(wantedShort) || instance.equalsIgnoreCase(wantedFqdn) ||</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>                                instance.equalsIgnoreCase(wantedFqdnDot);</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> hostOk = hostName.equalsIgnoreCase(wantedShort);</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keywordflow">if</span> (!(instanceOk || hostOk)) {</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        }</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(finder.IP(i)) == 0) <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>,</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                     <span class="stringliteral">&quot;mDNS SIP candidate: instance=&#39;&quot;</span> + instance + <span class="stringliteral">&quot;&#39; host=&#39;&quot;</span> + hostName + <span class="stringliteral">&quot;&#39; ip=&quot;</span> +</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                         finder.IP(i).toString() + <span class="stringliteral">&quot;:&quot;</span> + String(finder.port(i)));</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordflow">if</span> (timeoutMs &lt; 50) timeoutMs = 50;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    uint32_t until = millis() + timeoutMs;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">while</span> (!sipDue(millis(), until)) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      uint32_t remain = until - millis();</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      <span class="keyword">const</span> uint32_t queryMs = remain &gt; 250 ? 250 : remain;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> n = finder.queryService(<span class="stringliteral">&quot;sip&quot;</span>, <span class="stringliteral">&quot;udp&quot;</span>, queryMs);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keyword">const</span> String instance = finder.instanceName(i);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keyword">const</span> String hostName = finder.hostname(i);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> instanceOk = instance.equalsIgnoreCase(wantedShort) || instance.equalsIgnoreCase(wantedFqdn) ||</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>                                instance.equalsIgnoreCase(wantedFqdnDot);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> hostOk = hostName.equalsIgnoreCase(wantedShort);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">if</span> (!(instanceOk || hostOk)) {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        }</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(finder.IP(i)) == 0) <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <span class="keywordflow">if</span> (!found || prefer(finder.IP(i), server)) {</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>          server = finder.IP(i);</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>          port = finder.port(i);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>          found = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        }</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>      }</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    }</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordflow">if</span> (found) SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>, <span class="stringliteral">&quot;SIP server found by mDNS: &quot;</span> + server.toString() + <span class="stringliteral">&quot;:&quot;</span> + String(port));</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    finder.end();</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordflow">return</span> found;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>  }</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>  <span class="comment">// The ring pattern: 2 s of 440 Hz + 480 Hz, then 4 s of silence, repeated. Written in real time</span></div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>  <span class="comment">// (8000 samples a second), at most a few chunks per loop.</span></div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kRingRate = 8000;</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kRingChunk = 80;  <span class="comment">// 10 ms</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>,</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                     <span class="stringliteral">&quot;mDNS SIP candidate: instance=&#39;&quot;</span> + instance + <span class="stringliteral">&quot;&#39; host=&#39;&quot;</span> + hostName + <span class="stringliteral">&quot;&#39; ip=&quot;</span> +</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                         finder.IP(i).toString() + <span class="stringliteral">&quot;:&quot;</span> + String(finder.port(i)));</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (!found || prefer(finder.IP(i), server)) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>          server = finder.IP(i);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>          port = finder.port(i);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>          found = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>      }</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>      <span class="keywordflow">if</span> (found) <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    }</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="keywordflow">if</span> (found) SIP_LOG_INFO(<span class="stringliteral">&quot;Telephone&quot;</span>, <span class="stringliteral">&quot;SIP server found by mDNS: &quot;</span> + server.toString() + <span class="stringliteral">&quot;:&quot;</span> + String(port));</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    finder.end();</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordflow">return</span> found;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>  }</div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>  <span class="comment">// n is the sample count since the call came in: the tone is on for the first 2 s of each 6 s</span></div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>  int16_t ringSample(uint32_t n) {</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keyword">const</span> uint32_t cycle = n % (6 * kRingRate);</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keywordflow">if</span> (cycle &gt;= 2 * kRingRate) <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span><span class="preprocessor">#if defined(TINYSIP_HAS_AUDIOTOOLS)</span></div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="comment">// the generators run only while the tone is on, so the tone is continuous within each burst</span></div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(ringLow_.readSample() + ringHigh_.readSample());</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> t = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(n % kRingRate) / kRingRate;  <span class="comment">// periodic: no precision loss</span></div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> twoPi = 6.28318530718f;</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(4000.0f * (sinf(twoPi * 440.0f * t) + sinf(twoPi * 480.0f * t)));</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>  }</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>  <span class="keywordtype">void</span> ringTick(uint32_t nowMs) {</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">if</span> (!ringing_ || !ringtoneReady_) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keyword">const</span> uint64_t due = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(nowMs - ringStartMs_) * kRingRate / 1000;</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    int16_t buf[kRingChunk];</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> chunk = 0; chunk &lt; 8 &amp;&amp; ringSamples_ &lt; due; chunk++) {</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; kRingChunk; i++) buf[i] = ringSample(ringSamples_ + i);</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      out_.write(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span>uint8_t*<span class="keyword">&gt;</span>(buf), <span class="keyword">sizeof</span>(buf));</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>      ringSamples_ += kRingChunk;</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    }</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  }</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  WiFiUDP udp_;</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>  WiFiUDP mdnsUdp_;</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  WiFiUDP discoveryUdp_;</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  WiFiUDP rtpUdp_;  <span class="comment">// the RTP packets of the calls</span></div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>  SipClient client_;</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  PhoneDiscovery discovery_;  <span class="comment">// the phones on the network, found in the background</span></div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>  audio_tools::AudioStream&amp; in_;   <span class="comment">// the microphone (set by the sketch)</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>  audio_tools::AudioStream&amp; out_;  <span class="comment">// the speaker (set by the sketch)</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>  <span class="keywordtype">bool</span> ringtoneReady_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>  <span class="keywordtype">bool</span> audioOpen_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  <span class="keywordtype">bool</span> storageOpen_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="preprocessor">#if defined(TINYSIP_HAS_AUDIOTOOLS)</span></div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>  audio_tools::SineWaveGenerator&lt;int16_t&gt; ringLow_{4000};   <span class="comment">// 440 Hz</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>  audio_tools::SineWaveGenerator&lt;int16_t&gt; ringHigh_{4000};  <span class="comment">// 480 Hz</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>  <span class="keywordtype">bool</span> ringing_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>  uint32_t ringStartMs_ = 0;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>  uint32_t ringSamples_ = 0;  <span class="comment">// samples of the ringtone written since the call came in</span></div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>  <span class="keyword">const</span> <span class="keywordtype">char</span>* fallbackServer_ = <span class="stringliteral">&quot;&quot;</span>;</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>};</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>  <span class="comment">// The ring pattern: 2 s of 440 Hz + 480 Hz, then 4 s of silence, repeated. Written in real time</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>  <span class="comment">// (8000 samples a second), at most a few chunks per loop.</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kRingRate = 8000;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kRingChunk = 80;  <span class="comment">// 10 ms</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>  <span class="comment">// n is the sample count since the call came in: the tone is on for the first 2 s of each 6 s</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>  int16_t ringSample(uint32_t n) {</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keyword">const</span> uint32_t cycle = n % (6 * kRingRate);</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keywordflow">if</span> (cycle &gt;= 2 * kRingRate) <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span><span class="preprocessor">#if defined(TINYSIP_HAS_AUDIOTOOLS)</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="comment">// the generators run only while the tone is on, so the tone is continuous within each burst</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(ringLow_.readSample() + ringHigh_.readSample());</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> t = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(n % kRingRate) / kRingRate;  <span class="comment">// periodic: no precision loss</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> twoPi = 6.28318530718f;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(4000.0f * (sinf(twoPi * 440.0f * t) + sinf(twoPi * 480.0f * t)));</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>  }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>  <span class="keywordtype">void</span> ringTick(uint32_t nowMs) {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keywordflow">if</span> (!ringing_ || !ringtoneReady_) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keyword">const</span> uint64_t due = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(nowMs - ringStartMs_) * kRingRate / 1000;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    int16_t buf[kRingChunk];</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> chunk = 0; chunk &lt; 8 &amp;&amp; ringSamples_ &lt; due; chunk++) {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>      <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; kRingChunk; i++) buf[i] = ringSample(ringSamples_ + i);</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>      out_.write(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span>uint8_t*<span class="keyword">&gt;</span>(buf), <span class="keyword">sizeof</span>(buf));</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>      ringSamples_ += kRingChunk;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    }</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  WiFiUDP udp_;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>  WiFiUDP mdnsUdp_;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>  WiFiUDP discoveryUdp_;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>  WiFiUDP rtpUdp_;  <span class="comment">// the RTP packets of the calls</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>  SipClient client_;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  PhoneDiscovery discovery_;  <span class="comment">// the phones on the network, found in the background</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  audio_tools::AudioStream&amp; in_;   <span class="comment">// the microphone (set by the sketch)</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>  audio_tools::AudioStream&amp; out_;  <span class="comment">// the speaker (set by the sketch)</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>  <span class="keywordtype">bool</span> ringtoneReady_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>  <span class="keywordtype">bool</span> audioOpen_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>  <span class="keywordtype">bool</span> storageOpen_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="preprocessor">#if defined(TINYSIP_HAS_AUDIOTOOLS)</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>  audio_tools::SineWaveGenerator&lt;int16_t&gt; ringLow_{4000};   <span class="comment">// 440 Hz</span></div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>  audio_tools::SineWaveGenerator&lt;int16_t&gt; ringHigh_{4000};  <span class="comment">// 480 Hz</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>  <span class="keywordtype">bool</span> ringing_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>  uint32_t ringStartMs_ = 0;</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>  uint32_t ringSamples_ = 0;  <span class="comment">// samples of the ringtone written since the call came in</span></div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>  <span class="keyword">const</span> <span class="keywordtype">char</span>* fallbackServer_ = <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>};</div>
 </div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="ttc" id="aclasstinysip_1_1SipClient_html"><div class="ttname"><a href="classtinysip_1_1SipClient.html">tinysip::SipClient</a></div><div class="ttdoc">The SIP user agent (RFC 3261) of a phone.</div><div class="ttdef"><b>Definition</b> <a href="SipClient_8h_source.html#l00043">SipClient.h:43</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipClient_html_a0c85e79823e7bacc08c9536a0fabbc9e"><div class="ttname"><a href="classtinysip_1_1SipClient.html#a0c85e79823e7bacc08c9536a0fabbc9e">tinysip::SipClient::end</a></div><div class="ttdeci">void end()</div><div class="ttdoc">Stops the socket (no signalling is sent)</div><div class="ttdef"><b>Definition</b> <a href="SipClient_8h_source.html#l00122">SipClient.h:122</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipClient_html_a47ac1665ef98e96a5ab3c5ea24c8173e"><div class="ttname"><a href="classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e">tinysip::SipClient::loop</a></div><div class="ttdeci">void loop()</div><div class="ttdoc">Processes incoming packets and timers. Call it regularly from loop().</div><div class="ttdef"><b>Definition</b> <a href="SipClient_8h_source.html#l00341">SipClient.h:341</a></div></div>
@@ -434,7 +439,7 @@ $(document).ready(function(){initNavTree('Telephone_8h_source.html',''); initRes
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a85e91497fa8133d97bcb14e62d2ff5e4"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4">tinysip::Telephone::ringing</a></div><div class="ttdeci">void ringing(bool on)</div><div class="ttdoc">The ringtone plays while a call is incoming (the callee's tone) or ringing (the caller's ringback).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00105">Telephone.h:105</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a8b5c9092809a3b9fc409c0b9fba1d165"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">tinysip::Telephone::discovery</a></div><div class="ttdeci">PhoneDiscovery &amp; discovery()</div><div class="ttdoc">The phone discovery.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00124">Telephone.h:124</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a8b789bf613e5e03a3d34cb674461ce21"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21">tinysip::Telephone::client</a></div><div class="ttdeci">SipClient &amp; client()</div><div class="ttdoc">The SIP client.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00122">Telephone.h:122</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_abc580e91c5f1f2e45fec9e28aafc8193"><div class="ttname"><a href="classtinysip_1_1Telephone.html#abc580e91c5f1f2e45fec9e28aafc8193">tinysip::Telephone::discoverServer</a></div><div class="ttdeci">bool discoverServer(String &amp;address)</div><div class="ttdoc">Finds the SIP server on the network by mDNS (up to 5 s).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00113">Telephone.h:113</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_ad3b08da26190661ea3c96f65c908d186"><div class="ttname"><a href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">tinysip::Telephone::discoverServer</a></div><div class="ttdeci">bool discoverServer(String &amp;address, uint32_t timeoutMs=5000)</div><div class="ttdoc">Finds the SIP server on the network by mDNS (up to 5 s).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00113">Telephone.h:113</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_aedced7891a905046d7a58e700d7b3475"><div class="ttname"><a href="classtinysip_1_1Telephone.html#aedced7891a905046d7a58e700d7b3475">tinysip::Telephone::begin</a></div><div class="ttdeci">bool begin(const PhoneConfig &amp;cfg)</div><div class="ttdoc">Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started ...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00072">Telephone.h:72</a></div></div>
 <div class="ttc" id="astructtinysip_1_1PhoneConfig_html"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html">tinysip::PhoneConfig</a></div><div class="ttdoc">The account of the phone, as in settings.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00040">Telephone.h:40</a></div></div>
 <div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a22342f19129297b8d9d2b41a7f6bef5b"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">tinysip::PhoneConfig::isComplete</a></div><div class="ttdeci">bool isComplete() const</div><div class="ttdoc">True when the user and the password are set.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00046">Telephone.h:46</a></div></div>

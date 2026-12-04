@@ -6,7 +6,7 @@ var classtinysip_1_1TelephoneGUI =
     [ "begin", "classtinysip_1_1TelephoneGUI.html#afba80d250d07c710c6bb48369287ab17", null ],
     [ "config", "classtinysip_1_1TelephoneGUI.html#a590db71453c91704c90eb5f0c7452753", null ],
     [ "contactList", "classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47", null ],
-    [ "discoverServer", "classtinysip_1_1TelephoneGUI.html#adaf2b538beadbb8c5f2214e970de219e", null ],
+    [ "discoverServer", "classtinysip_1_1TelephoneGUI.html#a2d3ef219467a297dcf8e4192d7cb2087", null ],
     [ "isContactEditable", "classtinysip_1_1TelephoneGUI.html#accce061540ff9cd61850be1f587e0981", null ],
     [ "isDirectMode", "classtinysip_1_1TelephoneGUI.html#a59b6d849a8bcd0a2049e01762b7394a9", null ],
     [ "number", "classtinysip_1_1TelephoneGUI.html#a5a7869251b319a4c8279c749db6399e5", null ],

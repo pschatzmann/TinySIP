@@ -8,5 +8,6 @@ var searchData=
   ['header_5',['header',['../classtinysip_1_1SipMessage.html#a851e63e80fe8347c5361d79155a29040',1,'tinysip::SipMessage']]],
   ['hexdigest_6',['hexDigest',['../classtinysip_1_1SipMD5.html#aa20071a8417228734e43f31f5cca7c64',1,'tinysip::SipMD5']]],
   ['hidekeyboard_7',['hideKeyboard',['../classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b',1,'tinysip::SettingsPage']]],
-  ['hostport_8',['hostPort',['../structtinysip_1_1SipUri.html#ad34c15ea0440cc5daf6fc1f295fc83bb',1,'tinysip::SipUri']]]
+  ['hostport_8',['hostPort',['../structtinysip_1_1SipUri.html#ad34c15ea0440cc5daf6fc1f295fc83bb',1,'tinysip::SipUri']]],
+  ['hosyondaudiostream_9',['HosyondAudioStream',['../classtinysip_1_1HosyondAudioStream.html',1,'tinysip']]]
 ];

@@ -7,7 +7,7 @@ var searchData=
   ['telephone_4',['Telephone',['../classtinysip_1_1Telephone.html#a43e156461697a8f8b7427927a72b129c',1,'tinysip::Telephone']]],
   ['telephonecontext_5',['TelephoneContext',['../classtinysip_1_1TelephoneContext.html#a4c2dfecef91454609782bf47684d1d0c',1,'tinysip::TelephoneContext']]],
   ['telephonegui_6',['TelephoneGUI',['../classtinysip_1_1TelephoneGUI.html#a5c0983c268e868fb46be952c59f5a5a4',1,'tinysip::TelephoneGUI']]],
-  ['tick_7',['tick',['../classtinysip_1_1LogPage.html#a4198553388fb869e9565e8a587ebe181',1,'tinysip::LogPage']]],
+  ['tick_7',['tick',['../classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478',1,'tinysip::SettingsPage::tick()'],['../classtinysip_1_1LogPage.html#a4198553388fb869e9565e8a587ebe181',1,'tinysip::LogPage::tick()']]],
   ['topviabranch_8',['topViaBranch',['../classtinysip_1_1SipMessage.html#afcd2ed303dd7f0e1074dfd64c773946b',1,'tinysip::SipMessage']]],
   ['tostring_9',['toString',['../structtinysip_1_1SipUri.html#add00f6f4c5989c1e34ec3030dc8d79dc',1,'tinysip::SipUri']]],
   ['totag_10',['toTag',['../classtinysip_1_1SipMessage.html#a79d4fc92ab33bef63857ce7ca2e6c539',1,'tinysip::SipMessage']]],

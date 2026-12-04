@@ -4,6 +4,7 @@ var classtinysip_1_1TelephoneContext =
     [ "invalidate", "classtinysip_1_1TelephoneContext.html#a4bb8b41b966f6fa2f1a299c34d4574c2", null ],
     [ "addContact", "classtinysip_1_1TelephoneContext.html#a210637fca6bfa324c271b0e88942c4c4", null ],
     [ "applyConfig", "classtinysip_1_1TelephoneContext.html#acacb8d1d8b3978b1519300c44fe282d8", null ],
+    [ "cancelSettings", "classtinysip_1_1TelephoneContext.html#aca03f417f140a787c2600f6ece58b8f9", null ],
     [ "deleteContact", "classtinysip_1_1TelephoneContext.html#ab456c833f9d066eb75a728d567ae847a", null ],
     [ "dial", "classtinysip_1_1TelephoneContext.html#acf9d285451537ae586060ce6e2f88b18", null ],
     [ "discover", "classtinysip_1_1TelephoneContext.html#a4d22352b690669c22cfe12081bb0f812", null ],

@@ -110,9 +110,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acd0cb070340b8779fde4329f0d1fcc5f" id="r_acd0cb070340b8779fde4329f0d1fcc5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneGUI.html#acd0cb070340b8779fde4329f0d1fcc5f">setWifiConnected</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> <a class="el" href="classtinysip_1_1SourceIcons.html">connected</a>)</td></tr>
 <tr class="memdesc:acd0cb070340b8779fde4329f0d1fcc5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the Wi-Fi state in the status bar.  <br /></td></tr>
 <tr class="separator:acd0cb070340b8779fde4329f0d1fcc5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adaf2b538beadbb8c5f2214e970de219e" id="r_adaf2b538beadbb8c5f2214e970de219e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneGUI.html#adaf2b538beadbb8c5f2214e970de219e">discoverServer</a> ()</td></tr>
-<tr class="memdesc:adaf2b538beadbb8c5f2214e970de219e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server by mDNS and uses its address and port (shown in the Server field of the settings).  <br /></td></tr>
-<tr class="separator:adaf2b538beadbb8c5f2214e970de219e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d3ef219467a297dcf8e4192d7cb2087" id="r_a2d3ef219467a297dcf8e4192d7cb2087"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneGUI.html#a2d3ef219467a297dcf8e4192d7cb2087">discoverServer</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a> <a class="el" href="classtinysip_1_1SourceIcons.html">timeoutMs</a>=5000)</td></tr>
+<tr class="memdesc:a2d3ef219467a297dcf8e4192d7cb2087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server by mDNS.  <br /></td></tr>
+<tr class="separator:a2d3ef219467a297dcf8e4192d7cb2087"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afba80d250d07c710c6bb48369287ab17" id="r_afba80d250d07c710c6bb48369287ab17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneGUI.html#afba80d250d07c710c6bb48369287ab17">begin</a> (tinymd::Screen&lt; <a class="el" href="classtinysip_1_1SourceIcons.html">RGB_T</a> &gt; &amp;screen, tinymd::Bounds <a class="el" href="classtinysip_1_1SourceIcons.html">area</a>)</td></tr>
 <tr class="memdesc:afba80d250d07c710c6bb48369287ab17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lays the pages out in area and adds them to the screen.  <br /></td></tr>
 <tr class="separator:afba80d250d07c710c6bb48369287ab17"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -226,7 +226,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00109">109</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="TelephoneGUI_8h_source.html#l00227">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00546">tinysip::TelephoneGUI&lt; RGB_T &gt;::number()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00256">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactNumbers()</a>.</p>
+<p class="reference">References <a class="el" href="TelephoneGUI_8h_source.html#l00232">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00562">tinysip::TelephoneGUI&lt; RGB_T &gt;::number()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00267">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactNumbers()</a>.</p>
 
 </div>
 </div>
@@ -260,7 +260,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Adds an address to the contacts of the phone, in every mode. </p>
 <p>Returns false if the address is empty, not a valid user name, this phone's own, or already listed. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00488">488</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00499">499</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -293,7 +293,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Applies a configuration: shows the phone and starts the client. </p>
 <p>An incomplete configuration (no user or no password) keeps the settings page open. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00227">227</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00232">232</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="Telephone_8h_source.html#l00046">tinysip::PhoneConfig::isComplete()</a>.</p>
 
@@ -340,9 +340,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Lays the pages out in area and adds them to the screen. </p>
 <p>Call once in setup(). The settings page is shown when the configuration is not complete. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00158">158</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00160">160</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00124">tinysip::Telephone::discovery()</a>, <a class="el" href="Telephone_8h_source.html#l00046">tinysip::PhoneConfig::isComplete()</a>, <a class="el" href="SipClient_8h_source.html#l00156">tinysip::SipClient::onCallState()</a>, <a class="el" href="SipClient_8h_source.html#l00368">tinysip::SipClient::onDirectory()</a>, <a class="el" href="SipClient_8h_source.html#l00372">tinysip::SipClient::onDirectoryUnsupported()</a>, <a class="el" href="SipClient_8h_source.html#l00395">tinysip::SipClient::onPresence()</a>, <a class="el" href="SipClient_8h_source.html#l00158">tinysip::SipClient::onRegistration()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00299">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00290">tinysip::TelephoneGUI&lt; RGB_T &gt;::showContacts()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00124">tinysip::Telephone::discovery()</a>, <a class="el" href="Telephone_8h_source.html#l00046">tinysip::PhoneConfig::isComplete()</a>, <a class="el" href="SipClient_8h_source.html#l00156">tinysip::SipClient::onCallState()</a>, <a class="el" href="SipClient_8h_source.html#l00368">tinysip::SipClient::onDirectory()</a>, <a class="el" href="SipClient_8h_source.html#l00372">tinysip::SipClient::onDirectoryUnsupported()</a>, <a class="el" href="SipClient_8h_source.html#l00395">tinysip::SipClient::onPresence()</a>, <a class="el" href="SipClient_8h_source.html#l00158">tinysip::SipClient::onRegistration()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00310">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00301">tinysip::TelephoneGUI&lt; RGB_T &gt;::showContacts()</a>.</p>
 
 </div>
 </div>
@@ -373,7 +373,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The configuration in use (empty until one is applied) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00491">491</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00502">502</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -404,14 +404,14 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The one address list shown on the Contacts page (see <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00484">484</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00495">495</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00197">tinysip::ContactList::rows()</a>.</p>
 
 </div>
 </div>
-<a id="adaf2b538beadbb8c5f2214e970de219e" name="adaf2b538beadbb8c5f2214e970de219e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adaf2b538beadbb8c5f2214e970de219e">&#9670;&#160;</a></span>discoverServer()</h2>
+<a id="a2d3ef219467a297dcf8e4192d7cb2087" name="a2d3ef219467a297dcf8e4192d7cb2087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d3ef219467a297dcf8e4192d7cb2087">&#9670;&#160;</a></span>discoverServer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -422,9 +422,10 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a> <a class="el" href="classtinysip_1_1TelephoneGUI.html">tinysip::TelephoneGUI</a>&lt; <a class="el" href="classtinysip_1_1SourceIcons.html">RGB_T</a> &gt;::discoverServer </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> <a class="el" href="classtinysip_1_1TelephoneGUI.html">tinysip::TelephoneGUI</a>&lt; <a class="el" href="classtinysip_1_1SourceIcons.html">RGB_T</a> &gt;::discoverServer </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>timeoutMs</em> = <code>5000</code></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -435,14 +436,12 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 </table>
 </div><div class="memdoc">
 
-<p>Finds the SIP server by mDNS and uses its address and port (shown in the Server field of the settings). </p>
-<p>When none is found, the server of the saved settings is kept. </p>
+<p>Finds the SIP server by mDNS. </p>
+<p>The discovered address is kept for runtime use but does not overwrite the user's server field. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00148">148</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00150">150</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="Telephone_8h_source.html#l00113">tinysip::Telephone::discoverServer()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00136">tinysip::TelephoneGUI&lt; RGB_T &gt;::setWifiConnected()</a>.</p>
 
 </div>
 </div>
@@ -473,7 +472,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True while the contacts are kept in the phone (see <a class="el" href="classtinysip_1_1TelephoneGUI.html#a8fc9b03aea7fe581ae20f7d116ad45e2" title="Lets the user keep the contacts in the phone: the Contacts page then has a menu with Add and Edit (Ed...">setContactsEditable()</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00308">308</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00319">319</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -504,7 +503,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True when the calls go directly between the phones (no server). </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00509">509</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00520">520</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -535,7 +534,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The number typed so far. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00546">546</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00562">562</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00109">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
@@ -569,7 +568,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Shows a page: 0 phone, 1 contacts, 2 settings, 3 log (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00275">275</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00286">286</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -612,7 +611,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Replaces the manual numbers of a contact (at most kMaxContactNumbers, each with a label). </p>
 <p>The server's extension and the number found by discovery are not changed. Returns false if the contact has no manual source or the list is too long. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00256">256</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00267">267</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00357">tinysip::ContactList::setManualNumbers()</a>.</p>
 
@@ -649,11 +648,11 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Lets the user keep the contacts in the phone: the Contacts page then has a menu with Add and Edit (Edit shows an Edit and a Delete icon next to each address). </p>
 <p>The phone turns it on by itself when the server has no user directory; the application may call it too. While it is on, the phone's own list is shown and the directory of the server is not used. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00299">299</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00310">310</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipClient_8h_source.html#l00378">tinysip::SipClient::subscribeDirectory()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00158">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00495">tinysip::TelephoneGUI&lt; RGB_T &gt;::setDirectMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00160">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00506">tinysip::TelephoneGUI&lt; RGB_T &gt;::setDirectMode()</a>.</p>
 
 </div>
 </div>
@@ -686,7 +685,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Edit mode of the contacts: an Edit icon next to each address (the numbers of a server row, the name and numbers of a manual one) and a Delete icon next to each manual address. </p>
 <p>Works in every mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00248">248</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00259">259</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -719,9 +718,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Direct calls: there is no server. </p>
 <p>The contacts are then the phone's own list (editable) and the phones found on the network are listed as well. Set to false when a server answers. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00495">495</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00506">506</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00301">tinysip::ContactList::forgetDiscovered()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00299">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>.</p>
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00301">tinysip::ContactList::forgetDiscovered()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00310">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>.</p>
 
 </div>
 </div>
@@ -753,7 +752,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Replaces the number shown (e.g. from a contact list) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00549">549</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00565">565</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -786,9 +785,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Shows the Wi-Fi state in the status bar. </p>
 <p>Call from loop(). The SIP client starts when the Wi-Fi is connected and the settings are complete. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00136">136</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00137">137</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="TelephoneGUI_8h_source.html#l00148">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>, and <a class="el" href="Telephone_8h_source.html#l00046">tinysip::PhoneConfig::isComplete()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00046">tinysip::PhoneConfig::isComplete()</a>.</p>
 
 </div>
 </div>
@@ -819,7 +818,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Opens the Add dialog (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00281">281</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00292">292</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -850,7 +849,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Opens the menu of the contacts page, as its button does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00278">278</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00289">289</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -881,9 +880,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Shows the contacts page with the current presence. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00290">290</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00301">301</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00158">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00160">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -915,7 +914,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Opens the delete confirmation of a contact (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00284">284</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00295">295</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -947,7 +946,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Opens the Edit dialog of a row of the list (as the Edit icon does) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00287">287</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00298">298</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -979,7 +978,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Shows the incoming-call popup for peer, as an incoming call does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00272">272</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00283">283</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -1010,7 +1009,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Shows the SIP log page (the last lines of the log) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00241">241</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00252">252</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -1042,7 +1041,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Opens the list to pick the number of a contact to call (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00266">266</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00277">277</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -1073,7 +1072,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Shows the settings page with the configuration in use. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00244">244</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00255">255</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -1105,7 +1104,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>A tap on the row of a contact (as the Contacts page does): dials it, or lists its numbers. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00269">269</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00280">280</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 </div>
 </div>
@@ -1137,7 +1136,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Keeps the call timer running. Call from loop() with millis(). </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00535">535</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneGUI_8h_source.html#l00546">546</a> of file <a class="el" href="TelephoneGUI_8h_source.html">TelephoneGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00391">tinysip::ContactList::takeChanged()</a>.</p>
 

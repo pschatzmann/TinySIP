@@ -117,9 +117,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a85e91497fa8133d97bcb14e62d2ff5e4" id="r_a85e91497fa8133d97bcb14e62d2ff5e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4">ringing</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> <a class="el" href="classtinysip_1_1SourceIcons.html">on</a>)</td></tr>
 <tr class="memdesc:a85e91497fa8133d97bcb14e62d2ff5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ringtone plays while a call is incoming (the callee's tone) or ringing (the caller's ringback).  <br /></td></tr>
 <tr class="separator:a85e91497fa8133d97bcb14e62d2ff5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abc580e91c5f1f2e45fec9e28aafc8193" id="r_abc580e91c5f1f2e45fec9e28aafc8193"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#abc580e91c5f1f2e45fec9e28aafc8193">discoverServer</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;address)</td></tr>
-<tr class="memdesc:abc580e91c5f1f2e45fec9e28aafc8193"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server on the network by mDNS (up to 5 s).  <br /></td></tr>
-<tr class="separator:abc580e91c5f1f2e45fec9e28aafc8193"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3b08da26190661ea3c96f65c908d186" id="r_ad3b08da26190661ea3c96f65c908d186"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">discoverServer</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;address, <a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a> <a class="el" href="classtinysip_1_1SourceIcons.html">timeoutMs</a>=5000)</td></tr>
+<tr class="memdesc:ad3b08da26190661ea3c96f65c908d186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server on the network by mDNS (up to 5 s).  <br /></td></tr>
+<tr class="separator:ad3b08da26190661ea3c96f65c908d186"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b789bf613e5e03a3d34cb674461ce21" id="r_a8b789bf613e5e03a3d34cb674461ce21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipClient.html">SipClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21">client</a> ()</td></tr>
 <tr class="memdesc:a8b789bf613e5e03a3d34cb674461ce21"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIP client.  <br /></td></tr>
 <tr class="separator:a8b789bf613e5e03a3d34cb674461ce21"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -255,8 +255,8 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="abc580e91c5f1f2e45fec9e28aafc8193" name="abc580e91c5f1f2e45fec9e28aafc8193"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc580e91c5f1f2e45fec9e28aafc8193">&#9670;&#160;</a></span>discoverServer()</h2>
+<a id="ad3b08da26190661ea3c96f65c908d186" name="ad3b08da26190661ea3c96f65c908d186"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3b08da26190661ea3c96f65c908d186">&#9670;&#160;</a></span>discoverServer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -268,8 +268,18 @@ Static Public Attributes</h2></td></tr>
           <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::Telephone::discoverServer </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;&#160;</td>
-          <td class="paramname"><em>address</em></td><td>)</td>
+          <td class="paramname"><em>address</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>timeoutMs</em> = <code>5000</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -284,7 +294,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00113">113</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00148">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00150">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
 
 </div>
 </div>
@@ -315,7 +325,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00124">124</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00158">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00160">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>

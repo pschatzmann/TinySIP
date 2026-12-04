@@ -11,7 +11,7 @@ var searchData=
   ['directoryversionnumber_8',['directoryVersionNumber',['../classtinysip_1_1SipServer.html#a51b9c3c682b4a69a6afb1274b2debe8a',1,'tinysip::SipServer']]],
   ['discover_9',['discover',['../classtinysip_1_1TelephoneContext.html#a4d22352b690669c22cfe12081bb0f812',1,'tinysip::TelephoneContext']]],
   ['discovered_10',['discovered',['../classtinysip_1_1ContactList.html#a8221220a29b0996167853f216ad5e037',1,'tinysip::ContactList']]],
-  ['discoverserver_11',['discoverserver',['../classtinysip_1_1Telephone.html#abc580e91c5f1f2e45fec9e28aafc8193',1,'tinysip::Telephone::discoverServer()'],['../classtinysip_1_1TelephoneGUI.html#adaf2b538beadbb8c5f2214e970de219e',1,'tinysip::TelephoneGUI::discoverServer()']]],
+  ['discoverserver_11',['discoverserver',['../classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186',1,'tinysip::Telephone::discoverServer()'],['../classtinysip_1_1TelephoneGUI.html#a2d3ef219467a297dcf8e4192d7cb2087',1,'tinysip::TelephoneGUI::discoverServer()']]],
   ['discovery_12',['discovery',['../classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165',1,'tinysip::Telephone']]],
   ['documentation_13',['Documentation',['../md_README.html#autotoc_md1',1,'']]],
   ['domainname_14',['domainName',['../classtinysip_1_1SipServer.html#ac738ba59c1253f71d8ace2ec51ea6278',1,'tinysip::SipServer']]],

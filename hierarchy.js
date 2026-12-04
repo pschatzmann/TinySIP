@@ -2,7 +2,8 @@ var hierarchy =
 [
     [ "tinysip::AddUserDialog< RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
     [ "audio_tools::AudioBoardStream", null, [
-      [ "tinysip::GuitionP4AudioStream", "classtinysip_1_1GuitionP4AudioStream.html", null ]
+      [ "tinysip::GuitionP4AudioStream", "classtinysip_1_1GuitionP4AudioStream.html", null ],
+      [ "tinysip::HosyondAudioStream", "classtinysip_1_1HosyondAudioStream.html", null ]
     ] ],
     [ "tinysip::ContactEditDialog< RGB_T >", "classtinysip_1_1ContactEditDialog.html", null ],
     [ "tinysip::ContactEditDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1ContactEditDialog.html", null ],

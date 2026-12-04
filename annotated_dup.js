@@ -11,6 +11,7 @@ var annotated_dup =
       [ "DirectoryUser", "structtinysip_1_1DirectoryUser.html", null ],
       [ "GuitionI2SStream", "classtinysip_1_1GuitionI2SStream.html", "classtinysip_1_1GuitionI2SStream" ],
       [ "GuitionP4AudioStream", "classtinysip_1_1GuitionP4AudioStream.html", "classtinysip_1_1GuitionP4AudioStream" ],
+      [ "HosyondAudioStream", "classtinysip_1_1HosyondAudioStream.html", null ],
       [ "IncomingCallDialog", "classtinysip_1_1IncomingCallDialog.html", "classtinysip_1_1IncomingCallDialog" ],
       [ "LogPage", "classtinysip_1_1LogPage.html", "classtinysip_1_1LogPage" ],
       [ "NumberChooserDialog", "classtinysip_1_1NumberChooserDialog.html", "classtinysip_1_1NumberChooserDialog" ],

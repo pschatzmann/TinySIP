@@ -9,7 +9,7 @@ var searchData=
   ['telephonecontext_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_6',['TelephoneContext&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1TelephoneContext.html',1,'tinysip']]],
   ['telephonegui_7',['telephonegui',['../classtinysip_1_1TelephoneGUI.html#a5c0983c268e868fb46be952c59f5a5a4',1,'tinysip::TelephoneGUI::TelephoneGUI()'],['../classtinysip_1_1TelephoneGUI.html',1,'tinysip::TelephoneGUI&lt; RGB_T &gt;']]],
   ['telephonestate_8',['TelephoneState',['../structtinysip_1_1TelephoneState.html',1,'tinysip']]],
-  ['tick_9',['tick',['../classtinysip_1_1LogPage.html#a4198553388fb869e9565e8a587ebe181',1,'tinysip::LogPage']]],
+  ['tick_9',['tick',['../classtinysip_1_1LogPage.html#a4198553388fb869e9565e8a587ebe181',1,'tinysip::LogPage::tick()'],['../classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478',1,'tinysip::SettingsPage::tick()']]],
   ['tinysip_10',['TinySIP',['../md_README.html',1,'']]],
   ['topviabranch_11',['topViaBranch',['../classtinysip_1_1SipMessage.html#afcd2ed303dd7f0e1074dfd64c773946b',1,'tinysip::SipMessage']]],
   ['tostring_12',['toString',['../structtinysip_1_1SipUri.html#add00f6f4c5989c1e34ec3030dc8d79dc',1,'tinysip::SipUri']]],
