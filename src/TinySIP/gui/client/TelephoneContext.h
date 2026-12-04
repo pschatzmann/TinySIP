@@ -35,7 +35,8 @@ struct TelephoneState {
   bool contactsEditable = false;                     // the phone keeps the contacts (setContactsEditable)
   bool contactsEditing = false;                      // the Edit and Delete icons are shown
   bool clientStarted = false;
-  bool serverFound = false;  // the server was found on the network (its address is in the config)                        // the SIP client has been started
+  bool serverFound = false;  // the server was found on the network
+  bool waitingServer = false;  // waiting for mDNS server while server field is empty
   bool wifi = false;                                 // the Wi-Fi is connected (setWifiConnected)
 };
 
@@ -92,6 +93,8 @@ class TelephoneContext {
   std::function<void()> discover;
   /// Applies a configuration (Save on the settings page)
   std::function<void(const PhoneConfig&)> applyConfig;
+  /// Cancel on Settings (abort background waiting when active)
+  std::function<void()> cancelSettings;
   /// Adds a manual address; false when it is not valid, own or listed already
   std::function<bool(const std::string&)> addContact;
   /// Renames a manual address; false when the new name is not valid

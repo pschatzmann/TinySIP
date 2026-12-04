@@ -183,7 +183,9 @@ class SipMedia {
 
   void capture() {
     if (!p_in) return;
-    while (true) {
+    // Keep loop() responsive for UI/network tasks: process only a bounded
+    // amount of microphone data per invocation.
+    for (int frames = 0; frames < 8; ++frames) {
       int avail = p_in->available();
       size_t want = (FRAME_SAMPLES - frameFill) * 2;
       size_t n = avail & ~1;  // whole samples only

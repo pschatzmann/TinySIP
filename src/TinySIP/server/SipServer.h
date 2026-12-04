@@ -87,32 +87,39 @@ class SipServer {
   /// Adds (or changes the password of) a user with the given extension; an empty extension
   /// gives the lowest free number instead.
   bool addAccount(const String& user, const String& password, const String& extension) {
-    if (user.length() == 0 || user.length() > kMaxUserName) {
-      SIP_LOG_ERROR("SipServer", "user name '" + user + "' is empty or longer than " +
+    String userName = user;
+    userName.trim();
+    String userPassword = password;
+    userPassword.trim();
+    String userExtension = extension;
+    userExtension.trim();
+
+    if (userName.length() == 0 || userName.length() > kMaxUserName) {
+      SIP_LOG_ERROR("SipServer", "user name '" + userName + "' is empty or longer than " +
                                      String(kMaxUserName) + " bytes");
       return false;
     }
-    if (extension.length() && !isValidExtension(extension)) {
-      SIP_LOG_ERROR("SipServer", "extension '" + extension + "' is not digits only");
+    if (userExtension.length() && !isValidExtension(userExtension)) {
+      SIP_LOG_ERROR("SipServer", "extension '" + userExtension + "' is not digits only");
       return false;
     }
-    if (extension.length()) {
-      const User* other = findUserByExtension(extension);
-      if (other && other->name != user) {
-        SIP_LOG_ERROR("SipServer", "extension " + extension + " is already used");
+    if (userExtension.length()) {
+      const User* other = findUserByExtension(userExtension);
+      if (other && !sameUser(other->name, userName)) {
+        SIP_LOG_ERROR("SipServer", "extension " + userExtension + " is already used");
         return false;
       }
     }
     User* slot = nullptr;
     for (auto& u : users) {
-      if (u.used && u.name == user) {
+      if (u.used && sameUser(u.name, userName)) {
         bool changed = false;
-        if (u.password != password) {
-          u.password = password;
+        if (u.password != userPassword) {
+          u.password = userPassword;
           changed = true;
         }
-        if (extension.length() && u.extension != extension) {
-          u.extension = extension;
+        if (userExtension.length() && u.extension != userExtension) {
+          u.extension = userExtension;
           directoryChanged(millis());
           changed = true;
         }
@@ -123,14 +130,14 @@ class SipServer {
     }
     if (!slot) return false;
     slot->used = true;
-    slot->name = user;
-    slot->password = password;
+    slot->name = userName;
+    slot->password = userPassword;
     slot->extension = String();
     // the lowest free number, unless the caller gives one
-    slot->extension = extension.length() ? extension : freeExtension();
+    slot->extension = userExtension.length() ? userExtension : freeExtension();
     if (slot->extension.length() == 0) {
       slot->used = false;
-      SIP_LOG_ERROR("SipServer", "no free extension for " + user);
+      SIP_LOG_ERROR("SipServer", "no free extension for " + userName);
       return false;
     }
     usersVersion++;
@@ -140,16 +147,18 @@ class SipServer {
 
   /// Removes an account (and its current registration), false when the user does not exist.
   bool removeAccount(const String& user) {
+    String userName = user;
+    userName.trim();
     for (auto& u : users) {
-      if (!u.used || u.name != user) continue;
+      if (!u.used || !sameUser(u.name, userName)) continue;
       u.used = false;
       u.name = String();
       u.password = String();
       u.extension = String();
-      removeBinding(user);
+      removeBinding(userName);
       usersVersion++;
       directoryChanged(millis());
-      SIP_LOG_INFO("SipServer", "account removed: " + user);
+      SIP_LOG_INFO("SipServer", "account removed: " + userName);
       return true;
     }
     return false;
@@ -485,12 +494,12 @@ class SipServer {
   /// Sets the extension of an account (digits only). Returns false if the user does not exist.
   bool setExtension(const String& user, const String& extension) {
     if (!isValidExtension(extension)) return false;
-    if (findUserByExtension(extension) && findUserByExtension(extension)->name != user) {
+    if (findUserByExtension(extension) && !sameUser(findUserByExtension(extension)->name, user)) {
       SIP_LOG_ERROR("SipServer", "extension " + extension + " is already used");
       return false;
     }
     for (auto& u : users) {
-      if (u.used && u.name == user) {
+      if (u.used && sameUser(u.name, user)) {
         u.extension = extension;
         directoryChanged(millis());
         return true;
@@ -501,7 +510,7 @@ class SipServer {
   /// The extension of a user, empty when it has none.
   String extensionOf(const String& user) const {
     for (const auto& u : users) {
-      if (u.used && u.name == user) return u.extension;
+      if (u.used && sameUser(u.name, user)) return u.extension;
     }
     return String();
   }
@@ -509,7 +518,7 @@ class SipServer {
   /// The password of a user, empty when the account does not exist.
   String passwordOf(const String& user) const {
     for (const auto& u : users) {
-      if (u.used && u.name == user) return u.password;
+      if (u.used && sameUser(u.name, user)) return u.password;
     }
     return String();
   }
@@ -1398,6 +1407,7 @@ class SipServer {
       return;
     }
     String user = from.user;
+    user.trim();
 
     if (authRequired) {
       String authValue = req.header("Authorization");
@@ -1407,10 +1417,13 @@ class SipServer {
         challenge(req, ip, p, now);
         return;
       }
+      a.username.trim();
+      a.realm.trim();
       // self-registration: an unknown user creates its account with the password it sends
       String newPassword = req.header("X-TinySIP-Password");
+      newPassword.trim();
       String known;
-      if (selfRegistration && newPassword.length() && a.username == user && a.realm == domain &&
+      if (selfRegistration && newPassword.length() && sameUser(a.username, user) && a.realm == domain &&
           !findPassword(a.username, known)) {
         if (!addUser(a.username, newPassword)) {
           SIP_LOG_ERROR("SipServer", "no room for account " + a.username + ", 403");
@@ -1421,7 +1434,7 @@ class SipServer {
       }
 
       String password;
-      if (!findPassword(a.username, password) || a.username != user || a.realm != domain) {
+      if (!findPassword(a.username, password) || !sameUser(a.username, user) || a.realm != domain) {
         SIP_LOG_WARN("SipServer", "REGISTER " + a.username + ": unknown user or realm, 403");
         reply(req, 403, ip, p);
         return;
@@ -1429,9 +1442,25 @@ class SipServer {
       String expected = SipDigest::computeResponse(a.username, a.realm, password, "REGISTER",
                                                    a.uri, a.nonce, a.qop, a.nc, a.cnonce);
       if (!expected.equalsIgnoreCase(a.response)) {
-        SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
-        reply(req, 403, ip, p);
-        return;
+        String trimmedPassword = password;
+        trimmedPassword.trim();
+        if (trimmedPassword != password) {
+          String expectedTrimmed = SipDigest::computeResponse(a.username, a.realm, trimmedPassword,
+                                                              "REGISTER", a.uri, a.nonce, a.qop, a.nc,
+                                                              a.cnonce);
+          if (expectedTrimmed.equalsIgnoreCase(a.response)) {
+            // Legacy migration: keep account but normalize stored password.
+            addUser(a.username, trimmedPassword);
+          } else {
+            SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
+            reply(req, 403, ip, p);
+            return;
+          }
+        } else {
+          SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
+          reply(req, 403, ip, p);
+          return;
+        }
       }
     }
 
@@ -1502,7 +1531,7 @@ class SipServer {
 
   bool findPassword(const String& user, String& password) const {
     for (const auto& u : users) {
-      if (u.used && u.name == user) {
+      if (u.used && sameUser(u.name, user)) {
         password = u.password;
         return true;
       }
@@ -1513,7 +1542,7 @@ class SipServer {
   const Binding* findBinding(const String& user, uint32_t now) const {
     if (user.length() == 0) return nullptr;
     for (const auto& b : bindings) {
-      if (b.used && b.user == user && !sipDue(now, b.expiresAt)) return &b;
+      if (b.used && sameUser(b.user, user) && !sipDue(now, b.expiresAt)) return &b;
     }
     return nullptr;
   }
@@ -1521,7 +1550,7 @@ class SipServer {
   Binding* findOrAllocBinding(const String& user) {
     Binding* freeSlot = nullptr;
     for (auto& b : bindings) {
-      if (b.used && b.user == user) return &b;
+      if (b.used && sameUser(b.user, user)) return &b;
       if (!b.used && !freeSlot) freeSlot = &b;
     }
     return freeSlot;
@@ -1530,12 +1559,20 @@ class SipServer {
   bool removeBinding(const String& user) {
     bool removed = false;
     for (auto& b : bindings) {
-      if (b.used && b.user == user) {
+      if (b.used && sameUser(b.user, user)) {
         b.used = false;
         removed = true;
       }
     }
     return removed;
+  }
+
+  static bool sameUser(const String& a, const String& b) {
+    String left = a;
+    String right = b;
+    left.trim();
+    right.trim();
+    return left.equalsIgnoreCase(right);
   }
 
   void expireBindings(uint32_t now) {

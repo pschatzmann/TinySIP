@@ -39,6 +39,7 @@ class SettingsPage {
     const int32_t fieldGap = 36;
     const int32_t fieldsY = y + 40;
     const int32_t buttonsY = fieldsY + 2 * fieldGap + fieldH + 8;  // below the last field
+    waitY_ = buttonsY + 40;
     const int32_t halfW = (w - margin * 3) / 2;
     // the keyboard replaces the buttons while typing: at the bottom of the page, the fields above it
     const int32_t keyboardRowH = keyboardRowHeight(h, fieldsY - y + 2 * fieldGap + fieldH + 4);
@@ -66,12 +67,23 @@ class SettingsPage {
     view.addChild(serverField_);
     cancel_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, buttonsY, halfW, 32), "Cancel",
                                     tinymd::ButtonVariant::kOutlined);
-    cancel_.onClick = [this]() { ctx_.showPage(0); };
+    cancel_.onClick = [this]() {
+      if (ctx_.cancelSettings) {
+        ctx_.cancelSettings();
+      } else {
+        ctx_.showPage(0);
+      }
+    };
     save_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, buttonsY, halfW, 32), "Save",
                                   tinymd::ButtonVariant::kFilled);
     save_.onClick = [this]() { save(); };
     view.addChild(cancel_);
     view.addChild(save_);
+    waitingLabel_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), "",
+                       tinymd::TypographyRole::kLabel, tinymd::TextAlign::kCenter);
+    waitingLabel_.visible = false;
+    waitingLabel_.setOnBackground(true);
+    view.addChild(waitingLabel_);
     keyboard_ = tinymd::Keyboard<RGB_T>(tinymd::Bounds(x, keyboardY, w, 5 * keyboardRowH));
     keyboard_.manage(userField_);
     keyboard_.manage(passwordField_);
@@ -98,6 +110,37 @@ class SettingsPage {
 
   /// Hides the on-screen keyboard (when another page is shown)
   void hideKeyboard() { keyboard_.hide(); }
+
+  /// Waiting mode while server is discovered in the background.
+  void setWaiting(bool waiting) {
+    waiting_ = waiting;
+    userField_.enabled = !waiting;
+    passwordField_.enabled = !waiting;
+    serverField_.enabled = !waiting;
+    showPassword_.enabled = !waiting;
+    save_.enabled = !waiting;
+    cancel_.enabled = true;
+    waitingLabel_.visible = waiting;
+    spinIndex_ = 0;
+    lastSpinMs_ = 0;
+    waitingLabel_.setText(waiting ? "Waiting for SIP server |" : "");
+    ctx_.invalidate();
+  }
+
+  bool isWaiting() const { return waiting_; }
+
+  /// Animate the waiting hint.
+  void tick(uint32_t nowMs) {
+    if (!waiting_) return;
+    if (nowMs - lastSpinMs_ < 180) return;
+    lastSpinMs_ = nowMs;
+    static const char spin[4] = {'|', '/', '-', '\\'};
+    String text = "Waiting for SIP server ";
+    text += spin[spinIndex_];
+    spinIndex_ = (spinIndex_ + 1) & 3;
+    waitingLabel_.setText(text.c_str());
+    ctx_.invalidate();
+  }
 
  private:
   static std::string trimCopy(const std::string& value) {
@@ -138,7 +181,12 @@ class SettingsPage {
   bool passwordVisible_ = false;
   tinymd::Button<RGB_T> cancel_;
   tinymd::Button<RGB_T> save_;
+  tinymd::Label<RGB_T> waitingLabel_;
   tinymd::Keyboard<RGB_T> keyboard_;
+  bool waiting_ = false;
+  uint32_t lastSpinMs_ = 0;
+  uint8_t spinIndex_ = 0;
+  int32_t waitY_ = 0;
 };
 
 }  // namespace tinysip

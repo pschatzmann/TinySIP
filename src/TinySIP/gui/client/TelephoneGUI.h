@@ -121,6 +121,7 @@ class TelephoneGUI {
     ctx_.dial = [this](const std::string& number) { dial(number); };
     ctx_.discover = [this]() { discoverContacts(); };
     ctx_.applyConfig = [this](const PhoneConfig& cfg) { applyConfig(cfg); };
+    ctx_.cancelSettings = [this]() { cancelServerWait(); };
     ctx_.addContact = [this](const std::string& name) { return addContactName(name); };
     ctx_.renameContact = [this](const std::string& oldName, const std::string& name) {
       return renameContact(oldName, name);
@@ -137,20 +138,21 @@ class TelephoneGUI {
     statusBar_.wifi().setConnected(connected);
     const bool came = connected && !state_.wifi;  // the WiFi came up just now
     state_.wifi = connected;
-    // Auto-discover only when no server is configured. If a server is set in
-    // settings, keep it and do not overwrite it with mDNS results.
-    if (came && !state_.serverFound && state_.config.server.empty()) discoverServer();
+    if (connected && state_.waitingServer && (came || sipDue(millis(), nextServerDiscoverAtMs_))) {
+      tryStartFromDiscovery();
+      nextServerDiscoverAtMs_ = millis() + 1000;
+    }
     if (connected && !state_.clientStarted && state_.config.isComplete()) startClient();
   }
 
-  /// Finds the SIP server by mDNS and uses its address and port (shown in the Server field of the settings).
-  /// When none is found, the server of the saved settings is kept.
-  void discoverServer() {
+  /// Finds the SIP server by mDNS. The discovered address is kept for runtime
+  /// use but does not overwrite the user's server field.
+  bool discoverServer(uint32_t timeoutMs = 5000) {
     String address;
-    if (!app_.discoverServer(address)) return;
+    if (!app_.discoverServer(address, timeoutMs)) return false;
     state_.serverFound = true;
-    state_.config.server = address.c_str();
-    if (ctx_.screen) showConfigInUse();  // the fields exist once begin() has run
+    discoveredServerAddress_ = std::string(address.c_str());
+    return true;
   }
 
   /// Lays the pages out in area and adds them to the screen. Call once in setup().
@@ -215,7 +217,10 @@ class TelephoneGUI {
     loadContactsFile();
     showConfigInUse();  // the fields are created above, so they are filled here
     refresh();
-    if (state_.config.isComplete()) {
+    if (state_.config.isComplete() && state_.config.server.empty()) {
+      showSettings();
+      startServerWait();
+    } else if (state_.config.isComplete()) {
       showPhone();
     } else {
       showSettings();
@@ -225,11 +230,17 @@ class TelephoneGUI {
   /// Applies a configuration: shows the phone and starts the client. An incomplete
   /// configuration (no user or no password) keeps the settings page open.
   void applyConfig(const PhoneConfig& cfg) {
+    cancelServerWait(true);
     state_.config = cfg;
     showConfigInUse();
     saveSettings();
     if (!state_.config.isComplete()) {
       showSettings();
+      return;
+    }
+    if (state_.config.server.empty()) {
+      showSettings();
+      startServerWait();
       return;
     }
     showPhone();
@@ -534,6 +545,11 @@ class TelephoneGUI {
   /// Keeps the call timer running. Call from loop() with millis().
   void update(uint32_t nowMs) {
     log_.tick(nowMs);
+    settings_.tick(nowMs);
+    if (state_.waitingServer && state_.wifi && sipDue(nowMs, nextServerDiscoverAtMs_)) {
+      tryStartFromDiscovery();
+      nextServerDiscoverAtMs_ = nowMs + 1000;
+    }
     // the discovery task (or any other change) may have changed the list
     if (contacts_.takeChanged()) contactsChanged();
     if (state_.callState == SipCallState::Connected && nowMs - lastTickMs_ >= 1000) {
@@ -628,11 +644,56 @@ class TelephoneGUI {
   /// server (from the settings, else found by mDNS) or with direct calls. The contacts are subscribed again.
   void startClient() {
     if (!state_.wifi) return;
-    setDirectMode(!app_.begin(state_.config));
+    PhoneConfig cfg = state_.config;
+    if (cfg.server.empty()) {
+      if (discoveredServerAddress_.empty()) {
+        if (!state_.waitingServer) {
+          startServerWait();
+          showSettings();
+        }
+        return;
+      }
+      cfg.server = discoveredServerAddress_;
+    }
+    setDirectMode(!app_.begin(cfg));
     state_.clientStarted = true;
+    state_.waitingServer = false;
+    settings_.setWaiting(false);
     contacts_.clearSubscribed();  // a new client has no subscriptions
     subscribeManualPresence();
     contactsChanged();
+  }
+
+  void startServerWait() {
+    state_.waitingServer = true;
+    state_.serverFound = false;
+    discoveredServerAddress_.clear();
+    state_.clientStarted = false;
+    nextServerDiscoverAtMs_ = millis();
+    settings_.setWaiting(true);
+  }
+
+  void cancelServerWait(bool keepPage = false) {
+    const bool waiting = state_.waitingServer;
+    state_.waitingServer = false;
+    settings_.setWaiting(false);
+    nextServerDiscoverAtMs_ = 0;
+    discoveredServerAddress_.clear();
+    if (!keepPage) {
+      if (waiting) {
+        showSettings();
+      } else {
+        showPage(0);
+      }
+    }
+  }
+
+  void tryStartFromDiscovery() {
+    if (!state_.waitingServer || !state_.wifi) return;
+    if (!discoverServer(150)) return;
+    SIP_LOG_INFO("TelephoneGUI", "server discovered: starting SIP client");
+    showPhone();
+    startClient();
   }
 
   // ---- contacts
@@ -778,6 +839,8 @@ class TelephoneGUI {
   PhoneDiscovery* discovery_ = nullptr;  // attachDiscovery()
 #endif
   uint32_t lastTickMs_ = 0;  // the last refresh of the call timer
+  uint32_t nextServerDiscoverAtMs_ = 0;
+  std::string discoveredServerAddress_;
 };
 
 }  // namespace tinysip

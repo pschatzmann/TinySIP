@@ -110,10 +110,10 @@ class Telephone {
 
   /// Finds the SIP server on the network by mDNS (up to 5 s). Returns its address as "ip:port" in
   /// address, or false when none answers. Needs the WiFi.
-  bool discoverServer(String& address) {
+  bool discoverServer(String& address, uint32_t timeoutMs = 5000) {
     IPAddress server;
     uint16_t port = 0;
-    if (!findServer(server, port)) return false;
+    if (!findServer(server, port, timeoutMs)) return false;
     address = server.toString() + ":" + String(port);
     return true;
   }
@@ -174,7 +174,7 @@ class Telephone {
     if (found) {
       SIP_LOG_INFO("Telephone", "SIP server from config: " + server.toString() + ":" + String(serverPort));
     }
-    if (!found) found = findServer(server, serverPort);
+    if (!found) found = findServer(server, serverPort, 5000);
     if (!found && fallbackServer_[0] != '\0') found = server.fromString(fallbackServer_);
     if (!host.length() && found) {
       SIP_LOG_INFO("Telephone", "SIP server selected by discovery/fallback: " + server.toString() + ":" +
@@ -206,7 +206,7 @@ class Telephone {
 
   /// Finds the SIP server advertised as "tinysip" (SipServer::advertise), searching up to 5 s in
   /// 1 s queries. Returns as soon as the server is found.
-  bool findServer(IPAddress& server, uint16_t& port) {
+  bool findServer(IPAddress& server, uint16_t& port, uint32_t timeoutMs) {
     // the querier needs our address to join the multicast group: 0.0.0.0 (no WiFi) makes begin() fail
     TinyMDNS finder(mdnsUdp_, WiFi.localIP());
     if (!finder.begin("tinysip-finder")) return false;
@@ -220,8 +220,12 @@ class Telephone {
       }
       return false;
     };
-    for (int attempt = 0; attempt < 5; attempt++) {
-      const int n = finder.queryService("sip", "udp", 1000);
+    if (timeoutMs < 50) timeoutMs = 50;
+    uint32_t until = millis() + timeoutMs;
+    while (!sipDue(millis(), until)) {
+      uint32_t remain = until - millis();
+      const uint32_t queryMs = remain > 250 ? 250 : remain;
+      const int n = finder.queryService("sip", "udp", queryMs);
       for (int i = 0; i < n; i++) {
         const String instance = finder.instanceName(i);
         const String hostName = finder.hostname(i);
@@ -243,6 +247,7 @@ class Telephone {
           found = true;
         }
       }
+      if (found) break;
     }
     if (found) SIP_LOG_INFO("Telephone", "SIP server found by mDNS: " + server.toString() + ":" + String(port));
     finder.end();
