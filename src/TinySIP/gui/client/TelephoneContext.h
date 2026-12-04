@@ -37,17 +37,31 @@ struct TelephoneState {
   bool clientStarted = false;
   bool serverFound = false;  // the server was found on the network
   bool waitingServer = false;  // waiting for mDNS server while server field is empty
+  bool serverSearchDone = false;  // the mDNS search is over (timed out or cancelled): no server
   bool wifi = false;                                 // the Wi-Fi is connected (setWifiConnected)
 };
 
-/// The peer without the sip: scheme and host, e.g. "sip:bob@10.0.0.2" -> "bob"
+/// The name of a peer or dial target, without the display name, the sip: scheme, the host, the port and
+/// the parameters: "sip:bob@10.0.0.2", "bob@10.0.0.2:5060" and "\"Bob\" <sip:bob@10.0.0.2>;tag=1" -> "bob".
+/// Digits typed on the keypad stay as they are.
 inline std::string peerNameOf(const String& peer) {
   String uri = peer;
+  uri.trim();
+  const int lt = uri.indexOf('<');
+  if (lt >= 0) {
+    const int gt = uri.indexOf('>', lt);
+    uri = gt > lt ? uri.substring(lt + 1, gt) : uri.substring(lt + 1);
+  }
+  if (uri.startsWith("sip:")) {
+    uri = uri.substring(4);
+  } else if (uri.startsWith("sips:")) {
+    uri = uri.substring(5);
+  }
   const int at = uri.indexOf('@');
-  const int colon = uri.indexOf(':');
-  const int start = colon >= 0 ? colon + 1 : 0;
-  String user = at > start ? uri.substring(start, at) : uri.substring(start);
-  return std::string(user.c_str());
+  if (at >= 0) uri = uri.substring(0, at);
+  const int semi = uri.indexOf(';');
+  if (semi >= 0) uri = uri.substring(0, semi);
+  return std::string(uri.c_str());
 }
 
 /// nullptr when name can be a manual contact, else the reason. editing: the name of the row being

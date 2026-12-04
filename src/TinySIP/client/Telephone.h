@@ -69,7 +69,9 @@ class Telephone {
   /// with cfg, through the server of the settings, else the server found by mDNS, else the fallback server,
   /// else direct calls between the phones. Needs the WiFi: call it once the WiFi is connected. Calling it
   /// again restarts the SIP client with the new configuration. Returns true when a server is used.
-  bool begin(const PhoneConfig& cfg) {
+  /// With searchServer false, an empty server in cfg is not looked for by mDNS (the caller has looked
+  /// already): the fallback server is used, else direct calls.
+  bool begin(const PhoneConfig& cfg, bool searchServer = true) {
     openStorage();
     if (!audioOpen_) {
       audioOpen_ = true;
@@ -91,8 +93,12 @@ class Telephone {
 #endif
       discovery_.setInterval(TINYSIP_DISCOVERY_INTERVAL_MS);  // before the discovery begins
     }
-    return startSip(cfg);
+    return startSip(cfg, searchServer, true);
   }
+
+  /// Starts the SIP client with direct calls between the phones, without a server (also not the
+  /// server of cfg or the fallback server): used when the server cannot be reached. Call begin() first.
+  void beginDirect(const PhoneConfig& cfg) { startSip(cfg, false, false); }
 
   /// Call in loop(): the SIP client and the ringtone run from here
   void loop() {
@@ -152,7 +158,7 @@ class Telephone {
   }
 
   /// Starts the SIP client with cfg (see begin()). The client is restarted when it runs already.
-  bool startSip(const PhoneConfig& cfg) {
+  bool startSip(const PhoneConfig& cfg, bool searchServer, bool useServer) {
     client_.end();
     discovery_.end();
     IPAddress local = WiFi.localIP();
@@ -170,12 +176,12 @@ class Telephone {
 
     // Prefer an explicitly configured server. If none is configured, try
     // mDNS discovery, then the optional fallback server.
-    bool found = host.length() > 0 && server.fromString(host.c_str());
+    bool found = useServer && host.length() > 0 && server.fromString(host.c_str());
     if (found) {
       SIP_LOG_INFO("Telephone", "SIP server from config: " + server.toString() + ":" + String(serverPort));
     }
-    if (!found) found = findServer(server, serverPort, 5000);
-    if (!found && fallbackServer_[0] != '\0') found = server.fromString(fallbackServer_);
+    if (!found && searchServer) found = findServer(server, serverPort, 5000);
+    if (!found && useServer && fallbackServer_[0] != '\0') found = server.fromString(fallbackServer_);
     if (!host.length() && found) {
       SIP_LOG_INFO("Telephone", "SIP server selected by discovery/fallback: " + server.toString() + ":" +
                                   String(serverPort));

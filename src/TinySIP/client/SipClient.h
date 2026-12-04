@@ -319,7 +319,12 @@ class SipClient {
       case SipCallState::Calling:
       case SipCallState::Ringing:
         if (!dialog.outgoing) return false;
+        // the call ends here at once: a peer that does not answer the CANCEL (or is not reachable)
+        // must not keep the phone calling. Its late 487 is still acknowledged (onInviteResponse).
         sendCancel();
+        cancelledCallId = dialog.callId;
+        cancelledInviteUri = dialog.inviteUri;
+        endCall();
         return true;
       case SipCallState::Incoming:
         return reject(603);
@@ -536,6 +541,20 @@ class SipClient {
     ack.addHeader("CSeq", String(dialog.inviteCSeq) + " ACK");
     ack.prependHeader("Via", viaValue(branch));
     transport.send(dialogIp(), dialogPort(), ack);
+  }
+
+  /// ACK for the final response of an INVITE that was cancelled: the call has ended already, so
+  /// the headers come from the response and the request goes where the INVITE went
+  void sendCancelledAck(const SipMessage& response, const SipTransaction& tx) {
+    SipMessage ack = SipMessage::makeRequest("ACK", cancelledInviteUri);
+    ack.addHeader("From", response.header("From"));
+    ack.addHeader("To", response.header("To"));
+    ack.addHeader("Call-ID", response.callId());
+    String cseq = response.header("CSeq");
+    const int space = cseq.indexOf(' ');
+    ack.addHeader("CSeq", (space > 0 ? cseq.substring(0, space) : cseq) + " ACK");
+    ack.prependHeader("Via", viaValue(tx.branch));
+    transport.send(tx.ip, tx.port, ack);
   }
 
   void sendBye() {
@@ -1028,6 +1047,10 @@ class SipClient {
     // final failure
     tx->completed = true;
     tx->retransmit = false;
+    if (msg.callId() != dialog.callId && msg.callId() == cancelledCallId) {
+      sendCancelledAck(msg, *tx);  // the 487 of a call that was ended with CANCEL
+      return;
+    }
     if (tx->branch != dialog.inviteBranch || msg.callId() != dialog.callId) return;
     SipChallenge ch;
     String authName;
@@ -1122,6 +1145,8 @@ class SipClient {
   uint32_t nonceCount = 0;
 
   CallStateCallback callCb;
+  String cancelledCallId;     // the last call ended with CANCEL: its late final response is acknowledged
+  String cancelledInviteUri;  // the Request-URI of that INVITE (for the ACK)
   RegistrationCallback regCb;
   PresenceCallback presenceCb;
   DirectoryCallback directoryCb;

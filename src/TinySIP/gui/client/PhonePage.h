@@ -56,8 +56,9 @@ class PhonePage {
     status_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, statusH - 8),
                                    "Not registered", tinymd::TypographyRole::kLabel, tinymd::TextAlign::kCenter);
     status_.setOnBackground(true);
-    display_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, y + statusH, w - 2 * margin, displayH), "",
-                                    tinymd::TypographyRole::kHeadline, tinymd::TextAlign::kCenter);
+    // the big font for a number; a longer text (a full address) gets a smaller font that fits
+    display_ = FitLabel<RGB_T>(tinymd::Bounds(x + margin, y + statusH, w - 2 * margin, displayH), "",
+                               tinymd::TypographyRole::kHeadline, tinymd::TextAlign::kCenter);
     display_.setOnBackground(true);
     view.addChild(status_);
     view.addChild(display_);
@@ -125,7 +126,8 @@ class PhonePage {
       }
     }
     status_.setText(text);
-    display_.setText(s.number.c_str());
+    // a contact's target ("bob@10.0.0.2:5060") shows as its name; typed digits as they are
+    display_.setText(peerNameOf(String(s.number.c_str())).c_str());
 
     const bool idle = s.callState == SipCallState::Idle;
     const bool incoming = s.callState == SipCallState::Incoming;
@@ -151,7 +153,12 @@ class PhonePage {
 
   void backspace() {
     if (ctx_.state.callState != SipCallState::Idle || ctx_.state.number.empty()) return;
-    ctx_.state.number.pop_back();
+    // a contact's target shows as its name only: DEL removes it whole, not a hidden character
+    if (ctx_.state.number.find('@') != std::string::npos) {
+      ctx_.state.number.clear();
+    } else {
+      ctx_.state.number.pop_back();
+    }
     refresh();
   }
 
@@ -172,7 +179,7 @@ class PhonePage {
 
   TelephoneContext<RGB_T>& ctx_;
   tinymd::Label<RGB_T> status_;
-  tinymd::Label<RGB_T> display_;
+  FitLabel<RGB_T> display_;
   std::vector<tinymd::Button<RGB_T>> digits_;  // sized in begin()
   tinymd::Button<RGB_T> del_;
   tinymd::Button<RGB_T> call_;

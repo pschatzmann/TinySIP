@@ -6,6 +6,7 @@
 #include <TinyGPU/Boards/LCDBoards.h>
 #include "AudioTools.h"
 #include "AudioTools/AudioLibs/AudioBoardStream.h"
+#include <SD_MMC.h>
 
 #ifndef TINYSIP_HOSYOND_CHANNEL_SELECT
 #define TINYSIP_HOSYOND_CHANNEL_SELECT audio_tools::I2SChannelSelect::Default
@@ -13,7 +14,27 @@
 
 namespace tinysip {
 
-inline tinygpu::LCDBoardESP32S3_2_8Display board;
+/**
+ * @brief The display board, with the pins of its SD card.
+ *
+ * The 2.8 inch display of TinyGPU, whose begin() also sets the SD_MMC pins of
+ * the board. It runs in app.begin(), before the telephone reads its settings
+ * from the card: SD_MMC.setPins() fails once the card is mounted. (The codec's
+ * sdmmc_active option is not used for this: it mounts the card in the audio's
+ * begin(), which comes later, and its failing setPins() then fails the audio.)
+ */
+class HosyondBoard : public tinygpu::LCDBoardESP32S3_2_8Display {
+ public:
+	bool begin() override {
+		if (!SD_MMC.setPins(HOSYOND_SD_MMC_SCK, HOSYOND_SD_MMC_CMD, HOSYOND_SD_MMC_D0, HOSYOND_SD_MMC_D1,
+		                    HOSYOND_SD_MMC_D2, HOSYOND_SD_MMC_D3)) {
+			SIP_LOG_WARN("HosyondBoard", "cannot set the SD_MMC pins: the SD card was mounted already");
+		}
+		return tinygpu::LCDBoardESP32S3_2_8Display::begin();
+	}
+};
+
+inline HosyondBoard board;
 /**
  * @brief Audio of the Hosyond ESP32-S3 board.
  *
@@ -27,6 +48,7 @@ class HosyondAudioStream : public audio_tools::AudioBoardStream {
 	bool begin() override {
 		auto cfg = defaultConfig(audio_tools::RXTX_MODE);
 		cfg.copyFrom(audioInfo());
+		// not cfg.sdmmc_active: the SD card is set up by the display board (HosyondBoard)
 		// Board variants can route mono channels differently. Default keeps the
 		// driver's standard route; override with -DTINYSIP_HOSYOND_CHANNEL_SELECT=
 		// audio_tools::I2SChannelSelect::Left or ::Right if needed.

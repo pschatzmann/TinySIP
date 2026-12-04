@@ -121,7 +121,13 @@ class TelephoneGUI {
     ctx_.dial = [this](const std::string& number) { dial(number); };
     ctx_.discover = [this]() { discoverContacts(); };
     ctx_.applyConfig = [this](const PhoneConfig& cfg) { applyConfig(cfg); };
-    ctx_.cancelSettings = [this]() { cancelServerWait(); };
+    ctx_.cancelSettings = [this]() {
+      if (state_.waitingServer) {
+        finishServerWait();  // Cancel ends the search: the phones call each other directly
+      } else {
+        showPage(0);
+      }
+    };
     ctx_.addContact = [this](const std::string& name) { return addContactName(name); };
     ctx_.renameContact = [this](const std::string& oldName, const std::string& name) {
       return renameContact(oldName, name);
@@ -230,7 +236,7 @@ class TelephoneGUI {
   /// Applies a configuration: shows the phone and starts the client. An incomplete
   /// configuration (no user or no password) keeps the settings page open.
   void applyConfig(const PhoneConfig& cfg) {
-    cancelServerWait(true);
+    resetServerWait();
     state_.config = cfg;
     showConfigInUse();
     saveSettings();
@@ -550,6 +556,7 @@ class TelephoneGUI {
       tryStartFromDiscovery();
       nextServerDiscoverAtMs_ = nowMs + 1000;
     }
+    if (serverConnectUntilMs_ != 0 && sipDue(nowMs, serverConnectUntilMs_)) startDirectFallback();
     // the discovery task (or any other change) may have changed the list
     if (contacts_.takeChanged()) contactsChanged();
     if (state_.callState == SipCallState::Connected && nowMs - lastTickMs_ >= 1000) {
@@ -626,6 +633,13 @@ class TelephoneGUI {
   }
 
   void onRegistration(bool ok, int code) {
+    if (serverConnectUntilMs_ != 0) {
+      serverConnectUntilMs_ = 0;  // the server answered (or the REGISTER timed out): no more deadline
+      if (!ok && code == 408) {  // no answer at all: the server cannot be reached
+        startDirectFallback();
+        return;
+      }
+    }
     state_.registered = ok;
     state_.registrationCode = code;
     if (ok) {
@@ -646,16 +660,39 @@ class TelephoneGUI {
     if (!state_.wifi) return;
     PhoneConfig cfg = state_.config;
     if (cfg.server.empty()) {
-      if (discoveredServerAddress_.empty()) {
+      if (!discoveredServerAddress_.empty()) {
+        cfg.server = discoveredServerAddress_;
+      } else if (!state_.serverSearchDone) {
         if (!state_.waitingServer) {
           startServerWait();
           showSettings();
         }
         return;
       }
-      cfg.server = discoveredServerAddress_;
+      // else the search is over without a server: direct calls (or the fallback server)
     }
-    setDirectMode(!app_.begin(cfg));
+    // the GUI has looked for the server already: Telephone does not search again
+    const bool server = app_.begin(cfg, false);
+    setDirectMode(!server);
+    // the server must answer the REGISTER in time, else the phones call each other directly
+    serverConnectUntilMs_ = server ? (millis() + TINYSIP_SERVER_CONNECT_MS) | 1 : 0;
+    clientStarted();
+  }
+
+  /// The server of the client does not answer: the client starts again with direct calls, and the
+  /// phones on the network are found by the phone discovery
+  void startDirectFallback() {
+    serverConnectUntilMs_ = 0;
+    SIP_LOG_WARN("TelephoneGUI", "the SIP server does not answer: direct calls between the phones");
+    state_.registered = false;
+    state_.registrationCode = 0;
+    app_.beginDirect(state_.config);
+    setDirectMode(true);
+    clientStarted();
+  }
+
+  /// The state after the client was started (through a server or direct)
+  void clientStarted() {
     state_.clientStarted = true;
     state_.waitingServer = false;
     settings_.setWaiting(false);
@@ -664,36 +701,55 @@ class TelephoneGUI {
     contactsChanged();
   }
 
+  /// Starts looking for the SIP server by mDNS (the settings have no server address). The search
+  /// runs from update() and lasts at most TINYSIP_SERVER_DISCOVERY_MS from when the Wi-Fi is up.
   void startServerWait() {
     state_.waitingServer = true;
     state_.serverFound = false;
+    state_.serverSearchDone = false;
     discoveredServerAddress_.clear();
     state_.clientStarted = false;
     nextServerDiscoverAtMs_ = millis();
+    serverWaitUntilMs_ = 0;  // set at the first query: the time without Wi-Fi does not count
     settings_.setWaiting(true);
   }
 
-  void cancelServerWait(bool keepPage = false) {
-    const bool waiting = state_.waitingServer;
+  /// Stops the search without starting the client (a new configuration is applied)
+  void resetServerWait() {
+    serverConnectUntilMs_ = 0;  // the client starts again with the new configuration
     state_.waitingServer = false;
+    state_.serverSearchDone = false;
     settings_.setWaiting(false);
     nextServerDiscoverAtMs_ = 0;
+    serverWaitUntilMs_ = 0;
     discoveredServerAddress_.clear();
-    if (!keepPage) {
-      if (waiting) {
-        showSettings();
-      } else {
-        showPage(0);
-      }
-    }
   }
 
+  /// Ends the search without a server (timed out or cancelled): the client starts in direct mode,
+  /// and the phones on the network are found by the phone discovery
+  void finishServerWait() {
+    state_.waitingServer = false;
+    state_.serverSearchDone = true;
+    settings_.setWaiting(false);
+    discoveredServerAddress_.clear();
+    SIP_LOG_INFO("TelephoneGUI", "no SIP server found: direct calls between the phones");
+    showPhone();
+    startClient();  // waits for the Wi-Fi when it is not connected (setWifiConnected)
+  }
+
+  /// One mDNS query for the server: starts the client when it answers, else goes on until the deadline
   void tryStartFromDiscovery() {
     if (!state_.waitingServer || !state_.wifi) return;
-    if (!discoverServer(150)) return;
-    SIP_LOG_INFO("TelephoneGUI", "server discovered: starting SIP client");
-    showPhone();
-    startClient();
+    if (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (millis() + TINYSIP_SERVER_DISCOVERY_MS) | 1;
+    if (discoverServer(kServerQueryMs)) {
+      SIP_LOG_INFO("TelephoneGUI", "server discovered: starting SIP client");
+      state_.waitingServer = false;
+      settings_.setWaiting(false);
+      showPhone();
+      startClient();
+      return;
+    }
+    if (sipDue(millis(), serverWaitUntilMs_)) finishServerWait();
   }
 
   // ---- contacts
@@ -840,6 +896,9 @@ class TelephoneGUI {
 #endif
   uint32_t lastTickMs_ = 0;  // the last refresh of the call timer
   uint32_t nextServerDiscoverAtMs_ = 0;
+  uint32_t serverWaitUntilMs_ = 0;  // the end of the server search (0: not started)
+  uint32_t serverConnectUntilMs_ = 0;  // the server must answer the REGISTER by then (0: answered or direct)
+  static constexpr uint32_t kServerQueryMs = 250;  // one mDNS query: longer than a server takes to answer
   std::string discoveredServerAddress_;
 };
 

@@ -40,6 +40,32 @@ inline int32_t keyboardRowHeight(int32_t pageH, int32_t formH) {
 }
 
 /**
+ * @brief A label whose text is shrunk to fit.
+ *
+ * A label that draws its text with the largest font that fits its width: the headline font for a
+ * short number, then the title, body and label fonts for a longer one (e.g. a full address). Text
+ * that is too wide even for the label font is drawn with it anyway.
+ */
+template <typename RGB_T>
+class FitLabel : public tinymd::Label<RGB_T> {
+ public:
+  using tinymd::Label<RGB_T>::Label;
+
+  /// Picks the font for the text, then draws the label.
+  void draw(tinygpu::ISurface<RGB_T>& target) override {
+    static const tinymd::TypographyRole roles[] = {tinymd::TypographyRole::kHeadline, tinymd::TypographyRole::kTitle,
+                                                   tinymd::TypographyRole::kBody, tinymd::TypographyRole::kLabel};
+    const size_t width = this->bounds.w > 0 ? static_cast<size_t>(this->bounds.w) : 0;
+    for (const tinymd::TypographyRole role : roles) {
+      this->setRole(role);
+      tinygpu::IFont<RGB_T>* font = tinymd::fontForTypographyRole(role, this->theme());
+      if (font != nullptr && font->measureTextWidth(this->text().c_str()) <= width) break;
+    }
+    tinymd::Label<RGB_T>::draw(target);
+  }
+};
+
+/**
  * @brief Presence icon of a contact.
  *
  * The presence icon of a contact: a filled dot in the primary colour when the

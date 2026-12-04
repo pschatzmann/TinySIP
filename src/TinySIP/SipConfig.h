@@ -101,5 +101,20 @@
 #define TINYSIP_DISCOVERY_INTERVAL_MS 2000
 #endif
 
+// Telephone GUI: how long the phone looks for the SIP server by mDNS (ms) when the settings have no
+// server address. A server answers a query within about 120 ms (RFC 6762), so this leaves room for
+// several queries and a lost packet. When no server answers, the phones call each other directly.
+#ifndef TINYSIP_SERVER_DISCOVERY_MS
+#define TINYSIP_SERVER_DISCOVERY_MS 3000
+#endif
+
+// Telephone GUI: how long the phone waits for the first answer of the SIP server it registers with
+// (ms). A server that does not answer at all in this time (REGISTER is sent again at 0.5, 1 and 2 s)
+// is taken as not there: the phones call each other directly. Any answer, also a refused password,
+// keeps the server.
+#ifndef TINYSIP_SERVER_CONNECT_MS
+#define TINYSIP_SERVER_CONNECT_MS 5000
+#endif
+
 // Audio: define TINYSIP_NO_AUDIOTOOLS to build without arduino-audio-tools (RTP media, recordings)
 // even when the library is installed. It is read, not defined, here.
