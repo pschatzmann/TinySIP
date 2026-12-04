@@ -13,10 +13,6 @@
 #include <TinyJSON.h>  // the Arduino build finds the library through this include
 #include <TinySIP.h>
 
-#if !defined(TINYSIP_HAS_JSON)
-#error "The SipServer sketch stores its data as JSON: install TinyJSON"
-#endif
-
 #include <WiFi.h>
 const char* WIFI_SSID = "your-ssid";
 const char* WIFI_PASSWORD = "your-password";

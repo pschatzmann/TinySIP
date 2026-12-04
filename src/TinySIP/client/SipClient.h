@@ -339,6 +339,13 @@ class SipClient {
   /// The other party of the current call (empty when idle)
   String peer() const { return dialog.remoteUri; }
 
+  /// Where the other party of the current call is reached: its Contact address with the port, e.g.
+  /// "sip:alice@10.0.0.5:5062" (else its URI). Empty when idle.
+  String peerContact() const { return dialog.remoteTarget; }
+
+  /// True when the current call goes straight to the peer, without the server
+  bool isDirectCall() const { return dialog.direct; }
+
   /// Remote media description of the current call (valid after the SDP exchange)
   SipSdpInfo remoteMedia() const { return dialog.remoteSdp; }
 

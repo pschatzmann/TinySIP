@@ -154,7 +154,6 @@ TEST_CASE(loopback_unregister_removes_binding) {
   CHECK(!rig.alice.isRegistered());
 }
 
-#if defined(TINYSIP_HAS_JSON)
 class LoopPrint : public Print {
  public:
   String text;
@@ -167,7 +166,6 @@ class LoopPrint : public Print {
     return n;
   }
 };
-#endif
 
 TEST_CASE(loopback_self_registration_creates_account) {
   Rig rig;
@@ -182,11 +180,9 @@ TEST_CASE(loopback_self_registration_creates_account) {
                       "carol-pass"));
   CHECK(pumpUntil(rig, [&] { return rig.eve.isRegistered(); }));
   CHECK(rig.server.bindingCount() == 3);
-#if defined(TINYSIP_HAS_JSON)
   LoopPrint saved;
   CHECK(rig.server.saveUsers(saved));
   CHECK(saved.text.indexOf("\"carol\"") >= 0);
-#endif
 }
 
 TEST_CASE(loopback_unknown_user_without_self_registration_is_refused) {

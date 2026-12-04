@@ -60,15 +60,11 @@
 #include "TinySIP/server/SipServer.h"
 #include "TinySIP/server/SipRecording.h"
 
-#if !defined(TINYSIP_HAS_JSON)
-#error "The SIP server GUI stores its data as JSON: install TinyJSON"
-#endif
-
-#if __has_include(<dirent.h>)
-#include <dirent.h>
-#include <stdlib.h>
-#define TINYSIP_GUI_FILES 1
-#endif
+// #if __has_include(<dirent.h>)
+// #include <dirent.h>
+// #include <stdlib.h>
+// #define TINYSIP_GUI_FILES 1
+// #endif
 
 namespace tinysip {
 
@@ -784,8 +780,8 @@ class SipServerGUI {
 
   void openStorage() {
     if (storageOpen_) return;
-    storageOpen_ = true;
-    if (!SD_MMC.begin()) SIP_LOG_ERROR("SipServerGUI", "SD card not available: the data is not saved");
+    storageOpen_ =   SD_MMC.begin("/sdcard", true);
+    if (!storageOpen_) SIP_LOG_ERROR("SipServerGUI", "SD card not available: the data is not saved");
   }
 
   // the whole file as text; false when it does not exist

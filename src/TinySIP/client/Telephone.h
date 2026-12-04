@@ -143,6 +143,7 @@ class Telephone {
   /// Writes what save() prints to the file of the storage at path
   void writeFile(const char* path, const std::function<void(Print&)>& save) {
     openStorage();
+    SIP_LOG_INFO("Telephone", "writing file " + String(path));
     File file = SD_MMC.open(path, "w");
     if (!file) return;
     save(file);
@@ -153,8 +154,8 @@ class Telephone {
   /// Opens the SD card once. The settings and contacts are read before the telephone starts.
   void openStorage() {
     if (storageOpen_) return;
-    storageOpen_ = true;
-    if (!SD_MMC.begin()) SIP_LOG_WARN("Telephone", "SD card not available: settings and contacts are not saved");
+    storageOpen_ =   SD_MMC.begin("/sdcard", true);
+    if (!storageOpen_) SIP_LOG_WARN("Telephone", "SD card not available: settings and contacts are not saved");
   }
 
   /// Starts the SIP client with cfg (see begin()). The client is restarted when it runs already.

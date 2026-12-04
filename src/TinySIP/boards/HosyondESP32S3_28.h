@@ -46,6 +46,7 @@ class HosyondAudioStream : public audio_tools::AudioBoardStream {
 	HosyondAudioStream() : audio_tools::AudioBoardStream(audio_driver::ESP32S3HosyondDisplay) {}
 	using audio_tools::AudioBoardStream::begin;
 	bool begin() override {
+		setVolume(0.7f);  // the codec's default is too loud
 		auto cfg = defaultConfig(audio_tools::RXTX_MODE);
 		cfg.copyFrom(audioInfo());
 		// not cfg.sdmmc_active: the SD card is set up by the display board (HosyondBoard)

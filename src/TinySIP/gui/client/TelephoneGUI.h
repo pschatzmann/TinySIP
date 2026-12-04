@@ -76,6 +76,7 @@
 #include <string>
 #include <vector>
 
+#include "TinySIP/SipDirectory.h"
 #include "TinySIP/client/Telephone.h"  // the logic: SIP client, discovery, files and ringtone output
 #include "TinySIP/client/SipClient.h"
 #include "TinySIP/SipDialog.h"
@@ -324,7 +325,6 @@ class TelephoneGUI {
   /// True while the contacts are kept in the phone (see setContactsEditable())
   bool isContactEditable() const { return state_.contactsEditable; }
 
-#if defined(TINYSIP_HAS_JSON)
   /// Writes the addresses added by hand as {"contacts":[{"name":"bob","numbers":[{"label":"mobile",
   /// "number":"bob-mobile"}, ...]}, ...]}; "numbers" is left out when the name is dialed. Keep this
   /// document: it is the only copy of these addresses. Returns false when the output failed.
@@ -495,8 +495,6 @@ class TelephoneGUI {
   /// Loads the settings from a JSON document held in a String.
   bool loadConfig(const String& json) { return loadConfig(json.c_str(), json.length()); }
 
-#endif
-
   /// The one address list shown on the Contacts page (see SipContacts.h)
   std::vector<PhoneContact> contactList() const { return contacts_.rows(); }
 
@@ -625,11 +623,32 @@ class TelephoneGUI {
       lastTickMs_ = state_.connectedAtMs;
       state_.number.clear();  // the digits typed during the call are for a transfer
     }
+    // an incoming call goes into the number to dial, so the caller can be called back; it is
+    // there again when the call has ended (a connected call uses the number for a transfer)
+    if (callState == SipCallState::Incoming) {
+      callbackNumber_ = callbackTarget(peer);
+      state_.number = callbackNumber_;
+    } else if (callState == SipCallState::Idle && !callbackNumber_.empty()) {
+      state_.number = callbackNumber_;
+      callbackNumber_.clear();
+    }
     state_.callState = callState;
     state_.peer = peer;
     app_.ringing(callState == SipCallState::Incoming || callState == SipCallState::Ringing);  // the ringtone
     incoming_.update(callState, peerNameOf(peer));
     refresh();
+  }
+
+  /// What dials the caller of the incoming call: through the server its name (the server routes it),
+  /// else its Contact address with the port ("alice@10.0.0.5:5062"). The display shows the name only.
+  std::string callbackTarget(const String& peer) const {
+    if (!state_.directMode && !client_.isDirectCall()) return peerNameOf(peer);
+    String target = client_.peerContact();
+    if (target.length() == 0) target = peer;
+    if (target.startsWith("sip:")) target = target.substring(4);
+    const int semi = target.indexOf(';');  // no URI parameters (;transport=udp)
+    if (semi >= 0) target = target.substring(0, semi);
+    return std::string(target.c_str());
   }
 
   void onRegistration(bool ok, int code) {
@@ -853,29 +872,21 @@ class TelephoneGUI {
   // ---- files: the settings and the addresses added by hand are kept in the files of the application's storage
 
   void loadSettings() {
-#if defined(TINYSIP_HAS_JSON)
     std::string text;
     if (app_.readFile(Telephone::CONFIG_FILE, text)) loadConfig(text.c_str(), text.size());
-#endif
   }
 
   void saveSettings() {
-#if defined(TINYSIP_HAS_JSON)
     app_.writeFile(Telephone::CONFIG_FILE, [this](Print& out) { saveConfig(out); });
-#endif
   }
 
   void loadContactsFile() {
-#if defined(TINYSIP_HAS_JSON)
     std::string text;
     if (app_.readFile(Telephone::CONTACTS_FILE, text)) loadContacts(text.c_str(), text.size());
-#endif
   }
 
   void saveContactsFile() {
-#if defined(TINYSIP_HAS_JSON)
     app_.writeFile(Telephone::CONTACTS_FILE, [this](Print& out) { saveContacts(out); });
-#endif
   }
 
   Telephone& app_;
@@ -896,6 +907,7 @@ class TelephoneGUI {
 #endif
   uint32_t lastTickMs_ = 0;  // the last refresh of the call timer
   uint32_t nextServerDiscoverAtMs_ = 0;
+  std::string callbackNumber_;  // the caller of the incoming call, dialed by Call afterwards
   uint32_t serverWaitUntilMs_ = 0;  // the end of the server search (0: not started)
   uint32_t serverConnectUntilMs_ = 0;  // the server must answer the REGISTER by then (0: answered or direct)
   static constexpr uint32_t kServerQueryMs = 250;  // one mDNS query: longer than a server takes to answer

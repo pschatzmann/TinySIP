@@ -28,8 +28,8 @@ builds for boards (ESP32, RP2040, ...) and on the desktop through
   [TinyMaterialDesign](https://github.com/pschatzmann/TinyMaterialDesign).
 - `SipServerGUI` (optional): a status screen for the server (registered users, trunk and auto reply
   settings, log), also via TinyMaterialDesign.
-- Accounts and registrations can be stored as JSON documents with
-  [TinyJSON](https://github.com/pschatzmann/TinyJSON) (optional).
+- Accounts and registrations are stored as JSON documents with
+  [TinyJSON](https://github.com/pschatzmann/TinyJSON).
 
 Include `TinySIP.h` and nothing else.
 

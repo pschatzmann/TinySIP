@@ -202,7 +202,6 @@ class SipServer {
   /// The SIP domain of the server.
   const String& domainName() const { return domain; }
 
-#if defined(TINYSIP_HAS_JSON)
   /// Writes the accounts as {"users":[{"name":"alice","password":"..."}, ...]}.
   /// Returns false when the output failed.
   bool saveUsers(Print& out) const {
@@ -365,7 +364,6 @@ class SipServer {
     selfRegistration = self;
     return true;
   }
-#endif
 
   /// Advertises the server as "<instance>._sip._udp.local" (TinyMDNS) on mdnsUdp, so the clients find
   /// it on the network. Call after begin(); the domain must be an IP address. loop() answers the queries.
@@ -1332,15 +1330,10 @@ class SipServer {
 
   /// The user directory (see SipDirectory.h): the document of the current state
   bool isDirectoryAvailable() const {
-#if defined(TINYSIP_HAS_JSON)
     return true;
-#else
-    return false;
-#endif
   }
 
   String directoryBody(uint32_t now) const {
-#if defined(TINYSIP_HAS_JSON)
     StringPrint out;
     PrintJsonSink sink(out);
     TinyJSON::Writer w(sink);
@@ -1358,10 +1351,6 @@ class SipServer {
     w.endArray();
     w.endObject();
     return out.text;
-#else
-    (void)now;
-    return String();
-#endif
   }
 
   /// The directory changed (an account, a number or a registration): its version goes up, and

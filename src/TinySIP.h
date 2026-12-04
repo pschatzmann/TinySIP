@@ -7,11 +7,7 @@
 //   SipClient client;   // user agent: register, call, answer, hang up
 
 #include "TinySIP/SipConfig.h"
-#if __has_include(<TinyJSON.h>)
-// Optional, but include it from the umbrella header so Arduino's library
-// resolver consistently picks TinyJSON when installed.
 #include <TinyJSON.h>
-#endif
 #include "TinySIP/SipUtil.h"
 #include "TinySIP/SipMD5.h"
 #include "TinySIP/SipUri.h"

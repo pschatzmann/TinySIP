@@ -259,7 +259,6 @@ TEST_CASE(logger_levels) {
   log.setLevel(previous);
 }
 
-#if defined(TINYSIP_HAS_JSON)
 TEST_CASE(json_users_roundtrip) {
   SipServer first;
   CHECK(first.addUser("alice", "al\"ice-pw"));
@@ -321,7 +320,6 @@ TEST_CASE(json_bindings_empty) {
   CHECK(s.saveBindings(out));
   CHECK_STR(out.text.c_str(), "{\"bindings\":[]}");
 }
-#endif
 
 TEST_CASE(utilities) {
   String params = "username=\"a,b;c\", realm=\"r\", nc=00000001";
@@ -339,7 +337,6 @@ TEST_CASE(utilities) {
   CHECK(sipRandomBranch().startsWith("z9hG4bK"));
 }
 
-#if defined(TINYSIP_HAS_JSON)
 TEST_CASE(directory_document_is_read_with_tinyjson) {
   // the document a phone gets from sip:directory@<domain>
   const char* doc = "{\"version\":12,\"users\":[{\"name\":\"Alice\",\"number\":\"1001\",\"online\":true},"
@@ -383,8 +380,6 @@ TEST_CASE(directory_entry_fields_may_come_in_any_order) {
   const char* wrong = "{\"users\":[1]}";
   CHECK(!parseDirectory(wrong, strlen(wrong), bad));
 }
-
-#endif  // TINYSIP_HAS_JSON
 
 TEST_CASE(one_address_list_takes_rows_from_each_source) {
   // the server, discovery and the user add rows to the same list; a source changes only its own bits
