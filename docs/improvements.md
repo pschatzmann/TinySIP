@@ -88,14 +88,10 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 - **Recording line not in the picture.** See the Telephone GUI item above; the Auto reply section
   of the server GUI needs a scroll hook for its screenshot. **Open.**
-- **Many registered users.** The Status page lists them in one scrolling list. Large numbers have
+- **Many users.** The Users page lists every account in one scrolling list. Large numbers have
   been tested only on the desktop (`USERS=n` in the screenshot harness). **Open.**
 - **Web GUI for the server.** The server status screen is only on the device's display. A web page
   served by the server would show the same status and settings in a browser. **Open.**
-- **Users tab.** Rename the Status tab to **Users** and make the accounts editable there (name,
-  password and extension, with the same checks as Add user). **Open.**
-- **Remove the Registered and Routed tiles.** The counts are shown in the Info tab, so the tiles
-  on the Status page are redundant. **Open.**
 
 ## Testing
 

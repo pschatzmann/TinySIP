@@ -2,12 +2,12 @@
 // SipServerGUI: the status screen of a SipServer, drawn with TinyMaterialDesign.
 // Tabs at the bottom select the pages:
 //
-//   Status (default)                 Settings                Info
+//   Users (default)                  Settings                Info
 //   192.168.1.10:5060          [wifi]   SECURITY                SERVER
-//   SIP server                          Authentication  [o]     Domain   192.168.1.10
-//   [ Registered | Routed ]             Self registration [ ]   Port     5060
-//   REGISTERED USERS                    LOG LEVEL               CAPACITY
-//   alice  10.0.0.5                     [Error|Warning|Info]      Accounts 2 of 16
+//            Users                      Authentication  [o]     Domain   192.168.1.10
+//   ( (*) alice (101)  10.0.0.5 )        Self registration [ ]   Port     5060
+//   ( ( )     bob (102)       )         LOG LEVEL               CAPACITY
+//                                       [Error|Warning|Info]      Accounts 2 of 16
 //                                                               ACTIVITY
 //                                                               Routed 5
 //   The status bar (top) shows the address and the Wi-Fi state; it stays visible on every page.
@@ -47,6 +47,7 @@
 #include <TinyMaterialDesign.h>
 #include "TinySIP/gui/server/AddUserDialog.h"  // the Add user dialog of the menu
 #include "TinySIP/gui/client/SipTheme.h"  // guiTheme(): the theme of the screens
+#include "TinySIP/gui/client/TelephoneWidgets.h"  // PresenceIcon: the users look like the telephone's contacts
 
 #include <stdio.h>
 
@@ -163,33 +164,34 @@ class SipServerGUI {
     };
     shutdown_.addAction(shutdownOk_);
 
-    // ---- status page
+    // ---- users page
     root_.bounds = pages;
-    statusTitle_ = newTitle("SIP server", x, y, w);
+    // laid out like the Contacts page of the telephone: a centered title and one tonal button per
+    // account, with the presence icon at its left
+    const int32_t rowMargin = kTelephoneMargin;
+    const int32_t rowW = w - 2 * rowMargin;
+    statusTitle_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + rowMargin, y + 4, rowW, 28), "Users",
+                                        tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);
+    statusTitle_.setOnBackground(true);
     root_.addChild(statusTitle_);
-    root_.addChild(newDivider(x, y + 40, w));
 
-    const int32_t tileW = (innerW - 8) / 2;
-    registeredTile_ = tinymd::StatTile<RGB_T>(tinymd::Bounds(x + margin, y + 52, tileW, 46), "Registered");
-    root_.addChild(registeredTile_);
-    routedTile_ = tinymd::StatTile<RGB_T>(tinymd::Bounds(x + margin + tileW + 8, y + 52, tileW, 46), "Routed");
-    root_.addChild(routedTile_);
-
-    root_.addChild(newSection("REGISTERED USERS", x + margin, y + 112, innerW));
-    // the rows live in a nested container below the section title: when there are
-    // more registrations than fit, the list scrolls (drag it with the finger)
-    list_.bounds = tinymd::Bounds(x, y + 130, w, h - 130);
+    // the rows live in a nested container below the title: when there are
+    // more accounts than fit, the list scrolls (drag it with the finger)
+    list_.bounds = tinymd::Bounds(x, y + 40, w, h - 40);
     root_.addChild(list_);
     for (int32_t r = 0; r < kRows; r++) {
-      rows_[r] = tinymd::ListItem<RGB_T>();
-      rows_[r].bounds = tinymd::Bounds(x + margin, y + 130 + r * 26, innerW, 26);
-      rows_[r].setDivider(false);
+      const int32_t rowTop = y + 40 + r * 32;
+      rows_[r] = tinymd::Button<RGB_T>(tinymd::Bounds(x + rowMargin, rowTop, rowW, 28), "",
+                                       tinymd::ButtonVariant::kTonal);
       rows_[r].onClick = [this, r]() {
         if (rowUsers_[r].length() == 0) return;
         tabs_.visible = false;
         addUser_.openEdit(rowUsers_[r], server_.passwordOf(rowUsers_[r]), server_.extensionOf(rowUsers_[r]));
       };
       list_.addChild(rows_[r]);
+      rowIcons_[r].bounds = tinymd::Bounds(x + rowMargin + 12, rowTop + 6, 16, 16);
+      rowIcons_[r].visible = false;
+      list_.addChild(rowIcons_[r]);
     }
 
     // ---- settings page
@@ -346,7 +348,7 @@ class SipServerGUI {
 
     // ---- tab bar: selects the page
     tabs_ = tinymd::TabBar<RGB_T>(tinymd::Bounds(x, y + h, w, tabH));
-    tabs_.addTab("Status");
+    tabs_.addTab("Users");
     tabs_.addTab("Settings");
     tabs_.addTab("Info");
     tabs_.addTab("Log");
@@ -409,7 +411,7 @@ class SipServerGUI {
     if (server_.directoryVersionNumber() != savedRegistrationVersion_) saveRegistrations();
   }
 
-  /// Shows one page: 0 status, 1 settings, 2 info, 3 log
+  /// Shows one page: 0 users, 1 settings, 2 info, 3 log
   void showPage(int index) {
     root_.visible = index == 0;
     settingsPage_.visible = index == 1;
@@ -695,11 +697,6 @@ class SipServerGUI {
     snprintf(text, sizeof(text), "%s : %u", server_.domainName().c_str(), (unsigned)server_.listenPort());
     ipItem_.setText(text);
 
-    snprintf(text, sizeof(text), "%u", (unsigned)server_.bindingCount());
-    registeredTile_.setValue(text);
-    snprintf(text, sizeof(text), "%u", (unsigned)routed_);
-    routedTile_.setValue(text);
-
     // one row per account, packed from the top: the registered ones show their address, the others
     // "offline". The hidden rows do not count for the scroll height, so the list only scrolls when
     // the accounts do not fit
@@ -712,25 +709,31 @@ class SipServerGUI {
       for (const auto& e : entries_) {
         if (e.used && e.user == name) online = &e;
       }
-      // the name and the number the server assigned (its extension), e.g. "alice (101)"
+      // the name, the number the server assigned (its extension) and the address of the registration,
+      // e.g. "alice (101)  10.0.0.5"; the presence icon is filled while the account is registered
       const String number = server_.extensionOf(account);
-      const std::string title = number.length() ? name + " (" + number.c_str() + ")" : name;
-      rows_[shown].setTitle(title.c_str());
-      rows_[shown].setTrailingText(online ? online->address.c_str() : "offline");
+      std::string label = number.length() ? name + " (" + number.c_str() + ")" : name;
+      if (online) label += "  " + online->address;
+      rows_[shown].setLabel(label.c_str());
+      rows_[shown].enabled = true;
       rowUsers_[shown] = account;
       rows_[shown].visible = true;
+      rowIcons_[shown].online = online != nullptr;
+      rowIcons_[shown].visible = true;
       shown++;
     }
     if (shown == 0) {
-      rows_[0].setTitle("No users");
-      rows_[0].setTrailingText("");
+      rows_[0].setLabel("No users");
+      rows_[0].enabled = false;
       rowUsers_[0] = String();
       rows_[0].visible = true;
+      rowIcons_[0].visible = false;
       shown = 1;
     }
     for (int32_t r = shown; r < kRows; r++) {
       rowUsers_[r] = String();
       rows_[r].visible = false;
+      rowIcons_[r].visible = false;
     }
 
     authRow_.setValue(server_.isAuthRequired());
@@ -768,7 +771,7 @@ class SipServerGUI {
     }
     snprintf(text, sizeof(text), "Level %s", SipLogger::name(SipLogger::logger.level()));
     logTitle_.setText("Log");
-    statusTitle_.setText(stopped_ ? "SIP server stopped" : "SIP server");
+    statusTitle_.setText(stopped_ ? "Server stopped" : "Users");
 
     if (p_screen_) p_screen_->invalidate();
   }
@@ -874,13 +877,12 @@ class SipServerGUI {
   tinymd::Button<RGB_T> shutdownCancel_;
   bool stopped_ = false;
 
-  // status page
+  // users page
   tinymd::Container<RGB_T> root_;
   tinymd::Label<RGB_T> statusTitle_;
-  tinymd::StatTile<RGB_T> registeredTile_;
-  tinymd::StatTile<RGB_T> routedTile_;
   tinymd::Container<RGB_T> list_;  // scrolls the registered users
-  tinymd::ListItem<RGB_T> rows_[kRows];
+  tinymd::Button<RGB_T> rows_[kRows];
+  PresenceIcon<RGB_T> rowIcons_[kRows];  // filled while the account is registered
   String rowUsers_[kRows];
 
   // settings page
