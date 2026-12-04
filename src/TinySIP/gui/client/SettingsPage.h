@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <cctype>
 #include <string>
 
 #include "TinySIP/gui/client/TelephoneContext.h"
@@ -99,6 +100,18 @@ class SettingsPage {
   void hideKeyboard() { keyboard_.hide(); }
 
  private:
+  static std::string trimCopy(const std::string& value) {
+    size_t begin = 0;
+    size_t end = value.size();
+    while (begin < end && std::isspace(static_cast<unsigned char>(value[begin]))) {
+      ++begin;
+    }
+    while (end > begin && std::isspace(static_cast<unsigned char>(value[end - 1]))) {
+      --end;
+    }
+    return value.substr(begin, end - begin);
+  }
+
   void togglePasswordVisible() { setPasswordVisible(!passwordVisible_); }
 
   void setPasswordVisible(bool visible) {
@@ -110,8 +123,8 @@ class SettingsPage {
 
   void save() {
     PhoneConfig cfg;
-    cfg.user = userField_.text();
-    cfg.password = passwordField_.text();
+    cfg.user = trimCopy(userField_.text());
+    cfg.password = trimCopy(passwordField_.text());
     cfg.server = serverField_.text();
     ctx_.applyConfig(cfg);
   }

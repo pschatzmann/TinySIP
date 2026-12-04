@@ -26,16 +26,24 @@ class LogPage {
 
   /// Lines on the page, and the characters of each (the buffer keeps this many)
   static constexpr int32_t kLines = 12;
-  static constexpr int32_t kChars = 36;
+  static constexpr int32_t kMinChars = 48;
 
   /// Creates the page on the telephone's context.
-  explicit LogPage(TelephoneContext<RGB_T>& ctx) : ctx_(ctx), buffer_(kLines, kChars) {}
+  explicit LogPage(TelephoneContext<RGB_T>& ctx) : ctx_(ctx), buffer_(kLines, kMinChars) {}
 
   /// Builds the page in pages, and sends the SIP log to its buffer
   void begin(const tinymd::Bounds& pages) {
     const int32_t x = pages.x;
     const int32_t y = pages.y;
     const int32_t w = pages.w;
+
+    // Keep at least kMinChars, but scale with page width so larger displays
+    // (or larger desktop windows) don't cut log lines too early.
+    const int32_t rowWidth = w - 2 * kTelephoneMargin;
+    const int32_t fitChars = rowWidth > 0 ? (rowWidth / 4) : kMinChars;
+    const int32_t maxChars = fitChars > kMinChars ? fitChars : kMinChars;
+    buffer_ = SipLogBuffer(kLines, maxChars);
+
     view.bounds = pages;
     title_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + kTelephoneMargin, y + 4, w - 2 * kTelephoneMargin, 28), "Log",
                                   tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);

@@ -18,6 +18,7 @@
 #include <stdint.h>
 
 #include <algorithm>
+#include <cctype>
 #include <string>
 #include <vector>
 
@@ -216,11 +217,14 @@ class ContactList {
   void setOwn(const std::string& own) {
     TINYSIP_LIST_LOCK;
     for (auto& r : rows_) {
-      if (r.name == own_) r.sources &= static_cast<uint8_t>(~kSourceOwn);
+      if (nameEquals(r.name, own_)) r.sources &= static_cast<uint8_t>(~kSourceOwn);
     }
     own_ = own;
     if (!own_.empty()) {
-      if (PhoneContact* r = findOrAdd(own_, kSourceOwn)) r->sources |= kSourceOwn;
+      if (PhoneContact* r = findOrAdd(own_, kSourceOwn)) {
+        r->name = own_;
+        r->sources |= kSourceOwn;
+      }
     }
     finish(true);
   }
@@ -229,7 +233,7 @@ class ContactList {
   void setSubscribed(const std::string& name, bool on) {
     TINYSIP_LIST_LOCK;
     for (auto& r : rows_) {
-      if (r.name == name) r.subscribed = on;
+      if (nameEquals(r.name, name)) r.subscribed = on;
     }
   }
 
@@ -340,7 +344,7 @@ class ContactList {
   void remove(const std::string& name, uint8_t source) {
     TINYSIP_LIST_LOCK;
     for (auto& r : rows_) {
-      if (r.name == name) clearSource(r, source);
+      if (nameEquals(r.name, name)) clearSource(r, source);
     }
     finish(true);
   }
@@ -354,7 +358,7 @@ class ContactList {
     TINYSIP_LIST_LOCK;
     if (list.size() > kMaxContactNumbers) return false;
     for (auto& r : rows_) {
-      if (r.name != name) continue;
+      if (!nameEquals(r.name, name)) continue;
       std::vector<ContactNumber> numbers;
       for (size_t i = 0; i < list.size(); i++) {
         ContactNumber n = list[i];
@@ -380,7 +384,7 @@ class ContactList {
   /// exists or the list has room
   bool canAdd(const std::string& name) const {
     TINYSIP_LIST_LOCK;
-    return !name.empty() && name != own_ && (findRow(name) != nullptr || rows_.size() < maxRows_);
+    return !name.empty() && !nameEquals(name, own_) && (findRow(name) != nullptr || rows_.size() < maxRows_);
   }
 
   /// True once after each change made by the discovery task or the GUI; reading clears it
@@ -396,7 +400,7 @@ class ContactList {
 
   const PhoneContact* findRow(const std::string& name) const {
     for (const auto& r : rows_) {
-      if (r.name == name) return &r;
+      if (nameEquals(r.name, name)) return &r;
     }
     return nullptr;
   }
@@ -405,9 +409,11 @@ class ContactList {
   // The phone's own name is refused only for the manual source.
   PhoneContact* findOrAdd(const std::string& name, uint8_t source) {
     for (auto& r : rows_) {
-      if (r.name == name) return &r;
+      if (nameEquals(r.name, name)) return &r;
     }
-    if (name.empty() || (source == kSourceManual && name == own_) || rows_.size() >= maxRows_) return nullptr;
+    if (name.empty() || (source == kSourceManual && nameEquals(name, own_)) || rows_.size() >= maxRows_) {
+      return nullptr;
+    }
     rows_.push_back(PhoneContact());
     rows_.back().name = name;
     return &rows_.back();
@@ -415,9 +421,19 @@ class ContactList {
 
   static bool findUser(const std::vector<DirectoryUser>& users, const std::string& name) {
     for (const auto& u : users) {
-      if (name == u.name.c_str()) return true;
+      if (nameEquals(name, std::string(u.name.c_str()))) return true;
     }
     return false;
+  }
+
+  static bool nameEquals(const std::string& a, const std::string& b) {
+    if (a.size() != b.size()) return false;
+    for (size_t i = 0; i < a.size(); ++i) {
+      const unsigned char ac = static_cast<unsigned char>(a[i]);
+      const unsigned char bc = static_cast<unsigned char>(b[i]);
+      if (std::tolower(ac) != std::tolower(bc)) return false;
+    }
+    return true;
   }
 
   // takes one source from a row, with the fields that belong to it

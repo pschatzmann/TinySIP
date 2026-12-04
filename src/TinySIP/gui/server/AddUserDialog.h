@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <cctype>
 #include <functional>
 #include <string>
 
@@ -30,6 +31,12 @@ class AddUserDialog {
 
   /// Called after an account was added (the server screen refreshes its list)
   std::function<void()> onAdded;
+
+  /// Called after an account was edited.
+  std::function<void()> onEdited;
+
+  /// Called after an account was deleted.
+  std::function<void()> onDeleted;
 
   /// Called when the dialog closes, by Cancel or by Add (the server screen shows its tabs again)
   std::function<void()> onClose;
@@ -64,14 +71,33 @@ class AddUserDialog {
     extension_.setInputType(tinymd::InputType::kNumber);
     extension_.setValidator([](const std::string& s) { return isDigitsOnly(s); }, "Digits only");
     const int32_t buttonsY = firstY + 3 * (fieldH + gap) + 4;
-    cancel_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + w - margin - 180, buttonsY, 80, 32), "Cancel",
+    // Button geometry must fit small displays (e.g. 240 px wide) as well as
+    // desktop windows. Compute from available width instead of fixed x values.
+    const int32_t buttonGap = 8;
+    const int32_t buttonH = 32;
+    const int32_t rowX = x + margin;
+    const int32_t rowW = innerW;
+    const int32_t twoW = (rowW - buttonGap) / 2;
+    const int32_t threeW = (rowW - 2 * buttonGap) / 3;
+    cancelAddBounds_ = tinymd::Bounds(rowX, buttonsY, twoW, buttonH);
+    addAddBounds_ = tinymd::Bounds(rowX + twoW + buttonGap, buttonsY, rowW - twoW - buttonGap, buttonH);
+    cancelEditBounds_ = tinymd::Bounds(rowX, buttonsY, threeW, buttonH);
+    deleteEditBounds_ = tinymd::Bounds(rowX + threeW + buttonGap, buttonsY, threeW, buttonH);
+    addEditBounds_ =
+      tinymd::Bounds(rowX + 2 * (threeW + buttonGap), buttonsY, rowW - 2 * (threeW + buttonGap), buttonH);
+
+    cancel_ = tinymd::Button<RGB_T>(cancelAddBounds_, "Cancel",
                                     tinymd::ButtonVariant::kOutlined);
     cancel_.onClick = [this]() {
       keyboard_.hide();
       screen_->dismissDialog();
       if (onClose) onClose();
     };
-    add_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + w - margin - 92, buttonsY, 92, 32), "Add",
+    delete_ = tinymd::Button<RGB_T>(deleteEditBounds_, "Delete",
+                    tinymd::ButtonVariant::kOutlined);
+    delete_.onClick = [this]() { removeCurrent(); };
+
+    add_ = tinymd::Button<RGB_T>(addAddBounds_, "Add",
                                  tinymd::ButtonVariant::kFilled);
     add_.onClick = [this]() { submit(); };
 
@@ -86,24 +112,68 @@ class AddUserDialog {
     view.addChild(password_);
     view.addChild(extension_);
     view.addChild(cancel_);
+    view.addChild(delete_);
     view.addChild(add_);
     view.addChild(keyboard_);
+    delete_.visible = false;
   }
 
   /// Presents the dialog with empty fields
   void open() {
     if (screen_ == nullptr) return;
+    editMode_ = false;
+    editingName_ = String();
     name_.setText("");
     password_.setText("");
     extension_.setText("");
     name_.setError("");
     password_.setError("");
     extension_.setError("");
+    title_.setText("Add user");
+    add_.setLabel("Add");
+    cancel_.bounds = cancelAddBounds_;
+    add_.bounds = addAddBounds_;
+    delete_.visible = false;
+    name_.enabled = true;
     screen_->presentDialog(view);
     name_.focus();
   }
 
+  /// Presents the same dialog to edit or delete an existing account.
+  void openEdit(const String& user, const String& password, const String& extension) {
+    if (screen_ == nullptr) return;
+    editMode_ = true;
+    editingName_ = user;
+    name_.setText(user.c_str());
+    password_.setText(password.c_str());
+    extension_.setText(extension.c_str());
+    name_.setError("");
+    password_.setError("");
+    extension_.setError("");
+    title_.setText("Edit user");
+    add_.setLabel("Save");
+    cancel_.bounds = cancelEditBounds_;
+    delete_.bounds = deleteEditBounds_;
+    add_.bounds = addEditBounds_;
+    delete_.visible = true;
+    name_.enabled = false;
+    screen_->presentDialog(view);
+    password_.focus();
+  }
+
  private:
+  static std::string trimCopy(const std::string& value) {
+    size_t begin = 0;
+    size_t end = value.size();
+    while (begin < end && std::isspace(static_cast<unsigned char>(value[begin]))) {
+      ++begin;
+    }
+    while (end > begin && std::isspace(static_cast<unsigned char>(value[end - 1]))) {
+      --end;
+    }
+    return value.substr(begin, end - begin);
+  }
+
   // The name is new: a name that exists would get the password of the new account
   bool isNameTaken(const std::string& name) const {
     const size_t accounts = server_.userCount();
@@ -122,9 +192,9 @@ class AddUserDialog {
   }
 
   void submit() {
-    const std::string name = name_.text();
-    const std::string password = password_.text();
-    const std::string extension = extension_.text();
+    const std::string name = editMode_ ? std::string(editingName_.c_str()) : trimCopy(name_.text());
+    const std::string password = trimCopy(password_.text());
+    const std::string extension = trimCopy(extension_.text());
     if (!isDigitsOnly(extension)) {
       extension_.setError("Digits only");
       return;
@@ -133,7 +203,7 @@ class AddUserDialog {
       name_.setError("Enter a name");
       return;
     }
-    if (isNameTaken(name)) {
+    if (!editMode_ && isNameTaken(name)) {
       name_.setError("This name exists");
       return;
     }
@@ -149,7 +219,23 @@ class AddUserDialog {
     keyboard_.hide();
     screen_->dismissDialog();
     if (onClose) onClose();
-    if (onAdded) onAdded();
+    if (editMode_) {
+      if (onEdited) onEdited();
+    } else {
+      if (onAdded) onAdded();
+    }
+  }
+
+  void removeCurrent() {
+    if (!editMode_ || editingName_.length() == 0) return;
+    if (!server_.removeAccount(editingName_)) {
+      extension_.setError("Not deleted");
+      return;
+    }
+    keyboard_.hide();
+    screen_->dismissDialog();
+    if (onClose) onClose();
+    if (onDeleted) onDeleted();
   }
 
   SipServer& server_;
@@ -160,8 +246,16 @@ class AddUserDialog {
   tinymd::TextField<RGB_T> password_;
   tinymd::TextField<RGB_T> extension_;
   tinymd::Button<RGB_T> cancel_;
+  tinymd::Button<RGB_T> delete_;
   tinymd::Button<RGB_T> add_;
   tinymd::Keyboard<RGB_T> keyboard_;
+  tinymd::Bounds cancelAddBounds_;
+  tinymd::Bounds addAddBounds_;
+  tinymd::Bounds cancelEditBounds_;
+  tinymd::Bounds deleteEditBounds_;
+  tinymd::Bounds addEditBounds_;
+  bool editMode_ = false;
+  String editingName_;
 };
 
 }  // namespace tinysip

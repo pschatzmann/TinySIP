@@ -184,6 +184,11 @@ class SipServerGUI {
       rows_[r] = tinymd::ListItem<RGB_T>();
       rows_[r].bounds = tinymd::Bounds(x + margin, y + 130 + r * 26, innerW, 26);
       rows_[r].setDivider(false);
+      rows_[r].onClick = [this, r]() {
+        if (rowUsers_[r].length() == 0) return;
+        tabs_.visible = false;
+        addUser_.openEdit(rowUsers_[r], server_.passwordOf(rowUsers_[r]), server_.extensionOf(rowUsers_[r]));
+      };
       list_.addChild(rows_[r]);
     }
 
@@ -194,6 +199,8 @@ class SipServerGUI {
     // the Add user dialog takes the whole window below the status bar: its keyboard is at the bottom edge
     addUser_.begin(screen, tinymd::Bounds(x, y, w, area.h - barH));
     addUser_.onAdded = [this]() { refresh(); };
+    addUser_.onEdited = [this]() { refresh(); };
+    addUser_.onDeleted = [this]() { refresh(); };
     addUser_.onClose = [this]() {
       tabs_.visible = true;  // the tabs are hidden while the dialog is open
       refresh();
@@ -387,6 +394,7 @@ class SipServerGUI {
     savedAuthRequired_ = server_.isAuthRequired();
     savedSelfRegistration_ = server_.isSelfRegistration();
     savedUserCount_ = server_.userCount();
+    savedUserVersion_ = server_.userVersionNumber();
     savedRegistrationVersion_ = server_.directoryVersionNumber();
   }
 
@@ -397,7 +405,7 @@ class SipServerGUI {
     if (server_.isAuthRequired() != savedAuthRequired_ || server_.isSelfRegistration() != savedSelfRegistration_) {
       saveSettings();
     }
-    if (server_.userCount() != savedUserCount_) saveAccounts();
+    if (server_.userVersionNumber() != savedUserVersion_) saveAccounts();
     if (server_.directoryVersionNumber() != savedRegistrationVersion_) saveRegistrations();
   }
 
@@ -606,6 +614,7 @@ class SipServerGUI {
     String user(trunkUserField_.text().c_str());
     user.trim();
     String password(trunkPasswordField_.text().c_str());
+    password.trim();
     String extension(extensionField_.text().c_str());
     extension.trim();
     String receptionist(receptionistField_.text().c_str());
@@ -708,16 +717,21 @@ class SipServerGUI {
       const std::string title = number.length() ? name + " (" + number.c_str() + ")" : name;
       rows_[shown].setTitle(title.c_str());
       rows_[shown].setTrailingText(online ? online->address.c_str() : "offline");
+      rowUsers_[shown] = account;
       rows_[shown].visible = true;
       shown++;
     }
     if (shown == 0) {
       rows_[0].setTitle("No users");
       rows_[0].setTrailingText("");
+      rowUsers_[0] = String();
       rows_[0].visible = true;
       shown = 1;
     }
-    for (int32_t r = shown; r < kRows; r++) rows_[r].visible = false;
+    for (int32_t r = shown; r < kRows; r++) {
+      rowUsers_[r] = String();
+      rows_[r].visible = false;
+    }
 
     authRow_.setValue(server_.isAuthRequired());
     selfRow_.setValue(server_.isSelfRegistration());
@@ -806,6 +820,7 @@ class SipServerGUI {
     if (!file) return;
     server_.saveUsers(file);
     savedUserCount_ = server_.userCount();
+    savedUserVersion_ = server_.userVersionNumber();
     file.close();
   }
 
@@ -821,6 +836,7 @@ class SipServerGUI {
   bool savedAuthRequired_ = false;  // the values at the last save
   bool savedSelfRegistration_ = false;
   size_t savedUserCount_ = 0;
+  uint32_t savedUserVersion_ = 0;
   uint32_t savedRegistrationVersion_ = 0;
 
   SipServer& server_;
@@ -865,6 +881,7 @@ class SipServerGUI {
   tinymd::StatTile<RGB_T> routedTile_;
   tinymd::Container<RGB_T> list_;  // scrolls the registered users
   tinymd::ListItem<RGB_T> rows_[kRows];
+  String rowUsers_[kRows];
 
   // settings page
   tinymd::Container<RGB_T> settingsPage_;  // the title of the page (not scrolled)

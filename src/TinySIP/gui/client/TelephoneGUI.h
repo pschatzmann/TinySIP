@@ -137,8 +137,9 @@ class TelephoneGUI {
     statusBar_.wifi().setConnected(connected);
     const bool came = connected && !state_.wifi;  // the WiFi came up just now
     state_.wifi = connected;
-    // the server is searched when the WiFi comes up, and not again once it has been found
-    if (came && !state_.serverFound) discoverServer();
+    // Auto-discover only when no server is configured. If a server is set in
+    // settings, keep it and do not overwrite it with mDNS results.
+    if (came && !state_.serverFound && state_.config.server.empty()) discoverServer();
     if (connected && !state_.clientStarted && state_.config.isComplete()) startClient();
   }
 
@@ -498,6 +499,9 @@ class TelephoneGUI {
     } else if (state_.contactsEditable) {
       setContactsEditable(false);  // the server's list again
     }
+#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
+    if (!direct && contacts_.forgetDiscovered()) contactsChanged();
+#endif
     refresh();
   }
 
@@ -515,8 +519,14 @@ class TelephoneGUI {
       return;
     }
     // called from the discovery task; the list locks itself
-    discovery->onHeard([this](const PhoneInfo& phone) { contacts_.discovered(phone, millis()); });
-    discovery->onTime([this, discovery](uint32_t now) { contacts_.expireDiscovered(now, discovery->expireMs()); });
+    discovery->onHeard([this](const PhoneInfo& phone) {
+      if (!state_.directMode) return;
+      contacts_.discovered(phone, millis());
+    });
+    discovery->onTime([this, discovery](uint32_t now) {
+      if (!state_.directMode) return;
+      contacts_.expireDiscovered(now, discovery->expireMs());
+    });
     discovery->onStop([this]() { contacts_.forgetDiscovered(); });
   }
 #endif
@@ -603,7 +613,13 @@ class TelephoneGUI {
     state_.registered = ok;
     state_.registrationCode = code;
     if (ok) {
-      client_.subscribeDirectory();  // the server then pushes the list and its changes
+      // The server should push the directory after SUBSCRIBE. If the client was
+      // built without TinyJSON support, subscribeDirectory() returns false.
+      // In that case keep the phone in editable/manual contacts mode.
+      if (!client_.subscribeDirectory() && !state_.directMode) {
+        SIP_LOG_WARN("TelephoneGUI", "directory subscription unavailable: keeping local contacts");
+        setContactsEditable(true);
+      }
     }
     refresh();
   }
@@ -625,9 +641,11 @@ class TelephoneGUI {
   /// the server is what discovery sends.
   void updateDirectory(const std::vector<SipClient::UserEntry>& users) {
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    const std::string own(state_.config.user.c_str());
-    for (const auto& u : users) {
-      if (discovery_ && std::string(u.name.c_str()) == own) discovery_->setNumber(u.number);
+    if (state_.directMode) {
+      const std::string own(state_.config.user.c_str());
+      for (const auto& u : users) {
+        if (discovery_ && std::string(u.name.c_str()) == own) discovery_->setNumber(u.number);
+      }
     }
 #endif
     if (contacts_.setDirectory(users)) contactsChanged();
@@ -700,11 +718,19 @@ class TelephoneGUI {
   /// Discover: the server's and the discovered addresses are deleted, the manual ones stay. Then the
   /// server sends its directory again and discovery asks the phones, so both come back in the list.
   void discoverContacts() {
-    if (contacts_.dropNonManual()) contactsChanged();
+    bool requested = false;
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    if (discovery_) discovery_->browseNow();
+    if (state_.directMode && discovery_) {
+      discovery_->browseNow();
+      requested = true;
+    }
 #endif
-    if (state_.clientStarted && state_.registered) client_.refreshDirectory();
+    if (state_.clientStarted && state_.registered && client_.refreshDirectory()) requested = true;
+    if (!requested) {
+      SIP_LOG_WARN("TelephoneGUI", "Discover skipped: no directory/discovery source available");
+      return;
+    }
+    if (contacts_.dropNonManual()) contactsChanged();
   }
 
   // ---- files: the settings and the addresses added by hand are kept in the files of the application's storage

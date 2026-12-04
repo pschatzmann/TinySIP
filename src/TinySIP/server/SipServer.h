@@ -106,11 +106,17 @@ class SipServer {
     User* slot = nullptr;
     for (auto& u : users) {
       if (u.used && u.name == user) {
-        u.password = password;
+        bool changed = false;
+        if (u.password != password) {
+          u.password = password;
+          changed = true;
+        }
         if (extension.length() && u.extension != extension) {
           u.extension = extension;
           directoryChanged(millis());
+          changed = true;
         }
+        if (changed) usersVersion++;
         return true;
       }
       if (!u.used && !slot) slot = &u;
@@ -127,8 +133,26 @@ class SipServer {
       SIP_LOG_ERROR("SipServer", "no free extension for " + user);
       return false;
     }
+    usersVersion++;
     directoryChanged(millis());
     return true;
+  }
+
+  /// Removes an account (and its current registration), false when the user does not exist.
+  bool removeAccount(const String& user) {
+    for (auto& u : users) {
+      if (!u.used || u.name != user) continue;
+      u.used = false;
+      u.name = String();
+      u.password = String();
+      u.extension = String();
+      removeBinding(user);
+      usersVersion++;
+      directoryChanged(millis());
+      SIP_LOG_INFO("SipServer", "account removed: " + user);
+      return true;
+    }
+    return false;
   }
 
   /// Digits only, at least one
@@ -482,6 +506,14 @@ class SipServer {
     return String();
   }
 
+  /// The password of a user, empty when the account does not exist.
+  String passwordOf(const String& user) const {
+    for (const auto& u : users) {
+      if (u.used && u.name == user) return u.password;
+    }
+    return String();
+  }
+
   /// Number of current registrations
   size_t bindingCount() const {
     size_t c = 0;
@@ -494,6 +526,9 @@ class SipServer {
   /// Counts the changes of the registrations (a registration, an unregistration, an expiry) and of the
   /// accounts: it goes up on each of them, so the sketch saves only when it has moved
   uint32_t directoryVersionNumber() const { return directoryVersion; }
+
+  /// Counts account-table changes (add, edit, remove).
+  uint32_t userVersionNumber() const { return usersVersion; }
 
   /// The name of the account with the given index (0 .. userCount() - 1); empty when there is none
   String userNameAt(size_t index) const {
@@ -1551,6 +1586,7 @@ class SipServer {
   User users[TINYSIP_MAX_USERS];
   Subscription subscriptions[TINYSIP_MAX_SUBSCRIPTIONS];
   uint32_t directoryVersion = 0;  // counts the changes of the user directory
+  uint32_t usersVersion = 0;      // counts the changes of the accounts table
   uint16_t port = TINYSIP_DEFAULT_PORT;
   String domain;
   String secret;

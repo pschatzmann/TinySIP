@@ -148,7 +148,7 @@ class Telephone {
   void openStorage() {
     if (storageOpen_) return;
     storageOpen_ = true;
-    if (!SD_MMC.begin()) SIP_LOG_ERROR("Telephone", "SD card not available: settings and contacts are not saved");
+    if (!SD_MMC.begin()) SIP_LOG_WARN("Telephone", "SD card not available: settings and contacts are not saved");
   }
 
   /// Starts the SIP client with cfg (see begin()). The client is restarted when it runs already.
@@ -158,7 +158,8 @@ class Telephone {
     IPAddress local = WiFi.localIP();
     IPAddress server;
     uint16_t serverPort = TINYSIP_DEFAULT_PORT;
-    // the server of the settings is "address" or "address:port" (the port is the default when there is none)
+    // The server of the settings is "address" or "address:port" (the port
+    // is the default when there is none).
     String host = cfg.server.c_str();
     const int colon = host.indexOf(':');
     if (colon >= 0) {
@@ -166,9 +167,19 @@ class Telephone {
       host = host.substring(0, colon);
     }
     if (serverPort == 0) serverPort = TINYSIP_DEFAULT_PORT;
+
+    // Prefer an explicitly configured server. If none is configured, try
+    // mDNS discovery, then the optional fallback server.
     bool found = host.length() > 0 && server.fromString(host.c_str());
+    if (found) {
+      SIP_LOG_INFO("Telephone", "SIP server from config: " + server.toString() + ":" + String(serverPort));
+    }
     if (!found) found = findServer(server, serverPort);
     if (!found && fallbackServer_[0] != '\0') found = server.fromString(fallbackServer_);
+    if (!host.length() && found) {
+      SIP_LOG_INFO("Telephone", "SIP server selected by discovery/fallback: " + server.toString() + ":" +
+                                  String(serverPort));
+    }
 
     client_.setLocalAddress(local);
     if (found) {
@@ -183,10 +194,12 @@ class Telephone {
         SIP_LOG_ERROR("Telephone", "cannot start the SIP client: bad user name or SIP port in use");
       }
     }
-    // discovery runs in both modes: the phones on the network are listed with their numbers. The
-    // number is empty until the server has assigned one (its directory sets it).
-    if (!discovery_.begin(discoveryUdp_, cfg.user.c_str(), "", local, TINYSIP_TELEPHONE_LOCAL_PORT)) {
-      SIP_LOG_ERROR("Telephone", "cannot start the phone discovery");
+    // Discovery is used only in direct mode. With a SIP server, contacts come
+    // from the server directory and we avoid peer discovery announcements.
+    if (!found) {
+      if (!discovery_.begin(discoveryUdp_, cfg.user.c_str(), "", local, TINYSIP_TELEPHONE_LOCAL_PORT)) {
+        SIP_LOG_ERROR("Telephone", "cannot start the phone discovery");
+      }
     }
     return found;
   }
@@ -197,16 +210,38 @@ class Telephone {
     // the querier needs our address to join the multicast group: 0.0.0.0 (no WiFi) makes begin() fail
     TinyMDNS finder(mdnsUdp_, WiFi.localIP());
     if (!finder.begin("tinysip-finder")) return false;
-    const String wanted = "tinysip._sip._udp.local";
+    const String wantedShort = "tinysip";
+    const String wantedFqdn = "tinysip._sip._udp.local";
+    const String wantedFqdnDot = "tinysip._sip._udp.local.";
     bool found = false;
-    for (int attempt = 0; attempt < 5 && !found; attempt++) {
+    auto prefer = [](const IPAddress& a, const IPAddress& b) {
+      for (int k = 0; k < 4; ++k) {
+        if (a[k] != b[k]) return a[k] > b[k];
+      }
+      return false;
+    };
+    for (int attempt = 0; attempt < 5; attempt++) {
       const int n = finder.queryService("sip", "udp", 1000);
-      for (int i = 0; i < n && !found; i++) {
-        if (!finder.instanceName(i).equalsIgnoreCase(wanted)) continue;
+      for (int i = 0; i < n; i++) {
+        const String instance = finder.instanceName(i);
+        const String hostName = finder.hostname(i);
+        const bool instanceOk = instance.equalsIgnoreCase(wantedShort) || instance.equalsIgnoreCase(wantedFqdn) ||
+                                instance.equalsIgnoreCase(wantedFqdnDot);
+        const bool hostOk = hostName.equalsIgnoreCase(wantedShort);
+        if (!(instanceOk || hostOk)) {
+          continue;
+        }
         if (static_cast<uint32_t>(finder.IP(i)) == 0) continue;
-        server = finder.IP(i);
-        port = finder.port(i);
-        found = true;
+
+        SIP_LOG_INFO("Telephone",
+                     "mDNS SIP candidate: instance='" + instance + "' host='" + hostName + "' ip=" +
+                         finder.IP(i).toString() + ":" + String(finder.port(i)));
+
+        if (!found || prefer(finder.IP(i), server)) {
+          server = finder.IP(i);
+          port = finder.port(i);
+          found = true;
+        }
       }
     }
     if (found) SIP_LOG_INFO("Telephone", "SIP server found by mDNS: " + server.toString() + ":" + String(port));

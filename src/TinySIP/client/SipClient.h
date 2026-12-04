@@ -110,6 +110,8 @@ class SipClient {
     dirToTag = "";
     dirSubscribed = false;
     dirWanted = false;
+    dirAuthTried = false;
+    dirLastExpires = TINYSIP_DEFAULT_EXPIRES;
     dirRefreshAt = 0;
     SIP_LOG_INFO("SipClient", "start: " + user + "@" + this->domain + " via " + serverIp.toString() + ":" + String(serverPort));
     registerNow();
@@ -181,6 +183,8 @@ class SipClient {
     for (auto& b : buddies) b.used = false;
     dirWanted = false;
     dirSubscribed = false;
+    dirAuthTried = false;
+    dirLastExpires = TINYSIP_DEFAULT_EXPIRES;
     SIP_LOG_INFO("SipClient", "start without a server: " + user + "@" + domain);
     return true;
   }
@@ -350,9 +354,7 @@ class SipClient {
     retransmitRequests(now);
     retransmitOk(now);
     refreshPresence(now);
-  #if defined(TINYSIP_HAS_JSON)
     refreshDirectory(now);
-  #endif
     if (autoRefresh && sipDue(now, refreshAt)) sendRegister(lastExpires);
     txs.expire(now);
 #if TINYSIP_HAS_AUDIOTOOLS
@@ -374,27 +376,19 @@ class SipClient {
   /// subscription is renewed automatically. Returns false without TinyJSON (the directory is not
   /// offered then). Calling it again while subscribed changes nothing.
   bool subscribeDirectory() {
-#if defined(TINYSIP_HAS_JSON)
     if (directMode) return false;  // the directory needs a server
     dirWanted = true;
     if (sipDue(millis(), dirRefreshAt)) sendDirectorySubscribe(TINYSIP_DEFAULT_EXPIRES);
     return true;
-#else
-    return false;
-#endif
   }
 
   /// Asks the server for the directory now; it answers with the whole list in a NOTIFY. Returns false
   /// in direct mode or without TinyJSON.
   bool refreshDirectory() {
-#if defined(TINYSIP_HAS_JSON)
     if (directMode) return false;
     dirWanted = true;
     sendDirectorySubscribe(TINYSIP_DEFAULT_EXPIRES);
     return true;
-#else
-    return false;
-#endif
   }
 
   /// Called with the presence of a subscribed user (open / closed) on each NOTIFY
@@ -726,15 +720,11 @@ class SipClient {
     } else if (method == "INVITE") {
       onInviteResponse(msg, tx);
     } else if (method == "SUBSCRIBE") {
-#if defined(TINYSIP_HAS_JSON)
       if (msg.callId() == dirCallId) {
         onDirectorySubscribeResponse(msg, tx);
       } else {
         onSubscribeResponse(msg, tx);
       }
-#else
-      onSubscribeResponse(msg, tx);
-#endif
     } else if (msg.statusCode >= 200) {
       tx->completed = true;  // BYE, CANCEL
       tx->retransmit = false;
@@ -759,6 +749,8 @@ class SipClient {
     bool subscribed = false;
     bool open = false;
     uint32_t refreshAt = 0;
+    bool authTried = false;
+    long lastExpires = TINYSIP_DEFAULT_EXPIRES;
   };
 
   Buddy* findBuddy(const String& user) {
@@ -776,7 +768,7 @@ class SipClient {
   }
 
   /// SUBSCRIBE for b; expires 0 ends the subscription
-  void sendSubscribe(Buddy& b, long expires) {
+  void sendSubscribe(Buddy& b, long expires, const String& auth = "", const String& authName = "") {
     SipMessage req = SipMessage::makeRequest("SUBSCRIBE", "sip:" + b.user + "@" + domain);
     req.addHeader("From", "<" + myUri() + ">;tag=" + b.tag);
     String to = "<sip:" + b.user + "@" + domain + ">";
@@ -788,6 +780,12 @@ class SipClient {
     req.addHeader("Event", "presence");
     req.addHeader("Accept", "application/pidf+xml");
     req.addHeader("Expires", String(expires));
+    if (auth.length()) {
+      req.addHeader(authName, auth);
+    } else {
+      b.authTried = false;
+    }
+    b.lastExpires = expires;
     b.refreshAt = millis() + 30000;  // retry after 30 s if there is no answer
     sendTx(req, sipRandomBranch());
   }
@@ -804,7 +802,17 @@ class SipClient {
     tx->retransmit = false;
     Buddy* b = findBuddyByCallId(msg.callId());
     if (!b) return;  // unsubscribed meanwhile
+    SipChallenge ch;
+    String authName;
+    if ((msg.statusCode == 401 || msg.statusCode == 407) && !b->authTried && challengeOf(msg, ch, authName)) {
+      b->authTried = true;
+      String auth = SipDigest::buildAuthorization(creds, ch, "SUBSCRIBE", "sip:" + b->user + "@" + domain,
+                                                  ++nonceCount, sipRandomTag());
+      sendSubscribe(*b, b->lastExpires, auth, authName);
+      return;
+    }
     if (msg.statusCode == 200) {
+      b->authTried = false;
       long granted = expiresOf(msg, TINYSIP_DEFAULT_EXPIRES);
       if (granted == 0) return;
       b->subscribed = true;
@@ -818,9 +826,8 @@ class SipClient {
     }
   }
 
-#if defined(TINYSIP_HAS_JSON)
   /// SUBSCRIBE to the directory (expires 0 ends it)
-  void sendDirectorySubscribe(long expires) {
+  void sendDirectorySubscribe(long expires, const String& auth = "", const String& authName = "") {
     SipMessage req = SipMessage::makeRequest("SUBSCRIBE", "sip:" + String(kDirectoryUser) + "@" + domain);
     req.addHeader("From", "<" + myUri() + ">;tag=" + dirTag);
     String to = "<sip:" + String(kDirectoryUser) + "@" + domain + ">";
@@ -832,6 +839,12 @@ class SipClient {
     req.addHeader("Event", "directory");
     req.addHeader("Accept", "application/json");
     req.addHeader("Expires", String(expires));
+    if (auth.length()) {
+      req.addHeader(authName, auth);
+    } else {
+      dirAuthTried = false;
+    }
+    dirLastExpires = expires;
     dirRefreshAt = millis() + 30000;  // retry after 30 s if there is no answer
     sendTx(req, sipRandomBranch());
   }
@@ -845,7 +858,19 @@ class SipClient {
     if (msg.statusCode < 200) return;
     tx->completed = true;
     tx->retransmit = false;
+    SipChallenge ch;
+    String authName;
+    if ((msg.statusCode == 401 || msg.statusCode == 407) && !dirAuthTried &&
+        challengeOf(msg, ch, authName)) {
+      dirAuthTried = true;
+      String auth = SipDigest::buildAuthorization(creds, ch, "SUBSCRIBE",
+                                                  "sip:" + String(kDirectoryUser) + "@" + domain,
+                                                  ++nonceCount, sipRandomTag());
+      sendDirectorySubscribe(dirLastExpires, auth, authName);
+      return;
+    }
     if (msg.statusCode == 200) {
+      dirAuthTried = false;
       long granted = expiresOf(msg, TINYSIP_DEFAULT_EXPIRES);
       if (granted == 0) {
         dirSubscribed = false;
@@ -888,18 +913,16 @@ class SipClient {
       SIP_LOG_WARN("SipClient", "directory: the document is not valid JSON");
       return;
     }
+    SIP_LOG_INFO("SipClient", "directory updated: " + String((unsigned)users.size()) + " users");
     if (directoryCb) directoryCb(users);
   }
-#endif  // TINYSIP_HAS_JSON
 
   /// Presence state from the server: the PIDF basic status, and the end of the subscription
   void onNotify(SipMessage& req, IPAddress ip, uint16_t port) {
-#if defined(TINYSIP_HAS_JSON)
     if (req.header("Event").startsWith("directory")) {
       onDirectoryNotify(req, ip, port);
       return;
     }
-#endif
     Buddy* b = findBuddyByCallId(req.callId());
     if (!b || req.toTag() != b->tag) {
       SIP_LOG_WARN("SipClient", "NOTIFY for an unknown subscription");
@@ -1110,6 +1133,8 @@ class SipClient {
   uint32_t dirRefreshAt = 0;
   bool dirSubscribed = false;
   bool dirWanted = false;  // subscribeDirectory() was called: keep the subscription
+  bool dirAuthTried = false;
+  long dirLastExpires = TINYSIP_DEFAULT_EXPIRES;
   Buddy buddies[TINYSIP_MAX_BUDDIES];
 
 #if TINYSIP_HAS_AUDIOTOOLS
