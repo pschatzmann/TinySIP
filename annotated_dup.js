@@ -44,6 +44,7 @@ var annotated_dup =
       [ "SourceIcons", "classtinysip_1_1SourceIcons.html", "classtinysip_1_1SourceIcons" ],
       [ "Telephone", "classtinysip_1_1Telephone.html", "classtinysip_1_1Telephone" ],
       [ "TelephoneContext", "classtinysip_1_1TelephoneContext.html", "classtinysip_1_1TelephoneContext" ],
+      [ "TelephoneGUI", "classtinysip_1_1TelephoneGUI.html", "classtinysip_1_1TelephoneGUI" ],
       [ "TelephoneState", "structtinysip_1_1TelephoneState.html", null ]
     ] ]
 ];

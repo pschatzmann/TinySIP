@@ -8,6 +8,7 @@ var searchData=
   ['phonecontact_5',['PhoneContact',['../structtinysip_1_1PhoneContact.html',1,'tinysip']]],
   ['phoneinfo_6',['PhoneInfo',['../structtinysip_1_1PhoneInfo.html',1,'tinysip']]],
   ['phonepage_7',['phonepage',['../classtinysip_1_1PhonePage.html',1,'tinysip::PhonePage&lt; RGB_T &gt;'],['../classtinysip_1_1PhonePage.html#adb0014eee466bad59cc497faabea94b4',1,'tinysip::PhonePage::PhonePage()']]],
-  ['prependheader_8',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
-  ['presenceicon_9',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]]
+  ['phonepage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_8',['PhonePage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
+  ['prependheader_9',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
+  ['presenceicon_10',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]]
 ];

@@ -8,6 +8,7 @@ var searchData=
   ['listenport_5',['listenPort',['../classtinysip_1_1SipServer.html#ac18e47777c60c9a587a27a2232a9ff55',1,'tinysip::SipServer']]],
   ['logger_6',['logger',['../classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419',1,'tinysip::SipLogger']]],
   ['logpage_7',['logpage',['../classtinysip_1_1LogPage.html',1,'tinysip::LogPage&lt; RGB_T &gt;'],['../classtinysip_1_1LogPage.html#a3383b6af72b86cac847c9d99c344834d',1,'tinysip::LogPage::LogPage()']]],
-  ['lookup_8',['lookup',['../classtinysip_1_1SipServer.html#a49b1220d0367855ab8a853d96b07fb2b',1,'tinysip::SipServer']]],
-  ['loop_9',['loop',['../classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e',1,'tinysip::SipClient::loop()'],['../classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3',1,'tinysip::Telephone::loop()'],['../classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55',1,'tinysip::SipServer::loop()']]]
+  ['logpage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_8',['LogPage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1LogPage.html',1,'tinysip']]],
+  ['lookup_9',['lookup',['../classtinysip_1_1SipServer.html#a49b1220d0367855ab8a853d96b07fb2b',1,'tinysip::SipServer']]],
+  ['loop_10',['loop',['../classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e',1,'tinysip::SipClient::loop()'],['../classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3',1,'tinysip::Telephone::loop()'],['../classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55',1,'tinysip::SipServer::loop()']]]
 ];

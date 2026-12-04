@@ -2,7 +2,7 @@ var searchData=
 [
   ['add_0',['add',['../classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92',1,'tinysip::ContactList']]],
   ['addaccount_1',['addAccount',['../classtinysip_1_1SipServer.html#a4e2a1fff0337b795056c57192cf4e3f1',1,'tinysip::SipServer']]],
-  ['addcontact_2',['addContact',['../classtinysip_1_1TelephoneContext.html#a210637fca6bfa324c271b0e88942c4c4',1,'tinysip::TelephoneContext']]],
+  ['addcontact_2',['addcontact',['../classtinysip_1_1TelephoneContext.html#a210637fca6bfa324c271b0e88942c4c4',1,'tinysip::TelephoneContext::addContact'],['../classtinysip_1_1TelephoneGUI.html#a4fffe445649d3da78f2a87bfba3a4870',1,'tinysip::TelephoneGUI::addContact()']]],
   ['addheader_3',['addHeader',['../classtinysip_1_1SipMessage.html#acadc9cef2bfdcbc2153f533479446062',1,'tinysip::SipMessage']]],
   ['addtotag_4',['addToTag',['../classtinysip_1_1SipMessage.html#a69c2f17415c09b0a5390ebd45032ffb1',1,'tinysip::SipMessage']]],
   ['adduser_5',['addUser',['../classtinysip_1_1SipServer.html#af8e38a301125799880c3b691291868f5',1,'tinysip::SipServer']]],
@@ -10,7 +10,7 @@ var searchData=
   ['advertise_7',['advertise',['../classtinysip_1_1SipServer.html#a52e2365b899da47545183dfbd3c6399d',1,'tinysip::SipServer']]],
   ['answer_8',['answer',['../classtinysip_1_1SipClient.html#a0394cc4df3d020ac8bae924e2d448945',1,'tinysip::SipClient::answer()'],['../classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597',1,'tinysip::SipSdp::answer()']]],
   ['aor_9',['aor',['../structtinysip_1_1SipUri.html#ad17bf37a9469d3cbe782e3b8716348e4',1,'tinysip::SipUri']]],
-  ['applyconfig_10',['applyConfig',['../classtinysip_1_1TelephoneContext.html#acacb8d1d8b3978b1519300c44fe282d8',1,'tinysip::TelephoneContext']]],
+  ['applyconfig_10',['applyconfig',['../classtinysip_1_1TelephoneContext.html#acacb8d1d8b3978b1519300c44fe282d8',1,'tinysip::TelephoneContext::applyConfig'],['../classtinysip_1_1TelephoneGUI.html#a88de6a67a97d48359337230df7883651',1,'tinysip::TelephoneGUI::applyConfig()']]],
   ['arduino_11',['Installation in Arduino',['../md_README.html#autotoc_md2',1,'']]],
   ['autoreplyrelayed_12',['autoReplyRelayed',['../classtinysip_1_1SipServer.html#a101a2744c1e9da86a5bae671b858a24b',1,'tinysip::SipServer']]],
   ['autoreplystage_13',['autoReplyStage',['../classtinysip_1_1SipServer.html#ae2ac37ffaaf177671864946f4404ab70',1,'tinysip::SipServer']]],
