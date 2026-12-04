@@ -6,6 +6,16 @@ option(TINYSIP_BUILD_EXAMPLES "Build the desktop examples" ON)
 option(TINYSIP_ARDUINO_EMULATOR "Build the Arduino API parts against Arduino-Emulator" ON)
 option(TINYSIP_AUDIOTOOLS "Build the RTP audio support with arduino-audio-tools" ON)
 
+# Optional root folder containing Arduino libraries (TinySIP, TinyMDNS, etc.)
+set(TINYSIP_ARDUINO_LIBRARIES_DIR "$ENV{ARDUINO_LIBRARIES_DIR}" CACHE PATH
+    "Root Arduino libraries folder containing TinySIP dependencies")
+
+macro(tinysip_arduino_lib_default var folder)
+  if(NOT ${var} AND TINYSIP_ARDUINO_LIBRARIES_DIR AND EXISTS ${TINYSIP_ARDUINO_LIBRARIES_DIR}/${folder})
+    set(${var} ${TINYSIP_ARDUINO_LIBRARIES_DIR}/${folder})
+  endif()
+endmacro()
+
 # Local clones of the dependencies. When not set, Arduino-Emulator is fetched
 # from GitHub; the audio support is left out when arduino-audio-tools is not found.
 set(TINYSIP_ARDUINO_EMULATOR_DIR "$ENV{ARDUINO_EMULATOR_DIR}" CACHE PATH
@@ -16,6 +26,9 @@ set(TINYSIP_CODEC_G7XX_DIR "$ENV{CODEC_G7XX_DIR}" CACHE PATH
     "Local clone of pschatzmann/codec-g7xx (G.711 used by arduino-audio-tools)")
 set(TINYSIP_CODEC_HELIX_DIR "$ENV{CODEC_HELIX_DIR}" CACHE PATH
     "Local clone of pschatzmann/codec-helix (MP3/AAC/WAV decoder for the recording of the auto reply)")
+tinysip_arduino_lib_default(TINYSIP_AUDIOTOOLS_DIR arduino-audio-tools)
+tinysip_arduino_lib_default(TINYSIP_CODEC_G7XX_DIR codec-g7xx)
+tinysip_arduino_lib_default(TINYSIP_CODEC_HELIX_DIR codec-helix)
 
 # A dependency that is empty (not in the environment, or empty in the cache of an earlier configure)
 # is taken from the sibling folder of this library, as TinyJSON and TinyFonts are.
@@ -41,6 +54,7 @@ target_compile_features(tinysip INTERFACE cxx_std_17)
 # TinyJSON (header-only): SipServer saves and loads its data as JSON documents.
 # Found from TINYJSON_DIR, else from the sibling folder ../TinyJSON.
 set(TINYJSON_DIR "$ENV{TINYJSON_DIR}" CACHE PATH "Local clone of pschatzmann/TinyJSON")
+tinysip_arduino_lib_default(TINYJSON_DIR TinyJSON)
 if(NOT TINYJSON_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinyJSON/src/TinyJSON.h)
   set(TINYJSON_DIR ${CMAKE_SOURCE_DIR}/../TinyJSON)
 endif()
@@ -54,6 +68,7 @@ endif()
 # TinyMDNS (header-only): the SIP server advertises itself and the phones and the telephone find
 # each other with it, on the boards and on the desktop. Found from TINYMDNS_DIR, else ../TinyMDNS.
 set(TINYMDNS_DIR "$ENV{TINYMDNS_DIR}" CACHE PATH "Local clone of pschatzmann/TinyMDNS")
+tinysip_arduino_lib_default(TINYMDNS_DIR TinyMDNS)
 if(NOT TINYMDNS_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinyMDNS/src/TinyMDNS.h)
   set(TINYMDNS_DIR ${CMAKE_SOURCE_DIR}/../TinyMDNS)
 endif()
@@ -137,6 +152,8 @@ endif()
 # Optional: the GUI widget tinysip/guiclient/TelephoneGUI.h and its example need it.
 set(TINYMD_DIR "$ENV{TINYMATERIALDESIGN_DIR}" CACHE PATH "Local clone of TinyMaterialDesign")
 set(TINYGPU_DIR "$ENV{TINYGPU_DIR}" CACHE PATH "Local clone of TinyGPU (used by TinyMaterialDesign)")
+tinysip_arduino_lib_default(TINYMD_DIR TinyMaterialDesign)
+tinysip_arduino_lib_default(TINYGPU_DIR TinyGPU)
 tinysip_sibling(TINYMD_DIR TinyMaterialDesign)
 tinysip_sibling(TINYGPU_DIR TinyGPU)
 if(TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYMD_DIR}/CMakeLists.txt)
@@ -151,6 +168,7 @@ endif()
 
 # TinyFonts (Lato fonts for the GUI examples): TINYFONTS_DIR, else ../TinyFonts.
 set(TINYFONTS_DIR "$ENV{TINYFONTS_DIR}" CACHE PATH "Local clone of TinyFonts")
+tinysip_arduino_lib_default(TINYFONTS_DIR TinyFonts)
 if(NOT TINYFONTS_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinyFonts/src/TinyFontsGPU.h)
   set(TINYFONTS_DIR ${CMAKE_SOURCE_DIR}/../TinyFonts)
 endif()

@@ -1,15 +1,17 @@
 # Desktop build (CMake + Arduino-Emulator)
 
 ```sh
-export ARDUINO_EMULATOR_DIR=/path/to/Arduino-Emulator        # optional, else fetched
-export AUDIOTOOLS_DIR=/path/to/arduino-audio-tools            # optional (RTP audio)
-export CODEC_G7XX_DIR=/path/to/codec-g7xx                     # needed with AudioTools
-export CODEC_HELIX_DIR=/path/to/codec-helix                   # optional: MP3/AAC/WAV recordings (Helix decoder)
-export TINYJSON_DIR=/path/to/TinyJSON                         # optional, else ../TinyJSON
+export ARDUINO_LIBRARIES_DIR=/path/to/Arduino/libraries
+cd "$ARDUINO_LIBRARIES_DIR/TinySIP"
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
+
+When TinySIP and its Arduino-library dependencies are installed as sibling
+folders in the Arduino libraries directory, CMake finds them automatically.
+`Arduino-Emulator` is separate: set `ARDUINO_EMULATOR_DIR` if you keep a local
+clone, otherwise it is fetched automatically.
 
 Options: `TINYSIP_BUILD_TESTS`, `TINYSIP_BUILD_EXAMPLES`, `TINYSIP_ARDUINO_EMULATOR`,
 `TINYSIP_AUDIOTOOLS`. Without arduino-audio-tools the library still does full
