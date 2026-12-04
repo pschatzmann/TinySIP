@@ -11,11 +11,12 @@ var searchData=
   ['reject_8',['reject',['../classtinysip_1_1SipClient.html#a69854c2c8dca9e968c91d2c2b251ae66',1,'tinysip::SipClient']]],
   ['remotemedia_9',['remoteMedia',['../classtinysip_1_1SipClient.html#a51c381ed752d84534e2d6f5de49ce6e9',1,'tinysip::SipClient']]],
   ['remove_10',['remove',['../classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589',1,'tinysip::ContactList']]],
-  ['removeallheaders_11',['removeAllHeaders',['../classtinysip_1_1SipMessage.html#a0979eb3ef962023a43141d21ceb694b9',1,'tinysip::SipMessage']]],
-  ['removeheader_12',['removeHeader',['../classtinysip_1_1SipMessage.html#a54991cd167d0950cc1cb785ded1c659f',1,'tinysip::SipMessage']]],
-  ['renamecontact_13',['renameContact',['../classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863',1,'tinysip::TelephoneContext']]],
-  ['reset_14',['reset',['../structtinysip_1_1SipDialog.html#a7fcccb38c1b24cb9c9590ced7a0080b8',1,'tinysip::SipDialog::reset()'],['../classtinysip_1_1SipMD5.html#af0fcdf475752007ffb5ccfe6e4607865',1,'tinysip::SipMD5::reset()']]],
-  ['ringing_15',['ringing',['../classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4',1,'tinysip::Telephone']]],
-  ['routedcallback_16',['RoutedCallback',['../classtinysip_1_1SipServer.html#aa8d48be102c85b92ca98bc7f58482df0',1,'tinysip::SipServer']]],
-  ['rows_17',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
+  ['removeaccount_11',['removeAccount',['../classtinysip_1_1SipServer.html#a828ef60705c0a9df9a1c5cf71556fbde',1,'tinysip::SipServer']]],
+  ['removeallheaders_12',['removeAllHeaders',['../classtinysip_1_1SipMessage.html#a0979eb3ef962023a43141d21ceb694b9',1,'tinysip::SipMessage']]],
+  ['removeheader_13',['removeHeader',['../classtinysip_1_1SipMessage.html#a54991cd167d0950cc1cb785ded1c659f',1,'tinysip::SipMessage']]],
+  ['renamecontact_14',['renameContact',['../classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863',1,'tinysip::TelephoneContext']]],
+  ['reset_15',['reset',['../structtinysip_1_1SipDialog.html#a7fcccb38c1b24cb9c9590ced7a0080b8',1,'tinysip::SipDialog::reset()'],['../classtinysip_1_1SipMD5.html#af0fcdf475752007ffb5ccfe6e4607865',1,'tinysip::SipMD5::reset()']]],
+  ['ringing_16',['ringing',['../classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4',1,'tinysip::Telephone']]],
+  ['routedcallback_17',['RoutedCallback',['../classtinysip_1_1SipServer.html#aa8d48be102c85b92ca98bc7f58482df0',1,'tinysip::SipServer']]],
+  ['rows_18',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
 ];

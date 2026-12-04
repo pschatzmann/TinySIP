@@ -129,6 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4e2a1fff0337b795056c57192cf4e3f1" id="r_a4e2a1fff0337b795056c57192cf4e3f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a4e2a1fff0337b795056c57192cf4e3f1">addAccount</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;user, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;password, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;extension)</td></tr>
 <tr class="memdesc:a4e2a1fff0337b795056c57192cf4e3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds (or changes the password of) a user with the given extension; an empty extension gives the lowest free number instead.  <br /></td></tr>
 <tr class="separator:a4e2a1fff0337b795056c57192cf4e3f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a828ef60705c0a9df9a1c5cf71556fbde" id="r_a828ef60705c0a9df9a1c5cf71556fbde"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a828ef60705c0a9df9a1c5cf71556fbde">removeAccount</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;user)</td></tr>
+<tr class="memdesc:a828ef60705c0a9df9a1c5cf71556fbde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes an account (and its current registration), false when the user does not exist.  <br /></td></tr>
+<tr class="separator:a828ef60705c0a9df9a1c5cf71556fbde"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a48abd9291ec66171d7575cf87fdf0de6" id="r_a48abd9291ec66171d7575cf87fdf0de6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6">freeExtension</a> () <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
 <tr class="memdesc:a48abd9291ec66171d7575cf87fdf0de6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The lowest free number of extensionLength digits, or "" when all of them are taken.  <br /></td></tr>
 <tr class="separator:a48abd9291ec66171d7575cf87fdf0de6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -214,12 +217,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af2d580671b61e49e08306f5fd0ddb515" id="r_af2d580671b61e49e08306f5fd0ddb515"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515">extensionOf</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;user) <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
 <tr class="memdesc:af2d580671b61e49e08306f5fd0ddb515"><td class="mdescLeft">&#160;</td><td class="mdescRight">The extension of a user, empty when it has none.  <br /></td></tr>
 <tr class="separator:af2d580671b61e49e08306f5fd0ddb515"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79b67f5207d68c61069d0c3e2484ddd7" id="r_a79b67f5207d68c61069d0c3e2484ddd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a79b67f5207d68c61069d0c3e2484ddd7">passwordOf</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;user) <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
+<tr class="memdesc:a79b67f5207d68c61069d0c3e2484ddd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The password of a user, empty when the account does not exist.  <br /></td></tr>
+<tr class="separator:a79b67f5207d68c61069d0c3e2484ddd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a460018e6740d75413c64f4055b772387" id="r_a460018e6740d75413c64f4055b772387"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a460018e6740d75413c64f4055b772387">bindingCount</a> () <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
 <tr class="memdesc:a460018e6740d75413c64f4055b772387"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of current registrations.  <br /></td></tr>
 <tr class="separator:a460018e6740d75413c64f4055b772387"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a51b9c3c682b4a69a6afb1274b2debe8a" id="r_a51b9c3c682b4a69a6afb1274b2debe8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a51b9c3c682b4a69a6afb1274b2debe8a">directoryVersionNumber</a> () <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
 <tr class="memdesc:a51b9c3c682b4a69a6afb1274b2debe8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the changes of the registrations (a registration, an unregistration, an expiry) and of the accounts: it goes up on each of them, so the sketch saves only when it has moved.  <br /></td></tr>
 <tr class="separator:a51b9c3c682b4a69a6afb1274b2debe8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa97d480383a0a0cb61110085bf1c26e1" id="r_aa97d480383a0a0cb61110085bf1c26e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#aa97d480383a0a0cb61110085bf1c26e1">userVersionNumber</a> () <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
+<tr class="memdesc:aa97d480383a0a0cb61110085bf1c26e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts account-table changes (add, edit, remove).  <br /></td></tr>
+<tr class="separator:aa97d480383a0a0cb61110085bf1c26e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7f911e8929c8e95f42f152ed3c71207" id="r_aa7f911e8929c8e95f42f152ed3c71207"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#aa7f911e8929c8e95f42f152ed3c71207">userNameAt</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> index) <a class="el" href="classtinysip_1_1SourceIcons.html">const</a></td></tr>
 <tr class="memdesc:aa7f911e8929c8e95f42f152ed3c71207"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name of the account with the given index (0 .. <a class="el" href="classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622" title="Number of accounts (users with a password)">userCount()</a> - 1); empty when there is none.  <br /></td></tr>
 <tr class="separator:aa7f911e8929c8e95f42f152ed3c71207"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -335,7 +344,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00089">89</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00144">freeExtension()</a>, <a class="el" href="SipServer_8h_source.html#l00135">isValidExtension()</a>, and <a class="el" href="SipServer_8h_source.html#l00078">kMaxUserName</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00168">freeExtension()</a>, <a class="el" href="SipServer_8h_source.html#l00159">isValidExtension()</a>, and <a class="el" href="SipServer_8h_source.html#l00078">kMaxUserName</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00083">addUser()</a>.</p>
 
@@ -423,7 +432,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Advertises the server as "&lt;instance&gt;._sip._udp.local" (TinyMDNS) on mdnsUdp, so the clients find it on the network. </p>
 <p>Call after <a class="el" href="classtinysip_1_1SipServer.html#ac3bcb4215434d9fc63be68afb883c0c7" title="Opens the SIP socket on port.">begin()</a>; the domain must be an IP address. <a class="el" href="classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55" title="Processes incoming packets and timers. Call it regularly from loop().">loop()</a> answers the queries. The UDP object is used by the server from now on. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00341">341</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00365">365</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -452,7 +461,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>RTP packets relayed between the caller and the callee so far. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00427">427</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00451">451</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -481,7 +490,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The stage of the auto reply call: 0 none, 1 greeting, 2 collecting the digits, 3 connecting the callee, 4 connected. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00408">408</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00432">432</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -559,7 +568,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Number of current registrations. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00486">486</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00518">518</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -588,7 +597,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Calls to unknown numbers are rejected again (404) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00371">371</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00395">395</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -617,7 +626,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Counts the changes of the registrations (a registration, an unregistration, an expiry) and of the accounts: it goes up on each of them, so the sketch saves only when it has moved. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00496">496</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00528">528</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -646,7 +655,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The SIP domain of the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00170">170</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00194">194</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -706,7 +715,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The number of digits of an extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00453">453</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00477">477</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -736,7 +745,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The extension of a user, empty when it has none. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00478">478</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00502">502</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -765,7 +774,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The lowest free number of extensionLength digits, or "" when all of them are taken. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00144">144</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00168">168</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00089">addAccount()</a>.</p>
 
@@ -796,7 +805,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True when the auto reply is set up. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00435">435</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00459">459</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -825,7 +834,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True when a trunk to a provider is configured. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00374">374</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00398">398</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -854,7 +863,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True when the requests of unknown users need a password. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00157">157</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00181">181</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -883,7 +892,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>True when a phone may create its own account by registering. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00165">165</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00189">189</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -913,9 +922,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Digits only, at least one. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00135">135</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00159">159</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00089">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00462">setExtension()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00089">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00486">setExtension()</a>.</p>
 
 </div>
 </div>
@@ -944,7 +953,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The port and domain given to <a class="el" href="classtinysip_1_1SipServer.html#ac3bcb4215434d9fc63be68afb883c0c7" title="Opens the SIP socket on port.">begin()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00168">168</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00192">192</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -990,7 +999,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Address (source of the REGISTER) of a registered user. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00527">527</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00562">562</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1019,7 +1028,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Processes incoming packets and timers. Call it regularly from <a class="el" href="classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55" title="Processes incoming packets and timers. Call it regularly from loop().">loop()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00536">536</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00571">571</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00102">tinysip::SipTransactionTable::expire()</a>, and <a class="el" href="SipTransport_8h_source.html#l00053">tinysip::SipTransport::receive()</a>.</p>
 
@@ -1051,7 +1060,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Sets the callback called when a phone registers or leaves. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00355">355</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00379">379</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1081,7 +1090,37 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Sets the callback called for each routed request. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00357">357</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00381">381</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+
+</div>
+</div>
+<a id="a79b67f5207d68c61069d0c3e2484ddd7" name="a79b67f5207d68c61069d0c3e2484ddd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79b67f5207d68c61069d0c3e2484ddd7">&#9670;&#160;</a></span>passwordOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a> tinysip::SipServer::passwordOf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;&#160;</td>
+          <td class="paramname"><em>user</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The password of a user, empty when the account does not exist. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00510">510</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1110,7 +1149,37 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The user that answers the calls from the trunk that have no extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00459">459</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00483">483</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+
+</div>
+</div>
+<a id="a828ef60705c0a9df9a1c5cf71556fbde" name="a828ef60705c0a9df9a1c5cf71556fbde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a828ef60705c0a9df9a1c5cf71556fbde">&#9670;&#160;</a></span>removeAccount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::SipServer::removeAccount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;&#160;</td>
+          <td class="paramname"><em>user</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes an account (and its current registration), false when the user does not exist. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00142">142</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1140,7 +1209,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>false (default): any REGISTER is accepted. true: REGISTER must be authenticated with the password of the user </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00155">155</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00179">179</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1205,7 +1274,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Auto reply (needs arduino-audio-tools): a call from the trunk that selects no extension is answered by the server, which plays the recording (8 kHz, 16 bit mono PCM), asks for the extension by key presses and connects the call. </p>
 <p>Legs A and B are UDP sockets for the media. The recording array must stay valid. Returns false without arduino-audio-tools. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00390">390</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00414">414</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1246,7 +1315,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>The recording of the auto reply: 8 kHz, 16 bit mono PCM; nullptr: no message. </p>
 <p>The array must stay valid while calls use it. Takes effect for the next call. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00417">417</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00441">441</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1286,9 +1355,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Sets the extension of an account (digits only). Returns false if the user does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00462">462</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00486">486</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00135">isValidExtension()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00159">isValidExtension()</a>.</p>
 
 </div>
 </div>
@@ -1319,7 +1388,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Number of digits of an extension (default 3) Number of digits of an extension, 1 to 9 (default 3). </p>
 <p>Other values are set to the nearest. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00445">445</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00469">469</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1349,7 +1418,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The user who takes the calls that select no extension: 0 or 1, a wrong number of digits, an unknown extension, or a provider that delivers no extension at all. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00457">457</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00481">481</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1449,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>true (default): a REGISTER for an unknown user with a digest challenge answer and the header "X-TinySIP-Password" creates the account with that password. </p>
 <p>The password travels in plain text: use it on a trusted network only. Needs <a class="el" href="classtinysip_1_1SipServer.html#a0a13ddc5d1375b65949e189a8c96eeee" title="false (default): any REGISTER is accepted. true: REGISTER must be authenticated with the password of ...">setAuthRequired(true)</a>. false: accounts are added by <a class="el" href="classtinysip_1_1SipServer.html#af8e38a301125799880c3b691291868f5" title="Adds (or changes the password of) a user that may register.">addUser()</a> / loadUsers() only. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00163">163</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00187">187</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1433,9 +1502,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>Trunk: calls to numbers that are not registered here are sent to this server (a SIP provider or another PBX). </p>
 <p>user/password answer its digest challenge (INVITE 401/407); without them the challenge is passed on to the caller. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00362">362</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00386">386</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00378">trunkPort()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00402">trunkPort()</a>.</p>
 
 </div>
 </div>
@@ -1466,7 +1535,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 <p>The number the provider delivers the trunk calls to (the trunk number), e.g. </p>
 <p>"+4930111". Digits after it are the extension of a user. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00382">382</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00406">406</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1495,7 +1564,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Number of active presence subscriptions. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00518">518</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00553">553</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1524,7 +1593,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The address of the trunk. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00376">376</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00400">400</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1553,7 +1622,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The trunk's own number: the number callers dial from outside. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00384">384</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00408">408</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1582,9 +1651,9 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The port of the trunk. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00378">378</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00402">402</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00362">setTrunk()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00386">setTrunk()</a>.</p>
 
 </div>
 </div>
@@ -1613,7 +1682,7 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>Number of accounts (users with a password) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00509">509</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00544">544</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1643,7 +1712,36 @@ template&lt;<a class="el" href="classtinysip_1_1SourceIcons.html">typename</a> <
 
 <p>The name of the account with the given index (0 .. <a class="el" href="classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622" title="Number of accounts (users with a password)">userCount()</a> - 1); empty when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00499">499</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00534">534</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+
+</div>
+</div>
+<a id="aa97d480383a0a0cb61110085bf1c26e1" name="aa97d480383a0a0cb61110085bf1c26e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa97d480383a0a0cb61110085bf1c26e1">&#9670;&#160;</a></span>userVersionNumber()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a> tinysip::SipServer::userVersionNumber </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Counts account-table changes (add, edit, remove). </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00531">531</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>

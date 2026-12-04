@@ -25,7 +25,9 @@ var classtinysip_1_1SipServer =
     [ "loop", "classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55", null ],
     [ "onRegistration", "classtinysip_1_1SipServer.html#acd8a003c4b818de766e6944a79a97338", null ],
     [ "onRouted", "classtinysip_1_1SipServer.html#a327a21601270defd6671e16d28cabfa9", null ],
+    [ "passwordOf", "classtinysip_1_1SipServer.html#a79b67f5207d68c61069d0c3e2484ddd7", null ],
     [ "receptionistOf", "classtinysip_1_1SipServer.html#a3b4ea07b12bf35b5ee17bd310eb17b7f", null ],
+    [ "removeAccount", "classtinysip_1_1SipServer.html#a828ef60705c0a9df9a1c5cf71556fbde", null ],
     [ "setAuthRequired", "classtinysip_1_1SipServer.html#a0a13ddc5d1375b65949e189a8c96eeee", null ],
     [ "setAutoAttendant", "classtinysip_1_1SipServer.html#a94097335e39e8f85f31f13f79531d6e4", null ],
     [ "setAutoReplyRecording", "classtinysip_1_1SipServer.html#a657b92905ce03e5221cbdfd586f5b2a7", null ],
@@ -40,5 +42,6 @@ var classtinysip_1_1SipServer =
     [ "trunkNumberOf", "classtinysip_1_1SipServer.html#a2287ba67adbdc7ae4ac44bc3a4953af6", null ],
     [ "trunkPort", "classtinysip_1_1SipServer.html#afe380b7b66c2cf974c1cd741d7d38448", null ],
     [ "userCount", "classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622", null ],
-    [ "userNameAt", "classtinysip_1_1SipServer.html#aa7f911e8929c8e95f42f152ed3c71207", null ]
+    [ "userNameAt", "classtinysip_1_1SipServer.html#aa7f911e8929c8e95f42f152ed3c71207", null ],
+    [ "userVersionNumber", "classtinysip_1_1SipServer.html#aa97d480383a0a0cb61110085bf1c26e1", null ]
 ];
