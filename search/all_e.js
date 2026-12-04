@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['parse_0',['parse',['../classtinysip_1_1SipMessage.html#a3fccda5a12008f7680cbe4e745075c78',1,'tinysip::SipMessage::parse(const uint8_t *data, size_t len, SipMessage &amp;msg)'],['../classtinysip_1_1SipMessage.html#af8113fdf5fb1f1df0996c46800e42f85',1,'tinysip::SipMessage::parse(const String &amp;text, SipMessage &amp;msg)'],['../classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd',1,'tinysip::SipRtp::parse()'],['../classtinysip_1_1SipSdp.html#ae2660e57a5536d877bf33b48d9fdbcdf',1,'tinysip::SipSdp::parse()'],['../structtinysip_1_1SipUri.html#ad8d294a5b5386816146c5afa938131c0',1,'tinysip::SipUri::parse()']]],
+  ['parse_0',['parse',['../structtinysip_1_1SipUri.html#ad8d294a5b5386816146c5afa938131c0',1,'tinysip::SipUri::parse()'],['../classtinysip_1_1SipMessage.html#a3fccda5a12008f7680cbe4e745075c78',1,'tinysip::SipMessage::parse(const uint8_t *data, size_t len, SipMessage &amp;msg)'],['../classtinysip_1_1SipMessage.html#af8113fdf5fb1f1df0996c46800e42f85',1,'tinysip::SipMessage::parse(const String &amp;text, SipMessage &amp;msg)'],['../classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd',1,'tinysip::SipRtp::parse()'],['../classtinysip_1_1SipSdp.html#ae2660e57a5536d877bf33b48d9fdbcdf',1,'tinysip::SipSdp::parse()']]],
   ['parseauthorization_1',['parseAuthorization',['../classtinysip_1_1SipDigest.html#a37d8141a8afae857e5ad062468b7ec5c',1,'tinysip::SipDigest']]],
   ['parsechallenge_2',['parseChallenge',['../classtinysip_1_1SipDigest.html#a71927feac1af04880274b3e042077bba',1,'tinysip::SipDigest']]],
   ['passwordof_3',['passwordOf',['../classtinysip_1_1SipServer.html#a79b67f5207d68c61069d0c3e2484ddd7',1,'tinysip::SipServer']]],
@@ -13,5 +13,6 @@ var searchData=
   ['phonepage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_10',['PhonePage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
   ['prependheader_11',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
   ['presenceicon_12',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
-  ['printjsonsink_13',['printjsonsink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip::PrintJsonSink'],['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink::PrintJsonSink()']]]
+  ['presenceicon_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_13',['PresenceIcon&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
+  ['printjsonsink_14',['printjsonsink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip::PrintJsonSink'],['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink::PrintJsonSink()']]]
 ];

@@ -7,12 +7,13 @@ var searchData=
   ['addtotag_4',['addToTag',['../classtinysip_1_1SipMessage.html#a69c2f17415c09b0a5390ebd45032ffb1',1,'tinysip::SipMessage']]],
   ['adduser_5',['addUser',['../classtinysip_1_1SipServer.html#af8e38a301125799880c3b691291868f5',1,'tinysip::SipServer']]],
   ['adduserdialog_6',['adduserdialog',['../classtinysip_1_1AddUserDialog.html#aba9a4386ac02023fbe46b369c59db6d9',1,'tinysip::AddUserDialog::AddUserDialog()'],['../classtinysip_1_1AddUserDialog.html',1,'tinysip::AddUserDialog&lt; RGB_T &gt;']]],
-  ['advertise_7',['advertise',['../classtinysip_1_1SipServer.html#a52e2365b899da47545183dfbd3c6399d',1,'tinysip::SipServer']]],
-  ['answer_8',['answer',['../classtinysip_1_1SipClient.html#a0394cc4df3d020ac8bae924e2d448945',1,'tinysip::SipClient::answer()'],['../classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597',1,'tinysip::SipSdp::answer()']]],
-  ['aor_9',['aor',['../structtinysip_1_1SipUri.html#ad17bf37a9469d3cbe782e3b8716348e4',1,'tinysip::SipUri']]],
-  ['applyconfig_10',['applyconfig',['../classtinysip_1_1TelephoneContext.html#acacb8d1d8b3978b1519300c44fe282d8',1,'tinysip::TelephoneContext::applyConfig'],['../classtinysip_1_1TelephoneGUI.html#a88de6a67a97d48359337230df7883651',1,'tinysip::TelephoneGUI::applyConfig()']]],
-  ['arduino_11',['Installation in Arduino',['../md_README.html#autotoc_md2',1,'']]],
-  ['autoreplyrelayed_12',['autoReplyRelayed',['../classtinysip_1_1SipServer.html#a101a2744c1e9da86a5bae671b858a24b',1,'tinysip::SipServer']]],
-  ['autoreplystage_13',['autoReplyStage',['../classtinysip_1_1SipServer.html#ae2ac37ffaaf177671864946f4404ab70',1,'tinysip::SipServer']]],
-  ['available_14',['available',['../classtinysip_1_1SipRecording.html#aabe70bbadc20a7e2f7f7e19b4b507813',1,'tinysip::SipRecording']]]
+  ['adduserdialog_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_7',['AddUserDialog&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1AddUserDialog.html',1,'tinysip']]],
+  ['advertise_8',['advertise',['../classtinysip_1_1SipServer.html#a52e2365b899da47545183dfbd3c6399d',1,'tinysip::SipServer']]],
+  ['answer_9',['answer',['../classtinysip_1_1SipClient.html#a0394cc4df3d020ac8bae924e2d448945',1,'tinysip::SipClient::answer()'],['../classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597',1,'tinysip::SipSdp::answer()']]],
+  ['aor_10',['aor',['../structtinysip_1_1SipUri.html#ad17bf37a9469d3cbe782e3b8716348e4',1,'tinysip::SipUri']]],
+  ['applyconfig_11',['applyconfig',['../classtinysip_1_1TelephoneContext.html#acacb8d1d8b3978b1519300c44fe282d8',1,'tinysip::TelephoneContext::applyConfig'],['../classtinysip_1_1TelephoneGUI.html#a88de6a67a97d48359337230df7883651',1,'tinysip::TelephoneGUI::applyConfig()']]],
+  ['arduino_12',['Installation in Arduino',['../md_README.html#autotoc_md2',1,'']]],
+  ['autoreplyrelayed_13',['autoReplyRelayed',['../classtinysip_1_1SipServer.html#a101a2744c1e9da86a5bae671b858a24b',1,'tinysip::SipServer']]],
+  ['autoreplystage_14',['autoReplyStage',['../classtinysip_1_1SipServer.html#ae2ac37ffaaf177671864946f4404ab70',1,'tinysip::SipServer']]],
+  ['available_15',['available',['../classtinysip_1_1SipRecording.html#aabe70bbadc20a7e2f7f7e19b4b507813',1,'tinysip::SipRecording']]]
 ];

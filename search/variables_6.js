@@ -5,5 +5,6 @@ var searchData=
   ['onclose_2',['onClose',['../classtinysip_1_1AddUserDialog.html#ad2da56a7d41e52d4c2cb535d831f0a7c',1,'tinysip::AddUserDialog']]],
   ['ondelete_3',['onDelete',['../classtinysip_1_1ContactEditDialog.html#ac125a464f89518a464bec861bb5929dd',1,'tinysip::ContactEditDialog']]],
   ['ondeleted_4',['onDeleted',['../classtinysip_1_1AddUserDialog.html#a6814a9a82e686846926aba1be6616d47',1,'tinysip::AddUserDialog']]],
-  ['onedited_5',['onEdited',['../classtinysip_1_1AddUserDialog.html#a9411bfff4f2882a13b24f992da672254',1,'tinysip::AddUserDialog']]]
+  ['onedited_5',['onEdited',['../classtinysip_1_1AddUserDialog.html#a9411bfff4f2882a13b24f992da672254',1,'tinysip::AddUserDialog']]],
+  ['onshutdown_6',['onShutdown',['../classtinysip_1_1SipServerGUI.html#a3525279e13d5ccda3a18aa847da0a7ca',1,'tinysip::SipServerGUI']]]
 ];

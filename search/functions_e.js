@@ -14,5 +14,6 @@ var searchData=
   ['removeheader_11',['removeHeader',['../classtinysip_1_1SipMessage.html#a54991cd167d0950cc1cb785ded1c659f',1,'tinysip::SipMessage']]],
   ['reset_12',['reset',['../structtinysip_1_1SipDialog.html#a7fcccb38c1b24cb9c9590ced7a0080b8',1,'tinysip::SipDialog::reset()'],['../classtinysip_1_1SipMD5.html#af0fcdf475752007ffb5ccfe6e4607865',1,'tinysip::SipMD5::reset()']]],
   ['ringing_13',['ringing',['../classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4',1,'tinysip::Telephone']]],
-  ['rows_14',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
+  ['routedcount_14',['routedCount',['../classtinysip_1_1SipServerGUI.html#a00e99b0af2dfe46a392328c1d195da35',1,'tinysip::SipServerGUI']]],
+  ['rows_15',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
 ];

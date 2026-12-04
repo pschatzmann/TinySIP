@@ -1,6 +1,7 @@
 var hierarchy =
 [
     [ "tinysip::AddUserDialog< RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
+    [ "tinysip::AddUserDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
     [ "audio_tools::AudioBoardStream", null, [
       [ "tinysip::GuitionP4AudioStream", "classtinysip_1_1GuitionP4AudioStream.html", null ],
       [ "tinysip::HosyondAudioStream", "classtinysip_1_1HosyondAudioStream.html", null ]
@@ -68,6 +69,7 @@ var hierarchy =
     [ "tinysip::SipSdp", "classtinysip_1_1SipSdp.html", null ],
     [ "tinysip::SipSdpInfo", "structtinysip_1_1SipSdpInfo.html", null ],
     [ "tinysip::SipServer", "classtinysip_1_1SipServer.html", null ],
+    [ "tinysip::SipServerGUI< RGB_T >", "classtinysip_1_1SipServerGUI.html", null ],
     [ "tinysip::SipTransaction", "structtinysip_1_1SipTransaction.html", null ],
     [ "tinysip::SipTransactionTable", "classtinysip_1_1SipTransactionTable.html", null ],
     [ "tinysip::SipTransport", "classtinysip_1_1SipTransport.html", null ],
@@ -78,6 +80,7 @@ var hierarchy =
     [ "tinysip::TelephoneGUI< RGB_T >", "classtinysip_1_1TelephoneGUI.html", null ],
     [ "tinysip::TelephoneState", "structtinysip_1_1TelephoneState.html", null ],
     [ "tinymd::Widget", null, [
+      [ "tinysip::PresenceIcon< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1PresenceIcon.html", null ],
       [ "tinysip::SourceIcons< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1SourceIcons.html", null ],
       [ "tinysip::PresenceIcon< RGB_T >", "classtinysip_1_1PresenceIcon.html", null ],
       [ "tinysip::SourceIcons< RGB_T >", "classtinysip_1_1SourceIcons.html", null ]

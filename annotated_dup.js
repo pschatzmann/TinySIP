@@ -42,6 +42,7 @@ var annotated_dup =
       [ "SipSdp", "classtinysip_1_1SipSdp.html", null ],
       [ "SipSdpInfo", "structtinysip_1_1SipSdpInfo.html", null ],
       [ "SipServer", "classtinysip_1_1SipServer.html", "classtinysip_1_1SipServer" ],
+      [ "SipServerGUI", "classtinysip_1_1SipServerGUI.html", "classtinysip_1_1SipServerGUI" ],
       [ "SipTransaction", "structtinysip_1_1SipTransaction.html", null ],
       [ "SipTransactionTable", "classtinysip_1_1SipTransactionTable.html", "classtinysip_1_1SipTransactionTable" ],
       [ "SipTransport", "classtinysip_1_1SipTransport.html", "classtinysip_1_1SipTransport" ],

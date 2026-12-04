@@ -6,5 +6,6 @@ var searchData=
   ['phonepage_3',['PhonePage',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
   ['phonepage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_4',['PhonePage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
   ['presenceicon_5',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
-  ['printjsonsink_6',['PrintJsonSink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip']]]
+  ['presenceicon_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_6',['PresenceIcon&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
+  ['printjsonsink_7',['PrintJsonSink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip']]]
 ];
