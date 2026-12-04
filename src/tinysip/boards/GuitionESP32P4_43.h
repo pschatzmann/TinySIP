@@ -6,6 +6,10 @@
 #include <TinyGPU/Boards/LCDBoardsESP32.h>
 #include "AudioTools.h"
 #include "AudioTools/AudioLibs/AudioBoardStream.h"
+
+namespace tinysip {
+
+
 inline tinygpu::LCDBoardGuitionESP32H4_4_3Display board;
 /**
  * @brief Audio of the Guition ESP32-P4 board.
@@ -31,3 +35,5 @@ class GuitionP4AudioStream : public audio_tools::AudioBoardStream {
   }
 };
 inline GuitionP4AudioStream audio;
+
+} // namespace tinysip

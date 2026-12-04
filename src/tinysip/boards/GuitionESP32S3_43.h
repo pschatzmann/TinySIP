@@ -5,6 +5,9 @@
 #include <TinyGPU/Boards/LCDBoardsESP32.h>
 #include "AudioTools.h"
 #include "AudioTools/AudioLibs/I2SStream.h"
+
+namespace tinysip {
+
 inline tinygpu::LCDBoardGuitionESP32S3_4_3Display board;
 
 /**
@@ -27,3 +30,5 @@ class GuitionI2SStream : public audio_tools::I2SStream {
 };
 // the speaker (the microphone input is not connected on this board)
 inline GuitionI2SStream audio;
+
+} // namespace tinysip
