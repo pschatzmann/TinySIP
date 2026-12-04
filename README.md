@@ -50,6 +50,7 @@ Include `TinySIP.h` and nothing else.
 - [Scope and limits](docs/scope-and-limits.md)
 - [Potential improvements](docs/improvements.md)
 - [Layout](docs/layout.md)
+- [Class Documentation](https://pschatzmann.github.io/TinySIP/annotated.html)
 
 ## Installation in Arduino
 
