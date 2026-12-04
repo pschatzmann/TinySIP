@@ -1,0 +1,41 @@
+// A telephone screen for a TinySIP client, drawn with TinyMaterialDesign.
+// The same code runs on the ESP32 touch display and on the desktop (SDL window).
+// The tabs at the bottom select the phone, the contacts (presence) and the settings:
+// user, password and server. The configuration starts empty, so the settings page is
+// shown first. Contacts are added on the Contacts page. Without a server address in the settings, the
+// server is found by mDNS ("tinysip"). Without a server (no mDNS answer and no SIP_SERVER) the phones
+// call each other directly, and the phones found on the network are listed as contacts.
+// Tap the keypad to dial a user name (e.g. "bob"), Call to dial, End to hang up.
+// The telephone itself (SIP client, screen, discovery, settings, contacts, ringtone) is Telephone.
+
+#include <TelephoneGUI.h>  // the screen; it uses Telephone (the logic)
+#ifdef IS_DESKTOP
+#include <tinysip/boards/Desktop.h>
+#else
+#include <tinysip/boards/HosyondESP32S3_28.h>
+#endif
+
+const char* WIFI_SSID = "your-ssid";
+const char* WIFI_PASSWORD = "your-password";
+// used when no server answers the mDNS query; empty = no server (direct calls between the phones)
+const char* SIP_SERVER = "";
+
+tinygpu::LCDBoardRotated portraitBoard(board);  // the board of the include (boards/)
+App<RGB565> app(portraitBoard, guiTheme<RGB565>());
+// the board's audio (audio in the board file): one device is the microphone and the speaker
+Telephone telephone(audio, audio, SIP_SERVER);  // the logic: SIP client, discovery, files, audio
+TelephoneGUI<RGB565> gui(telephone);     // the phone screen
+
+void setup() {
+  Serial.begin(115200);
+  app.begin();
+  gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+}
+
+void loop() {
+  telephone.loop();
+  gui.setWifiConnected(WiFi.status() == WL_CONNECTED);
+  gui.update(millis());
+  app.update();
+}

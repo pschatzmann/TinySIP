@@ -1,0 +1,71 @@
+# Scope and limits
+
+## Transport and signalling
+
+- UDP transport only. No TCP, no TLS, no SIP over WebSocket.
+- One call at a time per `SipClient`; a second INVITE gets 486 Busy Here.
+- No session timers, no re-INVITE, no MESSAGE (SIP MESSAGE, RFC 3428, is not implemented).
+- Without a server the phones call each other directly (`user@address`); there is no server-side
+  routing, and a direct phone has no directory. Phones on the LAN are found by mDNS
+  (`_sipphone._udp.local`), see [mDNS discovery](mdns-discovery.md).
+- Transactions are simplified: UDP retransmission with T1/T2, and a 64 × T1 timeout.
+- Local address: set it with `setLocalAddress()` on devices (default `127.0.0.1`).
+
+## Transfer
+
+- Blind transfer only (REFER with `Refer-Sub: false`). No attended transfer (Replaces), and no
+  progress NOTIFYs to the transferor.
+- The transferee ends its call with the transferor before it dials the target, because a client
+  holds one call. If the target does not answer or cannot be reached, the other party is left
+  without a call.
+- The server routes REFER like any in-call request; it does not check it.
+
+## Presence and directory
+
+- Presence is limited to open / closed, see [Presence](presence.md).
+- The user directory shows every account name and number to any client that can reach the server,
+  and SUBSCRIBE is not authenticated. Meant for a trusted network. See [User directory](user-directory.md)
+  for the limits of the document (field length, field order).
+- The directory needs TinyJSON. A server without it answers 489; the telephone GUI then keeps its
+  own contacts, which live in RAM only (see [Telephone GUI](telephone-gui.md#contacts-kept-in-the-phone)).
+
+## Accounts and registration
+
+- REGISTER is open by default; `setAuthRequired(true)` makes it digest-authenticated. INVITE is
+  never authenticated.
+- Self-registration is on by default (`setSelfRegistration(true)` on the server and the client; with
+  digest authentication) and lets a device create its account with its own password. The client sends the password in plain text in
+  the `X-TinySIP-Password` header, so use it on a trusted network only.
+- Accounts are stored in RAM. Save them with `saveUsers()` (see [JSON storage](json-storage.md)).
+- Registrations are not stored; devices register again after a restart.
+- Numbers are assigned by the server (lowest free, with the extension length), see
+  [User directory](user-directory.md#numbers).
+
+## Trunk and outside calls
+
+- The server handles one domain and routes by the user part of the Request-URI. Calls to numbers
+  that no user has go to a trunk (another SIP server or a provider) if one is set. The trunk
+  challenge is answered with the trunk account.
+- Calls from the trunk select a user by the extension after the trunk number, or go to the
+  receptionist. The provider must deliver the extra digits; see [Tutorial](tutorial.md).
+- Trunk settings are not stored.
+- No caller ID for outside calls: the number shown to the outside is not the user's own number yet.
+- No media in the server: the phones talk to each other, or to the provider, directly. The auto
+  reply is the exception (below).
+
+## Auto reply
+
+Needs arduino-audio-tools (see [Audio](audio.md)).
+
+- One call at a time. The server accepts G.711 (PCMU or PCMA) and uses the same codec on both legs.
+- DTMF is decoded from the audio only (in-band tones). RFC 2833 / RFC 4733 key events are not
+  decoded.
+- The recording is played once. The server does not record calls.
+- The recording can be WAV, MP3 or AAC of any rate and channel count (decoded with codec-helix,
+  converted to 8 kHz mono). Only the first 30 seconds are played. The file may be up to 8 MB,
+  because it is read into memory.
+- The trunk settings and the recording are set again after a restart.
+
+## Network
+
+- Requests are sent back to the source address of the client's REGISTER (NAT friendly).

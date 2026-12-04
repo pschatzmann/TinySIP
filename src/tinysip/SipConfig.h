@@ -1,0 +1,105 @@
+#pragma once
+
+// Compile time configuration of TinySIP. Every value can be overridden with a
+// -D define (or a #define before including TinySIP.h).
+
+// Largest SIP datagram we accept / produce (UDP payload)
+#ifndef TINYSIP_MAX_MESSAGE_SIZE
+#define TINYSIP_MAX_MESSAGE_SIZE 1500
+#endif
+
+// Max number of headers (all names together) in one message
+#ifndef TINYSIP_MAX_HEADERS
+#define TINYSIP_MAX_HEADERS 32
+#endif
+
+// Server: number of registered contacts (bindings)
+#ifndef TINYSIP_MAX_BINDINGS
+#define TINYSIP_MAX_BINDINGS 16
+#endif
+
+// Server: number of users with a password
+#ifndef TINYSIP_MAX_USERS
+#define TINYSIP_MAX_USERS 100
+#endif
+
+// Server: auto reply: seconds without a key press before the call goes to the receptionist
+#ifndef TINYSIP_IVR_TIMEOUT_MS
+#define TINYSIP_IVR_TIMEOUT_MS 10000
+#endif
+
+// Server: auto reply: time for the callee to answer before the call is ended
+#ifndef TINYSIP_IVR_CONNECT_MS
+#define TINYSIP_IVR_CONNECT_MS 30000
+#endif
+
+// Server: number of calls forwarded to the trunk that wait for a digest challenge answer
+#ifndef TINYSIP_MAX_TRUNK_CALLS
+#define TINYSIP_MAX_TRUNK_CALLS 4
+#endif
+
+// Server: number of presence subscriptions (watchers)
+#ifndef TINYSIP_MAX_SUBSCRIPTIONS
+#define TINYSIP_MAX_SUBSCRIPTIONS 16
+#endif
+
+// Client: number of users whose presence is subscribed (buddies)
+#ifndef TINYSIP_MAX_BUDDIES
+#define TINYSIP_MAX_BUDDIES 8
+#endif
+
+// Number of concurrently tracked transactions (client and server side)
+#ifndef TINYSIP_MAX_TRANSACTIONS
+#define TINYSIP_MAX_TRANSACTIONS 16
+#endif
+
+// RFC 3261 timers
+#ifndef TINYSIP_T1_MS
+#define TINYSIP_T1_MS 500
+#endif
+#ifndef TINYSIP_T2_MS
+#define TINYSIP_T2_MS 4000
+#endif
+// Transaction timeout (Timer B/F/H: 64 * T1)
+#ifndef TINYSIP_TRANSACTION_TIMEOUT_MS
+#define TINYSIP_TRANSACTION_TIMEOUT_MS (64 * TINYSIP_T1_MS)
+#endif
+
+#ifndef TINYSIP_DEFAULT_PORT
+#define TINYSIP_DEFAULT_PORT 5060
+#endif
+
+// Registration lifetime requested by the client (seconds)
+#ifndef TINYSIP_DEFAULT_EXPIRES
+#define TINYSIP_DEFAULT_EXPIRES 3600
+#endif
+
+// Server: how long a digest nonce stays valid (ms)
+#ifndef TINYSIP_NONCE_LIFETIME_MS
+#define TINYSIP_NONCE_LIFETIME_MS 300000UL
+#endif
+
+// JSON (TinyJSON): longest user name or password that loadUsers() accepts
+#ifndef TINYSIP_JSON_TEXT_MAX
+#define TINYSIP_JSON_TEXT_MAX 64
+#endif
+
+// Logging: the default level of the SIP log (SipLogger.h, setLevel() changes it at run time):
+// 0 = off, 1 = error, 2 = warn, 3 = info, 4 = debug, 5 = trace (the values of SipLogLevel)
+#ifndef TINYSIP_LOG_LEVEL
+#define TINYSIP_LOG_LEVEL 3  // Info
+#endif
+
+// Telephone (client/Telephone.h): the local SIP port of the phone
+#ifndef TINYSIP_TELEPHONE_LOCAL_PORT
+#define TINYSIP_TELEPHONE_LOCAL_PORT 5062
+#endif
+
+// Telephone: how often the phones on the network are asked (ms, 500 to 3600000). A shorter interval
+// finds the phones sooner but costs traffic: every phone answers every query.
+#ifndef TINYSIP_DISCOVERY_INTERVAL_MS
+#define TINYSIP_DISCOVERY_INTERVAL_MS 2000
+#endif
+
+// Audio: define TINYSIP_NO_AUDIOTOOLS to build without arduino-audio-tools (RTP media, recordings)
+// even when the library is installed. It is read, not defined, here.

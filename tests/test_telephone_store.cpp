@@ -1,0 +1,297 @@
+// The addresses added by hand in the telephone GUI are saved as JSON and loaded back.
+
+#include "TestHarness.h"
+#include "TinySIP.h"
+#include "tinysip/guiclient/TelephoneGUI.h"
+#include "AudioTools/CoreAudio/AnalogAudioStream.h"
+#include <string.h>
+
+using namespace tinysip;
+
+// the audio of the telephone (the tests use no sound)
+audio_tools::AnalogAudioStream microphone;
+audio_tools::AnalogAudioStream speaker;
+
+TEST_CASE(manual_contacts_survive_save_and_load) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  CHECK(phone.addContact("bob"));
+  CHECK(phone.addContact("carol"));
+
+  StringPrint out;
+  CHECK(phone.saveContacts(out));
+
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.loadContacts(out.text));
+  std::vector<PhoneContact> rows = restarted.contactList();
+  CHECK(rows.size() == 2);
+  CHECK(rows.size() == 2 && rows[0].name == "bob" && rows[0].has(kSourceManual));
+  CHECK(rows.size() == 2 && rows[1].name == "carol" && rows[1].has(kSourceManual));
+}
+
+TEST_CASE(malformed_contacts_document_is_refused) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(!phone.loadContacts("{\"contacts\":[", 13));
+  CHECK(phone.contactList().empty());
+}
+
+
+TEST_CASE(contact_numbers_are_labelled_and_the_first_is_dialed) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  phone.addContact("bob");
+  std::vector<ContactNumber> list;
+  ContactNumber mobile;
+  mobile.label = "mobile";
+  mobile.number = "bob-mobile";
+  ContactNumber work;
+  work.label = "work";
+  work.number = "bob-work";
+  list.push_back(mobile);
+  list.push_back(work);
+  CHECK(phone.setContactNumbers("bob", list));
+  std::vector<PhoneContact> rows = phone.contactList();
+  CHECK(rows.size() == 1);
+  if (rows.size() != 1) return;
+  std::vector<ContactNumber> numbers = rows[0].numbers();
+  CHECK(numbers.size() == 2);
+  if (numbers.size() != 2) return;
+  CHECK_STR(numbers[0].label.c_str(), "mobile");
+  CHECK_STR(numbers[1].number.c_str(), "bob-work");
+  CHECK_STR(rows[0].dialTarget().c_str(), "bob-mobile");
+}
+
+TEST_CASE(numbers_survive_save_and_load_and_the_older_form_loads) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  phone.addContact("bob");
+  std::vector<ContactNumber> list(1);
+  list[0].label = "home";
+  list[0].number = "bob-home";
+  CHECK(phone.setContactNumbers("bob", list));
+  StringPrint out;
+  CHECK(phone.saveContacts(out));
+
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.loadContacts(out.text));
+  std::vector<PhoneContact> rows = restarted.contactList();
+  CHECK(rows.size() == 1);
+  if (rows.size() != 1) return;
+  std::vector<ContactNumber> numbers = rows[0].numbers();
+  CHECK(numbers.size() == 1);
+  if (numbers.size() == 1) {
+    CHECK_STR(numbers[0].label.c_str(), "home");
+    CHECK_STR(numbers[0].number.c_str(), "bob-home");
+  }
+
+  Telephone app3(microphone, speaker);
+  TelephoneGUI<RGB565> older(app3);
+  const char* names = "{\"contacts\":[{\"name\":\"carol\"}]}";
+  CHECK(older.loadContacts(names, strlen(names)));
+  rows = older.contactList();
+  CHECK(rows.size() == 1);
+  if (rows.size() == 1) CHECK_STR(rows[0].dialTarget().c_str(), "carol");
+}
+
+TEST_CASE(contact_numbers_are_limited_and_need_a_manual_row) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  phone.addContact("bob");
+  std::vector<ContactNumber> five(kMaxContactNumbers + 1);
+  CHECK(!phone.setContactNumbers("bob", five));
+  CHECK(!phone.setContactNumbers("nobody", std::vector<ContactNumber>()));
+}
+
+TEST_CASE(a_contact_with_several_numbers_is_not_dialed_by_a_tap) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  phone.addContact("bob");
+  std::vector<ContactNumber> list(2);
+  list[0].label = "mobile";
+  list[0].number = "bob-mobile";
+  list[1].label = "work";
+  list[1].number = "bob-work";
+  CHECK(phone.setContactNumbers("bob", list));
+  phone.tapContact(0);  // no screen: the chooser cannot open, and nothing is dialed
+  CHECK(phone.number().empty());
+}
+
+TEST_CASE(settings_survive_save_and_load) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(phone.loadConfig("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"192.168.1.10\"}", strlen("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"192.168.1.10\"}")));
+  CHECK(phone.config().user == "alice");
+  CHECK(phone.config().password == "secret");
+  CHECK(phone.config().server == "192.168.1.10");
+  CHECK(phone.config().isComplete());
+
+  StringPrint out;
+  CHECK(phone.saveConfig(out));
+
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.config().user.empty());
+  CHECK(restarted.loadConfig(out.text));
+  CHECK(restarted.config().user == "alice");
+  CHECK(restarted.config().password == "secret");
+  CHECK(restarted.config().server == "192.168.1.10");
+}
+
+TEST_CASE(loading_settings_shows_the_configuration) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(phone.loadConfig("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}", strlen("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}")));
+  CHECK(phone.config().isComplete());
+}
+
+TEST_CASE(malformed_settings_document_is_refused_and_keeps_the_settings) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(phone.loadConfig("{\"user\":\"alice\",\"password\":\"secret\"}", strlen("{\"user\":\"alice\",\"password\":\"secret\"}")));
+  CHECK(!phone.loadConfig("{\"user\":", strlen("{\"user\":")));
+  CHECK(phone.config().user == "alice");
+  CHECK(phone.config().password == "secret");
+}
+
+TEST_CASE(own_number_is_listed_from_the_server_but_not_added_by_hand) {
+  ContactList list("alice", kTelephoneMaxContacts);
+  std::vector<DirectoryUser> users(1);
+  users[0].name = "alice";
+  users[0].number = "101";
+  CHECK(list.setDirectory(users));
+  CHECK(list.rows().size() == 1);
+  CHECK(list.rows()[0].name == "alice" && list.rows()[0].number() == "101");
+  CHECK(!list.add("alice", kSourceManual));
+  CHECK(!list.canAdd("alice"));
+}
+
+TEST_CASE(external_number_is_defined_saved_and_dialed) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  CHECK(phone.addContact("office"));
+  ContactNumber line;
+  line.label = "office";
+  line.number = "+4930111999";  // not a user: the server sends the call to its trunk
+  CHECK(phone.setContactNumbers("office", std::vector<ContactNumber>{line}));
+
+  std::vector<PhoneContact> rows = phone.contactList();
+  size_t index = rows.size();
+  for (size_t i = 0; i < rows.size(); i++) {
+    if (rows[i].name == "office") index = i;
+  }
+  CHECK(index < rows.size());
+  phone.tapContact(index);  // one number: dialed at once
+  CHECK(phone.number() == "+4930111999");
+
+  StringPrint out;
+  CHECK(phone.saveContacts(out));
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.loadContacts(out.text));
+  CHECK(restarted.contactList().size() == 1);
+  CHECK(restarted.contactList()[0].dialTarget() == "+4930111999");
+}
+
+TEST_CASE(own_name_from_the_settings_is_listed_before_the_directory) {
+  ContactList list("alice", kTelephoneMaxContacts);
+  list.setOwn("alice");
+  CHECK(list.rows().size() == 1);
+  CHECK(list.rows()[0].name == "alice" && list.rows()[0].sources == kSourceOwn);
+  CHECK(sourceNames(list.rows()[0].sources) == "Own");
+  CHECK(!list.add("alice", kSourceManual));
+
+  // the server's directory adds the number to the same row
+  std::vector<DirectoryUser> users(1);
+  users[0].name = "alice";
+  users[0].number = "101";
+  CHECK(list.setDirectory(users));
+  CHECK(list.rows().size() == 1 && list.rows()[0].number() == "101");
+  CHECK(list.rows()[0].sources == (kSourceOwn | kSourceServer));
+
+  // a new name: the own row moves, the old name is gone
+  list.setOwn("carol");  // alice stays a server user; carol is the own row
+  CHECK(list.rows().size() == 2);
+  CHECK(list.rows()[0].name == "alice" && list.rows()[0].sources == kSourceServer);
+  CHECK(list.rows()[1].name == "carol" && list.rows()[1].sources == kSourceOwn);
+  list.setOwn("alice");  // carol has no source left and is removed
+  CHECK(list.rows().size() == 1);
+  CHECK(list.rows()[0].sources == (kSourceOwn | kSourceServer));
+}
+
+TEST_CASE(manual_contacts_can_be_added_in_server_mode) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);  // contacts are not editable: a server with a directory
+  CHECK(!phone.isContactEditable());
+  CHECK(phone.addContact("dora"));
+  CHECK(phone.contactList().size() == 1);
+  CHECK(phone.contactList()[0].has(kSourceManual));
+}
+
+TEST_CASE(server_row_takes_manual_numbers_but_keeps_its_name_and_extension) {
+  ContactList list("me", kTelephoneMaxContacts);
+  std::vector<DirectoryUser> users(1);
+  users[0].name = "alice";
+  users[0].number = "101";
+  CHECK(list.setDirectory(users));
+  CHECK(list.rows()[0].sources == kSourceServer);
+
+  ContactNumber mobile;
+  mobile.label = "mobile";
+  mobile.number = "+4917012345";
+  CHECK(list.setManualNumbers("alice", std::vector<ContactNumber>{mobile}));
+  CHECK(list.rows()[0].name == "alice" && list.rows()[0].number() == "101");  // server fields unchanged
+  CHECK(list.rows()[0].sources == (kSourceServer | kSourceManual));
+  CHECK(list.rows()[0].numbers().size() == 2);  // the extension and the mobile
+
+  CHECK(!list.setManualNumbers("alice", std::vector<ContactNumber>{mobile}));  // same: no change
+  CHECK(list.setManualNumbers("alice", std::vector<ContactNumber>()));          // back to the server only
+  CHECK(list.rows()[0].sources == kSourceServer);
+  CHECK(!list.setManualNumbers("alice", std::vector<ContactNumber>()));
+}
+
+TEST_CASE(telephone_numbers_are_dialed_without_spaces_and_brackets) {
+  CHECK(dialForm("+49 (30) 12-34") == "+49301234");
+  CHECK(dialForm("030 1234") == "0301234");
+  CHECK(dialForm("bob-mobile") == "bob-mobile");     // a user name keeps its hyphen
+  CHECK(dialForm("bob@10.0.0.7:5070") == "bob@10.0.0.7:5070");
+}
+
+TEST_CASE(own_numbers_survive_save_and_load) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(phone.loadConfig("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}",
+                         strlen("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}")));
+  const char* doc = "{\"contacts\":[{\"name\":\"alice\",\"numbers\":[{\"label\":\"Mobile\",\"number\":\"+49 170 1\"}]}]}";
+  CHECK(phone.loadContacts(doc, strlen(doc)));
+  std::vector<PhoneContact> rows = phone.contactList();
+  CHECK(rows.size() == 1 && rows[0].name == "alice");
+  CHECK(rows.size() == 1 && rows[0].has(kSourceOwn) && rows[0].has(kSourceManual));
+  CHECK(rows.size() == 1 && rows[0].manual.size() == 1 && rows[0].manual[0].number == "+49 170 1");
+
+  StringPrint out;
+  CHECK(phone.saveContacts(out));
+  CHECK(strstr(out.text.c_str(), "+49 170 1") != nullptr);
+}
+
+TEST_CASE(tapping_own_number_dials_only_alternatives) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  CHECK(phone.loadConfig("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}",
+                         strlen("{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}")));
+  phone.tapContact(0);  // the own row alone: nothing is dialed
+  CHECK(phone.number().empty());
+
+  const char* one = "{\"contacts\":[{\"name\":\"alice\",\"numbers\":[{\"label\":\"Mobile\",\"number\":\"+4917099\"}]}]}";
+  CHECK(phone.loadContacts(one, strlen(one)));
+  phone.tapContact(0);  // one alternative number: dialed at once
+  CHECK(phone.number() == "+4917099");
+}
