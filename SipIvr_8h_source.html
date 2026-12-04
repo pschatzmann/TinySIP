@@ -110,8 +110,8 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;tinysip/server/SipDtmf.h&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;tinysip/SipSdp.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;TinySIP/server/SipDtmf.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;TinySIP/SipSdp.h&quot;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifdef TINYSIP_HAS_AUDIOTOOLS</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
@@ -131,7 +131,7 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t FRAME_MS = 20;</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"></span> </div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">  /// Opens both legs: legA on portA (caller side), legB on portB (callee side)</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1AddUserDialog.html#a2a229183d1d8b92d779fe2f0593155ca">begin</a>(UDP&amp; legA, uint16_t portA, UDP&amp; legB, uint16_t portB) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"></span>  <span class="keywordtype">bool</span> begin(UDP&amp; legA, uint16_t portA, UDP&amp; legB, uint16_t portB) {</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    a_ = &amp;legA;</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    b_ = &amp;legB;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (!a_-&gt;begin(portA) || !b_-&gt;begin(portB)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -354,7 +354,6 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#endif  </span><span class="comment">// TINYSIP_HAS_AUDIOTOOLS</span></div>
-<div class="ttc" id="aclasstinysip_1_1AddUserDialog_html_a2a229183d1d8b92d779fe2f0593155ca"><div class="ttname"><a href="classtinysip_1_1AddUserDialog.html#a2a229183d1d8b92d779fe2f0593155ca">tinysip::AddUserDialog::begin</a></div><div class="ttdeci">void begin(tinymd::Screen&lt; RGB_T &gt; &amp;screen, const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the panel over the pages area. screen is the screen the dialog is presented on.</div><div class="ttdef"><b>Definition</b> <a href="AddUserDialog_8h_source.html#l00041">AddUserDialog.h:41</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipRtp_html_a1a36787652cd45ffb169a41c0122b3fd"><div class="ttname"><a href="classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd">tinysip::SipRtp::parse</a></div><div class="ttdeci">static bool parse(const uint8_t *data, size_t len, SipRtpHeader &amp;h, const uint8_t *&amp;payload, size_t &amp;payloadLen)</div><div class="ttdoc">Parses a packet. payload points into data.</div><div class="ttdef"><b>Definition</b> <a href="SipRtp_8h_source.html#l00062">SipRtp.h:62</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipRtp_html_a1e2da9b4f0e94b77ca96737a7977f8ef"><div class="ttname"><a href="classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef">tinysip::SipRtp::writeHeader</a></div><div class="ttdeci">static size_t writeHeader(uint8_t *out, const SipRtpHeader &amp;h)</div><div class="ttdoc">Writes the 12 byte fixed header (version 2, no padding/extension/CSRC)</div><div class="ttdef"><b>Definition</b> <a href="SipRtp_8h_source.html#l00045">SipRtp.h:45</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -362,7 +361,7 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_067b26edbf8cb048f3cbf871a7a97c53.html">tinysip</a></li><li class="navelem"><a class="el" href="dir_ddb643fb51a972901591546a17584703.html">server</a></li><li class="navelem"><b>SipIvr.h</b></li>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_09b443e77ecfe1a134f5bce3ba4b6dcb.html">TinySIP</a></li><li class="navelem"><a class="el" href="dir_e056d16730d44cfa93dda9d0cf513b98.html">server</a></li><li class="navelem"><b>SipIvr.h</b></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
