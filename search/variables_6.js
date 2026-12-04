@@ -1,0 +1,7 @@
+var searchData=
+[
+  ['onadd_0',['onAdd',['../classtinysip_1_1ContactMenu.html#aa54a0c339ea5a7aae824b380d43bce49',1,'tinysip::ContactMenu']]],
+  ['onadded_1',['onAdded',['../classtinysip_1_1AddUserDialog.html#a74e4655acbf798a227211414d890bfad',1,'tinysip::AddUserDialog']]],
+  ['onclose_2',['onClose',['../classtinysip_1_1AddUserDialog.html#ad2da56a7d41e52d4c2cb535d831f0a7c',1,'tinysip::AddUserDialog']]],
+  ['ondelete_3',['onDelete',['../classtinysip_1_1ContactEditDialog.html#ac125a464f89518a464bec861bb5929dd',1,'tinysip::ContactEditDialog']]]
+];

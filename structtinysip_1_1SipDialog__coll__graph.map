@@ -1,0 +1,9 @@
+<map id="tinysip::SipDialog" name="tinysip::SipDialog">
+<area shape="rect" id="Node000001" title="State of one call: identifiers, CSeq and route set." alt="" coords="136,191,271,218"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipMessage.html" title="A SIP request or response." alt="" coords="5,98,157,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,132,188,189,183,191,110,137"/>
+<area shape="rect" id="Node000003" href="$structtinysip_1_1SipHeader.html" title="One header of a SIP message." alt="" coords="11,5,151,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="82,46,84,98,78,97,80,51"/>
+<area shape="rect" id="Node000004" href="$structtinysip_1_1SipSdpInfo.html" title="What a remote SDP says about the audio." alt="" coords="180,98,323,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="240,138,212,192,209,188,235,141"/>
+</map>

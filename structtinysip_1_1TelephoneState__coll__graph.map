@@ -1,0 +1,5 @@
+<map id="tinysip::TelephoneState" name="tinysip::TelephoneState">
+<area shape="rect" id="Node000001" title="State of the phone that the pages show." alt="" coords="5,98,179,126"/>
+<area shape="rect" id="Node000002" href="$structtinysip_1_1PhoneConfig.html" title="The account of the phone, as in settings." alt="" coords="15,5,169,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,47,95,98,89,97,90,50"/>
+</map>

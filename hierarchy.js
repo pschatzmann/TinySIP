@@ -1,0 +1,55 @@
+var hierarchy =
+[
+    [ "tinysip::AddUserDialog< RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
+    [ "audio_tools::AudioBoardStream", null, [
+      [ "GuitionP4AudioStream", "classGuitionP4AudioStream.html", null ]
+    ] ],
+    [ "tinysip::ContactEditDialog< RGB_T >", "classtinysip_1_1ContactEditDialog.html", null ],
+    [ "tinysip::ContactList", "classtinysip_1_1ContactList.html", null ],
+    [ "tinysip::ContactMenu< RGB_T >", "classtinysip_1_1ContactMenu.html", null ],
+    [ "tinysip::ContactNumber", "structtinysip_1_1ContactNumber.html", null ],
+    [ "tinysip::ContactsPage< RGB_T >", "classtinysip_1_1ContactsPage.html", null ],
+    [ "tinysip::DeleteContactDialog< RGB_T >", "classtinysip_1_1DeleteContactDialog.html", null ],
+    [ "tinysip::DirectoryUser", "structtinysip_1_1DirectoryUser.html", null ],
+    [ "audio_tools::I2SStream", null, [
+      [ "GuitionI2SStream", "classGuitionI2SStream.html", null ]
+    ] ],
+    [ "tinysip::IncomingCallDialog< RGB_T >", "classtinysip_1_1IncomingCallDialog.html", null ],
+    [ "tinysip::LogPage< RGB_T >", "classtinysip_1_1LogPage.html", null ],
+    [ "tinysip::NumberChooserDialog< RGB_T >", "classtinysip_1_1NumberChooserDialog.html", null ],
+    [ "tinysip::PhoneConfig", "structtinysip_1_1PhoneConfig.html", null ],
+    [ "tinysip::PhoneContact", "structtinysip_1_1PhoneContact.html", null ],
+    [ "tinysip::PhoneInfo", "structtinysip_1_1PhoneInfo.html", null ],
+    [ "tinysip::PhonePage< RGB_T >", "classtinysip_1_1PhonePage.html", null ],
+    [ "Print", null, [
+      [ "tinysip::SipLogBuffer", "classtinysip_1_1SipLogBuffer.html", null ]
+    ] ],
+    [ "tinysip::SettingsPage< RGB_T >", "classtinysip_1_1SettingsPage.html", null ],
+    [ "tinysip::SipAuthorization", "structtinysip_1_1SipAuthorization.html", null ],
+    [ "tinysip::SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
+    [ "tinysip::SipClient", "classtinysip_1_1SipClient.html", null ],
+    [ "tinysip::SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
+    [ "tinysip::SipDialog", "structtinysip_1_1SipDialog.html", null ],
+    [ "tinysip::SipDigest", "classtinysip_1_1SipDigest.html", null ],
+    [ "tinysip::SipHeader", "structtinysip_1_1SipHeader.html", null ],
+    [ "tinysip::SipLogger", "classtinysip_1_1SipLogger.html", null ],
+    [ "tinysip::SipMD5", "classtinysip_1_1SipMD5.html", null ],
+    [ "tinysip::SipMessage", "classtinysip_1_1SipMessage.html", null ],
+    [ "tinysip::SipRecording", "classtinysip_1_1SipRecording.html", null ],
+    [ "tinysip::SipRtp", "classtinysip_1_1SipRtp.html", null ],
+    [ "tinysip::SipRtpHeader", "structtinysip_1_1SipRtpHeader.html", null ],
+    [ "tinysip::SipSdp", "classtinysip_1_1SipSdp.html", null ],
+    [ "tinysip::SipSdpInfo", "structtinysip_1_1SipSdpInfo.html", null ],
+    [ "tinysip::SipServer", "classtinysip_1_1SipServer.html", null ],
+    [ "tinysip::SipTransaction", "structtinysip_1_1SipTransaction.html", null ],
+    [ "tinysip::SipTransactionTable", "classtinysip_1_1SipTransactionTable.html", null ],
+    [ "tinysip::SipTransport", "classtinysip_1_1SipTransport.html", null ],
+    [ "tinysip::SipUri", "structtinysip_1_1SipUri.html", null ],
+    [ "tinysip::Telephone", "classtinysip_1_1Telephone.html", null ],
+    [ "tinysip::TelephoneContext< RGB_T >", "classtinysip_1_1TelephoneContext.html", null ],
+    [ "tinysip::TelephoneState", "structtinysip_1_1TelephoneState.html", null ],
+    [ "tinymd::Widget", null, [
+      [ "tinysip::PresenceIcon< RGB_T >", "classtinysip_1_1PresenceIcon.html", null ],
+      [ "tinysip::SourceIcons< RGB_T >", "classtinysip_1_1SourceIcons.html", null ]
+    ] ]
+];
