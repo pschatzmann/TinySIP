@@ -3,7 +3,7 @@
 
 #include "TestHarness.h"
 #include "TinySIP.h"
-#include "tinysip/server/SipRecording.h"
+#include "TinySIP/server/SipRecording.h"
 
 #if defined(TINYSIP_HAS_AUDIOTOOLS)
 

@@ -73,7 +73,7 @@ their phones; see [Scope and limits](scope-and-limits.md).
 ```cpp
 #include <TinySIP.h>
 #include <TinyMaterialDesign.h>
-#include <SipServerGUI.h>
+#include <TinySIP/gui/GUI.h>
 
 App<RGB565> app(board, guiTheme<RGB565>());  // board: the include of boards/
 WiFiUDP udp;

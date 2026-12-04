@@ -8,11 +8,12 @@
 // Tap the keypad to dial a user name (e.g. "bob"), Call to dial, End to hang up.
 // The telephone itself (SIP client, screen, discovery, settings, contacts, ringtone) is Telephone.
 
-#include <TelephoneGUI.h>  // the screen; it uses Telephone (the logic)
+#include <TinySIP.h>
+#include <TinySIP/gui/GUI.h>  // the screen; it uses Telephone (the logic)
 #ifdef IS_DESKTOP
-#include <tinysip/boards/Desktop.h>
+#include <TinySIP/boards/Desktop.h>
 #else
-#include <tinysip/boards/HosyondESP32S3_28.h>
+#include <TinySIP/boards/HosyondESP32S3_28.h>
 #endif
 
 const char* WIFI_SSID = "your-ssid";

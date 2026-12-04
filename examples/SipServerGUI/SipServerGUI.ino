@@ -5,11 +5,12 @@
 // three JSON documents: the settings, the accounts and the registrations (see SipServerGUI::saveChanges()).
 // The accounts are read by the server (see examples/SipServer for the documents).
 
-#include <SipServerGUI.h>
+#include <TinySIP.h>
+#include <TinySIP/gui/GUI.h>
 #ifdef IS_DESKTOP
-#include <tinysip/boards/Desktop.h>
+#include <TinySIP/boards/Desktop.h>
 #else
-#include <tinysip/boards/HosyondESP32S3_28.h>
+#include <TinySIP/boards/HosyondESP32S3_28.h>
 #endif
 
 const char* WIFI_SSID = "your-ssid";

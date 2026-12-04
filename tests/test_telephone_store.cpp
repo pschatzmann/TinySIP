@@ -2,7 +2,7 @@
 
 #include "TestHarness.h"
 #include "TinySIP.h"
-#include "tinysip/guiclient/TelephoneGUI.h"
+#include "TinySIP/gui/client/TelephoneGUI.h"
 #include "AudioTools/CoreAudio/AnalogAudioStream.h"
 #include <string.h>
 

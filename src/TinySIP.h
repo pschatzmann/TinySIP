@@ -6,21 +6,21 @@
 //   SipServer server;   // registrar + proxy
 //   SipClient client;   // user agent: register, call, answer, hang up
 
-#include "tinysip/SipConfig.h"
-#include "tinysip/SipUtil.h"
-#include "tinysip/SipMD5.h"
-#include "tinysip/SipUri.h"
-#include "tinysip/SipMessage.h"
-#include "tinysip/SipDigest.h"
-#include "tinysip/SipSdp.h"
-#include "tinysip/SipRtp.h"
-#include "tinysip/SipTransport.h"
-#include "tinysip/SipTransaction.h"
-#include "tinysip/SipDialog.h"
-#include "tinysip/client/SipClient.h"
-#include "tinysip/client/SipPhones.h"
-#include "tinysip/client/SipContacts.h"
-#include "tinysip/server/SipServer.h"
+#include "TinySIP/SipConfig.h"
+#include "TinySIP/SipUtil.h"
+#include "TinySIP/SipMD5.h"
+#include "TinySIP/SipUri.h"
+#include "TinySIP/SipMessage.h"
+#include "TinySIP/SipDigest.h"
+#include "TinySIP/SipSdp.h"
+#include "TinySIP/SipRtp.h"
+#include "TinySIP/SipTransport.h"
+#include "TinySIP/SipTransaction.h"
+#include "TinySIP/SipDialog.h"
+#include "TinySIP/client/SipClient.h"
+#include "TinySIP/client/SipPhones.h"
+#include "TinySIP/client/SipContacts.h"
+#include "TinySIP/server/SipServer.h"
 
 // Unless NO_TINYSIP_NAMESPACE is defined, the names of the library are visible without the
 // tinysip:: prefix (define it to keep the prefix, e.g. when a name clashes)

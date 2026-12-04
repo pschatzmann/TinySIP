@@ -2,9 +2,7 @@
 
 ```
 src/TinySIP.h            umbrella header
-src/TelephoneGUI.h       forwarder to tinysip/guiclient/TelephoneGUI.h (for Arduino sketches)
-src/SipServerGUI.h       forwarder to tinysip/guiserver/SipServerGUI.h (for Arduino sketches)
-src/Telephone.h          forwarder to tinysip/client/Telephone.h (for Arduino sketches)
+src/TinySIP/gui/GUI.h    umbrella header for GUI code (TelephoneGUI + SipServerGUI)
 src/tinysip/
   SipConfig.h            limits and timers
   SipUtil.h              random values, parameter parsing

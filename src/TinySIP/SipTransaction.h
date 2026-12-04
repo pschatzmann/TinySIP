@@ -1,0 +1,120 @@
+#pragma once
+// Transaction bookkeeping (RFC 3261 section 17), simplified for UDP:
+//  - client transactions keep the request and retransmit it with the T1/T2
+//    back-off until a final response arrives or the 64*T1 timeout expires
+//  - server transactions remember where a forwarded request came from, so the
+//    responses can be routed back, and detect retransmitted requests
+
+#include "TinySIP/SipLogger.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <Arduino.h>
+
+#include "TinySIP/SipConfig.h"
+
+namespace tinysip {
+
+/**
+ * @brief One SIP transaction (RFC 3261).
+ *
+ * One SIP transaction (RFC 3261): a request sent by this side (client role) or
+ * received from the peer (server role), with its state, its branch and its
+ * retransmission timers.  The timers run on millis().
+ */
+struct SipTransaction {
+  enum Role : uint8_t { Free = 0, Client, Server };
+
+  Role role = Free;
+  String branch;      // our top Via branch: the key of the transaction
+  String method;      // request method
+  String origBranch;  // server: branch of the request as it came in (duplicate detection)
+  IPAddress ip;       // client: peer we send to; server: where responses are sent
+  uint16_t port = 0;
+  String data;        // client: request text (retransmitted); server: last response
+  bool retransmit = false;
+  bool completed = false;  // final response seen
+  uint32_t nextAt = 0;     // next retransmission (client)
+  uint32_t interval = 0;   // current retransmission interval (client)
+  uint32_t deadline = 0;   // entry is freed after this time
+};
+
+/**
+ * @brief The open transactions, looked up by branch.
+ *
+ * create() adds one, expire() drops the ones that timed out, and the find
+ * functions return a client transaction, a server transaction, or the
+ * transaction a retransmission belongs to.
+ */
+class SipTransactionTable {
+ public:
+  SipTransaction entries[TINYSIP_MAX_TRANSACTIONS];
+
+  /// Allocates a free entry (expired entries are reused). nullptr when full.
+  SipTransaction* create(SipTransaction::Role role, uint32_t now) {
+    expire(now);
+    for (auto& e : entries) {
+      if (e.role == SipTransaction::Free) {
+        e = SipTransaction();
+        e.role = role;
+        e.deadline = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+        return &e;
+      }
+    }
+    SIP_LOG_ERROR("SipTransaction", "transaction table full");
+    return nullptr;
+  }
+
+  /// Client transaction with this branch and method. CANCEL shares the branch
+  /// of the INVITE it cancels, so the method is part of the key.
+  SipTransaction* findClient(const String& branch, const String& method) {
+    if (branch.length() == 0) return nullptr;
+    for (auto& e : entries) {
+      if (e.role == SipTransaction::Client && e.branch == branch && e.method == method) {
+        return &e;
+      }
+    }
+    return nullptr;
+  }
+
+  /// Server transaction (forwarded request) with this branch
+  SipTransaction* findServer(const String& branch) {
+    if (branch.length() == 0) return nullptr;
+    for (auto& e : entries) {
+      if (e.role == SipTransaction::Server && e.branch == branch) return &e;
+    }
+    return nullptr;
+  }
+
+  /// Server: a retransmission of a request we already forwarded
+  SipTransaction* findRetransmission(const String& origBranch, const String& method,
+                                     const IPAddress& ip, uint16_t port) {
+    if (origBranch.length() == 0) return nullptr;
+    for (auto& e : entries) {
+      if (e.role == SipTransaction::Server && e.origBranch == origBranch &&
+          e.method == method && e.ip == ip && e.port == port) {
+        return &e;
+      }
+    }
+    return nullptr;
+  }
+
+  /// Frees the transactions that have timed out at time now.
+  void expire(uint32_t now) {
+    for (auto& e : entries) {
+      if (e.role != SipTransaction::Free && (int32_t)(now - e.deadline) >= 0) {
+        e.role = SipTransaction::Free;
+      }
+    }
+  }
+
+  /// The number of transactions in use.
+  size_t count() const {
+    size_t c = 0;
+    for (const auto& e : entries) {
+      if (e.role != SipTransaction::Free) c++;
+    }
+    return c;
+  }
+};
+
+}  // namespace tinysip

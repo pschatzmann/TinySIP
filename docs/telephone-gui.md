@@ -17,7 +17,8 @@ It is not part of `TinySIP.h`, so the library works without TinyMaterialDesign.
 
 ```cpp
 #include <TinyMaterialDesign.h>
-#include <TelephoneGUI.h>
+#include <TinySIP.h>
+#include <TinySIP/gui/GUI.h>
 
 App<RGB565> app(board, guiTheme<RGB565>());  // board: the include of boards/ (the dark theme with the TinyFonts fonts)
                                              // (see examples/TelephoneGUI)
