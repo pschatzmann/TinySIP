@@ -255,7 +255,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiclient_2TelephoneGUI_8h_so
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment"></span> </div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="comment">  /// Lays the pages out in area and adds them to the screen. Call once in setup().</span></div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="comment">  /// The settings page is shown when the configuration is not complete.</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment"></span>  <span class="keywordtype">void</span> begin(tinymd::Screen&lt;RGB_T&gt;&amp; screen, tinymd::Bounds area) {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1AddUserDialog.html#a2a229183d1d8b92d779fe2f0593155ca">begin</a>(tinymd::Screen&lt;RGB_T&gt;&amp; screen, tinymd::Bounds area) {</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    ctx_.screen = &amp;screen;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">const</span> int32_t x = area.x;</div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">const</span> int32_t w = area.w;</div>
@@ -507,7 +507,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiclient_2TelephoneGUI_8h_so
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> PendingContact&amp; c : pending) {</div>
 <div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>      <span class="comment">// the own name has no manual row of its own, but its numbers (the own row exists from the settings)</span></div>
 <div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>      <span class="keyword">const</span> <span class="keywordtype">bool</span> own = c.name == state_.config.user;</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>      <span class="keywordflow">if</span> (!c.hasName || !SipClient::isValidUserName(String(c.name.c_str())) ||</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>      <span class="keywordflow">if</span> (!c.hasName || !<a class="code hl_function" href="classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81">SipClient::isValidUserName</a>(String(c.name.c_str())) ||</div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>          (!own &amp;&amp; (!contacts_.canAdd(c.name) || !contacts_.add(c.name, kSourceManual)))) {</div>
 <div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>        SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;contact &#39;&quot;</span> + String(c.name.c_str()) + <span class="stringliteral">&quot;&#39; not loaded&quot;</span>);</div>
 <div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="keywordflow">continue</span>;</div>
@@ -813,13 +813,13 @@ $(document).ready(function(){initNavTree('tinysip_2guiclient_2TelephoneGUI_8h_so
 <div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>  <span class="keywordtype">void</span> loadSettings() {</div>
 <div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span><span class="preprocessor">#if defined(TINYSIP_HAS_JSON)</span></div>
 <div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>    std::string text;</div>
-<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>    <span class="keywordflow">if</span> (app_.readFile(Telephone::CONFIG_FILE, text)) loadConfig(text.c_str(), text.size());</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>    <span class="keywordflow">if</span> (app_.readFile(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, text)) loadConfig(text.c_str(), text.size());</div>
 <div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>  }</div>
 <div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span> </div>
 <div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>  <span class="keywordtype">void</span> saveSettings() {</div>
 <div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span><span class="preprocessor">#if defined(TINYSIP_HAS_JSON)</span></div>
-<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>    app_.writeFile(Telephone::CONFIG_FILE, [<span class="keyword">this</span>](Print&amp; out) { saveConfig(out); });</div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>    app_.writeFile(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, [<span class="keyword">this</span>](Print&amp; out) { saveConfig(out); });</div>
 <div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>  }</div>
 <div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span> </div>
@@ -858,6 +858,9 @@ $(document).ready(function(){initNavTree('tinysip_2guiclient_2TelephoneGUI_8h_so
 <div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span> </div>
 <div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span><span class="preprocessor">#endif  </span><span class="comment">// __has_include(&lt;TinyMaterialDesign.h&gt;)</span></div>
+<div class="ttc" id="aclasstinysip_1_1AddUserDialog_html_a2a229183d1d8b92d779fe2f0593155ca"><div class="ttname"><a href="classtinysip_1_1AddUserDialog.html#a2a229183d1d8b92d779fe2f0593155ca">tinysip::AddUserDialog::begin</a></div><div class="ttdeci">void begin(tinymd::Screen&lt; RGB_T &gt; &amp;screen, const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the panel over the pages area. screen is the screen the dialog is presented on.</div><div class="ttdef"><b>Definition</b> <a href="AddUserDialog_8h_source.html#l00041">AddUserDialog.h:41</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipClient_html_a76148ad19d309a9c3d2ab6d530103c81"><div class="ttname"><a href="classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81">tinysip::SipClient::isValidUserName</a></div><div class="ttdeci">static bool isValidUserName(const String &amp;user)</div><div class="ttdoc">True when user is a valid SIP user name.</div><div class="ttdef"><b>Definition</b> <a href="SipClient_8h_source.html#l00075">SipClient.h:75</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a6040aa14cc8439521dfd384891523fd3"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">tinysip::Telephone::CONFIG_FILE</a></div><div class="ttdeci">static constexpr const char * CONFIG_FILE</div><div class="ttdoc">The files of the settings and of the addresses added by hand (in the storage of the board)</div><div class="ttdef"><b>Definition</b> <a href="tinysip_2client_2Telephone_8h_source.html#l00060">tinysip/client/Telephone.h:60</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

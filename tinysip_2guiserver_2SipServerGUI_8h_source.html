@@ -194,8 +194,8 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment"></span> </div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment">  /// Lays the pages out in area, adds them to the screen and installs the</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment">  /// server callbacks. Call once in setup(), after server.begin().</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment"></span>  <span class="keywordtype">void</span> begin(tinymd::Screen&lt;RGB_T&gt;&amp; <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>, tinymd::Bounds area) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    p_screen_ = &amp;<a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment"></span>  <span class="keywordtype">void</span> begin(tinymd::Screen&lt;RGB_T&gt;&amp; screen, tinymd::Bounds area) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    p_screen_ = &amp;screen;</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keyword">const</span> int32_t x = area.x;</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">const</span> int32_t w = area.w;</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">const</span> int32_t margin = 16;</div>
@@ -211,14 +211,14 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    statusBar_.battery().setVisible(<span class="keyword">false</span>);</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    statusBar_.wifi().setStrength(4);</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    statusBar_.addLeft(ipItem_);</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addFixedWidget(statusBar_);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    screen.addFixedWidget(statusBar_);</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keyword">const</span> tinymd::Bounds pages(x, y, w, h);</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">const</span> int32_t innerW = w - 2 * margin;</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="comment">// ---- menu: a button at the top right of every page opens the popover menu</span></div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    menuButton_ = tinymd::IconButton&lt;RGB_T&gt;(tinymd::Bounds(x + w - 44, y + 2, 36, 36), tinymd::drawMenu&lt;RGB_T&gt;);</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    menuButton_.onClick = [<span class="keyword">this</span>]() { p_screen_-&gt;presentDialog(menu_); };</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addFixedWidget(menuButton_);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    screen.addFixedWidget(menuButton_);</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    menu_ = tinymd::Menu&lt;RGB_T&gt;(tinymd::Bounds(x + w - 196, y + 44, 184, 4 * 44));</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    menuAddUser_ = tinymd::ListItem&lt;RGB_T&gt;(menu_.itemRect(0, 44), <span class="stringliteral">&quot;Add user&quot;</span>);</div>
@@ -292,7 +292,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    pages_ = pages;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    settingsPage_.bounds = pages;</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="comment">// the Add user dialog takes the whole window below the status bar: its keyboard is at the bottom edge</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    addUser_.begin(<a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>, tinymd::Bounds(x, y, w, area.h - barH));</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    addUser_.begin(screen, tinymd::Bounds(x, y, w, area.h - barH));</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    addUser_.onAdded = [<span class="keyword">this</span>]() { refresh(); };</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    addUser_.onClose = [<span class="keyword">this</span>]() {</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>      tabs_.visible = <span class="keyword">true</span>;  <span class="comment">// the tabs are hidden while the dialog is open</span></div>
@@ -332,7 +332,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    levels_.onChange = [<span class="keyword">this</span>](uint32_t mask) {</div>
 <div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>      <span class="keyword">static</span> <span class="keyword">const</span> SipLogLevel order[] = {SipLogLevel::Error, SipLogLevel::Warn, SipLogLevel::Info};</div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 3; i++) {</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">if</span> (mask &amp; (1u &lt;&lt; i)) <a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.setLevel(order[i]);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">if</span> (mask &amp; (1u &lt;&lt; i)) SipLogger::logger.setLevel(order[i]);</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>      }</div>
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>      refresh();</div>
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    };</div>
@@ -395,7 +395,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
 <div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="comment">// the keyboard is an overlay at the bottom of the page; the field being edited scrolls above it</span></div>
 <div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    keyboard_ = tinymd::Keyboard&lt;RGB_T&gt;(tinymd::Bounds(x, y + h - kKeyboardH, w, kKeyboardH));</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addFixedWidget(keyboard_);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    screen.addFixedWidget(keyboard_);</div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    manageField(trunkServerField_);</div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    manageField(trunkNumberField_);</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    manageField(trunkUserField_);</div>
@@ -435,7 +435,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>                              tinymd::TypographyRole::kLabel, tinymd::TextAlign::kStart);</div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>      log_.addChild(logRows_[r]);</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    }</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.setOutput(logBuffer_);</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    SipLogger::logger.setOutput(logBuffer_);</div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
 <div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="comment">// ---- tab bar: selects the page</span></div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    tabs_ = tinymd::TabBar&lt;RGB_T&gt;(tinymd::Bounds(x, y + h, w, tabH));</div>
@@ -443,7 +443,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    tabs_.addTab(<span class="stringliteral">&quot;Settings&quot;</span>);</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    tabs_.addTab(<span class="stringliteral">&quot;Info&quot;</span>);</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    tabs_.addTab(<span class="stringliteral">&quot;Log&quot;</span>);</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    tabs_.onChange = [<span class="keyword">this</span>](<span class="keywordtype">int</span> index) { <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344">showPage</a>(index); };</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    tabs_.onChange = [<span class="keyword">this</span>](<span class="keywordtype">int</span> index) { showPage(index); };</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    server_.onRegistration([<span class="keyword">this</span>](<span class="keyword">const</span> String&amp; user, <span class="keywordtype">bool</span> registered, IPAddress ip, uint16_t port) {</div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>      onRegistration(user, registered, ip, port);</div>
@@ -452,12 +452,12 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>      onRouted(method, fromUser, toUser);</div>
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    });</div>
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addWidget(root_);</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addWidget(settingsPage_);</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addWidget(info_);</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addWidget(log_);</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">screen</a>.addWidget(tabs_);</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344">showPage</a>(0);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    screen.addWidget(root_);</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    screen.addWidget(settingsPage_);</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    screen.addWidget(info_);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    screen.addWidget(log_);</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    screen.addWidget(tabs_);</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    showPage(0);</div>
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>  }</div>
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span><span class="comment"></span> </div>
 <div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span><span class="comment">  /// The Wi-Fi state in the status bar (call it from loop(), e.g. with WiFi.status())</span></div>
@@ -502,7 +502,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>  }</div>
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span><span class="comment"></span> </div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span><span class="comment">  /// Shows one page: 0 status, 1 settings, 2 info, 3 log</span></div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344">showPage</a>(<span class="keywordtype">int</span> index) {</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span><span class="comment"></span>  <span class="keywordtype">void</span> showPage(<span class="keywordtype">int</span> index) {</div>
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    root_.visible = index == 0;</div>
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    settingsPage_.visible = index == 1;</div>
 <div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    keyboard_.hide();</div>
@@ -520,7 +520,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span><span class="comment">  /// Opens the settings page with trunk field `index` in edit mode (0 trunk server .. 5 receptionist),</span></div>
 <div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><span class="comment">  /// as tapping the field does (also used by the screenshot driver)</span></div>
 <div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span><span class="comment"></span>  <span class="keywordtype">void</span> editTrunkField(<span class="keywordtype">int</span> index) {</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <a class="code hl_variable" href="classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344">showPage</a>(1);</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    showPage(1);</div>
 <div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    tinymd::TextField&lt;RGB_T&gt;* fields[] = {&amp;trunkServerField_,  &amp;trunkNumberField_, &amp;trunkUserField_,</div>
 <div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>                                          &amp;trunkPasswordField_, &amp;extensionField_, &amp;receptionistField_};</div>
 <div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    <span class="keywordflow">if</span> (index &gt;= 0 &amp;&amp; index &lt; 6 &amp;&amp; fields[index]-&gt;onFocus) fields[index]-&gt;onFocus();</div>
@@ -555,7 +555,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>    server_.setAutoReplyRecording(recording_.data(), recording_.size());</div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    <span class="keywordtype">char</span> text[96];</div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;%s, %.1f s&quot;</span>, recordingName_.c_str(),</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>             recording_.size() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49">SipRecording::RATE</a>));</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>             recording_.size() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(SipRecording::RATE));</div>
 <div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    recordingLabel_.setText(text);</div>
 <div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    SIP_LOG_INFO(<span class="stringliteral">&quot;SipServerGUI&quot;</span>, <span class="stringliteral">&quot;recording &quot;</span> + String(text));</div>
 <div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
@@ -824,7 +824,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>    selfRow_.enabled = server_.isAuthRequired();</div>
 <div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span> </div>
 <div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>    <span class="comment">// Error 1, Warning 2, Info 3; a more detailed level (Debug, Trace) shows as Info</span></div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> level = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.level());</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> level = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(SipLogger::logger.level());</div>
 <div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>    levels_.setSelected(0, level &lt;= 1);</div>
 <div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>    levels_.setSelected(1, level == 2);</div>
 <div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>    levels_.setSelected(2, level &gt;= 3);</div>
@@ -852,7 +852,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>    <span class="keywordflow">for</span> (int32_t r = 0; r &lt; kLogLines; r++) {</div>
 <div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>      logRows_[r].setText(r &lt; <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(lines.size()) ? lines[r].c_str() : <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>    }</div>
-<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;Level %s&quot;</span>, <a class="code hl_function" href="classtinysip_1_1SipLogger.html#a8b5b6c008392d751ade109f20a1882ab">SipLogger::name</a>(<a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.level()));</div>
+<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;Level %s&quot;</span>, SipLogger::name(SipLogger::logger.level()));</div>
 <div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>    logTitle_.setText(<span class="stringliteral">&quot;Log&quot;</span>);</div>
 <div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>    statusTitle_.setText(stopped_ ? <span class="stringliteral">&quot;SIP server stopped&quot;</span> : <span class="stringliteral">&quot;SIP server&quot;</span>);</div>
 <div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span> </div>
@@ -1008,12 +1008,7 @@ $(document).ready(function(){initNavTree('tinysip_2guiserver_2SipServerGUI_8h_so
 <div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span> </div>
 <div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span><span class="preprocessor">#endif  </span><span class="comment">// __has_include(&lt;TinyMaterialDesign.h&gt;)</span></div>
-<div class="ttc" id="aclasstinysip_1_1SipLogger_html_a8b5b6c008392d751ade109f20a1882ab"><div class="ttname"><a href="classtinysip_1_1SipLogger.html#a8b5b6c008392d751ade109f20a1882ab">tinysip::SipLogger::name</a></div><div class="ttdeci">static const char * name(SipLogLevel l)</div><div class="ttdoc">The printable name of a level.</div><div class="ttdef"><b>Definition</b> <a href="SipLogger_8h_source.html#l00070">SipLogger.h:70</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipLogger_html_adab730cbd0142fdfedc8d57b7ccde419"><div class="ttname"><a href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">tinysip::SipLogger::logger</a></div><div class="ttdeci">static SipLogger logger</div><div class="ttdoc">The one logger used by all TinySIP classes.</div><div class="ttdef"><b>Definition</b> <a href="SipLogger_8h_source.html#l00040">SipLogger.h:40</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipRecording_html_a8496d560158e14cad566afe9217829d4"><div class="ttname"><a href="classtinysip_1_1SipRecording.html#a8496d560158e14cad566afe9217829d4">tinysip::SipRecording::decode</a></div><div class="ttdeci">static bool decode(const uint8_t *data, size_t len, std::vector&lt; int16_t &gt; &amp;pcm, String &amp;error)</div><div class="ttdoc">Decodes a WAV, MP3 or AAC file into 8 kHz mono PCM.</div><div class="ttdef"><b>Definition</b> <a href="SipRecording_8h_source.html#l00060">SipRecording.h:60</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipRecording_html_a957ad6565ed1e522e8b20e8dc9216e49"><div class="ttname"><a href="classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49">tinysip::SipRecording::RATE</a></div><div class="ttdeci">static constexpr uint32_t RATE</div><div class="ttdoc">The rate the server plays the recording at (G.711)</div><div class="ttdef"><b>Definition</b> <a href="SipRecording_8h_source.html#l00043">SipRecording.h:43</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1TelephoneContext_html_a25476b1d0a14206352d00707c2d87344"><div class="ttname"><a href="classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344">tinysip::TelephoneContext::showPage</a></div><div class="ttdeci">std::function&lt; void(int)&gt; showPage</div><div class="ttdoc">Shows a page: 0 phone, 1 contacts, 2 settings, 3 log.</div><div class="ttdef"><b>Definition</b> <a href="TelephoneContext_8h_source.html#l00088">TelephoneContext.h:88</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1TelephoneContext_html_aec71a64f50b9a0c7e780fda4ce7e9053"><div class="ttname"><a href="classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053">tinysip::TelephoneContext::screen</a></div><div class="ttdeci">tinymd::Screen&lt; RGB_T &gt; * screen</div><div class="ttdoc">The screen the pages are shown on (set by begin())</div><div class="ttdef"><b>Definition</b> <a href="TelephoneContext_8h_source.html#l00085">TelephoneContext.h:85</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
