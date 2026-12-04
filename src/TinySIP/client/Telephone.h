@@ -14,7 +14,7 @@
 #include <functional>
 #include <string>
 
-#include "AudioTools/CoreAudio/AudioStreams.h"
+#include <AudioTools.h>
 #include "TinySIP/client/SipClient.h"
 #include <TinyMDNS.h>
 

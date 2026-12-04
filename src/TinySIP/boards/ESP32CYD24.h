@@ -2,7 +2,8 @@
 // The board TINYGPU_BOARD_ESP32_CYD_24: the 2.4 inch ESP32 "cheap yellow display" (touch).
 // Defines the object `board` that the sketch passes to the App (the board of the include: boards/).
 
-#include <TinyGPU/Boards/LCDBoardsESP32.h>
+#include <TinyGPU.h>
+#include <TinyGPU/Boards/LCDBoards.h>
 #include "AudioTools.h"
 #include "AudioTools/CoreAudio/AnalogAudioStream.h"
 

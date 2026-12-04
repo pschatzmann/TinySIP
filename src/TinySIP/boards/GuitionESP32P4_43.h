@@ -3,7 +3,8 @@
 // The class name says H4: the chip is an ESP32-P4 (see TinyGPU); begin() sets the SD_MMC pins.
 // Defines the object `board` that the sketch passes to the App (the board of the include: boards/).
 
-#include <TinyGPU/Boards/LCDBoardsESP32.h>
+#include <TinyGPU.h>
+#include <TinyGPU/Boards/LCDBoards.h>
 #include "AudioTools.h"
 #include "AudioTools/AudioLibs/AudioBoardStream.h"
 

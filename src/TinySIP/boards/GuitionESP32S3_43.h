@@ -2,7 +2,8 @@
 // The board TINYGPU_BOARD_GUITION_ESP32S3_43: a 4.3 inch ESP32-S3 display (touch).
 // Defines the object `board` that the sketch passes to the App (the board of the include: boards/).
 
-#include <TinyGPU/Boards/LCDBoardsESP32.h>
+#include <TinyGPU.h>
+#include <TinyGPU/Boards/LCDBoards.h>
 #include "AudioTools.h"
 #include "AudioTools/AudioLibs/I2SStream.h"
 

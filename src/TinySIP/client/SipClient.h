@@ -350,7 +350,9 @@ class SipClient {
     retransmitRequests(now);
     retransmitOk(now);
     refreshPresence(now);
+  #if defined(TINYSIP_HAS_JSON)
     refreshDirectory(now);
+  #endif
     if (autoRefresh && sipDue(now, refreshAt)) sendRegister(lastExpires);
     txs.expire(now);
 #if TINYSIP_HAS_AUDIOTOOLS
@@ -724,11 +726,15 @@ class SipClient {
     } else if (method == "INVITE") {
       onInviteResponse(msg, tx);
     } else if (method == "SUBSCRIBE") {
+#if defined(TINYSIP_HAS_JSON)
       if (msg.callId() == dirCallId) {
         onDirectorySubscribeResponse(msg, tx);
       } else {
         onSubscribeResponse(msg, tx);
       }
+#else
+      onSubscribeResponse(msg, tx);
+#endif
     } else if (msg.statusCode >= 200) {
       tx->completed = true;  // BYE, CANCEL
       tx->retransmit = false;

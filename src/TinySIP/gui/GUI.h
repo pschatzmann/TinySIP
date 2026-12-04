@@ -4,6 +4,7 @@
 //   #include <TinySIP.h>
 //   #include <TinySIP/gui/GUI.h>
 
+#include <TinyGPU.h>
 #include "TinySIP/gui/client/TelephoneGUI.h"
 #if __has_include(<TinyJSON.h>)
 #include "TinySIP/gui/server/SipServerGUI.h"

@@ -58,14 +58,13 @@
 //   }
 //
 // The GUI installs the call state and registration callbacks of the client.
-// Requires TinyMaterialDesign (and TinyGPU); the header is empty without it.
-
-#if __has_include(<TinyMaterialDesign.h>)
+// Requires TinyMaterialDesign (and TinyGPU).
 
 #include <stddef.h>
 #include <stdint.h>
 #include <SPI.h>   // display (TinyGPU)
 #include <Wire.h>  // touch (TinyGPU)
+#include <TinyGPU.h>
 #include <TinyGPU/Boards/LCDBoardRotated.h>  // the board of a sketch: a landscape panel is rotated to portrait
 #include <TinyMaterialDesign.h>
 #include "TinySIP/gui/client/SipTheme.h"  // guiTheme(): the theme of the screens
@@ -757,4 +756,3 @@ class TelephoneGUI {
 
 }  // namespace tinysip
 
-#endif  // __has_include(<TinyMaterialDesign.h>)
