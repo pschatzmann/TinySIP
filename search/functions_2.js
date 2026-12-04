@@ -12,7 +12,7 @@ var searchData=
   ['computeresponse_9',['computeResponse',['../classtinysip_1_1SipDigest.html#aeb8b8dab58c5d00874066e3160f8e32f',1,'tinysip::SipDigest']]],
   ['config_10',['config',['../classtinysip_1_1TelephoneGUI.html#a590db71453c91704c90eb5f0c7452753',1,'tinysip::TelephoneGUI']]],
   ['contacteditdialog_11',['ContactEditDialog',['../classtinysip_1_1ContactEditDialog.html#a6ea93b4e4f9359a9fb245d3ad7701bb1',1,'tinysip::ContactEditDialog']]],
-  ['contactlist_12',['contactlist',['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()'],['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()']]],
+  ['contactlist_12',['contactlist',['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()'],['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()']]],
   ['contactmenu_13',['ContactMenu',['../classtinysip_1_1ContactMenu.html#ab0d260fb54c89bb2fd1f2ee051528971',1,'tinysip::ContactMenu']]],
   ['contactspage_14',['ContactsPage',['../classtinysip_1_1ContactsPage.html#acfb79bbf2fa78f83af3bbb1863c44788',1,'tinysip::ContactsPage']]],
   ['contacturi_15',['contactUri',['../classtinysip_1_1SipMessage.html#a5adaf0ee5754303bc1b2c01a236c7928',1,'tinysip::SipMessage']]],

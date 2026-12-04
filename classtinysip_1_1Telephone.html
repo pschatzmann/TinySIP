@@ -105,40 +105,43 @@ $(document).ready(function(){initNavTree('classtinysip_1_1Telephone.html',''); i
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a43e156461697a8f8b7427927a72b129c" id="r_a43e156461697a8f8b7427927a72b129c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a43e156461697a8f8b7427927a72b129c">Telephone</a> (audio_tools::AudioStream &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">in</a>, audio_tools::AudioStream &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">out</a>, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *<a class="el" href="classtinysip_1_1SourceIcons.html">fallbackServer</a>=&quot;&quot;)</td></tr>
+<tr class="memitem:a43e156461697a8f8b7427927a72b129c" id="r_a43e156461697a8f8b7427927a72b129c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a43e156461697a8f8b7427927a72b129c">Telephone</a> (audio_tools::AudioStream &amp;in, audio_tools::AudioStream &amp;out, const char *fallbackServer=&quot;&quot;)</td></tr>
 <tr class="memdesc:a43e156461697a8f8b7427927a72b129c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The telephone's audio: in is the microphone and out the speaker (e.g.  <br /></td></tr>
 <tr class="separator:a43e156461697a8f8b7427927a72b129c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aedced7891a905046d7a58e700d7b3475" id="r_aedced7891a905046d7a58e700d7b3475"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aedced7891a905046d7a58e700d7b3475">begin</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">cfg</a>)</td></tr>
-<tr class="memdesc:aedced7891a905046d7a58e700d7b3475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones.  <br /></td></tr>
-<tr class="separator:aedced7891a905046d7a58e700d7b3475"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7321c966af1837401cbe1cae39962dd3" id="r_a7321c966af1837401cbe1cae39962dd3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3">loop</a> ()</td></tr>
+<tr class="memitem:a1c05b8a792db37adac444b4c90db5b06" id="r_a1c05b8a792db37adac444b4c90db5b06"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06">begin</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;cfg, bool searchServer=true)</td></tr>
+<tr class="memdesc:a1c05b8a792db37adac444b4c90db5b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones.  <br /></td></tr>
+<tr class="separator:a1c05b8a792db37adac444b4c90db5b06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90df04524127fde878fc3e56b73381a7" id="r_a90df04524127fde878fc3e56b73381a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a90df04524127fde878fc3e56b73381a7">beginDirect</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;cfg)</td></tr>
+<tr class="memdesc:a90df04524127fde878fc3e56b73381a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the SIP client with direct calls between the phones, without a server (also not the server of cfg or the fallback server): used when the server cannot be reached.  <br /></td></tr>
+<tr class="separator:a90df04524127fde878fc3e56b73381a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7321c966af1837401cbe1cae39962dd3" id="r_a7321c966af1837401cbe1cae39962dd3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3">loop</a> ()</td></tr>
 <tr class="memdesc:a7321c966af1837401cbe1cae39962dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a>: the SIP client and the ringtone run from here.  <br /></td></tr>
 <tr class="separator:a7321c966af1837401cbe1cae39962dd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a85e91497fa8133d97bcb14e62d2ff5e4" id="r_a85e91497fa8133d97bcb14e62d2ff5e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4">ringing</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> <a class="el" href="classtinysip_1_1SourceIcons.html">on</a>)</td></tr>
+<tr class="memitem:a85e91497fa8133d97bcb14e62d2ff5e4" id="r_a85e91497fa8133d97bcb14e62d2ff5e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4">ringing</a> (bool on)</td></tr>
 <tr class="memdesc:a85e91497fa8133d97bcb14e62d2ff5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ringtone plays while a call is incoming (the callee's tone) or ringing (the caller's ringback).  <br /></td></tr>
 <tr class="separator:a85e91497fa8133d97bcb14e62d2ff5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3b08da26190661ea3c96f65c908d186" id="r_ad3b08da26190661ea3c96f65c908d186"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">discoverServer</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;address, <a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a> <a class="el" href="classtinysip_1_1SourceIcons.html">timeoutMs</a>=5000)</td></tr>
+<tr class="memitem:ad3b08da26190661ea3c96f65c908d186" id="r_ad3b08da26190661ea3c96f65c908d186"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">discoverServer</a> (String &amp;address, uint32_t timeoutMs=5000)</td></tr>
 <tr class="memdesc:ad3b08da26190661ea3c96f65c908d186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server on the network by mDNS (up to 5 s).  <br /></td></tr>
 <tr class="separator:ad3b08da26190661ea3c96f65c908d186"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b789bf613e5e03a3d34cb674461ce21" id="r_a8b789bf613e5e03a3d34cb674461ce21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipClient.html">SipClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21">client</a> ()</td></tr>
 <tr class="memdesc:a8b789bf613e5e03a3d34cb674461ce21"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIP client.  <br /></td></tr>
 <tr class="separator:a8b789bf613e5e03a3d34cb674461ce21"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b5c9092809a3b9fc409c0b9fba1d165" id="r_a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">PhoneDiscovery</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">discovery</a> ()</td></tr>
+<tr class="memitem:a8b5c9092809a3b9fc409c0b9fba1d165" id="r_a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memItemLeft" align="right" valign="top">PhoneDiscovery &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">discovery</a> ()</td></tr>
 <tr class="memdesc:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone discovery.  <br /></td></tr>
 <tr class="separator:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24e82b31b9013fddd9b70137dfcff902" id="r_a24e82b31b9013fddd9b70137dfcff902"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *<a class="el" href="classtinysip_1_1SourceIcons.html">path</a>, std::string &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">text</a>)</td></tr>
+<tr class="memitem:a24e82b31b9013fddd9b70137dfcff902" id="r_a24e82b31b9013fddd9b70137dfcff902"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a> (const char *path, std::string &amp;text)</td></tr>
 <tr class="memdesc:a24e82b31b9013fddd9b70137dfcff902"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a whole file of the storage into text; false when the file does not exist.  <br /></td></tr>
 <tr class="separator:a24e82b31b9013fddd9b70137dfcff902"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a330eafbc24cd12b1ead3b1a9af3e3c6e" id="r_a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *<a class="el" href="classtinysip_1_1SourceIcons.html">path</a>, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> std::function&lt; <a class="el" href="classtinysip_1_1SourceIcons.html">void</a>(Print &amp;)&gt; &amp;save)</td></tr>
+<tr class="memitem:a330eafbc24cd12b1ead3b1a9af3e3c6e" id="r_a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a> (const char *path, const std::function&lt; void(Print &amp;)&gt; &amp;save)</td></tr>
 <tr class="memdesc:a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes what save() prints to the file of the storage at path.  <br /></td></tr>
 <tr class="separator:a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:a6040aa14cc8439521dfd384891523fd3" id="r_a6040aa14cc8439521dfd384891523fd3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">CONFIG_FILE</a> = &quot;/config.json&quot;</td></tr>
+<tr class="memitem:a6040aa14cc8439521dfd384891523fd3" id="r_a6040aa14cc8439521dfd384891523fd3"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">CONFIG_FILE</a> = &quot;/config.json&quot;</td></tr>
 <tr class="memdesc:a6040aa14cc8439521dfd384891523fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The files of the settings and of the addresses added by hand (in the storage of the board)  <br /></td></tr>
 <tr class="separator:a6040aa14cc8439521dfd384891523fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9083f833a6a3a0290526781b9f25854" id="r_af9083f833a6a3a0290526781b9f25854"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af9083f833a6a3a0290526781b9f25854">CONTACTS_FILE</a> = &quot;/contacts.json&quot;</td></tr>
+<tr class="memitem:af9083f833a6a3a0290526781b9f25854" id="r_af9083f833a6a3a0290526781b9f25854"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af9083f833a6a3a0290526781b9f25854">CONTACTS_FILE</a> = &quot;/contacts.json&quot;</td></tr>
 <tr class="separator:af9083f833a6a3a0290526781b9f25854"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -171,7 +174,7 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *&#160;</td>
+          <td class="paramtype">const char *&#160;</td>
           <td class="paramname"><em>fallbackServer</em> = <code>&quot;&quot;</code>&#160;</td>
         </tr>
         <tr>
@@ -195,8 +198,8 @@ Static Public Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="aedced7891a905046d7a58e700d7b3475" name="aedced7891a905046d7a58e700d7b3475"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aedced7891a905046d7a58e700d7b3475">&#9670;&#160;</a></span>begin()</h2>
+<a id="a1c05b8a792db37adac444b4c90db5b06" name="a1c05b8a792db37adac444b4c90db5b06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c05b8a792db37adac444b4c90db5b06">&#9670;&#160;</a></span>begin()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -205,9 +208,50 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::Telephone::begin </td>
+          <td class="memname">bool tinysip::Telephone::begin </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>cfg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>searchServer</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones. </p>
+<p>Needs the WiFi: call it once the WiFi is connected. Calling it again restarts the SIP client with the new configuration. Returns true when a server is used. With searchServer false, an empty server in cfg is not looked for by mDNS (the caller has looked already): the fallback server is used, else direct calls. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00074">74</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a90df04524127fde878fc3e56b73381a7" name="a90df04524127fde878fc3e56b73381a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90df04524127fde878fc3e56b73381a7">&#9670;&#160;</a></span>beginDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::beginDirect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td>
           <td class="paramname"><em>cfg</em></td><td>)</td>
           <td></td>
         </tr>
@@ -219,10 +263,10 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones. </p>
-<p>Needs the WiFi: call it once the WiFi is connected. Calling it again restarts the SIP client with the new configuration. Returns true when a server is used. </p>
+<p>Starts the SIP client with direct calls between the phones, without a server (also not the server of cfg or the fallback server): used when the server cannot be reached. </p>
+<p>Call <a class="el" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06" title="Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started ...">begin()</a> first. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00072">72</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00101">101</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -251,7 +295,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The SIP client. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00122">122</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00128">128</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -265,15 +309,15 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::Telephone::discoverServer </td>
+          <td class="memname">bool tinysip::Telephone::discoverServer </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">String</a> &amp;&#160;</td>
+          <td class="paramtype">String &amp;&#160;</td>
           <td class="paramname"><em>address</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">uint32_t</a>&#160;</td>
+          <td class="paramtype">uint32_t&#160;</td>
           <td class="paramname"><em>timeoutMs</em> = <code>5000</code>&#160;</td>
         </tr>
         <tr>
@@ -292,9 +336,9 @@ Static Public Attributes</h2></td></tr>
 <p>Finds the SIP server on the network by mDNS (up to 5 s). </p>
 <p>Returns its address as "ip:port" in address, or false when none answers. Needs the WiFi. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00113">113</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00119">119</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00150">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00156">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
 
 </div>
 </div>
@@ -308,7 +352,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">PhoneDiscovery</a> &amp; tinysip::Telephone::discovery </td>
+          <td class="memname">PhoneDiscovery &amp; tinysip::Telephone::discovery </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -323,9 +367,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>The phone discovery. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00124">124</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00130">130</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00160">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00166">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -339,7 +383,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a> tinysip::Telephone::loop </td>
+          <td class="memname">void tinysip::Telephone::loop </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -354,9 +398,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a>: the SIP client and the ringtone run from here. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00098">98</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00104">104</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00341">tinysip::SipClient::loop()</a>.</p>
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00346">tinysip::SipClient::loop()</a>.</p>
 
 </div>
 </div>
@@ -370,9 +414,9 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::Telephone::readFile </td>
+          <td class="memname">bool tinysip::Telephone::readFile </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *&#160;</td>
+          <td class="paramtype">const char *&#160;</td>
           <td class="paramname"><em>path</em>, </td>
         </tr>
         <tr>
@@ -396,7 +440,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Reads a whole file of the storage into text; false when the file does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00126">126</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00132">132</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -410,9 +454,9 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a> tinysip::Telephone::ringing </td>
+          <td class="memname">void tinysip::Telephone::ringing </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td>
+          <td class="paramtype">bool&#160;</td>
           <td class="paramname"><em>on</em></td><td>)</td>
           <td></td>
         </tr>
@@ -425,9 +469,9 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The ringtone plays while a call is incoming (the callee's tone) or ringing (the caller's ringback). </p>
-<p>The GUI reports the call state: <a class="el" href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4" title="The ringtone plays while a call is incoming (the callee&#39;s tone) or ringing (the caller&#39;s ringback).">ringing(true)</a> starts the pattern again, <a class="el" href="classtinysip_1_1Telephone.html#a85e91497fa8133d97bcb14e62d2ff5e4" title="The ringtone plays while a call is incoming (the callee&#39;s tone) or ringing (the caller&#39;s ringback).">ringing(false)</a> is silence. </p>
+<p>The GUI reports the call state: ringing(true) starts the pattern again, ringing(false) is silence. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00105">105</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00111">111</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -441,15 +485,15 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">void</a> tinysip::Telephone::writeFile </td>
+          <td class="memname">void tinysip::Telephone::writeFile </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a> *&#160;</td>
+          <td class="paramtype">const char *&#160;</td>
           <td class="paramname"><em>path</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> std::function&lt; <a class="el" href="classtinysip_1_1SourceIcons.html">void</a>(Print &amp;)&gt; &amp;&#160;</td>
+          <td class="paramtype">const std::function&lt; void(Print &amp;)&gt; &amp;&#160;</td>
           <td class="paramname"><em>save</em>&#160;</td>
         </tr>
         <tr>
@@ -467,7 +511,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Writes what save() prints to the file of the storage at path. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00138">138</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00144">144</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -482,7 +526,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a>* tinysip::Telephone::CONFIG_FILE = &quot;/config.json&quot;</td>
+          <td class="memname">constexpr const char* tinysip::Telephone::CONFIG_FILE = &quot;/config.json&quot;</td>
         </tr>
       </table>
   </td>
@@ -508,7 +552,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">char</a>* tinysip::Telephone::CONTACTS_FILE = &quot;/contacts.json&quot;</td>
+          <td class="memname">constexpr const char* tinysip::Telephone::CONTACTS_FILE = &quot;/contacts.json&quot;</td>
         </tr>
       </table>
   </td>

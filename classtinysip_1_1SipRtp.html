@@ -105,16 +105,16 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipRtp.html',''); init
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a1e2da9b4f0e94b77ca96737a7977f8ef" id="r_a1e2da9b4f0e94b77ca96737a7977f8ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef">writeHeader</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *<a class="el" href="classtinysip_1_1SourceIcons.html">out</a>, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">h</a>)</td></tr>
+<tr class="memitem:a1e2da9b4f0e94b77ca96737a7977f8ef" id="r_a1e2da9b4f0e94b77ca96737a7977f8ef"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef">writeHeader</a> (uint8_t *out, const <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;h)</td></tr>
 <tr class="memdesc:a1e2da9b4f0e94b77ca96737a7977f8ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the 12 byte fixed header (version 2, no padding/extension/CSRC)  <br /></td></tr>
 <tr class="separator:a1e2da9b4f0e94b77ca96737a7977f8ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1a36787652cd45ffb169a41c0122b3fd" id="r_a1a36787652cd45ffb169a41c0122b3fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd">parse</a> (<a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *data, <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> <a class="el" href="classtinysip_1_1SourceIcons.html">len</a>, <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">h</a>, <a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *&amp;<a class="el" href="classtinysip_1_1SourceIcons.html">payload</a>, <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> &amp;<a class="el" href="classtinysip_1_1SourceIcons.html">payloadLen</a>)</td></tr>
+<tr class="memitem:a1a36787652cd45ffb169a41c0122b3fd" id="r_a1a36787652cd45ffb169a41c0122b3fd"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd">parse</a> (const uint8_t *data, size_t len, <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;h, const uint8_t *&amp;payload, size_t &amp;payloadLen)</td></tr>
 <tr class="memdesc:a1a36787652cd45ffb169a41c0122b3fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a packet. payload points into data.  <br /></td></tr>
 <tr class="separator:a1a36787652cd45ffb169a41c0122b3fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:af5cd08287f97015d5c3ece9ccc4a8598" id="r_af5cd08287f97015d5c3ece9ccc4a8598"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#af5cd08287f97015d5c3ece9ccc4a8598">HEADER_SIZE</a> = 12</td></tr>
+<tr class="memitem:af5cd08287f97015d5c3ece9ccc4a8598" id="r_af5cd08287f97015d5c3ece9ccc4a8598"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipRtp.html#af5cd08287f97015d5c3ece9ccc4a8598">HEADER_SIZE</a> = 12</td></tr>
 <tr class="separator:af5cd08287f97015d5c3ece9ccc4a8598"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -133,15 +133,15 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">bool</a> tinysip::SipRtp::parse </td>
+          <td class="memname">static bool tinysip::SipRtp::parse </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *&#160;</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
           <td class="paramname"><em>data</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a>&#160;</td>
+          <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>len</em>, </td>
         </tr>
         <tr>
@@ -153,13 +153,13 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *&amp;&#160;</td>
+          <td class="paramtype">const uint8_t *&amp;&#160;</td>
           <td class="paramname"><em>payload</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> &amp;&#160;</td>
+          <td class="paramtype">size_t &amp;&#160;</td>
           <td class="paramname"><em>payloadLen</em>&#160;</td>
         </tr>
         <tr>
@@ -191,15 +191,15 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">static</a> <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> tinysip::SipRtp::writeHeader </td>
+          <td class="memname">static size_t tinysip::SipRtp::writeHeader </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">uint8_t</a> *&#160;</td>
+          <td class="paramtype">uint8_t *&#160;</td>
           <td class="paramname"><em>out</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classtinysip_1_1SourceIcons.html">const</a> <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="structtinysip_1_1SipRtpHeader.html">SipRtpHeader</a> &amp;&#160;</td>
           <td class="paramname"><em>h</em>&#160;</td>
         </tr>
         <tr>
@@ -232,7 +232,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SourceIcons.html">constexpr</a> <a class="el" href="classtinysip_1_1SourceIcons.html">size_t</a> tinysip::SipRtp::HEADER_SIZE = 12</td>
+          <td class="memname">constexpr size_t tinysip::SipRtp::HEADER_SIZE = 12</td>
         </tr>
       </table>
   </td>

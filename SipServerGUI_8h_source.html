@@ -341,7 +341,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    levels_.onChange = [<span class="keyword">this</span>](uint32_t mask) {</div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>      <span class="keyword">static</span> <span class="keyword">const</span> SipLogLevel order[] = {SipLogLevel::Error, SipLogLevel::Warn, SipLogLevel::Info};</div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 3; i++) {</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (mask &amp; (1u &lt;&lt; i)) <a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.setLevel(order[i]);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (mask &amp; (1u &lt;&lt; i)) SipLogger::logger.setLevel(order[i]);</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>      }</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>      refresh();</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    };</div>
@@ -444,7 +444,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                              tinymd::TypographyRole::kLabel, tinymd::TextAlign::kStart);</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>      log_.addChild(logRows_[r]);</div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    }</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.setOutput(logBuffer_);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    SipLogger::logger.setOutput(logBuffer_);</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// ---- tab bar: selects the page</span></div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    tabs_ = tinymd::TabBar&lt;RGB_T&gt;(tinymd::Bounds(x, y + h, w, tabH));</div>
@@ -565,7 +565,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>    server_.setAutoReplyRecording(recording_.data(), recording_.size());</div>
 <div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <span class="keywordtype">char</span> text[96];</div>
 <div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;%s, %.1f s&quot;</span>, recordingName_.c_str(),</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>             recording_.size() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49">SipRecording::RATE</a>));</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>             recording_.size() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(SipRecording::RATE));</div>
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>    recordingLabel_.setText(text);</div>
 <div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>    SIP_LOG_INFO(<span class="stringliteral">&quot;SipServerGUI&quot;</span>, <span class="stringliteral">&quot;recording &quot;</span> + String(text));</div>
 <div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
@@ -841,7 +841,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>    selfRow_.enabled = server_.isAuthRequired();</div>
 <div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span> </div>
 <div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>    <span class="comment">// Error 1, Warning 2, Info 3; a more detailed level (Debug, Trace) shows as Info</span></div>
-<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> level = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.level());</div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> level = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(SipLogger::logger.level());</div>
 <div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>    levels_.setSelected(0, level &lt;= 1);</div>
 <div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>    levels_.setSelected(1, level == 2);</div>
 <div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>    levels_.setSelected(2, level &gt;= 3);</div>
@@ -869,7 +869,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>    <span class="keywordflow">for</span> (int32_t r = 0; r &lt; kLogLines; r++) {</div>
 <div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>      logRows_[r].setText(r &lt; <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(lines.size()) ? lines[r].c_str() : <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>    }</div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;Level %s&quot;</span>, <a class="code hl_function" href="classtinysip_1_1SipLogger.html#a8b5b6c008392d751ade109f20a1882ab">SipLogger::name</a>(<a class="code hl_variable" href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">SipLogger::logger</a>.level()));</div>
+<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>    snprintf(text, <span class="keyword">sizeof</span>(text), <span class="stringliteral">&quot;Level %s&quot;</span>, SipLogger::name(SipLogger::logger.level()));</div>
 <div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>    logTitle_.setText(<span class="stringliteral">&quot;Log&quot;</span>);</div>
 <div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    statusTitle_.setText(stopped_ ? <span class="stringliteral">&quot;Server stopped&quot;</span> : <span class="stringliteral">&quot;Users&quot;</span>);</div>
 <div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span> </div>
@@ -1027,10 +1027,7 @@ $(document).ready(function(){initNavTree('SipServerGUI_8h_source.html',''); init
 <div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span> </div>
 <div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span><span class="preprocessor">#endif  </span><span class="comment">// __has_include(&lt;TinyMaterialDesign.h&gt;)</span></div>
-<div class="ttc" id="aclasstinysip_1_1SipLogger_html_a8b5b6c008392d751ade109f20a1882ab"><div class="ttname"><a href="classtinysip_1_1SipLogger.html#a8b5b6c008392d751ade109f20a1882ab">tinysip::SipLogger::name</a></div><div class="ttdeci">static const char * name(SipLogLevel l)</div><div class="ttdoc">The printable name of a level.</div><div class="ttdef"><b>Definition</b> <a href="SipLogger_8h_source.html#l00070">SipLogger.h:70</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipLogger_html_adab730cbd0142fdfedc8d57b7ccde419"><div class="ttname"><a href="classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419">tinysip::SipLogger::logger</a></div><div class="ttdeci">static SipLogger logger</div><div class="ttdoc">The one logger used by all TinySIP classes.</div><div class="ttdef"><b>Definition</b> <a href="SipLogger_8h_source.html#l00040">SipLogger.h:40</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1SipRecording_html_a8496d560158e14cad566afe9217829d4"><div class="ttname"><a href="classtinysip_1_1SipRecording.html#a8496d560158e14cad566afe9217829d4">tinysip::SipRecording::decode</a></div><div class="ttdeci">static bool decode(const uint8_t *data, size_t len, std::vector&lt; int16_t &gt; &amp;pcm, String &amp;error)</div><div class="ttdoc">Decodes a WAV, MP3 or AAC file into 8 kHz mono PCM.</div><div class="ttdef"><b>Definition</b> <a href="SipRecording_8h_source.html#l00060">SipRecording.h:60</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipRecording_html_a957ad6565ed1e522e8b20e8dc9216e49"><div class="ttname"><a href="classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49">tinysip::SipRecording::RATE</a></div><div class="ttdeci">static constexpr uint32_t RATE</div><div class="ttdoc">The rate the server plays the recording at (G.711)</div><div class="ttdef"><b>Definition</b> <a href="SipRecording_8h_source.html#l00043">SipRecording.h:43</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

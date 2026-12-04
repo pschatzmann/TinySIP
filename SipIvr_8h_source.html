@@ -253,7 +253,7 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    h.sequence = sequence_;</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    h.timestamp = timestamp_;</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    h.ssrc = ssrc_;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">size_t</span> len = <a class="code hl_function" href="classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef">SipRtp::writeHeader</a>(packet, h);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">size_t</span> len = SipRtp::writeHeader(packet, h);</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; n; i++) packet[len + i] = encode(greeting_[greetingPos_ + i]);</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    sendTo(*a_, callerIp_, callerPort_, packet, len + n);</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    greetingPos_ += n;</div>
@@ -293,7 +293,7 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>      SipRtpHeader h;</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>      <span class="keyword">const</span> uint8_t* data = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>      <span class="keywordtype">size_t</span> len = 0;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>      <span class="keywordflow">if</span> (!<a class="code hl_function" href="classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd">SipRtp::parse</a>(buf, n, h, data, len) || h.payloadType != payload_) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>      <span class="keywordflow">if</span> (!SipRtp::parse(buf, n, h, data, len) || h.payloadType != payload_) <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>      <span class="keywordflow">if</span> (bridged_) {</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        sendTo(*b_, calleeIp_, calleePort_, buf, n);</div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        relayed_++;</div>
@@ -354,8 +354,6 @@ $(document).ready(function(){initNavTree('SipIvr_8h_source.html',''); initResiza
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#endif  </span><span class="comment">// TINYSIP_HAS_AUDIOTOOLS</span></div>
-<div class="ttc" id="aclasstinysip_1_1SipRtp_html_a1a36787652cd45ffb169a41c0122b3fd"><div class="ttname"><a href="classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd">tinysip::SipRtp::parse</a></div><div class="ttdeci">static bool parse(const uint8_t *data, size_t len, SipRtpHeader &amp;h, const uint8_t *&amp;payload, size_t &amp;payloadLen)</div><div class="ttdoc">Parses a packet. payload points into data.</div><div class="ttdef"><b>Definition</b> <a href="SipRtp_8h_source.html#l00062">SipRtp.h:62</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipRtp_html_a1e2da9b4f0e94b77ca96737a7977f8ef"><div class="ttname"><a href="classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef">tinysip::SipRtp::writeHeader</a></div><div class="ttdeci">static size_t writeHeader(uint8_t *out, const SipRtpHeader &amp;h)</div><div class="ttdoc">Writes the 12 byte fixed header (version 2, no padding/extension/CSRC)</div><div class="ttdef"><b>Definition</b> <a href="SipRtp_8h_source.html#l00045">SipRtp.h:45</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

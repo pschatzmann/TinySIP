@@ -15,7 +15,7 @@ var searchData=
   ['config_5ffile_12',['CONFIG_FILE',['../classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3',1,'tinysip::Telephone']]],
   ['contacteditdialog_13',['contacteditdialog',['../classtinysip_1_1ContactEditDialog.html',1,'tinysip::ContactEditDialog&lt; RGB_T &gt;'],['../classtinysip_1_1ContactEditDialog.html#a6ea93b4e4f9359a9fb245d3ad7701bb1',1,'tinysip::ContactEditDialog::ContactEditDialog()']]],
   ['contacteditdialog_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_14',['ContactEditDialog&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactEditDialog.html',1,'tinysip']]],
-  ['contactlist_15',['contactlist',['../classtinysip_1_1ContactList.html',1,'tinysip::ContactList'],['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()'],['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()']]],
+  ['contactlist_15',['contactlist',['../classtinysip_1_1ContactList.html',1,'tinysip::ContactList'],['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()'],['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()']]],
   ['contactmenu_16',['contactmenu',['../classtinysip_1_1ContactMenu.html',1,'tinysip::ContactMenu&lt; RGB_T &gt;'],['../classtinysip_1_1ContactMenu.html#ab0d260fb54c89bb2fd1f2ee051528971',1,'tinysip::ContactMenu::ContactMenu()']]],
   ['contactmenu_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_17',['ContactMenu&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactMenu.html',1,'tinysip']]],
   ['contactnumber_18',['ContactNumber',['../structtinysip_1_1ContactNumber.html',1,'tinysip']]],

@@ -21,6 +21,13 @@ var hierarchy =
     ] ],
     [ "tinysip::IncomingCallDialog< RGB_T >", "classtinysip_1_1IncomingCallDialog.html", null ],
     [ "tinysip::IncomingCallDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1IncomingCallDialog.html", null ],
+    [ "tinymd::Label", null, [
+      [ "tinysip::FitLabel< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1FitLabel.html", null ],
+      [ "tinysip::FitLabel< RGB_T >", "classtinysip_1_1FitLabel.html", null ]
+    ] ],
+    [ "tinygpu::LCDBoardESP32S3_2_8Display", null, [
+      [ "tinysip::HosyondBoard", "classtinysip_1_1HosyondBoard.html", null ]
+    ] ],
     [ "tinysip::LogPage< RGB_T >", "classtinysip_1_1LogPage.html", null ],
     [ "tinysip::LogPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1LogPage.html", null ],
     [ "tinysip::NumberChooserDialog< RGB_T >", "classtinysip_1_1NumberChooserDialog.html", null ],
