@@ -10,8 +10,8 @@ client.setAudio(rtpUdp, microphone, speaker);  // 16 bit mono PCM, 8 kHz Stream 
 
 Audio needs [arduino-audio-tools](https://github.com/pschatzmann/arduino-audio-tools) with its
 G.711 codec ([codec-g7xx](https://github.com/pschatzmann/codec-g7xx)). The library detects it by the
-header `AudioTools/AudioCodecs/CodecG7xx.h` and then defines `TINYSIP_HAS_AUDIOTOOLS`;
-`TINYSIP_NO_AUDIOTOOLS` turns it off. Without audio-tools the client and the server still do the full
+header `AudioTools/AudioCodecs/CodecG7xx.h`. 
+`TINYSIP_USE_AUDIOTOOLS` 0 turns it off. Without audio-tools the client and the server still do the full
 signalling, and the negotiated RTP address and codec are available from `client.remoteMedia()`.
 
 The auto reply's recording also needs the Helix decoder of [codec-helix](https://github.com/pschatzmann/codec-helix)

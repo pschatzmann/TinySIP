@@ -4,7 +4,7 @@ project(tinysip VERSION 0.1.0 LANGUAGES CXX C)
 option(TINYSIP_BUILD_TESTS "Build the unit and loopback tests" ON)
 option(TINYSIP_BUILD_EXAMPLES "Build the desktop examples" ON)
 option(TINYSIP_ARDUINO_EMULATOR "Build the Arduino API parts against Arduino-Emulator" ON)
-option(TINYSIP_AUDIOTOOLS "Build the RTP audio support with arduino-audio-tools" ON)
+option(TINYSIP_USE_AUDIOTOOLS "Build the RTP audio support with arduino-audio-tools" ON)
 
 # Optional root folder containing Arduino libraries (TinySIP, TinyMDNS, etc.)
 set(TINYSIP_ARDUINO_LIBRARIES_DIR "$ENV{ARDUINO_LIBRARIES_DIR}" CACHE PATH
@@ -104,7 +104,7 @@ endif()
 
 # ---------------------------------------------- arduino-audio-tools (RTP audio)
 # SipRtp.h uses AudioTools for the G.711 codec and the Stream / Print endpoints.
-if(TINYSIP_AUDIOTOOLS AND TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYSIP_AUDIOTOOLS_DIR}/CMakeLists.txt
+if(TINYSIP_USE_AUDIOTOOLS AND TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYSIP_AUDIOTOOLS_DIR}/CMakeLists.txt
    AND EXISTS ${TINYSIP_CODEC_G7XX_DIR}/CMakeLists.txt)
   # codec-g7xx: the G.711 functions (g72x.h) that AudioTools calls
   set(BUILD_SHARED_LIBS OFF)

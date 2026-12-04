@@ -4,8 +4,7 @@ Every limit is a `#define` that can be overridden before including `TinySIP.h`.
 All of them are in one place, `src/tinysip/SipConfig.h`, which is the file to edit to change a default.
 The ones of the telephone are `TINYSIP_TELEPHONE_LOCAL_PORT` (default 5062) and
 `TINYSIP_DISCOVERY_INTERVAL_MS` (default 2000, how often the phones are asked). Audio: define
-`TINYSIP_NO_AUDIOTOOLS` to leave arduino-audio-tools out even when it is installed. The
-`TINYSIP_HAS_*` macros are set by the library from what it finds; they are not settings.
+`TINYSIP_USE_AUDIOTOOLS` to use arduino-audio-tools 
 
 For example `TINYSIP_MAX_BINDINGS`, `TINYSIP_MAX_USERS`,
 `TINYSIP_MAX_TRANSACTIONS`, `TINYSIP_T1_MS`, `TINYSIP_LOG_LEVEL` (0–5, output on Serial),

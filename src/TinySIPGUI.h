@@ -2,9 +2,7 @@
 // Arduino sketches only see the top level of src/, so the GUI headers are
 // available as <TinySIPGUI.h>. It needs TinyMaterialDesign (see the headers).
 #include "TinySIP/gui/client/TelephoneGUI.h"
-#if __has_include(<TinyJSON.h>)
 #include "TinySIP/gui/server/SipServerGUI.h"
-#endif
 
 namespace tinysip {}
 

@@ -3,9 +3,7 @@
 //
 // SipRtp      : RTP header build / parse (no dependencies)
 // SipMedia    : G.711 (PCMU/PCMA) audio over RTP, using the G.711 codec of
-//               arduino-audio-tools (AudioTools/AudioCodecs/CodecG7xx.h). Only
-//               compiled when that header is available (define
-//               TINYSIP_NO_AUDIOTOOLS to disable it).
+//               arduino-audio-tools 
 
 #include <stddef.h>
 #include <Arduino.h>
@@ -85,8 +83,7 @@ class SipRtp {
 
 }  // namespace tinysip
 
-#if !defined(TINYSIP_NO_AUDIOTOOLS) && __has_include("AudioTools/AudioCodecs/CodecG7xx.h")
-#define TINYSIP_HAS_AUDIOTOOLS 1
+#if defined(TINYSIP_HAS_AUDIOTOOLS) && __has_include("AudioTools/AudioCodecs/CodecG7xx.h")
 // only the G.711 codec of arduino-audio-tools (AudioTools.h needs the full core)
 #include "AudioTools/AudioCodecs/CodecG7xx.h"
 

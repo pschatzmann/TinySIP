@@ -33,8 +33,6 @@
 // captures the SIP log (SipLogger) for the Log page; the log is still written to
 // Serial. Requires TinyMaterialDesign (and TinyGPU); the header is empty without it.
 
-#if __has_include(<TinyMaterialDesign.h>)
-
 #include <stddef.h>
 #include <stdint.h>
 #include <SPI.h>   // display (TinyGPU)
@@ -60,11 +58,12 @@
 #include "TinySIP/server/SipServer.h"
 #include "TinySIP/server/SipRecording.h"
 
-// #if __has_include(<dirent.h>)
-// #include <dirent.h>
-// #include <stdlib.h>
-// #define TINYSIP_GUI_FILES 1
-// #endif
+// On the desktop we can define the default directory
+#if __has_include(<dirent.h>)
+#include <dirent.h>
+#include <stdlib.h>
+#define TINYSIP_GUI_FILES 1
+#endif
 
 namespace tinysip {
 
@@ -922,4 +921,3 @@ class SipServerGUI {
 
 }  // namespace tinysip
 
-#endif  // __has_include(<TinyMaterialDesign.h>)

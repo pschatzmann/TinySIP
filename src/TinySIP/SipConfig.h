@@ -116,5 +116,6 @@
 #define TINYSIP_SERVER_CONNECT_MS 5000
 #endif
 
-// Audio: define TINYSIP_NO_AUDIOTOOLS to build without arduino-audio-tools (RTP media, recordings)
-// even when the library is installed. It is read, not defined, here.
+#ifndef TINYSIP_USE_AUDIOTOOLS
+#define TINYSIP_USE_AUDIOTOOLS 1
+#endif
