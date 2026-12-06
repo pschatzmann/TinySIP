@@ -95,6 +95,7 @@ class SipClient {
     this->domain = domain.length() ? domain : serverIp.toString();
     this->user = user;
     started = true;
+    serverAnswered = false;
     creds.username = user;
     creds.password = password;
     regCallId = sipRandomCallId();
@@ -135,9 +136,10 @@ class SipClient {
   /// Local RTP port advertised in the SDP
   void setRtpPort(uint16_t port) { rtpPort = port; }
 
-  /// true: REGISTER sends the password given to begin() in the header
-  /// "X-TinySIP-Password", so a server with self-registration creates this account.
-  /// Set it before begin(). The password is sent in plain text.
+  /// true: when the server does not know this account and offers self-registration (a 403 with
+  /// "X-TinySIP-Self-Registration: on"), REGISTER is sent once more with the password given to
+  /// begin() in the header "X-TinySIP-Password", and the server creates the account. The password
+  /// is sent in plain text, but only then: not with the REGISTER of an account the server knows.
   void setSelfRegistration(bool on) { selfRegistration = on; }
 
 #if TINYSIP_HAS_AUDIOTOOLS
@@ -174,6 +176,7 @@ class SipClient {
     this->domain = localAddress.toString();
     this->user = user;
     started = true;
+    serverAnswered = false;
     regCallId = sipRandomCallId();
     regTag = sipRandomTag();
     regCSeq = 0;
@@ -334,6 +337,10 @@ class SipClient {
     }
   }
 
+  /// True once the server has sent any response since begin() (also a 401 or 403): it is there,
+  /// even while the registration is not complete
+  bool hasServerAnswered() const { return serverAnswered; }
+
   /// The state of the current call.
   SipCallState callState() const { return dialog.state; }
 
@@ -343,6 +350,8 @@ class SipClient {
   /// Where the other party of the current call is reached: its Contact address with the port, e.g.
   /// "sip:alice@10.0.0.5:5062" (else its URI). Empty when idle.
   String peerContact() const { return dialog.remoteTarget; }
+  /// The Call-ID of the call in progress ("" when there is none)
+  String callId() const { return dialog.callId; }
 
   /// True when the current call goes straight to the peer, without the server
   bool isDirectCall() const { return dialog.direct; }
@@ -361,6 +370,7 @@ class SipClient {
       if (msg.isRequest) {
         onRequest(msg, ip, port);
       } else {
+        if (!directMode && ip == serverIp) serverAnswered = true;
         onResponse(msg);
       }
     }
@@ -520,7 +530,7 @@ class SipClient {
     req.addHeader("Contact", "<" + myContact() + ">;expires=" + String(expires));
     req.addHeader("Expires", String(expires));
     if (auth.length()) req.addHeader(authName, auth);
-    if (selfRegistration) req.addHeader("X-TinySIP-Password", creds.password);
+    if (selfRegistration && offerPassword) req.addHeader("X-TinySIP-Password", creds.password);
     return sendTx(req, sipRandomBranch()) != nullptr;
   }
 
@@ -682,8 +692,17 @@ class SipClient {
   /// REFER in the connected call (the transferor asks us to call another number): we accept it,
   /// end the call with the transferor and call the target
   void onRefer(SipMessage& req, IPAddress ip, uint16_t port) {
-    if (dialog.state != SipCallState::Connected || req.callId() != dialog.callId) {
+    // only the other party of the call may transfer it: the request of the dialog (Call-ID and both
+    // tags, RFC 3261 12.2.2), from where the dialog's requests come from (the peer or the server)
+    if (dialog.state != SipCallState::Connected || req.callId() != dialog.callId ||
+        req.fromTag() != dialog.remoteTag || req.toTag() != dialog.localTag) {
+      SIP_LOG_WARN("SipClient", "REFER outside of the call, 481");
       reply(req, 481, ip, port);
+      return;
+    }
+    if (ip != dialogIp()) {
+      SIP_LOG_WARN("SipClient", "REFER from " + ip.toString() + ", not from the other party, 403");
+      reply(req, 403, ip, port);
       return;
     }
     String target = req.header("Refer-To");
@@ -765,6 +784,13 @@ class SipClient {
     SIP_LOG_DEBUG("SipClient", "<- " + String(msg.statusCode) + " " + method);
     if (!tx) {
       SIP_LOG_WARN("SipClient", "response " + String(msg.statusCode) + " " + method + " matches no request");
+      return;
+    }
+    // a final response again for a finished transaction (a duplicate, or the answer to a request
+    // that was retransmitted while the first answer was on its way): handled already. INVITE
+    // handles it itself (a repeated 200 OK is acknowledged again).
+    if (tx->completed && msg.statusCode >= 200 && method != "INVITE") {
+      SIP_LOG_DEBUG("SipClient", "repeated " + String(msg.statusCode) + " " + method + " ignored");
       return;
     }
     if (method == "REGISTER") {
@@ -1001,12 +1027,17 @@ class SipClient {
 
   void onRegisterResponse(SipMessage& msg, SipTransaction* tx) {
     if (msg.statusCode < 200) return;
+    // a final response again (a duplicate, or the answer to a retransmission): handled already.
+    // A repeated 401 would otherwise end the registration with "failed" while the next REGISTER
+    // with the credentials is on its way.
+    if (tx->completed) return;
     tx->completed = true;
     tx->retransmit = false;
     uint32_t now = millis();
 
     if (msg.statusCode == 200) {
       regAuthTried = false;
+      offerPassword = false;  // the account exists now: the password is not sent again
       if (unregistering) {
         unregistering = false;
         registered = false;
@@ -1030,6 +1061,16 @@ class SipClient {
       sendRegister(lastExpires, auth, authName);
       return;
     }
+    // the server does not know this account and offers self-registration: register again, once,
+    // with the password, so that the server creates the account
+    if (msg.statusCode == 403 && selfRegistration && !offerPassword && !unregistering &&
+        msg.header("X-TinySIP-Self-Registration").equalsIgnoreCase("on")) {
+      SIP_LOG_INFO("SipClient", "unknown account: self-registration with the password");
+      offerPassword = true;
+      sendRegister(lastExpires);
+      return;
+    }
+    offerPassword = false;
     registered = false;
     unregistering = false;
     refreshAt = now + 30000;
@@ -1161,7 +1202,9 @@ class SipClient {
   String domain;
   String user;
   SipCredentials creds;
-  bool selfRegistration = true;  // on by default: the password goes with REGISTER (see setSelfRegistration)
+  bool selfRegistration = true;  // on by default: an unknown account is created (see setSelfRegistration)
+  bool serverAnswered = false;   // a response came from the server since begin()
+  bool offerPassword = false;    // the server asked for the password (self-registration): sent with REGISTER
 
   // registration
   String regCallId;

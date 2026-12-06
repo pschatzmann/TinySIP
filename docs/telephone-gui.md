@@ -72,8 +72,13 @@ Four tabs at the bottom of the screen select the page: **Phone**, **Contacts**, 
 
 - **Settings** holds the fields, edited with the on-screen keyboard:
   - **User** and **Password**: the account the phone registers with;
+  - **Number**: the phone number the other phones show in direct mode (digits only; with a server,
+    the server's number is used);
   - **Server**: an IP address. Empty means the server is found by mDNS (see
-    [mDNS discovery](mdns-discovery.md)).
+    [mDNS discovery](mdns-discovery.md));
+  - **Ring** and **Volume**: the tone of an incoming call (Classic, Double, Beeps) and its volume
+    (Silent, 25 % to 100 %). Each tap chooses the next one and plays it for 3 s. Saving only a new
+    ringtone does not restart the SIP client.
   Switching tabs keeps what was typed on the settings page.
 
 ![Settings on the first start](images/telephone-config.png)
@@ -96,7 +101,8 @@ at start-up and the phone cannot register. Save applies the configuration and st
 Cancel is only enabled once a complete configuration exists. `phone.applyConfig(cfg)` does the same
 from code.
 
-The settings are saved as JSON, `{"user":"alice","password":"...","server":"192.168.1.10"}`, each
+The settings are saved as JSON,
+`{"user":"alice","password":"...","server":"192.168.1.10","number":"","ringtone":0,"ringVolume":50}`, each
 time they are applied (the screen saves them through `phone.saveConfig(print)`). At the next start
 `phone.loadConfig(text, length)` shows them again, and the client starts at once when the user and
 the password are present (`phone.loadConfig` itself does not start the client). The example keeps the
@@ -251,9 +257,16 @@ phone page also shows the call as before (**Answer** and **Reject** on its butto
 
 *The popup over the Phone page, for a call from `bob`.*
 
-While the call is incoming the phone rings: 2 s of tone (440 Hz and 480 Hz), 4 s of silence,
-repeated. The caller hears the same pattern as ringback while its call is ringing. `Telephone`
-makes the tone (arduino-audio-tools' sine generators) and writes it to the `AudioStream` the sketch
+While the call is incoming the phone rings with the ringtone of the settings:
+
+| Ringtone | Tone | Pattern |
+|---|---|---|
+| Classic (default) | 440 Hz + 480 Hz | 2 s on, 4 s off |
+| Double | 400 Hz + 450 Hz | 0.4 s on, 0.2 s off, 0.4 s on, 2 s off |
+| Beeps | 880 Hz | three 0.15 s beeps, then 1.35 s off |
+
+The caller always hears the Classic pattern as ringback while its call is ringing. `Telephone`
+makes the tone (`setRingtone(index, volume)`, `previewRingtone(ms)`) and writes it to the `AudioStream` the sketch
 gives it (`Telephone telephone(microphone, speaker)`), as 16 bit mono 8 kHz PCM. The microphone is
 the input of the calls: it is sent to the peer over RTP, and the peer's voice is written to the speaker. The screen only reports the
 call state (`telephone.ringing(...)`). Without an output the phone is silent.

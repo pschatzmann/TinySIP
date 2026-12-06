@@ -18,8 +18,10 @@
 #include <stdint.h>
 #include <TinyMDNS.h>
 
+#include <algorithm>
 #include <functional>
 #include <optional>
+#include <vector>
 
 #include "TinySIP/SipConfig.h"
 #include "TinySIP/SipLogger.h"
@@ -40,8 +42,6 @@ constexpr uint32_t kMinIntervalMs = 500;
 constexpr uint32_t kMaxIntervalMs = 3600000UL;  // one hour
 constexpr uint32_t kMinExpireMs = 10000;        // a phone is kept at least this long
 constexpr uint32_t kExpireIntervals = 5;        // ... and at least this many intervals
-// How long one query listens for the answers: queryService() blocks for this time
-constexpr uint32_t kListenMs = 500;
 
 /**
  * @brief A phone that answered a discovery query.
@@ -177,18 +177,25 @@ class PhoneDiscovery {
       if (numberNew) number = number_;
     }
     if (numberNew) mdns_->addServiceTxt(kPhoneServiceName, kPhoneProto, "number", number.c_str());
-    mdns_->update();  // answers the queries of the others and sends our announcements
+    mdns_->update();  // answers the queries of the others, sends our announcements, keeps the answers
     if (browse || lastQuery_ == 0 || now - lastQuery_ >= interval) {
+      // a new round: the answers of the last one are dropped (a phone that is gone is no longer
+      // reported), the others answer the query within a few ms
       lastQuery_ = now;
-      askPhones();
+      mdns_->stopQueryService();
+      reported_.clear();
+      mdns_->startQueryService(kPhoneServiceName, kPhoneProto);
     }
+    reportPhones();
     if (time_) time_(millis());
     delay(5);
   }
 
-  // Asks the phones and listens for kListenMs: queryService() collects their answers in that time
-  void askPhones() {
-    const int found = mdns_->queryService(kPhoneServiceName, kPhoneProto, kListenMs);
+  // Reports each phone once per round, as soon as its answer is complete: the answers to our query
+  // and the announcements of a phone that has just started (so it is listed at once, not one
+  // interval later). Does not wait.
+  void reportPhones() {
+    const int found = mdns_->pollQueryService(0);
     const String suffix = String(".") + kPhoneService;
     for (int i = 0; i < found; i++) {
       // "bob._sipphone._udp.local" -> "bob"
@@ -197,7 +204,9 @@ class PhoneDiscovery {
       const String name = instance.substring(0, instance.length() - suffix.length());
       if (name.length() == 0 || name == name_) continue;  // our own answer
       const IPAddress address = mdns_->IP(i);
-      if (static_cast<uint32_t>(address) == 0) continue;  // no address (the A record did not come)
+      if (static_cast<uint32_t>(address) == 0) continue;  // no address yet (the A record did not come)
+      if (std::find(reported_.begin(), reported_.end(), name) != reported_.end()) continue;
+      reported_.push_back(name);
       PhoneInfo phone;
       phone.name = name;
       phone.number = mdns_->txt(i, "number");
@@ -217,6 +226,7 @@ class PhoneDiscovery {
   String number_;                 // guarded by mutex_
   bool numberChanged_ = false;    // guarded by mutex_
   uint32_t lastQuery_ = 0;
+  std::vector<String> reported_;  // the phones reported in this round (task only)
   bool browseNow_ = false;        // guarded by mutex_
   uint32_t interval_ = kDefaultIntervalMs;  // guarded by mutex_
   bool running_ = false;

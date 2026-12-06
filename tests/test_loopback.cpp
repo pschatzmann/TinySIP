@@ -4,6 +4,7 @@
 #include <WiFiUdp.h>
 
 #include <functional>
+#include <string>
 
 #include "TestHarness.h"
 #include "TinySIP.h"
@@ -225,6 +226,40 @@ TEST_CASE(mdns_advertises_and_discovers_sip_server) {
   responder.end();
 }
 
+// The search of the phone's GUI: the query is sent, and each poll only reads what has arrived (no
+// wait), so the screen and the SIP packets are not held up while the server is searched
+TEST_CASE(mdns_query_without_waiting_finds_the_server) {
+  WiFiUDP udpResponder, udpSearch;
+  const IPAddress local(127, 0, 0, 1);
+  TinyMDNS responder(udpResponder, local);
+  CHECK(responder.begin("tinysip-test2"));
+  CHECK(responder.addService("tinysip-test2", "sip", "udp", 15061));
+  TinyMDNS finder(udpSearch, local);
+  CHECK(finder.begin("tinysip-finder-test2"));
+  CHECK(finder.startQueryService("sip", "udp"));
+  int found = 0;
+  uint32_t longestPoll = 0, lastQuery = millis();
+  const uint32_t start = millis();
+  while (found == 0 && millis() - start < 5000) {
+    responder.update();
+    const uint32_t t = millis();
+    found = finder.pollQueryService(0);
+    if (millis() - t > longestPoll) longestPoll = millis() - t;
+    if (millis() - lastQuery > 500) {  // repeated, as the GUI does
+      finder.startQueryService("sip", "udp");
+      lastQuery = millis();
+    }
+    delay(5);
+  }
+  CHECK(found > 0);
+  CHECK(longestPoll < 50);
+  bool ours = false;
+  for (int i = 0; i < found; i++) ours = ours || (finder.instanceName(i) == "tinysip-test2._sip._udp.local" && finder.port(i) == 15061);
+  CHECK(ours);
+  finder.end();
+  responder.end();
+}
+
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
 TEST_CASE(phones_find_each_other_in_the_background) {
   // two phones on the LAN, each with its own background task. What a task hears goes into the
@@ -260,6 +295,31 @@ TEST_CASE(phones_find_each_other_in_the_background) {
   CHECK(!find(listA, "alice", seenByAlice));  // never lists itself
   alice.end();
   CHECK(!alice.isRunning());
+  bob.end();
+}
+
+// A phone that starts is listed by the others at once, from its announcements: not only at their
+// next query (one interval later; here a minute)
+TEST_CASE(a_phone_that_starts_is_heard_from_its_announcement) {
+  WiFiUDP udpA, udpB;
+  ContactList listA("alice", 16);
+  PhoneDiscovery alice, bob;
+  alice.setInterval(60000);
+  bob.setInterval(60000);
+  alice.onHeard([&listA](const PhoneInfo& p) { listA.discovered(p, millis()); });
+  CHECK(alice.begin(udpA, "alice", "101", IPAddress(127, 0, 0, 1), 15092));
+  delay(2000);  // alice's first query is over: bob is not there yet
+  CHECK(bob.begin(udpB, "bob", "102", IPAddress(127, 0, 0, 1), 15093));
+  auto heard = [&listA]() {
+    for (const auto& r : listA.rows()) {
+      if (r.name == "bob" && r.has(kSourceDiscovery)) return true;
+    }
+    return false;
+  };
+  const uint32_t start = millis();
+  while (millis() - start < 4000 && !heard()) delay(10);
+  CHECK(heard());
+  alice.end();
   bob.end();
 }
 #endif
@@ -813,3 +873,271 @@ TEST_CASE(loopback_options_to_the_domain_answers_200) {
   CHECK(answer.statusCode == 200);
 }
 
+
+// The password goes over the wire only when the server asks for it (self-registration of an unknown
+// account): not with the REGISTER of an account, and only once.
+TEST_CASE(self_registration_password_only_when_asked) {
+  WiFiUDP udpServer, udpClient;
+  CHECK(udpServer.begin(15360));
+  SipClient client;
+  int failedCode = 0;
+  client.onRegistration([&](bool ok, int code) {
+    if (!ok) failedCode = code;
+  });
+  client.setSelfRegistration(true);
+  CHECK(client.begin(udpClient, 15361, IPAddress(127, 0, 0, 1), 15360, "127.0.0.1", "carol", "carol-pass"));
+
+  // the next REGISTER that reaches the raw server (false after the time is over)
+  auto nextRegister = [&](SipMessage& req, uint32_t timeoutMs) {
+    const uint32_t start = millis();
+    while (millis() - start < timeoutMs) {
+      client.loop();
+      if (int n = udpServer.parsePacket()) {
+        std::string text(static_cast<size_t>(n), '\0');
+        udpServer.read(reinterpret_cast<uint8_t*>(&text[0]), n);
+        if (SipMessage::parse(String(text.c_str()), req) && req.method == "REGISTER") return true;
+      }
+      delay(1);
+    }
+    return false;
+  };
+  auto answer = [&](const SipMessage& req, int code, bool offer) {
+    SipMessage r = SipMessage::makeResponse(req, code);
+    if (offer) r.addHeader("X-TinySIP-Self-Registration", "on");
+    const String text = r.serialize();
+    udpServer.beginPacket(IPAddress(127, 0, 0, 1), 15361);
+    udpServer.write(reinterpret_cast<const uint8_t*>(text.c_str()), text.length());
+    udpServer.endPacket();
+  };
+
+  SipMessage req;
+  CHECK(nextRegister(req, 2000));
+  CHECK(req.header("X-TinySIP-Password").length() == 0);  // not with the first REGISTER
+  answer(req, 403, true);                                 // unknown account, self-registration offered
+  CHECK(nextRegister(req, 2000));
+  CHECK_STR(req.header("X-TinySIP-Password"), "carol-pass");  // now, once
+  answer(req, 403, false);                                     // refused anyway
+  CHECK(!nextRegister(req, 300));                              // no third attempt
+  for (int i = 0; i < 20 && failedCode == 0; i++) {
+    client.loop();
+    delay(1);
+  }
+  CHECK(failedCode == 403);
+  client.end();
+}
+
+// A 401 that arrives twice for the first REGISTER (the server answered a retransmission too) must
+// not end the registration with "failed (401)": the REGISTER with the credentials is on its way.
+TEST_CASE(repeated_401_does_not_fail_the_registration) {
+  WiFiUDP udpServer, udpClient;
+  CHECK(udpServer.begin(15370));
+  SipClient client;
+  std::vector<int> results;  // the codes reported by onRegistration (200 = registered)
+  client.onRegistration([&](bool ok, int code) { results.push_back(ok ? 200 : code); });
+  client.setSelfRegistration(false);
+  CHECK(client.begin(udpClient, 15371, IPAddress(127, 0, 0, 1), 15370, "127.0.0.1", "alice", "alice-secret"));
+
+  auto nextRegister = [&](SipMessage& req) {
+    const uint32_t start = millis();
+    while (millis() - start < 2000) {
+      client.loop();
+      if (int n = udpServer.parsePacket()) {
+        std::string text(static_cast<size_t>(n), '\0');
+        udpServer.read(reinterpret_cast<uint8_t*>(&text[0]), n);
+        if (SipMessage::parse(String(text.c_str()), req) && req.method == "REGISTER") return true;
+      }
+      delay(1);
+    }
+    return false;
+  };
+  auto answer = [&](const SipMessage& req, int code) {
+    SipMessage r = SipMessage::makeResponse(req, code);
+    if (code == 401) {
+      r.addHeader("WWW-Authenticate",
+                  "Digest realm=\"127.0.0.1\", nonce=\"00000001abcdefabcdefabcdefabcdef\", algorithm=MD5, qop=\"auth\"");
+    }
+    const String text = r.serialize();
+    udpServer.beginPacket(IPAddress(127, 0, 0, 1), 15371);
+    udpServer.write(reinterpret_cast<const uint8_t*>(text.c_str()), text.length());
+    udpServer.endPacket();
+  };
+
+  SipMessage first, second;
+  CHECK(nextRegister(first));
+  answer(first, 401);
+  answer(first, 401);  // the same answer again
+  CHECK(nextRegister(second));
+  CHECK(second.header("Authorization").length() > 0);
+  for (int i = 0; i < 20; i++) {  // the repeated 401 is read meanwhile
+    client.loop();
+    delay(1);
+  }
+  answer(second, 200);
+  for (int i = 0; i < 50 && results.empty(); i++) {
+    client.loop();
+    delay(1);
+  }
+  CHECK(results.size() == 1);
+  CHECK(!results.empty() && results[0] == 200);  // no failure before
+  CHECK(client.isRegistered());
+  client.end();
+}
+
+namespace {
+
+// A raw SIP endpoint for the retransmission tests: sends requests as given and collects what arrives
+struct RawEndpoint {
+  WiFiUDP udp;
+  SipTransport t;
+  uint16_t port = 0;
+  std::vector<SipMessage> inbox;
+
+  bool begin(uint16_t p) {
+    port = p;
+    return t.begin(udp, p);
+  }
+  SipMessage request(const char* method, const String& uri, const String& branch, const String& callId) {
+    SipMessage req = SipMessage::makeRequest(method, uri);
+    req.prependHeader("Via", "SIP/2.0/UDP 127.0.0.1:" + String(port) + ";branch=" + branch);
+    req.addHeader("From", "<sip:raw" + String(port) + "@127.0.0.1>;tag=t" + String(port));
+    req.addHeader("To", "<" + uri + ">");
+    req.addHeader("Call-ID", callId);
+    req.addHeader("CSeq", String("1 ") + method);
+    req.addHeader("Contact", "<sip:raw" + String(port) + "@127.0.0.1:" + String(port) + ">");
+    req.addHeader("Max-Forwards", "70");
+    return req;
+  }
+  void send(const SipMessage& m, uint16_t to) { t.send(IPAddress(127, 0, 0, 1), to, m); }
+  void poll() {
+    SipMessage msg;
+    IPAddress ip;
+    uint16_t p = 0;
+    while (t.receive(msg, ip, p)) inbox.push_back(msg);
+  }
+  int count(const std::function<bool(const SipMessage&)>& match) const {
+    int c = 0;
+    for (const auto& m : inbox) c += match(m) ? 1 : 0;
+    return c;
+  }
+};
+
+void runFor(SipServer& server, RawEndpoint& a, RawEndpoint& b, uint32_t ms) {
+  const uint32_t start = millis();
+  while (millis() - start < ms) {
+    server.loop();
+    a.poll();
+    b.poll();
+    delay(1);
+  }
+}
+
+}  // namespace
+
+// A retransmitted REGISTER gets the answer of the first copy again (the same 401 and nonce), so the
+// phone does not see a second, different challenge
+TEST_CASE(server_answers_a_retransmitted_register_with_the_same_401) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15380, "127.0.0.1"));
+  server.setAuthRequired(true);
+  server.addUser("alice", "alice-secret");
+  RawEndpoint phone, other;
+  CHECK(phone.begin(15381));
+  CHECK(other.begin(15382));
+
+  SipMessage reg = phone.request("REGISTER", "sip:127.0.0.1", "z9hG4bKreg1", "reg1@raw");
+  reg.setHeader("From", "<sip:alice@127.0.0.1>;tag=r1");
+  phone.send(reg, 15380);
+  runFor(server, phone, other, 100);
+  phone.send(reg, 15380);  // the retransmission
+  runFor(server, phone, other, 100);
+  CHECK(phone.inbox.size() == 2);
+  if (phone.inbox.size() == 2) {
+    CHECK(phone.inbox[0].statusCode == 401);
+    CHECK_STR(phone.inbox[1].header("WWW-Authenticate"), phone.inbox[0].header("WWW-Authenticate"));
+  }
+  server.end();
+}
+
+// A retransmitted BYE is forwarded on the branch of the first copy while it has no answer, and gets
+// the callee's answer from the server once it has one (the callee does not see it again)
+TEST_CASE(server_absorbs_a_retransmitted_bye) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15385, "127.0.0.1"));  // no authentication: raw REGISTER
+  RawEndpoint caller, callee;
+  CHECK(caller.begin(15386));
+  CHECK(callee.begin(15387));
+
+  SipMessage reg = callee.request("REGISTER", "sip:127.0.0.1", "z9hG4bKreg2", "reg2@raw");
+  reg.setHeader("From", "<sip:bob@127.0.0.1>;tag=r2");
+  callee.send(reg, 15385);
+  runFor(server, caller, callee, 100);
+  CHECK(callee.count([](const SipMessage& m) { return m.statusCode == 200; }) == 1);
+  callee.inbox.clear();
+
+  const SipMessage bye = caller.request("BYE", "sip:bob@127.0.0.1", "z9hG4bKbye1", "call1@raw");
+  auto isBye = [](const SipMessage& m) { return m.isRequest && m.method == "BYE"; };
+  caller.send(bye, 15385);
+  runFor(server, caller, callee, 100);
+  caller.send(bye, 15385);  // no answer yet: forwarded again
+  runFor(server, caller, callee, 100);
+  CHECK(callee.count(isBye) == 2);
+  if (callee.count(isBye) == 2) {
+    CHECK_STR(callee.inbox[0].topViaBranch(), callee.inbox[1].topViaBranch());  // the same transaction
+    callee.t.send(IPAddress(127, 0, 0, 1), 15385, SipMessage::makeResponse(callee.inbox[0], 200));
+  }
+  runFor(server, caller, callee, 100);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200; }) == 1);
+
+  caller.send(bye, 15385);  // answered: the server sends the 200 again, the callee sees nothing
+  runFor(server, caller, callee, 100);
+  CHECK(callee.count(isBye) == 2);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200; }) == 2);
+  server.end();
+}
+
+// A REFER moves a call: the server takes it only from a phone registered at the sender's address,
+// and the phone only from the other party of its call (Call-ID and tags of the dialog)
+TEST_CASE(refer_from_a_stranger_does_not_transfer_the_call) {
+  Rig rig;
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+  CHECK(rig.alice.call("bob"));
+  CHECK(pumpUntil(rig, [&] { return rig.bobState == SipCallState::Incoming; }));
+  CHECK(rig.bob.answer());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Connected; }));
+
+  WiFiUDP udpStranger;
+  SipTransport stranger;
+  CHECK(stranger.begin(udpStranger, 15097));
+  auto refer = [&](const String& uri, const String& callId, const char* branch) {
+    SipMessage req = SipMessage::makeRequest("REFER", uri);
+    req.prependHeader("Via", String("SIP/2.0/UDP 127.0.0.1:15097;branch=") + branch);
+    req.addHeader("From", "<sip:alice@127.0.0.1>;tag=forged");  // pretends to be alice
+    req.addHeader("To", "<sip:bob@127.0.0.1>;tag=guess");
+    req.addHeader("Call-ID", callId);
+    req.addHeader("CSeq", "9 REFER");
+    req.addHeader("Max-Forwards", "70");
+    req.addHeader("Refer-To", "<sip:eve@127.0.0.1>");
+    return req;
+  };
+  SipMessage answer;
+  // through the server: refused, the stranger is not alice's registration
+  stranger.send(IPAddress(127, 0, 0, 1), 15060, refer("sip:bob@127.0.0.1", "any@x", "z9hG4bKrefer1"));
+  CHECK(waitForMessage(rig, stranger, [](const SipMessage& m) { return !m.isRequest; }, answer, 2000));
+  CHECK(answer.statusCode == 403);
+  // straight to bob's phone: not a request of bob's call
+  // the right Call-ID, but not the tags of the dialog
+  stranger.send(IPAddress(127, 0, 0, 1), 15062, refer("sip:bob@127.0.0.1:15062", rig.bob.callId(), "z9hG4bKrefer2"));
+  CHECK(waitForMessage(rig, stranger, [](const SipMessage& m) { return !m.isRequest; }, answer, 2000));
+  CHECK(answer.statusCode == 481);
+  CHECK(rig.bobState == SipCallState::Connected);
+  CHECK(rig.aliceState == SipCallState::Connected);
+
+  // the real transfer still works (alice's REFER, through the server)
+  CHECK(rig.alice.transfer("100"));  // bob calls alice back: the transfer was taken
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Incoming; }));
+  rig.bob.hangup();
+  for (int i = 0; i < 50; i++) rig.step();
+}

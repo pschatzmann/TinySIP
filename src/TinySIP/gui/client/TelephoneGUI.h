@@ -126,6 +126,12 @@ class TelephoneGUI {
     ctx_.dial = [this](const std::string& number) { dial(number); };
     ctx_.discover = [this]() { discoverContacts(); };
     ctx_.applyConfig = [this](const PhoneConfig& cfg) { applyConfig(cfg); };
+    ctx_.previewRingtone = [this](int index, int volume) {
+      if (state_.callState != SipCallState::Idle) return;  // not over a call
+      app_.setRingtone(index, volume);
+      app_.previewRingtone();
+      app_.setRingtone(state_.config.ringtone, state_.config.ringVolume);  // the saved one rings the calls
+    };
     ctx_.cancelSettings = [this]() {
       if (state_.waitingServer) {
         finishServerWait();  // Cancel ends the search: the phones call each other directly
@@ -149,10 +155,8 @@ class TelephoneGUI {
     statusBar_.wifi().setConnected(connected);
     const bool came = connected && !state_.wifi;  // the WiFi came up just now
     state_.wifi = connected;
-    if (connected && state_.waitingServer && (came || sipDue(millis(), nextServerDiscoverAtMs_))) {
-      tryStartFromDiscovery();
-      nextServerDiscoverAtMs_ = millis() + 1000;
-    }
+    (void)came;
+    if (connected && state_.waitingServer) tryStartFromDiscovery();
     if (connected && !state_.clientStarted && state_.config.isComplete()) startClient();
   }
 
@@ -241,6 +245,14 @@ class TelephoneGUI {
   /// Applies a configuration: shows the phone and starts the client. An incomplete
   /// configuration (no user or no password) keeps the settings page open.
   void applyConfig(const PhoneConfig& cfg) {
+    app_.setRingtone(cfg.ringtone, cfg.ringVolume);
+    if (state_.clientStarted && cfg.isComplete() && cfg.sameAccount(state_.config)) {
+      // only the ringtone changed: the SIP client keeps running
+      state_.config = cfg;
+      saveSettings();
+      showPhone();
+      return;
+    }
     resetServerWait();
     state_.config = cfg;
     showConfigInUse();
@@ -447,7 +459,7 @@ class TelephoneGUI {
   /// Loads the contacts from a JSON document held in a String.
   bool loadContacts(const String& json) { return loadContacts(json.c_str(), json.length()); }
 
-  /// Writes the configuration as {"user":"...","password":"...","server":"..."}. The password is
+  /// Writes the configuration as {"user":"...","password":"...","server":"...","number":"..."}. The password is
   /// plain text in this document: store it on the device only. Returns false when the output failed.
   bool saveConfig(Print& out) const {
     PrintJsonSink sink(out);
@@ -456,6 +468,9 @@ class TelephoneGUI {
     w.write("user", state_.config.user.c_str());
     w.write("password", state_.config.password.c_str());
     w.write("server", state_.config.server.c_str());
+    w.write("number", state_.config.number.c_str());
+    w.write("ringtone", state_.config.ringtone);
+    w.write("ringVolume", state_.config.ringVolume);
     w.endObject();
     return sink.isOk();
   }
@@ -482,15 +497,30 @@ class TelephoneGUI {
     auto onServer = [&](const TinyJSON::Value& v) {
       if (!text(v, cfg.server)) ok = false;
     };
+    auto onNumber = [&](const TinyJSON::Value& v) {  // missing in the files of older versions
+      if (!text(v, cfg.number)) ok = false;
+    };
+    auto onRingtone = [&](const TinyJSON::Value& v) {
+      int32_t n = 0;
+      if (v.as(n)) cfg.ringtone = static_cast<int>(n);
+    };
+    auto onRingVolume = [&](const TinyJSON::Value& v) {
+      int32_t n = 0;
+      if (v.as(n)) cfg.ringVolume = static_cast<int>(n);
+    };
     TinyJSON::Reader reader;
     reader.on("user", onUser);
     reader.on("password", onPassword);
     reader.on("server", onServer);
+    reader.on("number", onNumber);
+    reader.on("ringtone", onRingtone);
+    reader.on("ringVolume", onRingVolume);
     if (!reader.parse(json, length).ok() || !ok) {
       SIP_LOG_ERROR("TelephoneGUI", "settings: malformed JSON");
       return false;
     }
     state_.config = cfg;
+    app_.setRingtone(cfg.ringtone, cfg.ringVolume);
     showConfigInUse();
     if (state_.config.isComplete()) showPhone();
     return true;
@@ -526,6 +556,8 @@ class TelephoneGUI {
 
   /// True when the calls go directly between the phones (no server).
   bool isDirectMode() const { return state_.directMode; }
+  /// True while the phone looks for the SIP server by mDNS (the settings page shows "Waiting for SIP server")
+  bool isWaitingForServer() const { return state_.waitingServer; }
 
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
   /// The phones found on the network by a PhoneDiscovery are listed as contacts, and tapping one dials
@@ -554,10 +586,9 @@ class TelephoneGUI {
   void update(uint32_t nowMs) {
     log_.tick(nowMs);
     settings_.tick(nowMs);
-    if (state_.waitingServer && state_.wifi && sipDue(nowMs, nextServerDiscoverAtMs_)) {
-      tryStartFromDiscovery();
-      nextServerDiscoverAtMs_ = nowMs + 1000;
-    }
+    if (state_.waitingServer && state_.wifi) tryStartFromDiscovery();  // reads the answers, does not wait
+    // any answer of the server (a 401 too) shows that it is there: the registration may take a while
+    if (serverConnectUntilMs_ != 0 && client_.hasServerAnswered()) serverConnectUntilMs_ = 0;
     if (serverConnectUntilMs_ != 0 && sipDue(nowMs, serverConnectUntilMs_)) startDirectFallback();
     // the discovery task (or any other change) may have changed the list
     if (contacts_.takeChanged()) contactsChanged();
@@ -638,7 +669,9 @@ class TelephoneGUI {
     }
     state_.callState = callState;
     state_.peer = peer;
-    app_.ringing(callState == SipCallState::Incoming || callState == SipCallState::Ringing);  // the ringtone
+    // the ringtone of an incoming call, the ringback while the other phone rings
+    app_.ringing(callState == SipCallState::Incoming || callState == SipCallState::Ringing,
+                 callState == SipCallState::Incoming);
     incoming_.update(callState, peerNameOf(peer));
     refresh();
     if (onCallStateChanged) onCallStateChanged(callState, peer);
@@ -674,6 +707,7 @@ class TelephoneGUI {
         SIP_LOG_WARN("TelephoneGUI", "directory subscription unavailable: keeping local contacts");
         setContactsEditable(true);
       }
+      subscribeManualPresence();  // the addresses added by hand (the ones subscribed already are kept)
     }
     refresh();
   }
@@ -721,7 +755,10 @@ class TelephoneGUI {
     state_.waitingServer = false;
     settings_.setWaiting(false);
     contacts_.clearSubscribed();  // a new client has no subscriptions
-    subscribeManualPresence();
+    // through a server the presence is subscribed once registered (onRegistration): at the start
+    // only the REGISTER goes out, a burst of packets is dropped by the ESP32 while it resolves the
+    // server's address (and is then sent twice, with the retransmission)
+    if (state_.directMode) subscribeManualPresence();
     contactsChanged();
   }
 
@@ -747,11 +784,13 @@ class TelephoneGUI {
     nextServerDiscoverAtMs_ = 0;
     serverWaitUntilMs_ = 0;
     discoveredServerAddress_.clear();
+    app_.stopServerSearch();
   }
 
   /// Ends the search without a server (timed out or cancelled): the client starts in direct mode,
   /// and the phones on the network are found by the phone discovery
   void finishServerWait() {
+    app_.stopServerSearch();
     state_.waitingServer = false;
     state_.serverSearchDone = true;
     settings_.setWaiting(false);
@@ -762,10 +801,22 @@ class TelephoneGUI {
   }
 
   /// One mDNS query for the server: starts the client when it answers, else goes on until the deadline
+  /// One step of the server search (from update(), does not wait): the mDNS query is sent every
+  /// kServerQueryMs, the answers are read as they arrive. The client starts with the server found,
+  /// or without a server once TINYSIP_SERVER_DISCOVERY_MS have passed.
   void tryStartFromDiscovery() {
     if (!state_.waitingServer || !state_.wifi) return;
-    if (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (millis() + TINYSIP_SERVER_DISCOVERY_MS) | 1;
-    if (discoverServer(kServerQueryMs)) {
+    const uint32_t now = millis();
+    if (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (now + TINYSIP_SERVER_DISCOVERY_MS) | 1;
+    if (sipDue(now, nextServerDiscoverAtMs_)) {
+      app_.startServerSearch();  // again: a query or its answer may have been lost
+      nextServerDiscoverAtMs_ = now + kServerQueryMs;
+    }
+    String address;
+    if (app_.pollServerSearch(address)) {
+      app_.stopServerSearch();
+      state_.serverFound = true;
+      discoveredServerAddress_ = std::string(address.c_str());
       SIP_LOG_INFO("TelephoneGUI", "server discovered: starting SIP client");
       state_.waitingServer = false;
       settings_.setWaiting(false);
@@ -773,8 +824,9 @@ class TelephoneGUI {
       startClient();
       return;
     }
-    if (sipDue(millis(), serverWaitUntilMs_)) finishServerWait();
+    if (sipDue(now, serverWaitUntilMs_)) finishServerWait();
   }
+
 
   // ---- contacts
 
@@ -915,7 +967,7 @@ class TelephoneGUI {
   std::string callbackNumber_;  // the caller of the incoming call, dialed by Call afterwards
   uint32_t serverWaitUntilMs_ = 0;  // the end of the server search (0: not started)
   uint32_t serverConnectUntilMs_ = 0;  // the server must answer the REGISTER by then (0: answered or direct)
-  static constexpr uint32_t kServerQueryMs = 250;  // one mDNS query: longer than a server takes to answer
+  static constexpr uint32_t kServerQueryMs = 1000;  // the mDNS query is repeated this often while searching
   std::string discoveredServerAddress_;
 };
 

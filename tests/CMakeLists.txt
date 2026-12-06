@@ -8,11 +8,19 @@ add_executable(tinysip_tests
   test_units.cpp
   test_loopback.cpp
   test_callback.cpp
-  test_media.cpp)
+  test_media.cpp
+  test_fuzz.cpp)
 target_link_libraries(tinysip_tests PRIVATE tinysip_arduino)
 target_compile_options(tinysip_tests PRIVATE -Wall -Wextra -Wno-unused-parameter)
 
 add_test(NAME tinysip COMMAND tinysip_tests)
+
+# The fuzz tests alone, with AddressSanitizer and UBSan, for long runs (not run by ctest):
+#   FUZZ_ITERATIONS=200000 FUZZ_SEED=1 build/tests/tinysip_fuzz
+add_executable(tinysip_fuzz test_main.cpp test_fuzz.cpp)
+target_link_libraries(tinysip_fuzz PRIVATE tinysip_arduino)
+target_compile_options(tinysip_fuzz PRIVATE -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined)
+target_link_options(tinysip_fuzz PRIVATE -fsanitize=address,undefined)
 
 # The GUI examples, rendered to a BMP (desktop only, needs TinyMaterialDesign).
 # tests/gui_screenshot.cpp includes the unchanged sketch and saves the screen.

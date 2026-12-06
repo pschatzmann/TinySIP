@@ -109,6 +109,8 @@ class TelephoneContext {
   std::function<void(const PhoneConfig&)> applyConfig;
   /// Cancel on Settings (abort background waiting when active)
   std::function<void()> cancelSettings;
+  /// Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page
+  std::function<void(int, int)> previewRingtone;
   /// Adds a manual address; false when it is not valid, own or listed already
   std::function<bool(const std::string&)> addContact;
   /// Renames a manual address; false when the new name is not valid

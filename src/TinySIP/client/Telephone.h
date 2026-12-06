@@ -6,12 +6,14 @@
 // Arduino sketches include this via <TinySIP/gui/GUI.h>.
 
 #include <stddef.h>
+#include <math.h>
 #include <stdint.h>
 #include <SD_MMC.h>
 #include <WiFi.h>
 #include <WiFiUdp.h>
 
 #include <functional>
+#include <memory>
 #include <string>
 
 #include <AudioTools.h>
@@ -24,7 +26,6 @@
 #include "TinySIP/SipRtp.h"  // TINYSIP_HAS_AUDIOTOOLS
 
 #if defined(TINYSIP_HAS_AUDIOTOOLS)
-#include "AudioTools/CoreAudio/AudioEffects/SoundGenerator.h"  // the ringtone: sine generators
 #endif
 
 namespace tinysip {
@@ -41,6 +42,14 @@ struct PhoneConfig {
   std::string user;
   std::string password;
   std::string server;
+  std::string number;  ///< the phone number for direct calls (discovery sends it); with a server, the server's
+  int ringtone = 0;      ///< the tone of an incoming call: an index of Telephone::ringtoneName()
+  int ringVolume = 50;   ///< the volume of the ringtone in percent (0 is silent)
+
+  /// True when the account or the server differ (the SIP client has to start again); the ringtone does not count.
+  bool sameAccount(const PhoneConfig& o) const {
+    return user == o.user && password == o.password && server == o.server && number == o.number;
+  }
 
   /// True when the user and the password are set.
   bool isComplete() const { return !user.empty() && !password.empty(); }
@@ -88,11 +97,6 @@ class Telephone {
       if (!micReady) SIP_LOG_WARN("Telephone", "no microphone: the calls are silent on this side");
       ringtoneReady_ = shared ? micReady : out_.begin();
       if (!ringtoneReady_) SIP_LOG_WARN("Telephone", "no audio output: the phone is silent");
-#if defined(TINYSIP_HAS_AUDIOTOOLS)
-      const audio_tools::AudioInfo info(kRingRate, 1, 16);  // mono, 16 bit, 8 kHz
-      ringLow_.begin(info, 440.0f);
-      ringHigh_.begin(info, 480.0f);
-#endif
 #if TINYSIP_HAS_AUDIOTOOLS
       client_.setAudio(rtpUdp_, in_, out_);  // the RTP audio of the calls: microphone and speaker
 #endif
@@ -111,13 +115,40 @@ class Telephone {
     ringTick(millis());
   }
 
-  /// The ringtone plays while a call is incoming (the callee's tone) or ringing (the caller's ringback).
-  /// The GUI reports the call state: ringing(true) starts the pattern again, ringing(false) is silence.
-  void ringing(bool on) {
+  /// The ringtone plays while a call is incoming (the callee's tone, the one chosen by setRingtone())
+  /// or ringing (the caller's ringback: always the classic tone). The GUI reports the call state:
+  /// ringing(true) starts the pattern again, ringing(false) is silence.
+  void ringing(bool on, bool incoming = true) {
     ringing_ = on;
+    ringTone_ = incoming ? ringtone_ : 0;
     ringStartMs_ = millis();
     ringSamples_ = 0;
+    ringPreviewUntilMs_ = 0;
+    ringPhaseLow_ = ringPhaseHigh_ = 0.0f;
   }
+
+  /// The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)
+  static int ringtoneCount() { return kRingtoneCount; }
+  /// The name of ringtone index ("Classic", "Double", "Beeps"), "" when there is none
+  static const char* ringtoneName(int index) {
+    return index >= 0 && index < kRingtoneCount ? kRingtones[index].name : "";
+  }
+
+  /// Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)
+  void setRingtone(int index, int volumePercent) {
+    ringtone_ = index >= 0 && index < kRingtoneCount ? index : 0;
+    ringVolume_ = volumePercent < 0 ? 0 : volumePercent > 100 ? 100 : volumePercent;
+  }
+
+  /// Plays the chosen ringtone for ms (on the settings page), unless a call is ringing
+  void previewRingtone(uint32_t ms = 3000) {
+    if (ringing_ && ringPreviewUntilMs_ == 0) return;  // a real call rings
+    ringing(true, true);
+    ringPreviewUntilMs_ = (millis() + ms) | 1;
+  }
+
+  int ringtone() const { return ringtone_; }
+  int ringVolume() const { return ringVolume_; }
 
   /// Finds the SIP server on the network by mDNS (up to 5 s). Returns its address as "ip:port" in
   /// address, or false when none answers. Needs the WiFi.
@@ -209,83 +240,151 @@ class Telephone {
     // Discovery is used only in direct mode. With a SIP server, contacts come
     // from the server directory and we avoid peer discovery announcements.
     if (!found) {
-      if (!discovery_.begin(discoveryUdp_, cfg.user.c_str(), "", local, TINYSIP_TELEPHONE_LOCAL_PORT)) {
+      if (!discovery_.begin(discoveryUdp_, cfg.user.c_str(), cfg.number.c_str(), local, TINYSIP_TELEPHONE_LOCAL_PORT)) {
         SIP_LOG_ERROR("Telephone", "cannot start the phone discovery");
       }
     }
     return found;
   }
 
-  /// Finds the SIP server advertised as "tinysip" (SipServer::advertise), searching up to 5 s in
-  /// 1 s queries. Returns as soon as the server is found.
+ public:
+  /// Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on
+  /// each call), the answers are read by pollServerSearch(). false when the search cannot start
+  /// (no WiFi).
+  bool startServerSearch() {
+    if (!finder_) {
+      // the querier needs our address to join the multicast group: 0.0.0.0 (no WiFi) makes begin() fail
+      finder_.reset(new TinyMDNS(mdnsUdp_, WiFi.localIP()));
+      if (!finder_->begin("tinysip-finder")) {
+        finder_.reset();
+        return false;
+      }
+    }
+    return finder_->startQueryService("sip", "udp");
+  }
+
+  /// Reads the answers that have arrived for startServerSearch() (does not wait). true and the
+  /// address as "ip:port" when the SIP server has answered.
+  bool pollServerSearch(String& address) {
+    if (!finder_) return false;
+    IPAddress server;
+    uint16_t port = 0;
+    if (!pickServer(*finder_, finder_->pollQueryService(0), server, port)) return false;
+    SIP_LOG_INFO("Telephone", "SIP server found by mDNS: " + server.toString() + ":" + String(port));
+    address = server.toString() + ":" + String(port);
+    return true;
+  }
+
+  /// Ends the search of startServerSearch()
+  void stopServerSearch() {
+    if (!finder_) return;
+    finder_->end();
+    finder_.reset();
+  }
+
+ private:
+  /// Finds the SIP server advertised as "tinysip" (SipServer::advertise), searching up to timeoutMs
+  /// in 250 ms queries. Returns as soon as the server is found. Blocks: the GUI uses
+  /// startServerSearch() and pollServerSearch() instead.
   bool findServer(IPAddress& server, uint16_t& port, uint32_t timeoutMs) {
-    // the querier needs our address to join the multicast group: 0.0.0.0 (no WiFi) makes begin() fail
     TinyMDNS finder(mdnsUdp_, WiFi.localIP());
     if (!finder.begin("tinysip-finder")) return false;
-    const String wantedShort = "tinysip";
-    const String wantedFqdn = "tinysip._sip._udp.local";
-    const String wantedFqdnDot = "tinysip._sip._udp.local.";
     bool found = false;
-    auto prefer = [](const IPAddress& a, const IPAddress& b) {
-      for (int k = 0; k < 4; ++k) {
-        if (a[k] != b[k]) return a[k] > b[k];
-      }
-      return false;
-    };
     if (timeoutMs < 50) timeoutMs = 50;
     uint32_t until = millis() + timeoutMs;
-    while (!sipDue(millis(), until)) {
+    while (!found && !sipDue(millis(), until)) {
       uint32_t remain = until - millis();
       const uint32_t queryMs = remain > 250 ? 250 : remain;
-      const int n = finder.queryService("sip", "udp", queryMs);
-      for (int i = 0; i < n; i++) {
-        const String instance = finder.instanceName(i);
-        const String hostName = finder.hostname(i);
-        const bool instanceOk = instance.equalsIgnoreCase(wantedShort) || instance.equalsIgnoreCase(wantedFqdn) ||
-                                instance.equalsIgnoreCase(wantedFqdnDot);
-        const bool hostOk = hostName.equalsIgnoreCase(wantedShort);
-        if (!(instanceOk || hostOk)) {
-          continue;
-        }
-        if (static_cast<uint32_t>(finder.IP(i)) == 0) continue;
-
-        SIP_LOG_INFO("Telephone",
-                     "mDNS SIP candidate: instance='" + instance + "' host='" + hostName + "' ip=" +
-                         finder.IP(i).toString() + ":" + String(finder.port(i)));
-
-        if (!found || prefer(finder.IP(i), server)) {
-          server = finder.IP(i);
-          port = finder.port(i);
-          found = true;
-        }
-      }
-      if (found) break;
+      found = pickServer(finder, finder.queryService("sip", "udp", queryMs), server, port);
     }
     if (found) SIP_LOG_INFO("Telephone", "SIP server found by mDNS: " + server.toString() + ":" + String(port));
     finder.end();
     return found;
   }
 
-  // The ring pattern: 2 s of 440 Hz + 480 Hz, then 4 s of silence, repeated. Written in real time
-  // (8000 samples a second), at most a few chunks per loop.
+  /// The TinySIP server among the n answers of a "_sip._udp" query (the highest address when there
+  /// are several)
+  static bool pickServer(TinyMDNS& finder, int n, IPAddress& server, uint16_t& port) {
+    auto prefer = [](const IPAddress& a, const IPAddress& b) {
+      for (int k = 0; k < 4; ++k) {
+        if (a[k] != b[k]) return a[k] > b[k];
+      }
+      return false;
+    };
+    bool found = false;
+    for (int i = 0; i < n; i++) {
+      const String instance = finder.instanceName(i);
+      const String hostName = finder.hostname(i);
+      const bool instanceOk = instance.equalsIgnoreCase("tinysip") ||
+                              instance.equalsIgnoreCase("tinysip._sip._udp.local") ||
+                              instance.equalsIgnoreCase("tinysip._sip._udp.local.");
+      if (!(instanceOk || hostName.equalsIgnoreCase("tinysip"))) continue;
+      if (static_cast<uint32_t>(finder.IP(i)) == 0) continue;
+      SIP_LOG_DEBUG("Telephone", "mDNS SIP candidate: instance='" + instance + "' host='" + hostName + "' ip=" +
+                                     finder.IP(i).toString() + ":" + String(finder.port(i)));
+      if (!found || prefer(finder.IP(i), server)) {
+        server = finder.IP(i);
+        port = finder.port(i);
+        found = true;
+      }
+    }
+    return found;
+  }
+
+  // The ringtones: two tones (high 0: one tone) played in a pattern of on/off times in ms (the
+  // first is on), repeated. Written in real time (8000 samples a second), at most a few chunks per loop.
+  struct Ringtone {
+    const char* name;
+    float low;
+    float high;
+    uint16_t pattern[6];  // on, off, on, off, ...; 0 ends it
+  };
+  static constexpr int kRingtoneCount = 3;
+  static constexpr Ringtone kRingtones[kRingtoneCount] = {
+      {"Classic", 440.0f, 480.0f, {2000, 4000, 0, 0, 0, 0}},       // the North American ring
+      {"Double", 400.0f, 450.0f, {400, 200, 400, 2000, 0, 0}},     // the British double ring
+      {"Beeps", 880.0f, 0.0f, {150, 100, 150, 100, 150, 1350}},  // three short beeps
+  };
   static constexpr uint32_t kRingRate = 8000;
   static constexpr uint32_t kRingChunk = 80;  // 10 ms
 
-  // n is the sample count since the call came in: the tone is on for the first 2 s of each 6 s
+  // n is the sample count since the call came in: on during the on times of the pattern
   int16_t ringSample(uint32_t n) {
-    const uint32_t cycle = n % (6 * kRingRate);
-    if (cycle >= 2 * kRingRate) return 0;
-#if defined(TINYSIP_HAS_AUDIOTOOLS)
-    // the generators run only while the tone is on, so the tone is continuous within each burst
-    return static_cast<int16_t>(ringLow_.readSample() + ringHigh_.readSample());
-#else
-    const float t = static_cast<float>(n % kRingRate) / kRingRate;  // periodic: no precision loss
+    const Ringtone& tone = kRingtones[ringTone_];
+    uint32_t cycle = 0;
+    for (uint16_t ms : tone.pattern) cycle += ms;
+    uint32_t at = static_cast<uint32_t>((static_cast<uint64_t>(n) * 1000 / kRingRate) % cycle);
+    bool on = false;
+    for (int i = 0; i < 6 && tone.pattern[i] != 0; i++) {
+      if (at < tone.pattern[i]) {
+        on = (i % 2) == 0;
+        break;
+      }
+      at -= tone.pattern[i];
+    }
+    if (!on) return 0;
+    // the phases advance only while the tone is on, so each burst is continuous
     const float twoPi = 6.28318530718f;
-    return static_cast<int16_t>(4000.0f * (sinf(twoPi * 440.0f * t) + sinf(twoPi * 480.0f * t)));
-#endif
+    ringPhaseLow_ += tone.low / kRingRate;
+    if (ringPhaseLow_ >= 1.0f) ringPhaseLow_ -= 1.0f;
+    float v = sinf(twoPi * ringPhaseLow_);
+    if (tone.high > 0.0f) {
+      ringPhaseHigh_ += tone.high / kRingRate;
+      if (ringPhaseHigh_ >= 1.0f) ringPhaseHigh_ -= 1.0f;
+      v += sinf(twoPi * ringPhaseHigh_);
+    } else {
+      v *= 2.0f;  // one tone as loud as two
+    }
+    // 50 % is the level of the earlier fixed ringtone (4000 per tone), 100 % twice that
+    const int volume = ringTone_ == ringtone_ ? ringVolume_ : 50;  // the ringback is not changed
+    return static_cast<int16_t>(v * 80.0f * static_cast<float>(volume));
   }
 
   void ringTick(uint32_t nowMs) {
+    if (ringPreviewUntilMs_ != 0 && sipDue(nowMs, ringPreviewUntilMs_)) {
+      ringing_ = false;  // the preview is over
+      ringPreviewUntilMs_ = 0;
+    }
     if (!ringing_ || !ringtoneReady_) return;
     const uint64_t due = static_cast<uint64_t>(nowMs - ringStartMs_) * kRingRate / 1000;
     int16_t buf[kRingChunk];
@@ -298,6 +397,7 @@ class Telephone {
 
   WiFiUDP udp_;
   WiFiUDP mdnsUdp_;
+  std::unique_ptr<TinyMDNS> finder_;  // the server search of startServerSearch()
   WiFiUDP discoveryUdp_;
   WiFiUDP rtpUdp_;  // the RTP packets of the calls
   SipClient client_;
@@ -307,11 +407,13 @@ class Telephone {
   bool ringtoneReady_ = false;
   bool audioOpen_ = false;
   bool storageOpen_ = false;
-#if defined(TINYSIP_HAS_AUDIOTOOLS)
-  audio_tools::SineWaveGenerator<int16_t> ringLow_{4000};   // 440 Hz
-  audio_tools::SineWaveGenerator<int16_t> ringHigh_{4000};  // 480 Hz
-#endif
   bool ringing_ = false;
+  int ringtone_ = 0;     // the tone of the incoming calls (setRingtone)
+  int ringVolume_ = 50;  // in percent
+  int ringTone_ = 0;     // the tone playing now (the ringback is 0)
+  float ringPhaseLow_ = 0.0f;
+  float ringPhaseHigh_ = 0.0f;
+  uint32_t ringPreviewUntilMs_ = 0;  // a preview stops by itself
   uint32_t ringStartMs_ = 0;
   uint32_t ringSamples_ = 0;  // samples of the ringtone written since the call came in
   const char* fallbackServer_ = "";

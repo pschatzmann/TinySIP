@@ -145,6 +145,39 @@ TEST_CASE(settings_survive_save_and_load) {
   CHECK(restarted.config().server == "192.168.1.10");
 }
 
+// The number for direct calls is stored with the settings (and a file without it still loads)
+TEST_CASE(direct_call_number_is_stored_with_the_settings) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  const char* json = "{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\",\"number\":\"301\","
+                     "\"ringtone\":2,\"ringVolume\":75}";
+  CHECK(phone.loadConfig(json, strlen(json)));
+  CHECK(phone.config().number == "301");
+  CHECK(phone.config().ringtone == 2);
+  CHECK(app.ringtone() == 2);  // the telephone rings with it
+  CHECK(app.ringVolume() == 75);
+  StringPrint out;
+  CHECK(phone.saveConfig(out));
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.loadConfig(out.text));
+  CHECK(restarted.config().number == "301");
+  CHECK(restarted.config().ringtone == 2);
+  CHECK(restarted.config().ringVolume == 75);
+}
+
+// A file of an older version has no ringtone: the classic one at half volume
+TEST_CASE(settings_without_a_ringtone_use_the_classic_one) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  const char* json = "{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\"}";
+  CHECK(phone.loadConfig(json, strlen(json)));
+  CHECK(phone.config().ringtone == 0);
+  CHECK(phone.config().ringVolume == 50);
+  CHECK_STR(String(Telephone::ringtoneName(0)), String("Classic"));
+  CHECK(Telephone::ringtoneCount() == 3);
+}
+
 TEST_CASE(loading_settings_shows_the_configuration) {
   Telephone app(microphone, speaker);
   TelephoneGUI<RGB565> phone(app);

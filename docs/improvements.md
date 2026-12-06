@@ -12,22 +12,18 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **Caller ID for outside calls.** The number shown to the outside is not the user's own number.
   **Open.**
 - **Attended transfer (Replaces, RFC 3891).** Only blind transfer (REFER) exists. **Open.**
-- **REFER is not checked against the dialog peer.** `SipClient::onRefer` checks the Call-ID only,
-  and the server routes REFER without a check. **Open.**
 - **Transport.** UDP only. TCP and TLS would be needed for providers that require them, and for
   any use outside a trusted network. **Open.**
 - **Media.** No RTCP, no jitter buffer, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes
   in-band tones only). No re-INVITE and no session timers. **Open.**
 - **Presence** is open / closed only (PIDF basic status). **Open.**
-- **Transactions** are simplified (fixed T1 retransmission, one call at a time). **Open.**
+- **Transactions** are simplified (fixed T1 retransmission, one call at a time). The server answers
+  a retransmitted request with the answer it gave (REGISTER, SUBSCRIBE, and the forwarded requests),
+  but does not retransmit a forwarded request towards the callee itself: that is left to the
+  caller's retransmissions. **Open.**
 
 ## Calls without a server (direct calls)
 
-- **No phone number without a server.** Discovery sends the number that the server's directory
-  gives the phone. A phone in direct mode has none, so other phones show only its name. A number
-  in the settings page would fill it in. **Open.**
-- **No announcements on start.** A phone that starts is seen at the next query of the others (one
-  interval later). RFC 6762 announcements at 1 s, 2 s, 4 s and so on would show it sooner. **Open.**
 - **Phone names are not unique on the network.** Two phones with the same name would both answer
   for it. **Open.**
 - **No accept-only-contacts setting.** Anyone on a direct network can ring a phone. **Open.**
@@ -35,8 +31,10 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 ## Security
 
 - **Plain-text password on self-registration.** The `X-TinySIP-Password` header carries the
-  password unencrypted. Acceptable only on a trusted network. Digest authentication is not
-  applied to the user directory or the presence SUBSCRIBE. **Open.**
+  password unencrypted when an account is created. It is sent only then (after the server's 403
+  with `X-TinySIP-Self-Registration: on`), not with the REGISTER of an existing account.
+  Acceptable only on a trusted network. Digest authentication is not applied to the user
+  directory or the presence SUBSCRIBE. **Open.**
 - **The directory is open.** Any client that can reach the server can read every account name and
   number (`docs/user-directory.md`). **Open.**
 - **Passwords are kept as plain text in the server's user table.** Digest authentication needs the
@@ -45,8 +43,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 ## Storage and persistence
 
-- **Accounts are not saved by the examples.** `saveUsers()` exists, but neither example calls
-  it. Accounts added at run time (addUser, self-registration) are lost on restart. **Open.**
 - **Trunk settings and the recording are not stored.** They are set again after a restart.
   **Open.** (The phone's own settings and contacts are saved by the example, see the Telephone GUI.)
 - **The phone's password is stored as plain text** in `/config.json` on the board's storage
@@ -81,8 +77,8 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   mode; `ListItem` cannot change its title, so it cannot show **Done**. **Open.**
 - **Settings page does not scroll in the screenshot harness.** The trunk and recording sections of
   the server GUI are not visible in the picture. **Open.**
-- **Ringtone selection.** The phone rings with one fixed tone. A settings entry should let the
-  user pick the ringtone (and its volume), stored with the configuration. **Open.**
+- **Ringtones are generated tones.** Three patterns (Classic, Double, Beeps) are built in; a
+  ringtone from a file (as the server's recording) is not supported. **Open.**
 
 ## Server GUI
 
@@ -95,9 +91,13 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 ## Testing
 
-- **No test on the device.** Everything runs on the desktop (emulator, SDL screenshots) and in the
-  Docker interop image. ESP32 builds are compiled but not run. **Open.**
-- **No fuzzing of the parsers.** SIP, SDP, mDNS and JSON readers are tested with fixed samples.
+- **Device tests are run by hand.** `tests/call_scenarios.py` runs calls between desktop phones
+  and an ESP32-S3 with `TelephoneSerialTest` (see [Call tests on the network and on the device](device-tests.md)),
+  but it needs the board on a serial port: it is not part of `ctest` or of a CI run. **Open.**
+- **Fuzzing is mutation-based and short in ctest.** `tests/test_fuzz.cpp` mutates valid samples for
+  the SIP, URI, digest, SDP, directory, RTP and mDNS readers, and feeds a server, a client and
+  TinyMDNS. `tinysip_tests` runs a few hundred inputs per target; long runs use `tinysip_fuzz`
+  (AddressSanitizer, UBSan). There is no coverage-guided fuzzer (libFuzzer) and no corpus that grows.
   **Open.**
 - **Discovery tests use multicast on loopback.** A sandboxed CI machine may not provide it.
   **Open.**

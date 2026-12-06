@@ -4,7 +4,7 @@
 // Log level: Info by default; SipLogger::logger.setLevel() changes it.
 // The data is stored on the SD card (SD_MMC; a directory of the computer on the desktop), in three JSON files:
 //   /server-settings.json       the switches: authRequired and selfRegistration (read at start)
-//   /server-users.json          the accounts, saved on each registration change (read at start)
+//   /server-users.json          the accounts, saved when they change (read at start)
 //   /server-registrations.json  the registrations, saved on each change (for reference: they are
 //                               not restored, the clients register again)
 #include <SD_MMC.h>
@@ -28,6 +28,7 @@ const char USERS_JSON[] =
 
 WiFiUDP udp;
 SipServer server;
+uint32_t savedUserVersion = 0;  // the accounts as last saved (SipServer::userVersionNumber)
 
 // the whole file as text; false when it does not exist
 bool readFile(const char* path, String& text) {
@@ -74,6 +75,7 @@ void saveAccounts() {
   File file = SD_MMC.open(USERS_FILE, "w");
   if (!file) return;
   server.saveUsers(file);
+  savedUserVersion = server.userVersionNumber();
   file.close();
 }
 
@@ -106,13 +108,18 @@ void setup() {
     if (!server.loadUsers(USERS_JSON, sizeof(USERS_JSON) - 1)) Serial.println("bad user document");
     saveAccounts();
   }
+  savedUserVersion = server.userVersionNumber();
 
   server.onRegistration([](const String& user, bool registered, IPAddress, uint16_t) {
     Serial.println(user + (registered ? " registered" : " unregistered"));
-    saveAccounts();  // a self-registered account is kept too
     saveRegistrations();
   });
   Serial.println("SIP server at " + address + ":" + String(TINYSIP_DEFAULT_PORT));
 }
 
-void loop() { server.loop(); }
+void loop() {
+  server.loop();
+  // the accounts are saved when they change (a self-registered account, addUser): not on every
+  // registration, which would rewrite the file on the SD card at each refresh
+  if (server.userVersionNumber() != savedUserVersion) saveAccounts();
+}

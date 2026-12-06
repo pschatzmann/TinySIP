@@ -1,6 +1,7 @@
 #pragma once
-// The settings page: the user, the password (shown as '*' until Show is tapped) and the server's address
-// (empty: the server is found by mDNS). Cancel returns to the phone (only when the configuration is complete),
+// The settings page: the user and the phone number for direct calls, the password (shown as '*' until
+// Show is tapped), the server's address (empty: the server is found by mDNS), and the ringtone with its
+// volume (a tap chooses the next one and plays it). Cancel returns to the phone (only when the configuration is complete),
 // Save applies it. The on-screen keyboard replaces the buttons while a field is edited.
 
 #include <stddef.h>
@@ -38,7 +39,8 @@ class SettingsPage {
     const int32_t fieldH = 32;
     const int32_t fieldGap = 36;
     const int32_t fieldsY = y + 40;
-    const int32_t buttonsY = fieldsY + 2 * fieldGap + fieldH + 8;  // below the last field
+    const int32_t ringY = fieldsY + 3 * fieldGap;                  // the ringtone, below the fields
+    const int32_t buttonsY = ringY + fieldH + 8;
     waitY_ = buttonsY + 40;
     const int32_t halfW = (w - margin * 3) / 2;
     // the keyboard replaces the buttons while typing: at the bottom of the page, the fields above it
@@ -49,9 +51,13 @@ class SettingsPage {
                                   tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);
     title_.setOnBackground(true);
     view.addChild(title_);
-    userField_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x + margin, fieldsY, w - 2 * margin, fieldH), "User",
-                                          "sip user name");
     const int32_t toggleW = 64;
+    const int32_t numberW = 80;
+    userField_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x + margin, fieldsY, w - 3 * margin - numberW, fieldH),
+                                          "User", "sip user name");
+    // the number the other phones show in direct mode (a server gives its own)
+    numberField_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x + w - margin - numberW, fieldsY, numberW, fieldH),
+                                            "Number", "direct");
     passwordField_ = tinymd::TextField<RGB_T>(
         tinymd::Bounds(x + margin, fieldsY + fieldGap, w - 3 * margin - toggleW, fieldH), "Password", "password");
     passwordField_.setPasswordMode(true);  // shown as '*' until the user asks to see it
@@ -63,6 +69,7 @@ class SettingsPage {
     serverField_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x + margin, fieldsY + 2 * fieldGap, w - 2 * margin, fieldH),
                                             "Server", "empty: find by mDNS");
     view.addChild(userField_);
+    view.addChild(numberField_);
     view.addChild(passwordField_);
     view.addChild(serverField_);
     cancel_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, buttonsY, halfW, 32), "Cancel",
@@ -77,6 +84,22 @@ class SettingsPage {
     save_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, buttonsY, halfW, 32), "Save",
                                   tinymd::ButtonVariant::kFilled);
     save_.onClick = [this]() { save(); };
+    ringtone_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, ringY, halfW, fieldH), "",
+                                      tinymd::ButtonVariant::kTonal);
+    ringtone_.onClick = [this]() {
+      ringIndex_ = (ringIndex_ + 1) % Telephone::ringtoneCount();
+      showRingtone();
+      if (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);
+    };
+    volume_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, ringY, halfW, fieldH), "",
+                                    tinymd::ButtonVariant::kTonal);
+    volume_.onClick = [this]() {
+      ringVolume_ = ringVolume_ >= 100 ? 0 : ringVolume_ + 25;  // 0, 25, 50, 75, 100
+      showRingtone();
+      if (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);
+    };
+    view.addChild(ringtone_);
+    view.addChild(volume_);
     view.addChild(cancel_);
     view.addChild(save_);
     waitingLabel_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), "",
@@ -86,6 +109,7 @@ class SettingsPage {
     view.addChild(waitingLabel_);
     keyboard_ = tinymd::Keyboard<RGB_T>(tinymd::Bounds(x, keyboardY, w, 5 * keyboardRowH));
     keyboard_.manage(userField_);
+    keyboard_.manage(numberField_);
     keyboard_.manage(passwordField_);
     keyboard_.manage(serverField_);
     view.addChild(keyboard_);
@@ -103,8 +127,12 @@ class SettingsPage {
   void fill() {
     const PhoneConfig& cfg = ctx_.state.config;
     userField_.setText(cfg.user.c_str());
+    numberField_.setText(cfg.number.c_str());
     passwordField_.setText(cfg.password.c_str());
     serverField_.setText(cfg.server.c_str());
+    ringIndex_ = cfg.ringtone;
+    ringVolume_ = cfg.ringVolume;
+    showRingtone();
     cancel_.enabled = cfg.isComplete();  // the phone is useless without a configuration
   }
 
@@ -115,6 +143,7 @@ class SettingsPage {
   void setWaiting(bool waiting) {
     waiting_ = waiting;
     userField_.enabled = !waiting;
+    numberField_.enabled = !waiting;
     passwordField_.enabled = !waiting;
     serverField_.enabled = !waiting;
     showPassword_.enabled = !waiting;
@@ -155,6 +184,24 @@ class SettingsPage {
     return value.substr(begin, end - begin);
   }
 
+  /// The digits of text (a phone number: the rest is dropped)
+  static std::string digitsOf(const std::string& text) {
+    std::string digits;
+    for (char c : text) {
+      if (std::isdigit(static_cast<unsigned char>(c))) digits += c;
+    }
+    return digits;
+  }
+
+  void showRingtone() {
+    // the buttons keep a pointer to the text: it lives in the page
+    ringLabel_ = std::string("Ring: ") + Telephone::ringtoneName(ringIndex_);
+    volumeLabel_ = ringVolume_ == 0 ? std::string("Silent") : "Volume " + std::to_string(ringVolume_) + "%";
+    ringtone_.setLabel(ringLabel_.c_str());
+    volume_.setLabel(volumeLabel_.c_str());
+    ctx_.invalidate();
+  }
+
   void togglePasswordVisible() { setPasswordVisible(!passwordVisible_); }
 
   void setPasswordVisible(bool visible) {
@@ -169,16 +216,26 @@ class SettingsPage {
     cfg.user = trimCopy(userField_.text());
     cfg.password = trimCopy(passwordField_.text());
     cfg.server = serverField_.text();
+    cfg.number = digitsOf(numberField_.text());
+    cfg.ringtone = ringIndex_;
+    cfg.ringVolume = ringVolume_;
     ctx_.applyConfig(cfg);
   }
 
   TelephoneContext<RGB_T>& ctx_;
   tinymd::Label<RGB_T> title_;
   tinymd::TextField<RGB_T> userField_;
+  tinymd::TextField<RGB_T> numberField_;
   tinymd::TextField<RGB_T> passwordField_;
   tinymd::TextField<RGB_T> serverField_;
   tinymd::Button<RGB_T> showPassword_;
   bool passwordVisible_ = false;
+  tinymd::Button<RGB_T> ringtone_;
+  tinymd::Button<RGB_T> volume_;
+  int ringIndex_ = 0;
+  int ringVolume_ = 50;
+  std::string ringLabel_;
+  std::string volumeLabel_;
   tinymd::Button<RGB_T> cancel_;
   tinymd::Button<RGB_T> save_;
   tinymd::Label<RGB_T> waitingLabel_;

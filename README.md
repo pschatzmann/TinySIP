@@ -46,6 +46,7 @@ Include `TinySIP.h` and nothing else.
 - [User directory](docs/user-directory.md)
 - [Audio](docs/audio.md)
 - [Interoperability tests (Docker)](docs/interop-tests.md)
+- [Call tests on the network and on the device](docs/device-tests.md)
 - [Configuration](docs/configuration.md)
 - [Scope and limits](docs/scope-and-limits.md)
 - [Potential improvements](docs/improvements.md)

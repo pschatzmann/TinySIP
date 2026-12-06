@@ -660,24 +660,67 @@ class SipServer {
 
   void onRequest(SipMessage& req, IPAddress ip, uint16_t p, uint32_t now) {
     SIP_LOG_DEBUG("SipServer", "<- " + req.method + " " + req.requestUri + " from " + ip.toString() + ":" + String(p));
-    if (req.method == "REGISTER") {
-      handleRegister(req, ip, p, now);
-      return;
+    // A retransmission (same branch, method and sender) gets the answer the request has had, so it
+    // is not handled a second time (a new 401 nonce, a second log line, a second forwarded BYE).
+    // A forwarded request without an answer yet is forwarded again (forward() keeps its branch).
+    if (req.method != "ACK") {
+      SipTransaction* tx = txs.findRetransmission(req.topViaBranch(), req.method, ip, p);
+      if (tx && tx->data.length()) {
+        SIP_LOG_DEBUG("SipServer", "retransmitted " + req.method + ": last answer sent again");
+        transport.send(ip, p, tx->data);
+        return;
+      }
+      if (tx && tx->branch.length() == 0) return;  // answered here, nothing to send again
     }
     SipUri target;
+    const bool local = req.method == "REGISTER" || req.method == "SUBSCRIBE" ||
+                       (req.method == "OPTIONS" && target.parse(req.requestUri) && target.user.length() == 0);
+    if (local) {
+      handleLocally(req, ip, p, now);
+      return;
+    }
     if (!target.parse(req.requestUri)) {
       reply(req, 400, ip, p);
       return;
     }
-    if (req.method == "SUBSCRIBE") {
-      handleSubscribe(req, ip, p, target, now);
-      return;
-    }
-    if (req.method == "OPTIONS" && target.user.length() == 0) {
-      reply(req, 200, ip, p);  // the server itself is alive (sipsak, monitoring)
-      return;
-    }
     forward(req, ip, p, target.user, now);
+  }
+
+  /// A request the server answers itself (REGISTER, SUBSCRIBE, OPTIONS to the server). Its final
+  /// answer is kept in a transaction (answer()), for the retransmissions of the request.
+  void handleLocally(SipMessage& req, IPAddress ip, uint16_t p, uint32_t now) {
+    answering_ = txs.create(SipTransaction::Server, now);
+    if (answering_) {
+      answering_->origBranch = req.topViaBranch();  // the branch stays empty: nothing is forwarded
+      answering_->method = req.method;
+      answering_->ip = ip;
+      answering_->port = p;
+    }
+    SipUri target;
+    if (req.method == "REGISTER") {
+      handleRegister(req, ip, p, now);
+    } else if (!target.parse(req.requestUri)) {
+      reply(req, 400, ip, p);
+    } else if (req.method == "SUBSCRIBE") {
+      handleSubscribe(req, ip, p, target, now);
+    } else {
+      reply(req, 200, ip, p);  // OPTIONS: the server itself is alive (sipsak, monitoring)
+    }
+    if (answering_) answering_->completed = true;  // kept for the linger time only
+    answering_ = nullptr;
+  }
+
+  /// Sends a response to a request of ip:p; the final answer of a request handled here is kept
+  void answer(IPAddress ip, uint16_t p, const SipMessage& r) {
+    const String wire = r.serialize();
+    transport.send(ip, p, wire);
+    if (answering_ && r.statusCode >= 200) answering_->data = wire;
+  }
+
+  /// True when user is registered from ip:p
+  bool isRegisteredFrom(const String& user, IPAddress ip, uint16_t p, uint32_t now) const {
+    const Binding* b = findBinding(user, now);
+    return b && b->ip == ip && b->port == p;
   }
 
   /// A request from the trunk: the provider's address
@@ -739,15 +782,19 @@ class SipServer {
       if (!isAck) reply(req, 483, ip, p);
       return;
     }
-    String clientBranch = req.topViaBranch();
-    if (req.method == "INVITE") {
-      // a retransmitted INVITE was already forwarded: the callee has it
-      if (txs.findRetransmission(clientBranch, req.method, ip, p)) return;
-      reply(req, 100, ip, p);  // stops the client from retransmitting the INVITE
+    if (req.method == "REFER" && !isFromTrunk(ip, p) && !isRegisteredFrom(fromUserOf(req), ip, p, now)) {
+      // a transfer moves a call: only a registered phone (from its own address) may ask for one
+      SIP_LOG_WARN("SipServer", "REFER from " + ip.toString() + ":" + String(p) + " as '" + fromUserOf(req) +
+                                    "': not registered there, 403");
+      reply(req, 403, ip, p);
+      return;
     }
-
-    String branch = sipRandomBranch();
-    if (!isAck) {  // ACK is not a transaction of its own
+    String clientBranch = req.topViaBranch();
+    // a retransmission that has had no answer yet: sent again on the branch of the first copy
+    SipTransaction* again = isAck ? nullptr : txs.findRetransmission(clientBranch, req.method, ip, p);
+    if (again && req.method == "INVITE") return;  // the callee has it (the caller had the 100)
+    String branch = again ? again->branch : sipRandomBranch();
+    if (!isAck && !again) {  // ACK is not a transaction of its own
       SipTransaction* tx = txs.create(SipTransaction::Server, now);
       if (!tx) {
         reply(req, 503, ip, p);
@@ -758,6 +805,10 @@ class SipServer {
       tx->method = req.method;
       tx->ip = ip;
       tx->port = p;
+      if (req.method == "INVITE") {  // stops the client from retransmitting the INVITE
+        tx->data = SipMessage::makeResponse(req, 100).serialize();
+        transport.send(ip, p, tx->data);
+      }
     }
 
     String fromUser = fromUserOf(req);
@@ -766,6 +817,10 @@ class SipServer {
     req.prependHeader("Via", "SIP/2.0/UDP " + domain + ":" + String(port) + ";branch=" + branch);
     req.requestUri = target.contact;
     transport.send(target.ip, target.port, req);
+    if (again) {
+      SIP_LOG_DEBUG("SipServer", "retransmitted " + req.method + " " + fromUser + " -> " + local);
+      return;
+    }
     SIP_LOG_INFO("SipServer", req.method + " " + fromUser + " -> " + local);
     if (routedCb) routedCb(req.method, fromUser, local);
   }
@@ -790,7 +845,8 @@ class SipServer {
       return;
     }
     msg.removeHeader("Via", 0);
-    transport.send(tx->ip, tx->port, msg);
+    tx->data = msg.serialize();  // the answer for a retransmission of the request
+    transport.send(tx->ip, tx->port, tx->data);
     // a final response ends the forwarded request: the entry is kept only for its retransmissions
     if (msg.statusCode >= 200) tx->completed = true;
   }
@@ -1038,11 +1094,10 @@ class SipServer {
       return;
     }
     const String clientBranch = req.topViaBranch();
-    if (isInvite) {
-      // a retransmitted INVITE was already forwarded: the trunk has it
-      if (txs.findRetransmission(clientBranch, req.method, ip, p)) return;
-      reply(req, 100, ip, p);  // stops the client from retransmitting the INVITE
-    }
+    // a retransmission that has had no answer yet: sent again on the branch of the first copy
+    SipTransaction* again = isAck ? nullptr : txs.findRetransmission(clientBranch, req.method, ip, p);
+    if (again && isInvite) return;  // the trunk has it (the caller had the 100)
+    if (isInvite) reply(req, 100, ip, p);  // stops the client from retransmitting the INVITE
 
     String branch;
     if (isAck) {
@@ -1050,6 +1105,8 @@ class SipServer {
       TrunkCall* call = findTrunkCallByCallId(req.callId());
       if (!call) return;
       branch = call->branch;
+    } else if (again) {
+      branch = again->branch;
     } else {
       branch = sipRandomBranch();
       SipTransaction* tx = txs.create(SipTransaction::Server, now);
@@ -1062,6 +1119,7 @@ class SipServer {
       tx->method = req.method;
       tx->ip = ip;
       tx->port = p;
+      if (isInvite) tx->data = SipMessage::makeResponse(req, 100).serialize();
     }
 
     SipUri target;
@@ -1085,7 +1143,7 @@ class SipServer {
       call->retried = false;
     }
     transport.send(trunk.ip, trunk.port, out);
-    if (!isAck) {
+    if (!isAck && !again) {
       SIP_LOG_INFO("SipServer", req.method + " " + fromUserOf(req) + " -> trunk " + target.user);
       if (routedCb) routedCb(req.method, fromUserOf(req), target.user);
     }
@@ -1173,7 +1231,7 @@ class SipServer {
   }
 
   void reply(const SipMessage& req, int code, IPAddress ip, uint16_t p) {
-    transport.send(ip, p, SipMessage::makeResponse(req, code));
+    answer(ip, p, SipMessage::makeResponse(req, code));
   }
 
   static String fromUserOf(const SipMessage& req) {
@@ -1243,7 +1301,7 @@ class SipServer {
       }
       SipMessage r = SipMessage::makeResponse(req, 200);
       r.addToTag(s->tag);
-      transport.send(ip, p, r);
+      answer(ip, p, r);
       sendNotify(*s, now, "deactivated");
       s->used = false;
       SIP_LOG_INFO("SipServer", "unsubscribed from " + s->target);
@@ -1274,7 +1332,7 @@ class SipServer {
     SipMessage r = SipMessage::makeResponse(req, 200);
     r.addToTag(s->tag);
     r.addHeader("Expires", String(expires));
-    transport.send(ip, p, r);
+    answer(ip, p, r);
     SIP_LOG_INFO("SipServer", "SUBSCRIBE " + target.user + " (" + event + ") expires=" + String(expires));
     sendNotify(*s, now);  // the current state at once
   }
@@ -1427,7 +1485,13 @@ class SipServer {
       String password;
       if (!findPassword(a.username, password) || !sameUser(a.username, user) || a.realm != domain) {
         SIP_LOG_WARN("SipServer", "REGISTER " + a.username + ": unknown user or realm, 403");
-        reply(req, 403, ip, p);
+        SipMessage refused = SipMessage::makeResponse(req, 403);
+        // an unknown user may create its account: the client sends its password only then (once),
+        // not with every REGISTER
+        if (selfRegistration && newPassword.length() == 0 && sameUser(a.username, user) && a.realm == domain) {
+          refused.addHeader("X-TinySIP-Self-Registration", "on");
+        }
+        answer(ip, p, refused);
         return;
       }
       String expected = SipDigest::computeResponse(a.username, a.realm, password, "REGISTER",
@@ -1484,7 +1548,7 @@ class SipServer {
       r.addHeader("Contact", "<" + contactUri + ">;expires=" + String(expires));
       r.addHeader("Expires", String(expires));
     }
-    transport.send(ip, p, r);
+    answer(ip, p, r);
     SIP_LOG_INFO("SipServer", "REGISTER " + user + " expires=" + String(expires));
   }
 
@@ -1492,7 +1556,7 @@ class SipServer {
     SIP_LOG_DEBUG("SipServer", "REGISTER without valid credentials, challenged");
     SipMessage r = SipMessage::makeResponse(req, 401);
     r.addHeader("WWW-Authenticate", SipDigest::buildChallenge(domain, newNonce(now), true));
-    transport.send(ip, p, r);
+    answer(ip, p, r);
   }
 
   // Stateless nonce: 8 hex digits of the issue time followed by a keyed hash of them
@@ -1610,6 +1674,7 @@ class SipServer {
 
   SipTransport transport;
   SipTransactionTable txs;
+  SipTransaction* answering_ = nullptr;  // the request handled here now (handleLocally): keeps its answer
   Binding bindings[TINYSIP_MAX_BINDINGS];
   User users[TINYSIP_MAX_USERS];
   Subscription subscriptions[TINYSIP_MAX_SUBSCRIPTIONS];

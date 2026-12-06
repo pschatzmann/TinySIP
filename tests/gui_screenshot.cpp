@@ -205,6 +205,14 @@ int main() {
       client.call(CALL_TARGET);
     }
 #endif
+#if defined(GUI_TELEPHONE) && defined(SHOW_SETTINGS)
+    // the search for a server ends with the phone page: the settings are opened again for the picture
+    static bool reopened = false;
+    if (!reopened && !phone.isWaitingForServer() && millis() - start > duration / 2) {
+      reopened = true;
+      phone.showSettingsPage();
+    }
+#endif
     delay(1);
   }
   FileOutput out(SCREENSHOT_FILE);

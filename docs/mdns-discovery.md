@@ -42,9 +42,25 @@ if (finder.begin("tinysip-finder")) {
 ```
 
 `queryService()` blocks for the time it is given. The loop above asks in 1 s queries, at most 5 s in
-all, as the telephone GUI does at start-up, and stops as soon as the server is found. The names of the
-results are the full instance names (`tinysip._sip._udp.local`), so compare them with the name you
-advertised.
+all, and stops as soon as the server is found. The names of the results are the full instance names
+(`tinysip._sip._udp.local`), so compare them with the name you advertised.
+
+A sketch with a screen should not block. `startQueryService()` sends the query and returns at once;
+`pollQueryService(0)` reads the answers that have arrived and returns the number of results so far.
+Calling `startQueryService()` again repeats the query (one may be lost) and keeps the answers.
+`stopQueryService()` ends it.
+
+```cpp
+finder.startQueryService("sip", "udp");     // in setup, or when the search starts
+// in loop():
+int n = finder.pollQueryService(0);         // no wait
+if (n == 0 && millis() - lastQuery > 1000) { finder.startQueryService("sip", "udp"); lastQuery = millis(); }
+```
+
+The telephone GUI searches this way (`Telephone::startServerSearch()` and `pollServerSearch()`): the
+query goes out once a second, the answers are read on each `update()`, and after
+`TINYSIP_SERVER_DISCOVERY_MS` (3 s) without an answer the phone starts in direct mode. The screen
+and the SIP packets are not held up while it searches.
 
 ## Phones on the network
 
@@ -57,21 +73,25 @@ A phone finds the other phones of the local network with the same multicast pack
   (the SIP port), TXT (`number=<phone number>`) and A (the address of `<user>.local`).
 - Each phone sends that query itself every *interval* (2 s by default, see
   [Setting the interval](#setting-the-interval)), and at once when the user chooses **Discover**. It
-  also announces itself when it starts and when its number changes, so the others see it at once.
+  also announces itself when it starts (three times, one second apart) and when its number changes.
+  The others keep these announcements, and the answers to the queries of any phone, so a phone that
+  starts is listed within a second, not one interval later.
 - A phone that answers is put in the phone's list with the discovery source: name, number, address
   and port. The list is the one address list of the phone (see [Telephone GUI](telephone-gui.md)).
   The discovery source is removed from a phone that has not answered for five intervals, and at least
   10 s (`PhoneDiscovery::expireMs()`). So with the default 2 s, a phone is dropped after 10 s, which
   is five missed queries: a few lost packets do not remove a phone.
-- The phone's own answers are not listed. The number is empty until the server's directory has given
-  the phone one: without a server a phone has no number.
+- The phone's own answers are not listed. The number is the one of the settings page (**Number**);
+  it is empty when none is set.
 
 **The code**
 
 `PhoneDiscovery` keeps no list of its own. It owns one `TinyMDNS` (the phone's name,
 number and SIP port) and runs it in the background task: the task answers the queries of the others
-(`update()`) and, once per interval, asks them with `queryService()`, which listens for 500 ms. It
-reports what it hears through callbacks that run in the background task:
+(`update()`) and, once per interval, starts a new round with `startQueryService()`. Each pass reads
+the answers that have arrived (`pollQueryService(0)`, no wait) and reports each phone once per round,
+as soon as its answer is complete. It reports what it hears through callbacks that run in the
+background task:
 
 | Callback | When | The telephone GUI does |
 |---|---|---|

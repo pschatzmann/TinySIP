@@ -18,7 +18,10 @@
 - The transferee ends its call with the transferor before it dials the target, because a client
   holds one call. If the target does not answer or cannot be reached, the other party is left
   without a call.
-- The server routes REFER like any in-call request; it does not check it.
+- The server forwards a REFER only from the address its From user is registered from (403
+  otherwise), and the phone takes it only from the other party of its call: the Call-ID and both
+  tags of the dialog, from the server (or, in a direct call, from the other phone). Anyone who can
+  send from the registered address is still trusted: there is no authentication of in-call requests.
 
 ## Presence and directory
 
@@ -34,8 +37,11 @@
 - REGISTER is open by default; `setAuthRequired(true)` makes it digest-authenticated. INVITE is
   never authenticated.
 - Self-registration is on by default (`setSelfRegistration(true)` on the server and the client; with
-  digest authentication) and lets a device create its account with its own password. The client sends the password in plain text in
-  the `X-TinySIP-Password` header, so use it on a trusted network only.
+  digest authentication) and lets a device create its account with its own password. The server
+  answers the REGISTER of an unknown account with 403 and `X-TinySIP-Self-Registration: on`; only
+  then does the client register again, once, with the password in plain text in the
+  `X-TinySIP-Password` header. The REGISTER of an existing account never carries it. Use
+  self-registration on a trusted network only.
 - Accounts are stored in RAM. Save them with `saveUsers()` (see [JSON storage](json-storage.md)).
 - Registrations are not stored; devices register again after a restart.
 - Numbers are assigned by the server (lowest free, with the extension length), see
