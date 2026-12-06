@@ -73,6 +73,11 @@ class Telephone {
   /// already): the fallback server is used, else direct calls.
   bool begin(const PhoneConfig& cfg, bool searchServer = true) {
     openStorage();
+#if defined(ESP32)
+    // no WiFi power save: while the radio dozes, the access point holds the packets for the phone,
+    // and an INVITE, a 200 OK or a CANCEL arrives seconds late (and the call audio stutters)
+    WiFi.setSleep(false);
+#endif
     if (!audioOpen_) {
       audioOpen_ = true;
       in_.setAudioInfo(audio_tools::AudioInfo(kRingRate, 1, 16));  // mono, 16 bit, 8 kHz

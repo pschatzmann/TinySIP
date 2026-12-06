@@ -7,6 +7,7 @@ add_executable(tinysip_tests
   test_main.cpp
   test_units.cpp
   test_loopback.cpp
+  test_callback.cpp
   test_media.cpp)
 target_link_libraries(tinysip_tests PRIVATE tinysip_arduino)
 target_compile_options(tinysip_tests PRIVATE -Wall -Wextra -Wno-unused-parameter)
@@ -181,3 +182,7 @@ target_compile_options(tinysip_interop_kamailio_alice PRIVATE -x c++)
 target_link_libraries(tinysip_interop_kamailio_alice PRIVATE tinysip_arduino)
 target_compile_definitions(tinysip_interop_kamailio_alice PRIVATE
   "USER=\"alice\"" "PASSWORD=\"alice-secret\"" LOCAL_PORT=5073 SERVER_PORT=5080 "CALL_TARGET=\"bob\"" "SIP_SERVER=\"127.0.0.1\"")
+
+# A scriptable phone for the call tests over the network (tests/call_scenarios.py): not run by ctest
+add_executable(tinysip_phone_agent phone_agent.cpp)
+target_link_libraries(tinysip_phone_agent PRIVATE tinysip_arduino)

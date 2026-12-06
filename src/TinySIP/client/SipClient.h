@@ -283,7 +283,8 @@ class SipClient {
     if (dialog.state != SipCallState::Incoming) return false;
     SipMessage r = SipMessage::makeResponse(dialog.incoming, code);
     r.addToTag(dialog.localTag);
-    transport.send(dialog.peerIp, dialog.peerPort, r);
+    endedFinalResponse = r.serialize();  // sent again for a late retransmission of the INVITE
+    transport.send(dialog.peerIp, dialog.peerPort, endedFinalResponse);
     endCall();
     return true;
   }
@@ -594,6 +595,9 @@ class SipClient {
     String peer = dialog.remoteUri;
     SIP_LOG_INFO("SipClient", "call ended " + peer);
     stopMedia();
+    // an incoming call is remembered: a late retransmission of its INVITE does not ring again
+    endedIncomingCallId = dialog.outgoing ? String() : dialog.callId;
+    if (dialog.outgoing) endedFinalResponse = String();
     dialog.reset();
     if (callCb) callCb(SipCallState::Idle, peer);
   }
@@ -657,7 +661,8 @@ class SipClient {
         reply(req, 200, ip, port);
         SipMessage r = SipMessage::makeResponse(dialog.incoming, 487);
         r.addToTag(dialog.localTag);
-        transport.send(dialog.peerIp, dialog.peerPort, r);
+        endedFinalResponse = r.serialize();  // sent again for a late retransmission of the INVITE
+        transport.send(dialog.peerIp, dialog.peerPort, endedFinalResponse);
         endCall();
       } else {
         reply(req, 481, ip, port);
@@ -702,6 +707,27 @@ class SipClient {
   }
 
   void onInvite(SipMessage& req, IPAddress ip, uint16_t port) {
+    // A retransmission of the INVITE of the incoming call (the caller has not seen an answer yet:
+    // without a server there is no 100 Trying): the last answer is sent again, it is not a new call
+    if (dialog.isActive() && !dialog.outgoing && req.callId() == dialog.callId) {
+      SIP_LOG_DEBUG("SipClient", "INVITE retransmitted: the answer is sent again");
+      if (dialog.state == SipCallState::Incoming) {
+        SipMessage ringing = SipMessage::makeResponse(dialog.incoming, 180);
+        ringing.addToTag(dialog.localTag);
+        ringing.addHeader("Contact", "<" + myContact() + ">");
+        transport.send(ip, port, ringing);
+      } else if (dialog.okText.length()) {
+        transport.send(ip, port, dialog.okText);
+      }
+      return;
+    }
+    // ... of an incoming call that has ended (rejected, cancelled or hung up): it does not ring again
+    if (!dialog.isActive() && endedIncomingCallId.length() && req.callId() == endedIncomingCallId) {
+      SIP_LOG_DEBUG("SipClient", "INVITE of an ended call retransmitted: not a new call");
+      if (endedFinalResponse.length()) transport.send(ip, port, endedFinalResponse);
+      return;
+    }
+    endedFinalResponse = String();
     if (dialog.isActive()) {
       SIP_LOG_WARN("SipClient", "second INVITE while busy, 486");
       reply(req, 486, ip, port);  // one call at a time
@@ -1152,6 +1178,8 @@ class SipClient {
   uint32_t nonceCount = 0;
 
   CallStateCallback callCb;
+  String endedIncomingCallId;  // the last incoming call that ended: a retransmitted INVITE of it is not a new call
+  String endedFinalResponse;   // the final response it got (603, 487), sent again for such a retransmission
   String cancelledCallId;     // the last call ended with CANCEL: its late final response is acknowledged
   String cancelledInviteUri;  // the Request-URI of that INVITE (for the ACK)
   RegistrationCallback regCb;

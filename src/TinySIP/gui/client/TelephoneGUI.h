@@ -106,6 +106,10 @@ namespace tinysip {
 template <typename RGB_T = TINYMD_DEFAULT_RGB_T>
 class TelephoneGUI {
  public:
+  /// Called after each change of the call state, once the screen has been updated (the GUI keeps the
+  /// client's own callback): e.g. for a log or a test driver
+  std::function<void(SipCallState, const String&)> onCallStateChanged;
+
   /// The screen of the telephone. The logic (SIP client, discovery, files, ringtone) is the app's.
   explicit TelephoneGUI(Telephone& app)
       : app_(app),
@@ -637,6 +641,7 @@ class TelephoneGUI {
     app_.ringing(callState == SipCallState::Incoming || callState == SipCallState::Ringing);  // the ringtone
     incoming_.update(callState, peerNameOf(peer));
     refresh();
+    if (onCallStateChanged) onCallStateChanged(callState, peer);
   }
 
   /// What dials the caller of the incoming call: through the server its name (the server routes it),

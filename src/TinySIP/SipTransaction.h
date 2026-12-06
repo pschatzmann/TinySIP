@@ -33,6 +33,7 @@ struct SipTransaction {
   String data;        // client: request text (retransmitted); server: last response
   bool retransmit = false;
   bool completed = false;  // final response seen
+  bool lingering = false;  // completed, and the deadline was shortened to the linger time
   uint32_t nextAt = 0;     // next retransmission (client)
   uint32_t interval = 0;   // current retransmission interval (client)
   uint32_t deadline = 0;   // entry is freed after this time
@@ -49,19 +50,31 @@ class SipTransactionTable {
  public:
   SipTransaction entries[TINYSIP_MAX_TRANSACTIONS];
 
-  /// Allocates a free entry (expired entries are reused). nullptr when full.
+  /// Allocates a free entry (expired entries are reused). When the table is full, the completed
+  /// transaction that would be freed first is reused. nullptr when every entry is still open.
   SipTransaction* create(SipTransaction::Role role, uint32_t now) {
     expire(now);
+    SipTransaction* slot = nullptr;
     for (auto& e : entries) {
       if (e.role == SipTransaction::Free) {
-        e = SipTransaction();
-        e.role = role;
-        e.deadline = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
-        return &e;
+        slot = &e;
+        break;
       }
     }
-    SIP_LOG_ERROR("SipTransaction", "transaction table full");
-    return nullptr;
+    if (!slot) {
+      for (auto& e : entries) {  // the oldest completed one: its final response is there already
+        if (e.completed && (!slot || (int32_t)(e.deadline - slot->deadline) < 0)) slot = &e;
+      }
+      if (slot) SIP_LOG_DEBUG("SipTransaction", "table full: completed " + slot->method + " reused");
+    }
+    if (!slot) {
+      SIP_LOG_ERROR("SipTransaction", "transaction table full");
+      return nullptr;
+    }
+    *slot = SipTransaction();
+    slot->role = role;
+    slot->deadline = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+    return slot;
   }
 
   /// Client transaction with this branch and method. CANCEL shares the branch
@@ -98,12 +111,17 @@ class SipTransactionTable {
     return nullptr;
   }
 
-  /// Frees the transactions that have timed out at time now.
+  /// Frees the transactions that have timed out at time now. A completed transaction is kept for
+  /// TINYSIP_TRANSACTION_LINGER_MS from here (not the whole timeout): it only answers retransmissions.
   void expire(uint32_t now) {
     for (auto& e : entries) {
-      if (e.role != SipTransaction::Free && (int32_t)(now - e.deadline) >= 0) {
-        e.role = SipTransaction::Free;
+      if (e.role == SipTransaction::Free) continue;
+      if (e.completed && !e.lingering) {
+        e.lingering = true;
+        const uint32_t linger = now + TINYSIP_TRANSACTION_LINGER_MS;
+        if ((int32_t)(linger - e.deadline) < 0) e.deadline = linger;
       }
+      if ((int32_t)(now - e.deadline) >= 0) e.role = SipTransaction::Free;
     }
   }
 

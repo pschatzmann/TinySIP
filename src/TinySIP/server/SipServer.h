@@ -791,6 +791,8 @@ class SipServer {
     }
     msg.removeHeader("Via", 0);
     transport.send(tx->ip, tx->port, msg);
+    // a final response ends the forwarded request: the entry is kept only for its retransmissions
+    if (msg.statusCode >= 200) tx->completed = true;
   }
 
 #ifdef TINYSIP_HAS_AUDIOTOOLS

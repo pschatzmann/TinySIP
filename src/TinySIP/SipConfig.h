@@ -48,9 +48,10 @@
 #define TINYSIP_MAX_BUDDIES 8
 #endif
 
-// Number of concurrently tracked transactions (client and server side)
+// Number of concurrently tracked transactions (client and server side). A call through the server
+// takes a few (INVITE, CANCEL, BYE, the NOTIFYs); a finished one is kept TINYSIP_TRANSACTION_LINGER_MS.
 #ifndef TINYSIP_MAX_TRANSACTIONS
-#define TINYSIP_MAX_TRANSACTIONS 16
+#define TINYSIP_MAX_TRANSACTIONS 32
 #endif
 
 // RFC 3261 timers
@@ -63,6 +64,12 @@
 // Transaction timeout (Timer B/F/H: 64 * T1)
 #ifndef TINYSIP_TRANSACTION_TIMEOUT_MS
 #define TINYSIP_TRANSACTION_TIMEOUT_MS (64 * TINYSIP_T1_MS)
+#endif
+
+// How long a transaction is kept once its final response is there (Timer K / T4 of RFC 3261 for UDP):
+// long enough to answer the retransmissions of that response, then the entry is free for new calls
+#ifndef TINYSIP_TRANSACTION_LINGER_MS
+#define TINYSIP_TRANSACTION_LINGER_MS 5000
 #endif
 
 #ifndef TINYSIP_DEFAULT_PORT
