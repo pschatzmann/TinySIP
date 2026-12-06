@@ -69,8 +69,9 @@ parts they have in common (the presence icon, the source icons and the sizes).
 ## Tabs and settings
 
 Tabs at the bottom of the screen select the page: **Phone**, **Messages**, **Contacts** and **Log**.
-**Settings** is not a tab: the menu of the Contacts page opens it (and the phone shows it by itself
-while the configuration is not complete). While it is open no tab is selected; Cancel goes back to the
+**Settings** is not a tab: a tap on the status bar (it has a menu icon at the right) opens it from any
+page, and so does Settings in the menu of the Contacts page. The phone also shows it by itself while the
+configuration is not complete. While it is open no tab is selected; Cancel goes back to the
 page it was opened from. Calls and text messages can be turned off separately before `begin()`:
 
 ```cpp
@@ -82,7 +83,7 @@ gui.begin(...);
 With both false the telephone is turned on. Without the Phone tab, a tap on a contact opens a
 conversation with it instead of dialing.
 
-- **Settings** (Contacts menu) holds the fields, edited with the on-screen keyboard:
+- **Settings** (the status bar, or the Contacts menu) holds the fields, edited with the on-screen keyboard:
   - **User** and **Password**: the account the phone registers with;
   - **Number**: the phone number the other phones show in direct mode (digits only; with a server,
     the server's number is used);
@@ -91,11 +92,14 @@ conversation with it instead of dialing.
   - **Ring** and **Volume**: the tone of an incoming call (Classic, Double, Beeps) and its volume
     (Silent, 25 % to 100 %). Each tap chooses the next one and plays it for 3 s. Saving only a new
     ringtone does not restart the SIP client;
-  - **Calls**: *everyone*, or *contacts only*. With *contacts only* a call rings only when the caller
+  - **Calls**: *all*, or *contacts*. With *contacts* a call rings only when the caller
     is a contact added by hand (by its name or one of its numbers) or a user of the server's
     directory; any other caller gets 403 and the phone stays silent. A phone that is only found on
     the network does not count. The caller's name is what its INVITE says: this keeps strangers from
-    ringing the phone, it does not authenticate them. Changing it does not restart the SIP client.
+    ringing the phone, it does not authenticate them. Changing it does not restart the SIP client;
+  - **Echo cancel**: *on* removes the far end's voice that the speaker sends back into the
+    microphone (for a board whose speaker is close to its microphone, see [Audio](audio.md#echo-cancellation)).
+    It applies from the next call on. Off by default.
   Switching tabs keeps what was typed on the settings page.
 
 ![Settings on the first start](images/telephone-config.png)
@@ -119,7 +123,7 @@ Cancel is only enabled once a complete configuration exists. `phone.applyConfig(
 from code.
 
 The settings are saved as JSON,
-`{"user":"alice","password":"...","server":"192.168.1.10","number":"","ringtone":0,"ringVolume":50,"contactsOnly":false}`, each
+`{"user":"alice","password":"...","server":"192.168.1.10","number":"","ringtone":0,"ringVolume":50,"contactsOnly":false,"echoCancel":false}`, each
 time they are applied (the screen saves them through `phone.saveConfig(print)`). At the next start
 `phone.loadConfig(text, length)` shows them again, and the client starts at once when the user and
 the password are present (`phone.loadConfig` itself does not start the client). The example keeps the

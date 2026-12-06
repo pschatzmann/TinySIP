@@ -1,8 +1,10 @@
 // A scriptable phone for the call tests over the network (tests/call_scenarios.py): a SipClient that
 // takes commands on stdin and prints its events on stdout, one per line.
 //
-// Commands:  call <target> | answer | reject | hangup | state | quit
+// Commands:  call <target> | answer | reject | hangup | state | media | quit
 // Events:    READY | REG ok|fail <code> | STATE <idle|calling|ringing|incoming|connected> <peer> | ERR <text>
+//            MEDIA pt=<payload type> rate=<Hz> sent=<n> received=<n> lost=<n> late=<n> dropped=<n>
+//                  heard=<ms of audio played> level=<rms of it>   (the answer to media)
 //
 // Environment:
 //   AGENT_USER, AGENT_PASSWORD   the account (the password is not used without a server)
@@ -10,6 +12,10 @@
 //   AGENT_SERVER                 the server as ip:port; empty = direct calls between the phones
 //   AGENT_LOCAL_IP               the address this phone tells the others (default: the WiFi address)
 //   AGENT_LOOP_DELAY_MS          a delay in each loop, as a slow device has (default 1)
+//   AGENT_AUDIO                  1: the calls have audio: a 440 Hz tone is sent in real time, and what
+//                                comes in is counted (the media command reports it)
+//   AGENT_RTP_PORT               the local RTP port (two agents on one computer need two)
+//   AGENT_G722                   0: G.711 only (default: G.722 when the library has it)
 
 #include <WiFiUdp.h>
 #include <poll.h>
@@ -17,6 +23,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include <math.h>
 #include <string>
 
 #include "TinySIP.h"
@@ -55,6 +62,52 @@ bool readLine(std::string& buffer, std::string& line, bool& eof) {
   return false;
 }
 
+// A microphone that gives a 440 Hz tone in real time at the rate of the call
+class ToneMic : public Stream {
+ public:
+  void setRate(uint32_t r) {
+    rate = r;
+    start = millis();
+    given = 0;
+    high = false;
+  }
+  int available() override {
+    const uint64_t due = static_cast<uint64_t>(millis() - start) * rate / 1000;
+    return due > given ? static_cast<int>((due - given) * 2) : 0;
+  }
+  // the bytes of the samples, low byte first (Stream::readBytes reads them one by one)
+  int read() override {
+    if (available() <= 0) return -1;
+    const int16_t v = static_cast<int16_t>(6000 * sin(2 * M_PI * 440.0 * given / rate));
+    const uint8_t b = high ? static_cast<uint8_t>((v >> 8) & 0xFF) : static_cast<uint8_t>(v & 0xFF);
+    if (high) given++;
+    high = !high;
+    return b;
+  }
+  int peek() override { return -1; }
+  size_t write(uint8_t) override { return 0; }
+
+ private:
+  uint32_t rate = 8000;
+  uint32_t start = 0;
+  uint64_t given = 0;
+  bool high = false;
+};
+
+// A speaker that counts what is played and its level
+class CountingSpeaker : public Print {
+ public:
+  size_t write(uint8_t) override { return 1; }
+  size_t write(const uint8_t* buf, size_t n) override {
+    const int16_t* s = reinterpret_cast<const int16_t*>(buf);
+    for (size_t i = 0; i < n / 2; i++) energy += static_cast<double>(s[i]) * s[i];
+    samples += n / 2;
+    return n;
+  }
+  double samples = 0;
+  double energy = 0;
+};
+
 }  // namespace
 
 int main() {
@@ -71,6 +124,21 @@ int main() {
   WiFiUDP udp;
   SipClient client;
   client.setLocalAddress(local);
+  if (env("AGENT_G722", "1") == "0") client.setG722(false);
+  if (getenv("AGENT_RTP_PORT")) client.setRtpPort(static_cast<uint16_t>(atoi(getenv("AGENT_RTP_PORT"))));
+#if TINYSIP_HAS_AUDIOTOOLS
+  WiFiUDP rtpUdp;
+  ToneMic mic;
+  CountingSpeaker speaker;
+  uint32_t rate = 8000;
+  if (env("AGENT_AUDIO", "0") == "1") {
+    client.setAudio(rtpUdp, mic, speaker);
+    client.onAudioFormat([&](uint32_t r) {
+      rate = r;
+      mic.setRate(r);
+    });
+  }
+#endif
   client.onRegistration([](bool ok, int code) { emit(String("REG ") + (ok ? "ok " : "fail ") + String(code)); });
   client.onCallState(
       [](SipCallState s, const String& peer) { emit(String("STATE ") + sipCallStateName(s) + " " + peer); });
@@ -109,6 +177,18 @@ int main() {
         ok = client.reject();
       } else if (cmd == "hangup") {
         ok = client.hangup();
+      } else if (cmd == "media") {
+#if TINYSIP_HAS_AUDIOTOOLS
+        const SipMedia& m = client.media();
+        const double level = speaker.samples > 0 ? sqrt(speaker.energy / speaker.samples) : 0;
+        emit(String("MEDIA pt=") + String((int)client.remoteMedia().payloadType) + " rate=" + String(rate) +
+             " sent=" + String(m.packetsSent()) + " received=" + String(m.packetsReceived()) +
+             " lost=" + String(m.jitterBuffer().lost()) + " late=" + String(m.jitterBuffer().late()) +
+             " dropped=" + String(m.jitterBuffer().dropped()) +
+             " heard=" + String((long)(speaker.samples * 1000 / rate)) + " level=" + String((long)level));
+#else
+        emit("ERR no audio in this build");
+#endif
       } else if (cmd == "state") {
         emit(String("STATE ") + sipCallStateName(client.callState()) + " " + client.peer());
       } else if (cmd == "quit") {

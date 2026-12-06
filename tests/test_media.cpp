@@ -252,4 +252,152 @@ TEST_CASE(recording_rejects_data_that_is_not_audio) {
 
 #endif  // TINYSIP_HAS_HELIX
 
+#if TINYSIP_USE_ECHO_CANCELLATION
+
+namespace {
+// Speech-like far-end audio (noise with a changing loudness) and the echo of it in the microphone:
+// delayed by delayMs, with three paths, plus a little noise of the room
+void makeEcho(uint32_t rate, int delayMs, int seconds, std::vector<int16_t>& far, std::vector<int16_t>& mic) {
+  const size_t n = rate * seconds;
+  far.assign(n, 0);
+  mic.assign(n, 0);
+  uint32_t seed = 12345;
+  auto noise = [&]() {
+    seed = seed * 1103515245u + 12345u;
+    return ((int)((seed >> 16) & 0x7fff) - 16384) / 16384.0;
+  };
+  double lp = 0;
+  for (size_t i = 0; i < n; i++) {
+    const double env = 0.15 + 0.85 * fabs(sin(i * 2 * M_PI * 2.3 / rate));
+    lp = 0.7 * lp + 0.3 * noise();
+    far[i] = (int16_t)(lp * 15000 * env);
+  }
+  const size_t d = rate * delayMs / 1000;
+  for (size_t i = 0; i < n; i++) {
+    double e = 0;
+    if (i >= d) e += 0.5 * far[i - d];
+    if (i >= d + 7) e -= 0.25 * far[i - d - 7];
+    if (i >= d + 20) e += 0.1 * far[i - d - 20];
+    mic[i] = (int16_t)(e + 20 * noise());
+  }
+}
+
+// The echo that is left in the last two seconds, in dB below the echo in the microphone
+double echoReduction(uint32_t rate, int delayMs, int seconds = 6) {
+  std::vector<int16_t> far, mic;
+  makeEcho(rate, delayMs, seconds, far, mic);
+  SipEchoCanceller aec;
+  if (!aec.begin(rate)) return 0;
+  std::vector<int16_t> out = mic;
+  const size_t frame = rate / 50;  // 20 ms, as in a call
+  for (size_t f = 0; f + frame <= far.size(); f += frame) {
+    aec.played(&far[f], frame);
+    aec.process(&out[f], frame);
+  }
+  double in = 0, left = 0;
+  for (size_t i = far.size() - 2 * rate; i < far.size(); i++) in += (double)mic[i] * mic[i];
+  for (size_t i = far.size() - 2 * rate; i < far.size(); i++) left += (double)out[i] * out[i];
+  return 10 * log10((in + 1) / (left + 1));
+}
+}  // namespace
+
+TEST_CASE(echo_canceller_removes_the_echo_at_8_and_16_khz) {
+  const double at8 = echoReduction(8000, 5);
+  const double at16 = echoReduction(16000, 5);
+  // the delay of the speaker's and microphone's buffers. (Not a multiple of the block: speexdsp's MDF,
+  // and so this one, learns an echo of three single paths that starts at a block's edge more slowly.)
+  const double late = echoReduction(8000, 75);
+  printf("    echo reduced: 8 kHz %.1f dB, 16 kHz %.1f dB, 75 ms delay %.1f dB\n", at8, at16, late);
+  CHECK(at8 > 20);
+  CHECK(at16 > 20);
+  CHECK(late > 20);
+}
+
+TEST_CASE(echo_canceller_passes_the_voice_when_nothing_is_played) {
+  SipEchoCanceller aec;
+  CHECK(aec.begin(8000));
+  std::vector<int16_t> voice(8000);
+  for (size_t i = 0; i < voice.size(); i++) voice[i] = (int16_t)(8000 * sin(2 * M_PI * 300 * i / 8000.0));
+  std::vector<int16_t> out = voice;
+  for (size_t f = 0; f + 160 <= out.size(); f += 160) aec.process(&out[f], 160);
+  // one block (128 samples) later and about as loud
+  double in = 0, got = 0;
+  for (size_t i = 1000; i < 7000; i++) {
+    in += (double)voice[i - 128] * voice[i - 128];
+    got += (double)out[i] * out[i];
+  }
+  CHECK(got > 0.8 * in && got < 1.2 * in);
+}
+
+TEST_CASE(media_runs_the_echo_cancellation_when_it_is_turned_on) {
+  WiFiUDP udpA, udpB;
+  SipMedia a, b;
+  IPAddress lo(127, 0, 0, 1);
+  CHECK(a.setEchoCancellation(true));
+  CHECK(a.begin(udpA, 16020, lo, 16022, SipSdp::PT_PCMU));
+  CHECK(b.begin(udpB, 16022, lo, 16020, SipSdp::PT_PCMU));
+  CHECK(a.isEchoCancelling());
+  CHECK(!b.isEchoCancelling());
+  std::vector<uint8_t> pcm(3200);
+  for (size_t i = 0; i < pcm.size() / 2; i++) {
+    const int16_t v = (int16_t)(8000 * sin(2 * M_PI * 440 * i / 8000.0));
+    pcm[2 * i] = (uint8_t)(v & 0xFF);
+    pcm[2 * i + 1] = (uint8_t)((v >> 8) & 0xFF);
+  }
+  TestMemoryInput mic(pcm);
+  TestMemoryOutput speaker;
+  a.setInput(mic);
+  b.setOutput(speaker);
+  uint32_t start = millis();
+  while (speaker.bytes.size() < pcm.size() && millis() - start < 3000) {
+    a.loop();
+    b.loop();
+    delay(1);
+  }
+  CHECK(speaker.bytes.size() == pcm.size());
+  a.end();
+  CHECK(!a.isEchoCancelling());
+  b.end();
+}
+
+#endif  // TINYSIP_USE_ECHO_CANCELLATION
+
+// The jitter buffer: packets that come out of order are played in order
+TEST_CASE(media_plays_reordered_packets_in_order) {
+  WiFiUDP sender, udpB;
+  SipMedia b;
+  IPAddress lo(127, 0, 0, 1);
+  CHECK(b.begin(udpB, 16032, lo, 16030, SipSdp::PT_PCMU));
+  TestMemoryOutput speaker;
+  b.setOutput(speaker);
+  CHECK(sender.begin(16030));
+  // three packets of 160 samples, each with its own level, sent as 2, 1, 3
+  const uint16_t order[3] = {2, 1, 3};
+  for (uint16_t k : order) {
+    uint8_t packet[SipRtp::HEADER_SIZE + 160];
+    SipRtpHeader h;
+    h.payloadType = SipSdp::PT_PCMU;
+    h.sequence = k;
+    h.timestamp = 160u * k;
+    h.ssrc = 1;
+    size_t n = SipRtp::writeHeader(packet, h);
+    memset(packet + n, linear2ulaw((int16_t)(1000 * k)), 160);
+    sender.beginPacket(lo, 16032);
+    sender.write(packet, n + 160);
+    sender.endPacket();
+  }
+  uint32_t start = millis();
+  while (speaker.bytes.size() < 3 * 320 && millis() - start < 2000) {
+    b.loop();
+    delay(1);
+  }
+  CHECK(speaker.bytes.size() == 3 * 320);
+  for (int k = 0; k < 3 && speaker.bytes.size() == 3 * 320; k++) {
+    const int16_t v = (int16_t)(speaker.bytes[k * 320] | (speaker.bytes[k * 320 + 1] << 8));
+    CHECK(abs(v - 1000 * (k + 1)) < 100);
+  }
+  sender.stop();
+  b.end();
+}
+
 #endif  // TINYSIP_HAS_AUDIOTOOLS

@@ -90,7 +90,7 @@ A conversation is the other side's **name** (case is ignored):
 - Messages that come while the phone is off are kept by the server only when the phone has an
   account there (see [Text messages](text-messages.md#the-server)). In direct mode the other phone
   must be on.
-- The sender's name is what the message's From says: it is not authenticated. **Calls: contacts only**
+- The sender's name is what the message's From says: it is not authenticated. **Calls: contacts**
   applies to calls, not to messages.
 - No delivery or read receipts beyond the SIP answer, no group conversations, plain text only.
 

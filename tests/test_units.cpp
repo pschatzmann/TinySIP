@@ -2,7 +2,11 @@
 
 #include "TestHarness.h"
 #include "TinySIP.h"
+#include "TinySIP/SipJitterBuffer.h"
 #include <string.h>
+
+#include <functional>
+#include <vector>
 
 using namespace tinysip;
 
@@ -517,4 +521,123 @@ TEST_CASE(phones_not_heard_for_the_expiry_leave_the_list) {
   CHECK(list.has("bob", kSourceDiscovery));
   CHECK(list.expireDiscovered(11001, 10000));    // not heard for more than 10 s: gone
   CHECK(!list.isListed("bob"));
+}
+
+// ---- jitter buffer ----
+
+namespace {
+// What playout() handed out: the first byte of each packet (its number), -1 for a lost one
+struct JitterLog {
+  std::vector<int> played;
+  void operator()(const uint8_t* data, size_t) { played.push_back(data ? data[0] : -1); }
+};
+void pushPacket(tinysip::SipJitterBuffer& jb, uint16_t seq, uint8_t id, uint32_t now) {
+  uint8_t data[160];
+  memset(data, id, sizeof(data));
+  jb.push(seq, data, sizeof(data), now);
+}
+}  // namespace
+
+TEST_CASE(jitter_buffer_waits_for_the_prefill_and_plays_in_order) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  pushPacket(jb, 101, 2, 0);  // the second packet comes first
+  jb.playout(10, std::ref(log));
+  CHECK(log.played.empty());  // one packet, waited 10 ms: not yet
+  pushPacket(jb, 100, 1, 15);
+  jb.playout(15, std::ref(log));  // two packets: starts, nothing due at once
+  CHECK(log.played.empty());
+  jb.playout(16, std::ref(log));
+  CHECK(log.played.size() == 1 && log.played[0] == 1);  // 100 before 101
+  jb.playout(36, std::ref(log));
+  CHECK(log.played.size() == 2 && log.played[1] == 2);
+  CHECK(jb.lost() == 0);
+}
+
+TEST_CASE(jitter_buffer_starts_after_the_prefill_time_with_one_packet) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  pushPacket(jb, 7, 1, 0);
+  jb.playout(39, std::ref(log));
+  jb.playout(40, std::ref(log));  // 40 ms: starts
+  jb.playout(41, std::ref(log));
+  CHECK(log.played.size() == 1);
+}
+
+TEST_CASE(jitter_buffer_conceals_a_lost_packet_and_drops_a_late_one) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  pushPacket(jb, 1, 1, 0);
+  pushPacket(jb, 3, 3, 0);  // 2 is missing
+  jb.playout(0, std::ref(log));
+  jb.playout(60, std::ref(log));
+  CHECK(log.played.size() == 3);
+  CHECK(log.played[0] == 1 && log.played[1] == -1 && log.played[2] == 3);
+  CHECK(jb.lost() == 1);
+  uint8_t data[160] = {2};
+  CHECK(!jb.push(2, data, sizeof(data), 61));  // after its turn
+  CHECK(jb.late() == 1);
+}
+
+TEST_CASE(jitter_buffer_ignores_a_duplicate_and_a_too_large_packet) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  uint8_t data[tinysip::SipJitterBuffer::kSlotBytes + 1] = {0};
+  CHECK(jb.push(5, data, 160, 0));
+  CHECK(!jb.push(5, data, 160, 0));
+  CHECK(!jb.push(6, data, sizeof(data), 0));
+  CHECK(jb.count() == 1);
+}
+
+TEST_CASE(jitter_buffer_waits_again_after_it_ran_empty) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  pushPacket(jb, 10, 1, 0);
+  pushPacket(jb, 11, 2, 0);
+  jb.playout(0, std::ref(log));
+  jb.playout(100, std::ref(log));  // both played, then empty
+  CHECK(log.played.size() == 2);
+  CHECK(!jb.isPlaying());
+  pushPacket(jb, 14, 5, 200);  // the sender paused (12, 13 were never sent)
+  pushPacket(jb, 15, 6, 200);
+  jb.playout(200, std::ref(log));
+  jb.playout(240, std::ref(log));
+  CHECK(log.played.size() == 4);
+  CHECK(log.played[2] == 5 && log.played[3] == 6);  // no lost packets for the pause
+  CHECK(jb.lost() == 0);
+}
+
+TEST_CASE(jitter_buffer_drops_a_packet_when_the_delay_stays_high) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  uint16_t seq = 0;
+  for (int i = 0; i < 8; i++) pushPacket(jb, seq++, 1, 0);  // a burst: 160 ms waiting
+  jb.playout(0, std::ref(log));
+  for (uint32_t t = 20; t <= 1200; t += 20) {  // then one packet each 20 ms
+    pushPacket(jb, seq++, 1, t);
+    jb.playout(t, std::ref(log));
+  }
+  CHECK(jb.dropped() == 1);  // one second with more than 3 waiting
+  CHECK(jb.count() < 8);
+}
+
+TEST_CASE(jitter_buffer_handles_the_sequence_wrap_and_a_new_sequence) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  pushPacket(jb, 65535, 1, 0);
+  pushPacket(jb, 0, 2, 0);
+  jb.playout(0, std::ref(log));
+  jb.playout(40, std::ref(log));
+  CHECK(log.played.size() == 2 && log.played[1] == 2);
+  pushPacket(jb, 30000, 3, 50);  // the sender started anew
+  pushPacket(jb, 30001, 4, 50);
+  jb.playout(50, std::ref(log));
+  jb.playout(90, std::ref(log));
+  CHECK(log.played.size() == 4 && log.played[2] == 3 && log.played[3] == 4);
 }

@@ -1,7 +1,8 @@
 #pragma once
 // The settings page: the user and the phone number for direct calls, the password (shown as '*' until
 // Show is tapped), the server's address (empty: the server is found by mDNS), the ringtone with its
-// volume (a tap chooses the next one and plays it), and who may call (everyone, or the contacts only). Cancel returns to the phone (only when the configuration is complete),
+// volume (a tap chooses the next one and plays it), who may call (everyone, or the contacts only) and the
+// echo cancellation of the microphone. Cancel returns to the phone (only when the configuration is complete),
 // Save applies it. The on-screen keyboard replaces the buttons while a field is edited.
 
 #include <stddef.h>
@@ -100,15 +101,22 @@ class SettingsPage {
       showRingtone();
       if (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);
     };
-    calls_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, callsY, w - 2 * margin, choiceH), "",
+    calls_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, callsY, halfW, choiceH), "",
                                    tinymd::ButtonVariant::kTonal);
     calls_.onClick = [this]() {
       contactsOnly_ = !contactsOnly_;
       showCalls();
     };
+    echo_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, callsY, halfW, choiceH), "",
+                                  tinymd::ButtonVariant::kTonal);
+    echo_.onClick = [this]() {
+      echoCancel_ = !echoCancel_;
+      showCalls();
+    };
     view.addChild(ringtone_);
     view.addChild(volume_);
     view.addChild(calls_);
+    view.addChild(echo_);
     view.addChild(cancel_);
     view.addChild(save_);
     waitingLabel_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), "",
@@ -143,6 +151,7 @@ class SettingsPage {
     ringVolume_ = cfg.ringVolume;
     showRingtone();
     contactsOnly_ = cfg.contactsOnly;
+    echoCancel_ = cfg.echoCancel;
     showCalls();
     cancel_.enabled = cfg.isComplete();  // the phone is useless without a configuration
   }
@@ -160,6 +169,7 @@ class SettingsPage {
     showPassword_.enabled = !waiting;
     save_.enabled = !waiting;
     calls_.visible = !waiting;
+    echo_.visible = !waiting;
     cancel_.enabled = true;
     waitingLabel_.visible = waiting;
     spinIndex_ = 0;
@@ -215,7 +225,8 @@ class SettingsPage {
   }
 
   void showCalls() {
-    calls_.setLabel(contactsOnly_ ? "Calls: contacts only" : "Calls: everyone");
+    calls_.setLabel(contactsOnly_ ? "Calls: contacts" : "Calls: all");
+    echo_.setLabel(echoCancel_ ? "Echo cancel: on" : "Echo cancel: off");
     ctx_.invalidate();
   }
 
@@ -237,6 +248,7 @@ class SettingsPage {
     cfg.ringtone = ringIndex_;
     cfg.ringVolume = ringVolume_;
     cfg.contactsOnly = contactsOnly_;
+    cfg.echoCancel = echoCancel_;
     ctx_.applyConfig(cfg);
   }
 
@@ -256,6 +268,8 @@ class SettingsPage {
   std::string volumeLabel_;
   tinymd::Button<RGB_T> calls_;
   bool contactsOnly_ = false;
+  tinymd::Button<RGB_T> echo_;
+  bool echoCancel_ = false;
   tinymd::Button<RGB_T> cancel_;
   tinymd::Button<RGB_T> save_;
   tinymd::Label<RGB_T> waitingLabel_;

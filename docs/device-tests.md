@@ -69,6 +69,25 @@ The script prints each failure with the last events of the phones involved, then
 (commands, events, device log) and the server's log are kept in the work directory it names at the
 end (`/tmp/tinysip-calls-*`).
 
+## Audio in a call
+
+The agents and the device can also check the audio of a call (not part of `call_scenarios.py`):
+
+- `AGENT_AUDIO=1` gives an agent audio: it sends a 440 Hz tone in real time and counts what it plays.
+  `AGENT_RTP_PORT` sets its RTP port (two agents on one computer need two), and `AGENT_G722=0` keeps it
+  to G.711. The command `media` answers
+  `MEDIA pt=9 rate=16000 sent=502 received=500 lost=0 late=0 dropped=0 heard=9900 level=22`: the codec
+  (9 is G.722, 0 PCMU), the packets, the jitter buffer's counters, the milliseconds of audio played and
+  their level.
+- TelephoneSerialTest has `media` too
+  (`MEDIA pt=9 sent=500 received=497 lost=2 late=0 dropped=5 echo=0 worst_us=1124/7148/12043 heap=...`,
+  `worst_us`: the longest time of reading the packets, playing and capturing in `SipMedia::loop()`) and
+  `echo on|off` (the echo cancellation from the next call on; not saved). For G.722, build it with
+  `--build-property "compiler.cpp.extra_flags=-DTINYSIP_USE_G722=1"`.
+
+A call of 10 s between an agent and the ESP32-S3 through the server should show about 500 packets
+each way, with `lost` and `dropped` in the single digits.
+
 ## Notes
 
 - The phones and the device must reach each other: UDP 5060 (server), 5062 (device), 5071 and 5072

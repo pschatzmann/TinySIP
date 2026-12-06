@@ -18,8 +18,56 @@ The auto reply's recording also needs the Helix decoder of [codec-helix](https:/
 (see below). On the desktop the CMake options are `AUDIOTOOLS_DIR`, `CODEC_G7XX_DIR` and `CODEC_HELIX_DIR`
 (see [Desktop build](desktop-build.md)).
 
-The media engine is a single G.711 or G.722 stream without a jitter buffer. Packets are
-decoded as they arrive, which is fine for a local network.
+The media engine is a single G.711 or G.722 stream with a jitter buffer and an optional echo
+canceller.
+
+## Timing
+
+`SipMedia::loop()` does three things: it reads the packets that came, plays the ones whose time has come
+(jitter buffer), and reads the microphone. It reads only the audio that has been in the microphone's
+buffer for one frame (20 ms), at the pace of `millis()`: the `available()` of an I2S microphone does not
+say what is in its buffer, and a read of more waits until the audio is there. A part that blocks lets the
+packets that come meanwhile overflow the network's buffer. `media().worstTiming()` gives the longest time
+of each part since the call started.
+
+## Jitter buffer
+
+The packets that come in wait in a jitter buffer (`SipJitterBuffer.h`) and are played at the pace of
+the clock (`millis()`), in the order of their sequence numbers:
+
+- Playing starts when two packets are in, or the first one has waited 40 ms.
+- A packet that is missing at its turn is lost: the one before it is played once more at half the
+  volume, then silence. One that comes after its turn is dropped; so is a duplicate.
+- When the buffer runs empty (the other side paused), playing stops and starts again with the prefill.
+- When more than three packets waited for a whole second, one is dropped, so the delay goes down
+  again after the network was slow.
+- It holds 16 packets of up to 60 ms (about 8 KB).
+
+`client.media().jitterBuffer()` gives its counters: `lost()`, `late()` and `dropped()`.
+
+## Echo cancellation
+
+A board whose speaker is close to its microphone sends the far end's voice back to it. The echo
+canceller (`SipEchoCanceller.h`) removes it from the microphone's audio before it is sent. It uses the
+MDF canceller of arduino-audio-tools (`MDFEchoCancellation`, the algorithm of speexdsp), which learns
+the echo while the call runs: what went to the speaker is its reference.
+
+```cpp
+client.media().setEchoCancellation(true);  // from the next call on; Telephone: setEchoCancellation()
+```
+
+- It covers an echo up to 128 ms late (`TINYSIP_ECHO_TAIL_MS`): the delay of the speaker's and the
+  microphone's buffers and the room. On simulated echo it removes about 40 dB.
+- It costs CPU time: on an ESP32-S3 at 240 MHz, 5.2 ms for each 20 ms of a G.711 call (about 26 % of a
+  core) and 12.6 ms in a G.722 call (about 63 %). With the GUI on the same core a G.722 call with echo
+  cancellation is close to the limit; a shorter `TINYSIP_ECHO_TAIL_MS` (64) needs about half.
+- It works on blocks of 16 ms, so the microphone's audio is 16 ms later.
+- It needs about 55 KB during a G.711 call and about 95 KB during a G.722 call, taken when the call
+  starts and freed when it ends (on an ESP32 a board with PSRAM is the safe choice). When that memory
+  is missing the call runs without it (a warning in the log).
+- It is off by default; the telephone GUI has the setting **Echo cancel**. `TINYSIP_USE_ECHO_CANCELLATION`
+  0 leaves it out of the build.
+- Not done: residual echo suppression (what the filter leaves) and noise suppression.
 
 ## G.722 (wideband)
 

@@ -5,7 +5,8 @@ All of them are in one place, `src/tinysip/SipConfig.h`, which is the file to ed
 The ones of the telephone are `TINYSIP_TELEPHONE_LOCAL_PORT` (default 5062) and
 `TINYSIP_DISCOVERY_INTERVAL_MS` (default 2000, how often the phones are asked). Audio: define
 `TINYSIP_USE_AUDIOTOOLS` to use arduino-audio-tools, and `TINYSIP_USE_G722` 1 to offer G.722 as well
-(default 0, needs codec-g722, see [Audio](audio.md#g722-wideband)).
+(default 0, needs codec-g722, see [Audio](audio.md#g722-wideband)). `TINYSIP_USE_ECHO_CANCELLATION` 0 leaves the
+echo canceller out (default 1 with audio-tools; it runs only when turned on, see [Audio](audio.md#echo-cancellation)).
 
 For example `TINYSIP_MAX_BINDINGS`, `TINYSIP_MAX_USERS`,
 `TINYSIP_MAX_TRANSACTIONS`, `TINYSIP_T1_MS`, `TINYSIP_LOG_LEVEL` (0–5, output on Serial),

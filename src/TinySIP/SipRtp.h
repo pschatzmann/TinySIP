@@ -3,7 +3,9 @@
 //
 // SipRtp      : RTP header build / parse (no dependencies)
 // SipMedia    : G.711 (PCMU/PCMA) audio over RTP, using the G.711 codec of
-//               arduino-audio-tools, and G.722 (TINYSIP_USE_G722, codec-g722)
+//               arduino-audio-tools, and G.722 (TINYSIP_USE_G722, codec-g722). The packets that
+//               come in go through a jitter buffer (SipJitterBuffer); the microphone's audio can go
+//               through an echo canceller (SipEchoCanceller) before it is sent.
 
 #include <stddef.h>
 #include <Arduino.h>
@@ -97,6 +99,9 @@ class SipRtp {
 #include "g722_codec.h"  // codec-g722
 #endif
 #include "TinySIP/SipSdp.h"
+#include "TinySIP/SipJitterBuffer.h"
+#include "TinySIP/SipLogger.h"
+#include "TinySIP/SipEchoCanceller.h"
 
 namespace tinysip {
 
@@ -145,6 +150,19 @@ class SipMedia {
     timestamp = sipRandom32();
     ssrc = sipRandom32();
     frameFill = 0;
+    jitter.reset();
+    concealed = 0;
+    hasSource = false;
+    micClock = false;
+    timing = Timing();
+    sent = 0;
+    received = 0;
+#if TINYSIP_USE_ECHO_CANCELLATION
+    if (echoWanted && !echo.begin(sampleRate())) {
+      SIP_LOG_WARN("SipMedia", "no memory for the echo cancellation: the call runs without it");
+      echo.end();
+    }
+#endif
     active = true;
     return true;
   }
@@ -159,7 +177,34 @@ class SipMedia {
     if (active && p_udp) p_udp->stop();
     active = false;
     freeCodec();
+#if TINYSIP_USE_ECHO_CANCELLATION
+    echo.end();
+#endif
   }
+
+  /// Echo cancellation of the microphone's audio, from the next call on (off by default). False when
+  /// the library is built without it (TINYSIP_USE_ECHO_CANCELLATION 0).
+  bool setEchoCancellation(bool on) {
+#if TINYSIP_USE_ECHO_CANCELLATION
+    echoWanted = on;
+    return true;
+#else
+    return !on;
+#endif
+  }
+  /// True when the echo cancellation is turned on
+  bool isEchoCancellation() const { return echoWanted; }
+  /// True while the echo cancellation runs (in a call, when it was turned on and had the memory)
+  bool isEchoCancelling() const {
+#if TINYSIP_USE_ECHO_CANCELLATION
+    return echo.isActive();
+#else
+    return false;
+#endif
+  }
+
+  /// The jitter buffer of the incoming packets (its counters: lost, late, dropped)
+  const SipJitterBuffer& jitterBuffer() const { return jitter; }
 
   /// The sample rate of the audio of the call: 16000 with G.722, else 8000
   uint32_t sampleRate() const { return SipSdp::sampleRateOf(payload); }
@@ -172,9 +217,30 @@ class SipMedia {
   /// Sends received audio and reads the microphone; call from loop()
   void loop() {
     if (!active) return;
+    uint32_t t = micros();
     receive();
+    uint32_t t2 = micros();
+    timing.noteReceive(t2 - t);
+    play();
+    t = micros();
+    timing.notePlay(t - t2);
     capture();
+    timing.noteCapture(micros() - t);
   }
+
+  /// The longest time (in microseconds) that a part of loop() took since the call started: reading
+  /// the packets, playing (decoding and writing to the speaker), and capturing (reading the
+  /// microphone, the echo cancellation, encoding and sending). A part that blocks for long lets the
+  /// packets that come meanwhile overflow the network's buffer.
+  struct Timing {
+    uint32_t receiveUs = 0;
+    uint32_t playUs = 0;
+    uint32_t captureUs = 0;
+    void noteReceive(uint32_t us) { receiveUs = us > receiveUs ? us : receiveUs; }
+    void notePlay(uint32_t us) { playUs = us > playUs ? us : playUs; }
+    void noteCapture(uint32_t us) { captureUs = us > captureUs ? us : captureUs; }
+  };
+  const Timing& worstTiming() const { return timing; }
 
   /// Encodes samples (at most one frame) and sends one RTP packet
   bool sendSamples(const int16_t* samples, size_t count) {
@@ -222,19 +288,36 @@ class SipMedia {
     return payload == 8 ? (int16_t)alaw2linear(b) : (int16_t)ulaw2linear(b);
   }
 
+  // Reads the microphone at the pace of the clock: only the audio that has been in its buffer for one
+  // frame (20 ms). The available() of an I2S microphone does not say what is in the buffer, and a
+  // read of more blocks until the audio is there: then the packets that come meanwhile are lost.
   void capture() {
     if (!p_in) return;
-    // Keep loop() responsive for UI/network tasks: process only a bounded
-    // amount of microphone data per invocation.
-    for (int frames = 0; frames < 8; ++frames) {
+    const uint32_t now = millis();
+    if (!micClock) {
+      micClock = true;
+      micStartMs = now;
+      micRead = 0;
+    }
+    const size_t frameLen = frameSamples();
+    uint64_t due = static_cast<uint64_t>(now - micStartMs) * sampleRate() / 1000;
+    due = due > frameLen ? due - frameLen : 0;
+    if (due > micRead + 4 * frameLen) micRead = due - frameLen;  // loop() was not called for long
+    for (int frames = 0; frames < 4 && micRead < due; ++frames) {
       int avail = p_in->available();
-      size_t want = (frameSamples() - frameFill) * 2;
+      size_t want = (frameLen - frameFill) * 2;
       size_t n = avail & ~1;  // whole samples only
       if (n > want) n = want;
+      const size_t allowed = static_cast<size_t>(due - micRead) * 2;
+      if (n > allowed) n = allowed;
       if (n == 0) break;
       size_t got = p_in->readBytes((char*)(frame + frameFill), n);
+      micRead += got / 2;
+#if TINYSIP_USE_ECHO_CANCELLATION
+      if (echo.isActive()) echo.process(frame + frameFill, got / 2);
+#endif
       frameFill += got / 2;
-      if (frameFill == frameSamples()) {
+      if (frameFill == frameLen) {
         sendSamples(frame, frameFill);
         frameFill = 0;
       }
@@ -260,19 +343,44 @@ class SipMedia {
       size_t len = 0;
       if (!SipRtp::parse(buf, total, h, data, len)) continue;
       if (h.payloadType != payload) continue;
+      const uint32_t now = millis();
+      // one sender: another one (a new SSRC) is taken when the first has been silent for 200 ms
+      if (hasSource && h.ssrc != source && now - lastFromSource < 200) continue;
+      if (!hasSource || h.ssrc != source) jitter.reset();
+      hasSource = true;
+      source = h.ssrc;
+      lastFromSource = now;
       received++;
-      size_t samples = 0;
-#if TINYSIP_USE_G722
-      if (payload == SipSdp::PT_G722) {
-        samples = (size_t)g722_decode(g722Decoder, data, (int)len, pcm);  // 2 samples a byte
-      } else
-#endif
-      {
-        samples = len < MAX_PACKET ? len : MAX_PACKET;
-        for (size_t i = 0; i < samples; i++) pcm[i] = decode(data[i]);
-      }
-      if (p_out && samples) p_out->write((const uint8_t*)pcm, samples * 2);
+      jitter.push(h.sequence, data, len, now);
     }
+  }
+
+  // Decodes the packets whose time has come and writes them to the speaker
+  void play() {
+    jitter.playout(millis(), [this](const uint8_t* data, size_t len) {
+      const size_t samples = payload == SipSdp::PT_G722 ? 2 * len : len;
+      if (samples > sizeof(pcm) / sizeof(pcm[0])) return;
+      if (data) {
+#if TINYSIP_USE_G722
+        if (payload == SipSdp::PT_G722) {
+          g722_decode(g722Decoder, data, (int)len, pcm);  // 2 samples a byte
+        } else
+#endif
+        {
+          for (size_t i = 0; i < len; i++) pcm[i] = decode(data[i]);
+        }
+        concealed = 0;
+      } else {
+        // a lost packet: the one before it once more, at half the volume, then silence
+        const bool repeat = concealed++ == 0 && lastSamples == samples;
+        for (size_t i = 0; i < samples; i++) pcm[i] = repeat ? (int16_t)(pcm[i] / 2) : 0;
+      }
+      lastSamples = samples;
+      if (p_out) p_out->write((const uint8_t*)pcm, samples * 2);
+#if TINYSIP_USE_ECHO_CANCELLATION
+      if (echo.isActive()) echo.played(pcm, samples);
+#endif
+    });
   }
 
   UDP* p_udp = nullptr;
@@ -286,7 +394,21 @@ class SipMedia {
   uint32_t ssrc = 0;
   int16_t frame[MAX_FRAME_SAMPLES];
   size_t frameFill = 0;
-  int16_t pcm[2 * MAX_PACKET];  // a decoded packet (G.722: 2 samples a byte)
+  int16_t pcm[2 * SipJitterBuffer::kSlotBytes];  // a decoded packet (G.722: 2 samples a byte)
+  size_t lastSamples = 0;
+  uint32_t concealed = 0;  // lost packets in a row
+  SipJitterBuffer jitter;
+  Timing timing;
+  bool micClock = false;  // the pace of the microphone: the audio read since micStartMs
+  uint32_t micStartMs = 0;
+  uint64_t micRead = 0;
+  bool hasSource = false;  // the SSRC of the packets that are played
+  uint32_t source = 0;
+  uint32_t lastFromSource = 0;
+  bool echoWanted = false;
+#if TINYSIP_USE_ECHO_CANCELLATION
+  SipEchoCanceller echo;
+#endif
 #if TINYSIP_USE_G722
   G722_ENC_CTX* g722Encoder = nullptr;
   G722_DEC_CTX* g722Decoder = nullptr;

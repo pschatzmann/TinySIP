@@ -4,8 +4,12 @@
 //
 // Commands:  login <user> <password> [server]  (no server: found by mDNS, else direct calls)
 //            call <target> | answer | reject | hangup | state | ip | log debug|info|warn
+//            echo on|off (the echo cancellation from the next call on; not saved) | media
 // Events:    READY <ip> | REG ok|fail | STATE <idle|calling|ringing|incoming|connected> <peer> |
-//            MODE direct|server | SLOW <part> <ms> | ERR <text>
+//            MODE direct|server | SLOW <part> <ms> | ERR <text> |
+//            MEDIA pt=<payload type> sent=<n> received=<n> lost=<n> late=<n> dropped=<n> echo=<0|1>
+//                  worst_us=<receive>/<play>/<capture> heap=<free bytes> minheap=<lowest free bytes>
+//                  (the answer to media; worst_us: the longest time of each part of SipMedia::loop)
 //
 // WiFi: with WIFI_SSID left as "your-ssid", the board joins the network it joined last (the ESP32 keeps
 // it in flash, e.g. from the TelephoneGUI example), so the sketch needs no password.
@@ -63,6 +67,19 @@ void command(const String& text) {
     // log debug|info|warn: the SIP log of the device (debug shows every packet)
     SipLogger::logger.setLevel(arg == "debug" ? SipLogLevel::Debug : arg == "warn" ? SipLogLevel::Warn
                                                                                     : SipLogLevel::Info);
+  } else if (cmd == "echo") {
+    ok = telephone.setEchoCancellation(arg == "on");
+  } else if (cmd == "media") {
+    const SipMedia& m = client.media();
+    emit(String("MEDIA pt=") + String(client.remoteMedia().payloadType) + " sent=" + String(m.packetsSent()) +
+         " received=" + String(m.packetsReceived()) + " lost=" + String(m.jitterBuffer().lost()) +
+         " late=" + String(m.jitterBuffer().late()) + " dropped=" + String(m.jitterBuffer().dropped()) +
+         " echo=" + String(m.isEchoCancelling() ? 1 : 0) + " worst_us=" + String(m.worstTiming().receiveUs) +
+         "/" + String(m.worstTiming().playUs) + "/" + String(m.worstTiming().captureUs)
+#if defined(ESP32)
+         + " heap=" + String(ESP.getFreeHeap()) + " minheap=" + String(ESP.getMinFreeHeap())
+#endif
+    );
   } else if (cmd == "ip") {
     emit("READY " + WiFi.localIP().toString());
   } else if (cmd.length()) {

@@ -27,7 +27,8 @@
 //   |  [DEL] [Call] [End]         |  actions (Call becomes Answer, End Reject while ringing)
 //   +-----------------------------+
 //
-//   Tabs (bottom): Phone, Contacts, Settings, Log (the last lines of the SIP log)
+//   Tabs (bottom): Phone, Messages, Contacts, Log (the last lines of the SIP log). The settings are not
+//   a tab: a tap on the status bar (its menu icon at the right) or Settings in the Contacts menu opens them.
 //   Contacts:  all users of the server with a presence icon (filled dot online, ring offline);
 //              tap one to put its name in the dial display, then press Call
 //              Without a server (setDirectMode) the list is the phone's own (Add, Edit) and the
@@ -224,6 +225,10 @@ class TelephoneGUI {
     statusBar_.battery().setVisible(false);
     statusBar_.wifi().setStrength(4);
     statusBar_.addLeft(addressItem_);
+    statusBar_.addRight(menuItem_);  // a tap on the bar opens the settings, from any page
+    statusBar_.onClick = [this]() {
+      if (!settings_.view.visible) showSettings();
+    };
     screen.addFixedWidget(statusBar_);
 
     if (!telephoneActive_ && !messagesActive_) {
@@ -310,8 +315,9 @@ class TelephoneGUI {
   /// configuration (no user or no password) keeps the settings page open.
   void applyConfig(const PhoneConfig& cfg) {
     app_.setRingtone(cfg.ringtone, cfg.ringVolume);
+    app_.setEchoCancellation(cfg.echoCancel);
     if (state_.clientStarted && cfg.isComplete() && cfg.sameAccount(state_.config)) {
-      // only the ringtone or the calls setting changed: the SIP client keeps running
+      // only the ringtone, the calls or the echo setting changed: the SIP client keeps running
       state_.config = cfg;
       saveSettings();
       showPhone();
@@ -540,6 +546,7 @@ class TelephoneGUI {
     w.write("ringtone", state_.config.ringtone);
     w.write("ringVolume", state_.config.ringVolume);
     w.write("contactsOnly", state_.config.contactsOnly);
+    w.write("echoCancel", state_.config.echoCancel);
     w.endObject();
     return sink.isOk();
   }
@@ -581,8 +588,13 @@ class TelephoneGUI {
       bool on = false;
       if (v.as(on)) cfg.contactsOnly = on;
     };
+    auto onEchoCancel = [&](const TinyJSON::Value& v) {
+      bool on = false;
+      if (v.as(on)) cfg.echoCancel = on;
+    };
     TinyJSON::Reader reader;
     reader.on("contactsOnly", onContactsOnly);
+    reader.on("echoCancel", onEchoCancel);
     reader.on("user", onUser);
     reader.on("password", onPassword);
     reader.on("server", onServer);
@@ -595,6 +607,7 @@ class TelephoneGUI {
     }
     state_.config = cfg;
     app_.setRingtone(cfg.ringtone, cfg.ringVolume);
+    app_.setEchoCancellation(cfg.echoCancel);
     showConfigInUse();
     if (state_.config.isComplete()) showPhone();
     return true;
@@ -1077,6 +1090,7 @@ class TelephoneGUI {
   TelephoneContext<RGB_T> ctx_;
   tinymd::StatusBar<RGB_T> statusBar_;
   tinymd::StatusIconItem<RGB_T> addressItem_;  // the SIP user name
+  tinymd::StatusIconItem<RGB_T> menuItem_{tinymd::drawMenu<RGB_T>};  // the settings: the bar is tapped
   tinymd::TabBar<RGB_T> tabs_;
   PhonePage<RGB_T> phone_;
   ContactsPage<RGB_T> contactsPage_;

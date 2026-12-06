@@ -11,16 +11,22 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **Attended transfer (Replaces, RFC 3891).** Only blind transfer (REFER) exists. **Open.**
 - **Transport.** UDP only. TCP and TLS would be needed for providers that require them, and for
   any use outside a trusted network. **Open.**
-- **Media.** No RTCP, no jitter buffer, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes
-  in-band tones only). No re-INVITE and no session timers. **Open.**
+- **Media.** No RTCP, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes in-band tones only). No
+  re-INVITE and no session timers. The jitter buffer has a fixed prefill (40 ms) and conceals a lost
+  packet by repeating the one before it; it does not adapt its delay to the network. **Open.**
 - **More codecs.** G.711 (PCMU, PCMA) and, with `TINYSIP_USE_G722`, G.722 (wideband, 16 kHz) are
   offered. Opus, GSM or iLBC would need their encoders and decoders. The server forwards the SDP of a
   call unchanged, but its auto reply takes G.711 only. **Open.**
-- **Echo cancellation.** A phone with a loudspeaker and a microphone close to it sends the far end's
-  voice back. arduino-audio-tools provides automatic echo cancellation (`AudioTools/AEC.h`:
-  `MDFEchoCancellationStream`, `LMSEchoCancellationStream`); it could be put between the received
-  audio (the reference) and the microphone stream before the encoder, with a setting to turn it on.
+- **Echo cancellation is slow and not measured on real echo.** The MDF canceller of arduino-audio-tools
+  removes about 40 dB of a simulated echo up to 128 ms late. On an ESP32-S3 it takes 26 % of a core in a
+  G.711 call and 63 % in a G.722 call, with the generic FFT (`AudioRealFFT`); the FFT of esp-dsp
+  (`AudioEspressifFFT`, not verified with MDF) or speexdsp's fixed-point build would be faster. How
+  late the echo of a board comes (its I2S buffers) and how much is removed in a room is not measured,
+  and there is no residual echo suppression after it. Off by default (the **Echo cancel** setting).
   **Open.**
+- **Packets lost on the board's WiFi.** In the device tests the ESP32-S3 sometimes cannot send
+  (`endPacket(): could not send data: 12`, no buffer): RTP packets and even an INVITE are lost. 40 ms
+  packets would halve the packet rate. **Open.**
 - **Presence** is open / closed only (PIDF basic status). **Open.**
 - **Transactions** are simplified (fixed T1 retransmission, one call at a time). A forwarded INVITE
   that rings longer than Timer C (`TINYSIP_INVITE_TIMEOUT_MS`) is dropped without a CANCEL to the
@@ -78,8 +84,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   ringtone from a file (as the server's recording) is not supported. **Open.**
 - **No notification for a new message.** A message that comes in marks the Messages tab (**Messages\***)
   and shows a badge in the list, but plays no sound and shows no popup on the other pages. **Open.**
-- **Settings are only in the Contacts menu.** Without the Contacts page there is no way to the
-  settings; a menu in the status bar, on every page, would be easier to find. **Open.**
 
 ## Server GUI
 

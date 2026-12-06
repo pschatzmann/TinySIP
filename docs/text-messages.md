@@ -83,6 +83,6 @@ messages at the same time; the others get them at their next registration.
 - The text must fit one UDP datagram with the headers (`TINYSIP_MAX_MESSAGE_SIZE`, 1500 bytes), so it
   is limited to `TINYSIP_MAX_TEXT_BYTES`.
 - The sender's name is what its From header says: it is not authenticated. The phone's
-  **Calls: contacts only** setting applies to calls, not to messages.
+  **Calls: contacts** setting applies to calls, not to messages.
 - The telephone screen shows the messages on its Messages tab (see
   [Text messages on the telephone screen](text-messages-gui.md)); they are kept in RAM there.

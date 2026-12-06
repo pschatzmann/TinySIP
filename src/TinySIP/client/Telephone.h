@@ -46,9 +46,10 @@ struct PhoneConfig {
   int ringtone = 0;      ///< the tone of an incoming call: an index of Telephone::ringtoneName()
   int ringVolume = 50;   ///< the volume of the ringtone in percent (0 is silent)
   bool contactsOnly = false;  ///< only callers in the contacts ring (added by hand, or the server's users)
+  bool echoCancel = false;    ///< echo cancellation of the microphone (a speaker close to the microphone)
 
-  /// True when the account or the server are the same (else the SIP client has to start again); the ringtone and
-  /// contactsOnly do not count.
+  /// True when the account or the server are the same (else the SIP client has to start again); the ringtone,
+  /// contactsOnly and echoCancel do not count.
   bool sameAccount(const PhoneConfig& o) const {
     return user == o.user && password == o.password && server == o.server && number == o.number;
   }
@@ -159,6 +160,16 @@ class Telephone {
 
   int ringtone() const { return ringtone_; }
   int ringVolume() const { return ringVolume_; }
+
+  /// Echo cancellation of the microphone's audio, from the next call on: for a speaker close to the
+  /// microphone. False when the library is built without it (see TINYSIP_USE_ECHO_CANCELLATION).
+  bool setEchoCancellation(bool on) {
+#if TINYSIP_HAS_AUDIOTOOLS
+    return client_.media().setEchoCancellation(on);
+#else
+    return !on;
+#endif
+  }
 
   /// Finds the SIP server on the network by mDNS (up to 5 s). Returns its address as "ip:port" in
   /// address, or false when none answers. Needs the WiFi.
