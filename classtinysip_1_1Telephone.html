@@ -141,6 +141,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8b5c9092809a3b9fc409c0b9fba1d165" id="r_a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memItemLeft" align="right" valign="top">PhoneDiscovery &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">discovery</a> ()</td></tr>
 <tr class="memdesc:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone discovery.  <br /></td></tr>
 <tr class="separator:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c92c4044b60efad93d3ce91c16592ef" id="r_a1c92c4044b60efad93d3ce91c16592ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a1c92c4044b60efad93d3ce91c16592ef">hasStorage</a> ()</td></tr>
+<tr class="memdesc:a1c92c4044b60efad93d3ce91c16592ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the storage (the SD card) can be used; it is opened on the first call.  <br /></td></tr>
+<tr class="separator:a1c92c4044b60efad93d3ce91c16592ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24e82b31b9013fddd9b70137dfcff902" id="r_a24e82b31b9013fddd9b70137dfcff902"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a> (const char *path, std::string &amp;text)</td></tr>
 <tr class="memdesc:a24e82b31b9013fddd9b70137dfcff902"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a whole file of the storage into text; false when the file does not exist.  <br /></td></tr>
 <tr class="separator:a24e82b31b9013fddd9b70137dfcff902"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -173,6 +176,8 @@ Static Public Attributes</h2></td></tr>
 <tr class="separator:a6040aa14cc8439521dfd384891523fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af9083f833a6a3a0290526781b9f25854" id="r_af9083f833a6a3a0290526781b9f25854"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af9083f833a6a3a0290526781b9f25854">CONTACTS_FILE</a> = &quot;/contacts.json&quot;</td></tr>
 <tr class="separator:af9083f833a6a3a0290526781b9f25854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a259ea0f3a7ddfb799ecf847c023e1bd6" id="r_a259ea0f3a7ddfb799ecf847c023e1bd6"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a259ea0f3a7ddfb799ecf847c023e1bd6">MESSAGES_FILE</a> = &quot;/messages.json&quot;</td></tr>
+<tr class="separator:a259ea0f3a7ddfb799ecf847c023e1bd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The telephone logic, without a screen. </p>
@@ -221,9 +226,9 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The telephone's audio: in is the microphone and out the speaker (e.g. </p>
-<p>AnalogAudioStream objects of the board). The calls and the ringtone use 16 bit mono 8 kHz PCM, so both are opened at that format. </p>
+<p>AnalogAudioStream objects of the board). The ringtone and the G.711 calls use 16 bit mono 8 kHz PCM, so both are opened at that format; a G.722 call switches them to 16 kHz while it lasts (<a class="el" href="classtinysip_1_1SipClient.html#aebfea9dc89215580a301d70ad9eb1dd8" title="Called with the sample rate of the audio when a call starts its audio (16000 for G....">SipClient::onAudioFormat</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00076">76</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00078">78</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -265,7 +270,9 @@ Static Public Attributes</h2></td></tr>
 <p>Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones. </p>
 <p>Needs the WiFi: call it once the WiFi is connected. Calling it again restarts the SIP client with the new configuration. Returns true when a server is used. With searchServer false, an empty server in cfg is not looked for by mDNS (the caller has looked already): the fallback server is used, else direct calls. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00085">85</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00087">87</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00169">tinysip::SipClient::onAudioFormat()</a>.</p>
 
 </div>
 </div>
@@ -296,7 +303,7 @@ Static Public Attributes</h2></td></tr>
 <p>Starts the SIP client with direct calls between the phones, without a server (also not the server of cfg or the fallback server): used when the server cannot be reached. </p>
 <p>Call <a class="el" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06" title="Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started ...">begin()</a> first. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00112">112</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00120">120</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -325,7 +332,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The SIP client. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00166">166</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00174">174</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -366,7 +373,7 @@ Static Public Attributes</h2></td></tr>
 <p>Finds the SIP server on the network by mDNS (up to 5 s). </p>
 <p>Returns its address as "ip:port" in address, or false when none answers. Needs the WiFi. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00157">157</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00165">165</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00169">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
 
@@ -397,7 +404,38 @@ Static Public Attributes</h2></td></tr>
 
 <p>The phone discovery. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00168">168</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00176">176</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00210">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="a1c92c4044b60efad93d3ce91c16592ef" name="a1c92c4044b60efad93d3ce91c16592ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c92c4044b60efad93d3ce91c16592ef">&#9670;&#160;</a></span>hasStorage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::hasStorage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the storage (the SD card) can be used; it is opened on the first call. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00178">178</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00210">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -428,9 +466,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a>: the SIP client and the ringtone run from here. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00115">115</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00123">123</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00408">tinysip::SipClient::loop()</a>.</p>
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00421">tinysip::SipClient::loop()</a>.</p>
 
 </div>
 </div>
@@ -461,7 +499,7 @@ Static Public Attributes</h2></td></tr>
 <p>Reads the answers that have arrived for <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a> (does not wait). </p>
 <p>true and the address as "ip:port" when the SIP server has answered. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00270">270</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00284">284</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -491,9 +529,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Plays the chosen ringtone for ms (on the settings page), unless a call is ringing. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00146">146</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00154">154</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00123">ringing()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00131">ringing()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00115">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
@@ -535,7 +573,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Reads a whole file of the storage into text; false when the file does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00170">170</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00184">184</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -576,9 +614,9 @@ Static Public Attributes</h2></td></tr>
 <p>The ringtone plays while a call is incoming (the callee's tone, the one chosen by <a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a>) or ringing (the caller's ringback: always the classic tone). </p>
 <p>The GUI reports the call state: ringing(true) starts the pattern again, ringing(false) is silence. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00123">123</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00131">131</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00146">previewRingtone()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00154">previewRingtone()</a>.</p>
 
 </div>
 </div>
@@ -605,7 +643,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00152">152</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00160">160</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -634,7 +672,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The number of ringtones (<a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a> takes 0 .. <a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158" title="The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)">ringtoneCount()</a> - 1) </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00133">133</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00141">141</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SettingsPage_8h_source.html#l00033">tinysip::SettingsPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -666,7 +704,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The name of ringtone index ("Classic", "Double", "Beeps"), "" when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00135">135</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00143">143</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -693,7 +731,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00153">153</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00161">161</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -733,9 +771,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest) </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00140">140</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00148">148</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00309">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00548">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00115">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00311">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00550">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00115">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
@@ -765,7 +803,7 @@ Static Public Attributes</h2></td></tr>
 <p>Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each call), the answers are read by <a class="el" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07" title="Reads the answers that have arrived for startServerSearch() (does not wait).">pollServerSearch()</a>. </p>
 <p>false when the search cannot start (no WiFi). </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00256">256</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00270">270</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -794,7 +832,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Ends the search of <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00281">281</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00295">295</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -834,7 +872,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Writes what save() prints to the file of the storage at path. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00182">182</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00196">196</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -886,6 +924,30 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00072">72</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a259ea0f3a7ddfb799ecf847c023e1bd6" name="a259ea0f3a7ddfb799ecf847c023e1bd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a259ea0f3a7ddfb799ecf847c023e1bd6">&#9670;&#160;</a></span>MESSAGES_FILE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* tinysip::Telephone::MESSAGES_FILE = &quot;/messages.json&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00073">73</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>

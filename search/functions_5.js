@@ -5,9 +5,10 @@ var searchData=
   ['findretransmission_2',['findRetransmission',['../classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d',1,'tinysip::SipTransactionTable']]],
   ['findserver_3',['findServer',['../classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88',1,'tinysip::SipTransactionTable']]],
   ['finish_4',['finish',['../classtinysip_1_1SipMD5.html#a9ef6ebdb46a77d18a91ee9992298fc40',1,'tinysip::SipMD5']]],
-  ['forgetdiscovered_5',['forgetDiscovered',['../classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3',1,'tinysip::ContactList']]],
-  ['freeextension_6',['freeExtension',['../classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6',1,'tinysip::SipServer']]],
-  ['fromheadervalue_7',['fromHeaderValue',['../structtinysip_1_1SipUri.html#a158c9e2e5c32399223d90dc197032644',1,'tinysip::SipUri']]],
-  ['fromtag_8',['fromTag',['../classtinysip_1_1SipMessage.html#aa14d26e607a02615427dd6a580fdeaac',1,'tinysip::SipMessage']]],
-  ['fromuri_9',['fromUri',['../classtinysip_1_1SipMessage.html#a0781ac86370c9789aad269afa795fe24',1,'tinysip::SipMessage']]]
+  ['foreach_5',['foreach',['../classtinysip_1_1SipMessageHistory.html#ae989911193112e26148201034dff1958',1,'tinysip::SipMessageHistory::forEach()'],['../classtinysip_1_1SipRamMessageHistory.html#a7c1692220fa53f63a36e32f866cfc1f1',1,'tinysip::SipRamMessageHistory::forEach()'],['../classtinysip_1_1SipFileMessageHistory.html#a8ef5be59966cf7825153c00245a38011',1,'tinysip::SipFileMessageHistory::forEach()']]],
+  ['forgetdiscovered_6',['forgetDiscovered',['../classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3',1,'tinysip::ContactList']]],
+  ['freeextension_7',['freeExtension',['../classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6',1,'tinysip::SipServer']]],
+  ['fromheadervalue_8',['fromHeaderValue',['../structtinysip_1_1SipUri.html#a158c9e2e5c32399223d90dc197032644',1,'tinysip::SipUri']]],
+  ['fromtag_9',['fromTag',['../classtinysip_1_1SipMessage.html#aa14d26e607a02615427dd6a580fdeaac',1,'tinysip::SipMessage']]],
+  ['fromuri_10',['fromUri',['../classtinysip_1_1SipMessage.html#a0781ac86370c9789aad269afa795fe24',1,'tinysip::SipMessage']]]
 ];

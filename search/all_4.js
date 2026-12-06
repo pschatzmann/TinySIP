@@ -1,10 +1,11 @@
 var searchData=
 [
   ['editaccount_0',['editAccount',['../classtinysip_1_1SipServer.html#a8f4eb581d163c459713a471ae237c0f4',1,'tinysip::SipServer']]],
-  ['edittrunkfield_1',['editTrunkField',['../classtinysip_1_1SipServerGUI.html#aadeef14f56fc1de1cd3fa37313694470',1,'tinysip::SipServerGUI']]],
-  ['end_2',['end',['../classtinysip_1_1SipClient.html#a0c85e79823e7bacc08c9536a0fabbc9e',1,'tinysip::SipClient::end()'],['../classtinysip_1_1SipServer.html#a2651fbb2c5777d5be1d55d54c7918417',1,'tinysip::SipServer::end()'],['../classtinysip_1_1SipTransport.html#aef9e38d35b7391c535d6d2c33d93aea1',1,'tinysip::SipTransport::end()']]],
-  ['expire_3',['expire',['../classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72',1,'tinysip::SipTransactionTable']]],
-  ['expirediscovered_4',['expireDiscovered',['../classtinysip_1_1ContactList.html#ac38ff41c99702836c087039b64d89cff',1,'tinysip::ContactList']]],
-  ['extensionlengthof_5',['extensionLengthOf',['../classtinysip_1_1SipServer.html#a680310220996007d6b8d759d217cd35e',1,'tinysip::SipServer']]],
-  ['extensionof_6',['extensionOf',['../classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515',1,'tinysip::SipServer']]]
+  ['editor_1',['Editor',['../classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d',1,'tinysip::SipMessageHistory']]],
+  ['edittrunkfield_2',['editTrunkField',['../classtinysip_1_1SipServerGUI.html#aadeef14f56fc1de1cd3fa37313694470',1,'tinysip::SipServerGUI']]],
+  ['end_3',['end',['../classtinysip_1_1SipClient.html#a0c85e79823e7bacc08c9536a0fabbc9e',1,'tinysip::SipClient::end()'],['../classtinysip_1_1SipServer.html#a2651fbb2c5777d5be1d55d54c7918417',1,'tinysip::SipServer::end()'],['../classtinysip_1_1SipTransport.html#aef9e38d35b7391c535d6d2c33d93aea1',1,'tinysip::SipTransport::end()']]],
+  ['expire_4',['expire',['../classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72',1,'tinysip::SipTransactionTable']]],
+  ['expirediscovered_5',['expireDiscovered',['../classtinysip_1_1ContactList.html#ac38ff41c99702836c087039b64d89cff',1,'tinysip::ContactList']]],
+  ['extensionlengthof_6',['extensionLengthOf',['../classtinysip_1_1SipServer.html#a680310220996007d6b8d759d217cd35e',1,'tinysip::SipServer']]],
+  ['extensionof_7',['extensionOf',['../classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515',1,'tinysip::SipServer']]]
 ];

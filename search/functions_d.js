@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['parse_0',['parse',['../classtinysip_1_1SipMessage.html#a3fccda5a12008f7680cbe4e745075c78',1,'tinysip::SipMessage::parse(const uint8_t *data, size_t len, SipMessage &amp;msg)'],['../classtinysip_1_1SipMessage.html#af8113fdf5fb1f1df0996c46800e42f85',1,'tinysip::SipMessage::parse(const String &amp;text, SipMessage &amp;msg)'],['../classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd',1,'tinysip::SipRtp::parse()'],['../classtinysip_1_1SipSdp.html#ae2660e57a5536d877bf33b48d9fdbcdf',1,'tinysip::SipSdp::parse()'],['../structtinysip_1_1SipUri.html#ad8d294a5b5386816146c5afa938131c0',1,'tinysip::SipUri::parse()']]],
+  ['parse_0',['parse',['../classtinysip_1_1SipMessage.html#a3fccda5a12008f7680cbe4e745075c78',1,'tinysip::SipMessage::parse(const uint8_t *data, size_t len, SipMessage &amp;msg)'],['../classtinysip_1_1SipMessage.html#af8113fdf5fb1f1df0996c46800e42f85',1,'tinysip::SipMessage::parse(const String &amp;text, SipMessage &amp;msg)'],['../classtinysip_1_1SipRtp.html#a1a36787652cd45ffb169a41c0122b3fd',1,'tinysip::SipRtp::parse()'],['../classtinysip_1_1SipSdp.html#abf42f79a23b921b82087272b6d5df1db',1,'tinysip::SipSdp::parse()'],['../structtinysip_1_1SipUri.html#ad8d294a5b5386816146c5afa938131c0',1,'tinysip::SipUri::parse()']]],
   ['parseauthorization_1',['parseAuthorization',['../classtinysip_1_1SipDigest.html#a37d8141a8afae857e5ad062468b7ec5c',1,'tinysip::SipDigest']]],
   ['parsechallenge_2',['parseChallenge',['../classtinysip_1_1SipDigest.html#a71927feac1af04880274b3e042077bba',1,'tinysip::SipDigest']]],
-  ['path_3',['path',['../classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9',1,'tinysip::SipFileMessageStore']]],
+  ['path_3',['path',['../classtinysip_1_1SipFileMessageHistory.html#a22571331fc86723b126f5b483504af8d',1,'tinysip::SipFileMessageHistory::path()'],['../classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9',1,'tinysip::SipFileMessageStore::path()']]],
   ['peer_4',['peer',['../classtinysip_1_1SipClient.html#a9a94322c8d077dc603d4e4ec9022f36c',1,'tinysip::SipClient']]],
   ['peercontact_5',['peerContact',['../classtinysip_1_1SipClient.html#ab35725646f291abcadd067a0b31749d9',1,'tinysip::SipClient']]],
   ['phonepage_6',['PhonePage',['../classtinysip_1_1PhonePage.html#adb0014eee466bad59cc497faabea94b4',1,'tinysip::PhonePage']]],

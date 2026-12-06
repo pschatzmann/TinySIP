@@ -259,6 +259,14 @@ $(document).ready(function(){initNavTree('SipConfig_8h_source.html',''); initRes
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="preprocessor">#ifndef TINYSIP_USE_AUDIOTOOLS</span></div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="preprocessor">#define TINYSIP_USE_AUDIOTOOLS 1</span></div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="comment">// G.722 wideband audio (16 kHz) for the calls: needs codec-g722 (https://github.com/pschatzmann/codec-g722,</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="comment">// the library libg722) and TINYSIP_USE_AUDIOTOOLS. With it the phones offer G.722 first and G.711</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="comment">// after it, and use it when the other side takes it; the audio of such a call is 16 kHz. Default off,</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment">// so the library does not need codec-g722; the CMake build turns it on when it finds codec-g722.</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="preprocessor">#ifndef TINYSIP_USE_G722</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#define TINYSIP_USE_G722 0</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="preprocessor">#endif</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

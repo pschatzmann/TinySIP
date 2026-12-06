@@ -98,22 +98,25 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipSdp.html',''); init
 </div><!--header-->
 <div class="contents">
 
-<p>Builds and reads the SDP body (G.711).  
+<p>Builds and reads the SDP body (G.711, G.722).  
  <a href="classtinysip_1_1SipSdp.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aed3b0082301b41b7fa0335e5a2db606b" id="r_aed3b0082301b41b7fa0335e5a2db606b"><td class="memItemLeft" align="right" valign="top">static String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#aed3b0082301b41b7fa0335e5a2db606b">offer</a> (const String &amp;localAddress, uint16_t rtpPort)</td></tr>
-<tr class="memdesc:aed3b0082301b41b7fa0335e5a2db606b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Session description offering PCMU and PCMA.  <br /></td></tr>
-<tr class="separator:aed3b0082301b41b7fa0335e5a2db606b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6ec4dd6825a2f0bf331268b142b5009" id="r_ae6ec4dd6825a2f0bf331268b142b5009"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#ae6ec4dd6825a2f0bf331268b142b5009">sampleRateOf</a> (int payloadType)</td></tr>
+<tr class="memdesc:ae6ec4dd6825a2f0bf331268b142b5009"><td class="mdescLeft">&#160;</td><td class="mdescRight">The audio sample rate of a payload: 16000 for G.722, 8000 for G.711.  <br /></td></tr>
+<tr class="separator:ae6ec4dd6825a2f0bf331268b142b5009"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51eeecde5670a0b39b5b3f8d8e29901f" id="r_a51eeecde5670a0b39b5b3f8d8e29901f"><td class="memItemLeft" align="right" valign="top">static String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#a51eeecde5670a0b39b5b3f8d8e29901f">offer</a> (const String &amp;localAddress, uint16_t rtpPort, bool g722=false)</td></tr>
+<tr class="memdesc:a51eeecde5670a0b39b5b3f8d8e29901f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Session description offering PCMU and PCMA, and G.722 first when g722 is true.  <br /></td></tr>
+<tr class="separator:a51eeecde5670a0b39b5b3f8d8e29901f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab9c6fd95d773e05bd6711d5735674597" id="r_ab9c6fd95d773e05bd6711d5735674597"><td class="memItemLeft" align="right" valign="top">static String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597">answer</a> (const String &amp;localAddress, uint16_t rtpPort, int payloadType)</td></tr>
 <tr class="memdesc:ab9c6fd95d773e05bd6711d5735674597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Session description answering with one selected payload.  <br /></td></tr>
 <tr class="separator:ab9c6fd95d773e05bd6711d5735674597"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2660e57a5536d877bf33b48d9fdbcdf" id="r_ae2660e57a5536d877bf33b48d9fdbcdf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtinysip_1_1SipSdpInfo.html">SipSdpInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#ae2660e57a5536d877bf33b48d9fdbcdf">parse</a> (const String &amp;body)</td></tr>
-<tr class="memdesc:ae2660e57a5536d877bf33b48d9fdbcdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses an SDP body and selects the first G.711 payload we support (PCMU is preferred over PCMA when both are offered)  <br /></td></tr>
-<tr class="separator:ae2660e57a5536d877bf33b48d9fdbcdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf42f79a23b921b82087272b6d5df1db" id="r_abf42f79a23b921b82087272b6d5df1db"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structtinysip_1_1SipSdpInfo.html">SipSdpInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#abf42f79a23b921b82087272b6d5df1db">parse</a> (const String &amp;body, bool g722=false)</td></tr>
+<tr class="memdesc:abf42f79a23b921b82087272b6d5df1db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses an SDP body and selects the payload: G.722 when g722 is true and it is offered, else PCMU, else PCMA.  <br /></td></tr>
+<tr class="separator:abf42f79a23b921b82087272b6d5df1db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -121,12 +124,14 @@ Static Public Attributes</h2></td></tr>
 <tr class="separator:a857036e638e6b65757a236350504b724"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91aeeaf63037457f1a159242652aafea" id="r_a91aeeaf63037457f1a159242652aafea"><td class="memItemLeft" align="right" valign="top">static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#a91aeeaf63037457f1a159242652aafea">PT_PCMA</a> = 8</td></tr>
 <tr class="separator:a91aeeaf63037457f1a159242652aafea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07c38c463bcb18d91742c6781d42d969" id="r_a07c38c463bcb18d91742c6781d42d969"><td class="memItemLeft" align="right" valign="top">static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSdp.html#a07c38c463bcb18d91742c6781d42d969">PT_G722</a> = 9</td></tr>
+<tr class="separator:a07c38c463bcb18d91742c6781d42d969"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds and reads the SDP body (G.711). </p>
-<p>Builds the SDP body of an offer (<a class="el" href="classtinysip_1_1SipSdp.html#aed3b0082301b41b7fa0335e5a2db606b" title="Session description offering PCMU and PCMA.">offer()</a>) or an answer (<a class="el" href="classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597" title="Session description answering with one selected payload.">answer()</a>), and reads one (<a class="el" href="classtinysip_1_1SipSdp.html#ae2660e57a5536d877bf33b48d9fdbcdf" title="Parses an SDP body and selects the first G.711 payload we support (PCMU is preferred over PCMA when b...">parse()</a>): the audio address, the RTP port and the G.711 codec, PCMU or PCMA. </p>
+<div class="textblock"><p>Builds and reads the SDP body (G.711, G.722). </p>
+<p>Builds the SDP body of an offer (<a class="el" href="classtinysip_1_1SipSdp.html#a51eeecde5670a0b39b5b3f8d8e29901f" title="Session description offering PCMU and PCMA, and G.722 first when g722 is true.">offer()</a>) or an answer (<a class="el" href="classtinysip_1_1SipSdp.html#ab9c6fd95d773e05bd6711d5735674597" title="Session description answering with one selected payload.">answer()</a>), and reads one (<a class="el" href="classtinysip_1_1SipSdp.html#abf42f79a23b921b82087272b6d5df1db" title="Parses an SDP body and selects the payload: G.722 when g722 is true and it is offered,...">parse()</a>): the audio address, the RTP port and the codec: G.722 when it is asked for and offered, else PCMU, else PCMA. G.722 is announced with the clock rate 8000 (RFC 3551), although its audio is 16 kHz. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00033">33</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00034">34</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab9c6fd95d773e05bd6711d5735674597" name="ab9c6fd95d773e05bd6711d5735674597"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9c6fd95d773e05bd6711d5735674597">&#9670;&#160;</a></span>answer()</h2>
@@ -170,14 +175,14 @@ Static Public Attributes</h2></td></tr>
 
 <p>Session description answering with one selected payload. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00055">55</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00061">61</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00304">tinysip::SipClient::answer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00317">tinysip::SipClient::answer()</a>.</p>
 
 </div>
 </div>
-<a id="aed3b0082301b41b7fa0335e5a2db606b" name="aed3b0082301b41b7fa0335e5a2db606b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aed3b0082301b41b7fa0335e5a2db606b">&#9670;&#160;</a></span>offer()</h2>
+<a id="a51eeecde5670a0b39b5b3f8d8e29901f" name="a51eeecde5670a0b39b5b3f8d8e29901f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51eeecde5670a0b39b5b3f8d8e29901f">&#9670;&#160;</a></span>offer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,7 +200,13 @@ Static Public Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">uint16_t&#160;</td>
-          <td class="paramname"><em>rtpPort</em>&#160;</td>
+          <td class="paramname"><em>rtpPort</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>g722</em> = <code>false</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -210,14 +221,14 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Session description offering PCMU and PCMA. </p>
+<p>Session description offering PCMU and PCMA, and G.722 first when g722 is true. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00039">39</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00044">44</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 
 </div>
 </div>
-<a id="ae2660e57a5536d877bf33b48d9fdbcdf" name="ae2660e57a5536d877bf33b48d9fdbcdf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2660e57a5536d877bf33b48d9fdbcdf">&#9670;&#160;</a></span>parse()</h2>
+<a id="abf42f79a23b921b82087272b6d5df1db" name="abf42f79a23b921b82087272b6d5df1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf42f79a23b921b82087272b6d5df1db">&#9670;&#160;</a></span>parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,7 +240,47 @@ Static Public Attributes</h2></td></tr>
           <td class="memname">static <a class="el" href="structtinysip_1_1SipSdpInfo.html">SipSdpInfo</a> tinysip::SipSdp::parse </td>
           <td>(</td>
           <td class="paramtype">const String &amp;&#160;</td>
-          <td class="paramname"><em>body</em></td><td>)</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>g722</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses an SDP body and selects the payload: G.722 when g722 is true and it is offered, else PCMU, else PCMA. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00079">79</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+
+</div>
+</div>
+<a id="ae6ec4dd6825a2f0bf331268b142b5009" name="ae6ec4dd6825a2f0bf331268b142b5009"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6ec4dd6825a2f0bf331268b142b5009">&#9670;&#160;</a></span>sampleRateOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t tinysip::SipSdp::sampleRateOf </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>payloadType</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -240,13 +291,37 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Parses an SDP body and selects the first G.711 payload we support (PCMU is preferred over PCMA when both are offered) </p>
+<p>The audio sample rate of a payload: 16000 for G.722, 8000 for G.711. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00073">73</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00041">41</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a07c38c463bcb18d91742c6781d42d969" name="a07c38c463bcb18d91742c6781d42d969"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07c38c463bcb18d91742c6781d42d969">&#9670;&#160;</a></span>PT_G722</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr uint8_t tinysip::SipSdp::PT_G722 = 9</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00038">38</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+
+</div>
+</div>
 <a id="a91aeeaf63037457f1a159242652aafea" name="a91aeeaf63037457f1a159242652aafea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a91aeeaf63037457f1a159242652aafea">&#9670;&#160;</a></span>PT_PCMA</h2>
 
@@ -267,7 +342,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00036">36</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00037">37</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 
 </div>
 </div>
@@ -291,7 +366,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00035">35</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSdp_8h_source.html#l00036">36</a> of file <a class="el" href="SipSdp_8h_source.html">SipSdp.h</a>.</p>
 
 </div>
 </div>

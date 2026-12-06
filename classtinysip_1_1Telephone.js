@@ -6,6 +6,7 @@ var classtinysip_1_1Telephone =
     [ "client", "classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21", null ],
     [ "discoverServer", "classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186", null ],
     [ "discovery", "classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165", null ],
+    [ "hasStorage", "classtinysip_1_1Telephone.html#a1c92c4044b60efad93d3ce91c16592ef", null ],
     [ "loop", "classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3", null ],
     [ "pollServerSearch", "classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07", null ],
     [ "previewRingtone", "classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5", null ],

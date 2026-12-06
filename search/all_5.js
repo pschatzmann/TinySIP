@@ -7,9 +7,10 @@ var searchData=
   ['finish_4',['finish',['../classtinysip_1_1SipMD5.html#a9ef6ebdb46a77d18a91ee9992298fc40',1,'tinysip::SipMD5']]],
   ['fitlabel_5',['FitLabel',['../classtinysip_1_1FitLabel.html',1,'tinysip']]],
   ['fitlabel_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_6',['FitLabel&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1FitLabel.html',1,'tinysip']]],
-  ['forgetdiscovered_7',['forgetDiscovered',['../classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3',1,'tinysip::ContactList']]],
-  ['freeextension_8',['freeExtension',['../classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6',1,'tinysip::SipServer']]],
-  ['fromheadervalue_9',['fromHeaderValue',['../structtinysip_1_1SipUri.html#a158c9e2e5c32399223d90dc197032644',1,'tinysip::SipUri']]],
-  ['fromtag_10',['fromTag',['../classtinysip_1_1SipMessage.html#aa14d26e607a02615427dd6a580fdeaac',1,'tinysip::SipMessage']]],
-  ['fromuri_11',['fromUri',['../classtinysip_1_1SipMessage.html#a0781ac86370c9789aad269afa795fe24',1,'tinysip::SipMessage']]]
+  ['foreach_7',['foreach',['../classtinysip_1_1SipMessageHistory.html#ae989911193112e26148201034dff1958',1,'tinysip::SipMessageHistory::forEach()'],['../classtinysip_1_1SipRamMessageHistory.html#a7c1692220fa53f63a36e32f866cfc1f1',1,'tinysip::SipRamMessageHistory::forEach()'],['../classtinysip_1_1SipFileMessageHistory.html#a8ef5be59966cf7825153c00245a38011',1,'tinysip::SipFileMessageHistory::forEach()']]],
+  ['forgetdiscovered_8',['forgetDiscovered',['../classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3',1,'tinysip::ContactList']]],
+  ['freeextension_9',['freeExtension',['../classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6',1,'tinysip::SipServer']]],
+  ['fromheadervalue_10',['fromHeaderValue',['../structtinysip_1_1SipUri.html#a158c9e2e5c32399223d90dc197032644',1,'tinysip::SipUri']]],
+  ['fromtag_11',['fromTag',['../classtinysip_1_1SipMessage.html#aa14d26e607a02615427dd6a580fdeaac',1,'tinysip::SipMessage']]],
+  ['fromuri_12',['fromUri',['../classtinysip_1_1SipMessage.html#a0781ac86370c9789aad269afa795fe24',1,'tinysip::SipMessage']]]
 ];

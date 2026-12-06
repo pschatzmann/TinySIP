@@ -33,7 +33,6 @@ var hierarchy =
     ] ],
     [ "tinysip::LogPage< RGB_T >", "classtinysip_1_1LogPage.html", null ],
     [ "tinysip::LogPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1LogPage.html", null ],
-    [ "tinysip::MessagesPage< RGB_T >::Message", "structtinysip_1_1MessagesPage_1_1Message.html", null ],
     [ "tinysip::MessagesPage< RGB_T >", "classtinysip_1_1MessagesPage.html", null ],
     [ "tinysip::MessagesPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1MessagesPage.html", null ],
     [ "tinysip::NumberChooserDialog< RGB_T >", "classtinysip_1_1NumberChooserDialog.html", null ],
@@ -59,6 +58,7 @@ var hierarchy =
     ] ],
     [ "tinysip::SipAuthorization", "structtinysip_1_1SipAuthorization.html", null ],
     [ "tinysip::SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
+    [ "tinysip::SipChatMessage", "structtinysip_1_1SipChatMessage.html", null ],
     [ "tinysip::SipClient", "classtinysip_1_1SipClient.html", null ],
     [ "tinysip::SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
     [ "tinysip::SipDialog", "structtinysip_1_1SipDialog.html", null ],
@@ -67,6 +67,11 @@ var hierarchy =
     [ "tinysip::SipLogger", "classtinysip_1_1SipLogger.html", null ],
     [ "tinysip::SipMD5", "classtinysip_1_1SipMD5.html", null ],
     [ "tinysip::SipMessage", "classtinysip_1_1SipMessage.html", null ],
+    [ "tinysip::SipMessageHistory", "classtinysip_1_1SipMessageHistory.html", [
+      [ "tinysip::SipFileMessageHistory< decltype(SD_MMC)>", "classtinysip_1_1SipFileMessageHistory.html", null ],
+      [ "tinysip::SipFileMessageHistory< FS_T >", "classtinysip_1_1SipFileMessageHistory.html", null ],
+      [ "tinysip::SipRamMessageHistory", "classtinysip_1_1SipRamMessageHistory.html", null ]
+    ] ],
     [ "tinysip::SipMessageStore", "classtinysip_1_1SipMessageStore.html", [
       [ "tinysip::SipFileMessageStore< decltype(SD_MMC)>", "classtinysip_1_1SipFileMessageStore.html", null ],
       [ "tinysip::SipFileMessageStore< FS_T >", "classtinysip_1_1SipFileMessageStore.html", null ],

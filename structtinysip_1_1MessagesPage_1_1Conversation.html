@@ -97,7 +97,7 @@ $(document).ready(function(){initNavTree('structtinysip_1_1MessagesPage_1_1Conve
 </div><!--header-->
 <div class="contents">
 
-<p>The messages with one other side.  
+<p>A row of the list: one conversation (its messages are in the history)  
  <a href="structtinysip_1_1MessagesPage_1_1Conversation.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>&gt;</code></p>
@@ -108,20 +108,24 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a2b9e08cabe615100fcc5972816ce99e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc161ab7f1400c6033a51a7f9290bd18" id="r_acc161ab7f1400c6033a51a7f9290bd18"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#acc161ab7f1400c6033a51a7f9290bd18">address</a></td></tr>
 <tr class="separator:acc161ab7f1400c6033a51a7f9290bd18"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb233444bc9633b2d6f2adb7b65dd381" id="r_abb233444bc9633b2d6f2adb7b65dd381"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structtinysip_1_1MessagesPage_1_1Message.html">Message</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#abb233444bc9633b2d6f2adb7b65dd381">messages</a></td></tr>
-<tr class="separator:abb233444bc9633b2d6f2adb7b65dd381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4be13d303a42acb16bf7fde3c4b48a27" id="r_a4be13d303a42acb16bf7fde3c4b48a27"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#a4be13d303a42acb16bf7fde3c4b48a27">preview</a></td></tr>
+<tr class="separator:a4be13d303a42acb16bf7fde3c4b48a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abab18ddef8d644241633de3a02313012" id="r_abab18ddef8d644241633de3a02313012"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#abab18ddef8d644241633de3a02313012">lastOutgoing</a> = false</td></tr>
+<tr class="separator:abab18ddef8d644241633de3a02313012"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa004a1c41c32e5bdfa1b0c3724890ee2" id="r_aa004a1c41c32e5bdfa1b0c3724890ee2"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#aa004a1c41c32e5bdfa1b0c3724890ee2">unread</a> = 0</td></tr>
 <tr class="separator:aa004a1c41c32e5bdfa1b0c3724890ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a72a328dab44439e26614787ef39f9c0c" id="r_a72a328dab44439e26614787ef39f9c0c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#a72a328dab44439e26614787ef39f9c0c">lastMs</a> = 0</td></tr>
 <tr class="separator:a72a328dab44439e26614787ef39f9c0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6de80d424bf3bb3b2dcad47a11a2c55e" id="r_a6de80d424bf3bb3b2dcad47a11a2c55e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#a6de80d424bf3bb3b2dcad47a11a2c55e">timeKnown</a> = false</td></tr>
+<tr class="separator:a6de80d424bf3bb3b2dcad47a11a2c55e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26c54fdb629af63bc93b66a330b02782" id="r_a26c54fdb629af63bc93b66a330b02782"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1MessagesPage_1_1Conversation.html#a26c54fdb629af63bc93b66a330b02782">order</a> = 0</td></tr>
 <tr class="separator:a26c54fdb629af63bc93b66a330b02782"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename RGB_T&gt;<br />
-struct tinysip::MessagesPage&lt; RGB_T &gt;::Conversation</div><p>The messages with one other side. </p>
+struct tinysip::MessagesPage&lt; RGB_T &gt;::Conversation</div><p>A row of the list: one conversation (its messages are in the history) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00049">49</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00051">51</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="acc161ab7f1400c6033a51a7f9290bd18" name="acc161ab7f1400c6033a51a7f9290bd18"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc161ab7f1400c6033a51a7f9290bd18">&#9670;&#160;</a></span>address</h2>
@@ -137,7 +141,7 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00051">51</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00053">53</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -155,12 +159,12 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00054">54</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00057">57</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
-<a id="abb233444bc9633b2d6f2adb7b65dd381" name="abb233444bc9633b2d6f2adb7b65dd381"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abb233444bc9633b2d6f2adb7b65dd381">&#9670;&#160;</a></span>messages</h2>
+<a id="abab18ddef8d644241633de3a02313012" name="abab18ddef8d644241633de3a02313012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab18ddef8d644241633de3a02313012">&#9670;&#160;</a></span>lastOutgoing</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -168,12 +172,12 @@ template&lt;typename RGB_T &gt; </div>
 template&lt;typename RGB_T &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="structtinysip_1_1MessagesPage_1_1Message.html">Message</a>&gt; <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::Conversation::messages</td>
+          <td class="memname">bool <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::Conversation::lastOutgoing = false</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00052">52</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00055">55</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -191,7 +195,7 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00050">50</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00052">52</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -209,7 +213,43 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00055">55</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00059">59</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+
+</div>
+</div>
+<a id="a4be13d303a42acb16bf7fde3c4b48a27" name="a4be13d303a42acb16bf7fde3c4b48a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4be13d303a42acb16bf7fde3c4b48a27">&#9670;&#160;</a></span>preview</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::Conversation::preview</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00054">54</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+
+</div>
+</div>
+<a id="a6de80d424bf3bb3b2dcad47a11a2c55e" name="a6de80d424bf3bb3b2dcad47a11a2c55e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6de80d424bf3bb3b2dcad47a11a2c55e">&#9670;&#160;</a></span>timeKnown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::Conversation::timeKnown = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00058">58</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -227,7 +267,7 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00053">53</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00056">56</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
