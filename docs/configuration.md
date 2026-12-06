@@ -8,7 +8,9 @@ The ones of the telephone are `TINYSIP_TELEPHONE_LOCAL_PORT` (default 5062) and
 
 For example `TINYSIP_MAX_BINDINGS`, `TINYSIP_MAX_USERS`,
 `TINYSIP_MAX_TRANSACTIONS`, `TINYSIP_T1_MS`, `TINYSIP_LOG_LEVEL` (0–5, output on Serial),
-and `TINYSIP_JSON_TEXT_MAX` (longest user name or password read from JSON, see
+`TINYSIP_INVITE_TIMEOUT_MS` (how long a forwarded INVITE stays open after a 180 Ringing, default 185000),
+`TINYSIP_REALM` (the digest realm of the server, default "tinysip": the saved accounts are valid for
+it only), and `TINYSIP_JSON_TEXT_MAX` (longest user name, password or HA1 read from JSON, see
 [JSON storage](json-storage.md)). Presence: `TINYSIP_MAX_SUBSCRIPTIONS` (server) and
 `TINYSIP_MAX_BUDDIES` (client), see [Presence](presence.md). Trunk and auto reply: `TINYSIP_MAX_TRUNK_CALLS`
 (calls waiting for the trunk's digest answer, default 4), `TINYSIP_IVR_TIMEOUT_MS` (milliseconds without a key press

@@ -2,6 +2,8 @@
 // The Add user dialog of the SIP server: the name, the password and the extension of a new account.
 // Add checks the name (new, not empty) and the password (not empty), then adds the account with
 // SipServer::addAccount(); an empty extension gets the lowest free number. Cancel changes nothing.
+// Edit cannot show the password (the server keeps only its digest): the field starts empty, and an
+// empty field keeps the password.
 // The fields are above the keyboard, which is part of the dialog.
 
 #include <stddef.h>
@@ -140,12 +142,12 @@ class AddUserDialog {
   }
 
   /// Presents the same dialog to edit or delete an existing account.
-  void openEdit(const String& user, const String& password, const String& extension) {
+  void openEdit(const String& user, const String& extension) {
     if (screen_ == nullptr) return;
     editMode_ = true;
     editingName_ = user;
     name_.setText(user.c_str());
-    password_.setText(password.c_str());
+    password_.setText("");  // the server has only the digest: empty keeps the password
     extension_.setText(extension.c_str());
     name_.setError("");
     password_.setError("");
@@ -207,11 +209,15 @@ class AddUserDialog {
       name_.setError("This name exists");
       return;
     }
-    if (password.empty()) {
+    if (password.empty() && !editMode_) {
       password_.setError("Enter a password");
       return;
     }
-    if (!server_.addAccount(String(name.c_str()), String(password.c_str()), String(extension.c_str()))) {
+    // edit with an empty password: the password stays, only the extension may change
+    const bool ok = editMode_
+                        ? server_.editAccount(String(name.c_str()), String(password.c_str()), String(extension.c_str()))
+                        : server_.addAccount(String(name.c_str()), String(password.c_str()), String(extension.c_str()));
+    if (!ok) {
       // the server logs the reason: the list is full, or the extension is taken or not a number
       extension_.setError("Not added: check the extension");
       return;

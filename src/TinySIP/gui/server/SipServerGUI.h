@@ -181,7 +181,7 @@ class SipServerGUI {
       rows_[r].onClick = [this, r]() {
         if (rowUsers_[r].length() == 0) return;
         tabs_.visible = false;
-        addUser_.openEdit(rowUsers_[r], server_.passwordOf(rowUsers_[r]), server_.extensionOf(rowUsers_[r]));
+        addUser_.openEdit(rowUsers_[r], server_.extensionOf(rowUsers_[r]));
       };
       list_.addChild(rows_[r]);
       rowIcons_[r].bounds = tinymd::Bounds(x + rowMargin + 12, rowTop + 6, 16, 16);
@@ -383,7 +383,11 @@ class SipServerGUI {
     loadSettings();
     String users;
     if (readStorageFile(USERS_FILE, users)) {
-      if (!server_.loadUsers(users)) SIP_LOG_ERROR("SipServerGUI", "bad users file");
+      if (!server_.loadUsers(users)) {
+        SIP_LOG_ERROR("SipServerGUI", "bad users file");
+      } else if (users.indexOf("\"password\"") >= 0) {
+        saveAccounts();  // a file written by hand (or by an older version): the passwords become digests
+      }
     } else {
       if (!server_.loadUsers(defaultUsers, defaultLength)) SIP_LOG_ERROR("SipServerGUI", "bad user document");
       saveAccounts();

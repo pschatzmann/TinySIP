@@ -1,7 +1,7 @@
 #pragma once
 // The settings page: the user and the phone number for direct calls, the password (shown as '*' until
-// Show is tapped), the server's address (empty: the server is found by mDNS), and the ringtone with its
-// volume (a tap chooses the next one and plays it). Cancel returns to the phone (only when the configuration is complete),
+// Show is tapped), the server's address (empty: the server is found by mDNS), the ringtone with its
+// volume (a tap chooses the next one and plays it), and who may call (everyone, or the contacts only). Cancel returns to the phone (only when the configuration is complete),
 // Save applies it. The on-screen keyboard replaces the buttons while a field is edited.
 
 #include <stddef.h>
@@ -40,8 +40,10 @@ class SettingsPage {
     const int32_t fieldGap = 36;
     const int32_t fieldsY = y + 40;
     const int32_t ringY = fieldsY + 3 * fieldGap;                  // the ringtone, below the fields
-    const int32_t buttonsY = ringY + fieldH + 8;
-    waitY_ = buttonsY + 40;
+    const int32_t choiceH = 28;                                    // the ringtone and calls buttons
+    const int32_t callsY = ringY + choiceH + 4;
+    const int32_t buttonsY = callsY + choiceH + 8;
+    waitY_ = callsY + 2;  // the waiting line takes the place of the calls button
     const int32_t halfW = (w - margin * 3) / 2;
     // the keyboard replaces the buttons while typing: at the bottom of the page, the fields above it
     const int32_t keyboardRowH = keyboardRowHeight(h, fieldsY - y + 2 * fieldGap + fieldH + 4);
@@ -84,22 +86,29 @@ class SettingsPage {
     save_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, buttonsY, halfW, 32), "Save",
                                   tinymd::ButtonVariant::kFilled);
     save_.onClick = [this]() { save(); };
-    ringtone_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, ringY, halfW, fieldH), "",
+    ringtone_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, ringY, halfW, choiceH), "",
                                       tinymd::ButtonVariant::kTonal);
     ringtone_.onClick = [this]() {
       ringIndex_ = (ringIndex_ + 1) % Telephone::ringtoneCount();
       showRingtone();
       if (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);
     };
-    volume_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, ringY, halfW, fieldH), "",
+    volume_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + 2 * margin + halfW, ringY, halfW, choiceH), "",
                                     tinymd::ButtonVariant::kTonal);
     volume_.onClick = [this]() {
       ringVolume_ = ringVolume_ >= 100 ? 0 : ringVolume_ + 25;  // 0, 25, 50, 75, 100
       showRingtone();
       if (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);
     };
+    calls_ = tinymd::Button<RGB_T>(tinymd::Bounds(x + margin, callsY, w - 2 * margin, choiceH), "",
+                                   tinymd::ButtonVariant::kTonal);
+    calls_.onClick = [this]() {
+      contactsOnly_ = !contactsOnly_;
+      showCalls();
+    };
     view.addChild(ringtone_);
     view.addChild(volume_);
+    view.addChild(calls_);
     view.addChild(cancel_);
     view.addChild(save_);
     waitingLabel_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), "",
@@ -133,6 +142,8 @@ class SettingsPage {
     ringIndex_ = cfg.ringtone;
     ringVolume_ = cfg.ringVolume;
     showRingtone();
+    contactsOnly_ = cfg.contactsOnly;
+    showCalls();
     cancel_.enabled = cfg.isComplete();  // the phone is useless without a configuration
   }
 
@@ -148,6 +159,7 @@ class SettingsPage {
     serverField_.enabled = !waiting;
     showPassword_.enabled = !waiting;
     save_.enabled = !waiting;
+    calls_.visible = !waiting;
     cancel_.enabled = true;
     waitingLabel_.visible = waiting;
     spinIndex_ = 0;
@@ -202,6 +214,11 @@ class SettingsPage {
     ctx_.invalidate();
   }
 
+  void showCalls() {
+    calls_.setLabel(contactsOnly_ ? "Calls: contacts only" : "Calls: everyone");
+    ctx_.invalidate();
+  }
+
   void togglePasswordVisible() { setPasswordVisible(!passwordVisible_); }
 
   void setPasswordVisible(bool visible) {
@@ -219,6 +236,7 @@ class SettingsPage {
     cfg.number = digitsOf(numberField_.text());
     cfg.ringtone = ringIndex_;
     cfg.ringVolume = ringVolume_;
+    cfg.contactsOnly = contactsOnly_;
     ctx_.applyConfig(cfg);
   }
 
@@ -236,6 +254,8 @@ class SettingsPage {
   int ringVolume_ = 50;
   std::string ringLabel_;
   std::string volumeLabel_;
+  tinymd::Button<RGB_T> calls_;
+  bool contactsOnly_ = false;
   tinymd::Button<RGB_T> cancel_;
   tinymd::Button<RGB_T> save_;
   tinymd::Label<RGB_T> waitingLabel_;

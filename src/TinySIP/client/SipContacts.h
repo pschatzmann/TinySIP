@@ -380,6 +380,24 @@ class ContactList {
     return false;
   }
 
+  /// True when caller (the user of an incoming call's From) is a contact: a row added by hand or one of
+  /// the server's directory, with this name or (by hand) this number. A phone only found by discovery
+  /// does not count, nor does this phone's own name.
+  bool isKnownCaller(const std::string& caller) const {
+    TINYSIP_LIST_LOCK;
+    if (caller.empty()) return false;
+    const std::string dialed = dialForm(caller);
+    for (const auto& r : rows_) {
+      if (!r.has(kSourceManual) && !r.has(kSourceServer)) continue;
+      if (nameEquals(r.name, caller)) return true;
+      if (r.has(kSourceServer) && !r.serverNumber.empty() && r.serverNumber == dialed) return true;
+      for (const auto& n : r.manual) {
+        if (!n.number.empty() && dialForm(n.number) == dialed) return true;
+      }
+    }
+    return false;
+  }
+
   /// True if a manual row can be added for name: it is not empty, not this phone's own, and the row
   /// exists or the list has room
   bool canAdd(const std::string& name) const {

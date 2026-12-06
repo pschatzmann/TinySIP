@@ -6,7 +6,9 @@ bottom select the pages:
 
 - **Status:** the registered and routed counts, and the registered users: one row each, with the
   number the server assigned, e.g. `alice (101)`, and the address. The list scrolls when there are
-  many.
+  many. A tap on a user opens **Edit user**: a new password, a new extension, or Delete. The password
+  field starts empty, because the server keeps only the digest of the password (see
+  [JSON storage](json-storage.md)); left empty, the password stays as it is.
 
 ![The Status page](images/server-status.png)
 

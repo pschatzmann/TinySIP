@@ -4,7 +4,8 @@
 // Log level: Info by default; SipLogger::logger.setLevel() changes it.
 // The data is stored on the SD card (SD_MMC; a directory of the computer on the desktop), in three JSON files:
 //   /server-settings.json       the switches: authRequired and selfRegistration (read at start)
-//   /server-users.json          the accounts, saved when they change (read at start)
+//   /server-users.json          the accounts (the digest of each password, not the password), saved when
+//                               they change (read at start; a file written with passwords is rewritten)
 //   /server-registrations.json  the registrations, saved on each change (for reference: they are
 //                               not restored, the clients register again)
 #include <SD_MMC.h>
@@ -21,7 +22,8 @@ const char* SETTINGS_FILE = "/server-settings.json";
 const char* USERS_FILE = "/server-users.json";
 const char* REGISTRATIONS_FILE = "/server-registrations.json";
 
-// The accounts of the first start (when there is no users file): {"users":[{"name":..,"password":..}, ...]}
+// The accounts of the first start (when there is no users file): {"users":[{"name":..,"password":..}, ...]}.
+// The server keeps only the digest of each password (HA1), and the users file it writes has no passwords.
 const char USERS_JSON[] =
     "{\"users\":[{\"name\":\"alice\",\"password\":\"alice-secret\"},"
     "{\"name\":\"bob\",\"password\":\"bob-secret\"}]}";
@@ -90,7 +92,7 @@ void setup() {
   Serial.begin(115200);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   while (WiFi.status() != WL_CONNECTED) delay(200);
-  String address = WiFi.localIP().toString();  // used in the Via headers and as realm
+  String address = WiFi.localIP().toString();  // used in the Via headers
 
   if (!SD_MMC.begin()) Serial.println("SD card not available: the data is not saved");
   if (!server.begin(udp, TINYSIP_DEFAULT_PORT, address)) {
@@ -103,7 +105,11 @@ void setup() {
   // the accounts of the users file, or the accounts of the sketch at the first start
   String users;
   if (readFile(USERS_FILE, users)) {
-    if (!server.loadUsers(users)) Serial.println("bad users file");
+    if (!server.loadUsers(users)) {
+      Serial.println("bad users file");
+    } else if (users.indexOf("\"password\"") >= 0) {
+      saveAccounts();  // a file written by hand: the passwords are replaced by their digests
+    }
   } else {
     if (!server.loadUsers(USERS_JSON, sizeof(USERS_JSON) - 1)) Serial.println("bad user document");
     saveAccounts();

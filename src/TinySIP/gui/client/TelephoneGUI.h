@@ -208,6 +208,10 @@ class TelephoneGUI {
     client_.onDirectory([this](const std::vector<SipClient::UserEntry>& users) { updateDirectory(users); });
     // the server has no user directory: the phone keeps its own contacts
     client_.onDirectoryUnsupported([this]() { setContactsEditable(true); });
+    // "Calls from contacts only": a caller that is not in the contacts gets 403 and does not ring
+    client_.setIncomingFilter([this](const String& caller, IPAddress) {
+      return !state_.config.contactsOnly || contacts_.isKnownCaller(std::string(caller.c_str()));
+    });
 
     // ---- tab bar: selects the page
     tabs_ = tinymd::TabBar<RGB_T>(tinymd::Bounds(x, y + h, w, tabH));
@@ -247,7 +251,7 @@ class TelephoneGUI {
   void applyConfig(const PhoneConfig& cfg) {
     app_.setRingtone(cfg.ringtone, cfg.ringVolume);
     if (state_.clientStarted && cfg.isComplete() && cfg.sameAccount(state_.config)) {
-      // only the ringtone changed: the SIP client keeps running
+      // only the ringtone or the calls setting changed: the SIP client keeps running
       state_.config = cfg;
       saveSettings();
       showPhone();
@@ -471,6 +475,7 @@ class TelephoneGUI {
     w.write("number", state_.config.number.c_str());
     w.write("ringtone", state_.config.ringtone);
     w.write("ringVolume", state_.config.ringVolume);
+    w.write("contactsOnly", state_.config.contactsOnly);
     w.endObject();
     return sink.isOk();
   }
@@ -508,7 +513,12 @@ class TelephoneGUI {
       int32_t n = 0;
       if (v.as(n)) cfg.ringVolume = static_cast<int>(n);
     };
+    auto onContactsOnly = [&](const TinyJSON::Value& v) {
+      bool on = false;
+      if (v.as(on)) cfg.contactsOnly = on;
+    };
     TinyJSON::Reader reader;
+    reader.on("contactsOnly", onContactsOnly);
     reader.on("user", onUser);
     reader.on("password", onPassword);
     reader.on("server", onServer);
@@ -592,6 +602,18 @@ class TelephoneGUI {
     if (serverConnectUntilMs_ != 0 && sipDue(nowMs, serverConnectUntilMs_)) startDirectFallback();
     // the discovery task (or any other change) may have changed the list
     if (contacts_.takeChanged()) contactsChanged();
+#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
+    // another phone on the network has our name: the status line says so
+    std::string usedBy;
+    PhoneInfo other;
+    if (discovery_ != nullptr && discovery_->isRunning() && discovery_->nameConflict(other)) {
+      usedBy = other.address.toString().c_str();
+    }
+    if (usedBy != state_.nameUsedBy) {
+      state_.nameUsedBy = usedBy;
+      refresh();
+    }
+#endif
     if (state_.callState == SipCallState::Connected && nowMs - lastTickMs_ >= 1000) {
       lastTickMs_ = nowMs;
       refresh();

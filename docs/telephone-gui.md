@@ -78,7 +78,12 @@ Four tabs at the bottom of the screen select the page: **Phone**, **Contacts**, 
     [mDNS discovery](mdns-discovery.md));
   - **Ring** and **Volume**: the tone of an incoming call (Classic, Double, Beeps) and its volume
     (Silent, 25 % to 100 %). Each tap chooses the next one and plays it for 3 s. Saving only a new
-    ringtone does not restart the SIP client.
+    ringtone does not restart the SIP client;
+  - **Calls**: *everyone*, or *contacts only*. With *contacts only* a call rings only when the caller
+    is a contact added by hand (by its name or one of its numbers) or a user of the server's
+    directory; any other caller gets 403 and the phone stays silent. A phone that is only found on
+    the network does not count. The caller's name is what its INVITE says: this keeps strangers from
+    ringing the phone, it does not authenticate them. Changing it does not restart the SIP client.
   Switching tabs keeps what was typed on the settings page.
 
 ![Settings on the first start](images/telephone-config.png)
@@ -102,7 +107,7 @@ Cancel is only enabled once a complete configuration exists. `phone.applyConfig(
 from code.
 
 The settings are saved as JSON,
-`{"user":"alice","password":"...","server":"192.168.1.10","number":"","ringtone":0,"ringVolume":50}`, each
+`{"user":"alice","password":"...","server":"192.168.1.10","number":"","ringtone":0,"ringVolume":50,"contactsOnly":false}`, each
 time they are applied (the screen saves them through `phone.saveConfig(print)`). At the next start
 `phone.loadConfig(text, length)` shows them again, and the client starts at once when the user and
 the password are present (`phone.loadConfig` itself does not start the client). The example keeps the
@@ -238,7 +243,9 @@ user is dialed by its name, and the server routes the call.
 ### Direct mode: no server
 
 When no server answers (no mDNS answer and no `SIP_SERVER` in the sketch), the example starts the
-phone in direct mode. The status line then reads **No server: direct calls**, the contacts are the
+phone in direct mode. The status line then reads **No server: direct calls** (or **Name used by
+&lt;address&gt;** when another phone on the network has the same name, see
+[mDNS discovery](mdns-discovery.md#phones-on-the-network)), the contacts are the
 phone's own list (Add and Edit, as above), and the phones found on the network are listed after
 them with a filled dot. Tap one to put its `name@address:port` in the dial display and press Call.
 Discovery runs in the background in both modes (see [mDNS discovery](mdns-discovery.md#phones-on-the-network));

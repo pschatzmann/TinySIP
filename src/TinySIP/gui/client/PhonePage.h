@@ -99,7 +99,9 @@ class PhonePage {
     char text[64];
     switch (s.callState) {
       case SipCallState::Idle:
-        if (s.directMode) {
+        if (s.directMode && !s.nameUsedBy.empty()) {
+          snprintf(text, sizeof(text), "Name used by %s", s.nameUsedBy.c_str());
+        } else if (s.directMode) {
           snprintf(text, sizeof(text), "No server: direct calls");
         } else if (s.registered) {
           snprintf(text, sizeof(text), "Registered");

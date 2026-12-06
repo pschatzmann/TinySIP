@@ -381,6 +381,34 @@ TEST_CASE(directory_entry_fields_may_come_in_any_order) {
   CHECK(!parseDirectory(wrong, strlen(wrong), bad));
 }
 
+TEST_CASE(known_callers_are_the_contacts_added_by_hand_or_from_the_server) {
+  ContactList list("alice", 16);
+  std::vector<DirectoryUser> users(1);
+  users[0].name = "bob"; users[0].number = "102"; users[0].online = true;
+  CHECK(list.setDirectory(users));
+  CHECK(list.add("dave", kSourceManual));
+  ContactNumber mobile;
+  mobile.label = "mobile";
+  mobile.number = "+41 (79) 123-45";
+  CHECK(list.setManualNumbers("dave", {mobile}));
+  PhoneInfo eve;
+  eve.name = "eve";
+  eve.address = IPAddress(127, 0, 0, 1);
+  eve.port = 5070;
+  list.discovered(eve, 1000);
+  CHECK(list.isListed("eve"));
+
+  CHECK(list.isKnownCaller("bob"));         // the server's user
+  CHECK(list.isKnownCaller("BOB"));         // names are compared without case
+  CHECK(list.isKnownCaller("102"));         // ... or by the server's number
+  CHECK(list.isKnownCaller("dave"));        // added by hand
+  CHECK(list.isKnownCaller("+417912345"));  // a number of a contact, in its dialed form
+  CHECK(!list.isKnownCaller("eve"));        // only found on the network
+  CHECK(!list.isKnownCaller("alice"));      // this phone
+  CHECK(!list.isKnownCaller("mallory"));
+  CHECK(!list.isKnownCaller(""));
+}
+
 TEST_CASE(one_address_list_takes_rows_from_each_source) {
   // the server, discovery and the user add rows to the same list; a source changes only its own bits
   ContactList list("alice", 16);

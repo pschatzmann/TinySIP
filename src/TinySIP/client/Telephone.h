@@ -45,8 +45,10 @@ struct PhoneConfig {
   std::string number;  ///< the phone number for direct calls (discovery sends it); with a server, the server's
   int ringtone = 0;      ///< the tone of an incoming call: an index of Telephone::ringtoneName()
   int ringVolume = 50;   ///< the volume of the ringtone in percent (0 is silent)
+  bool contactsOnly = false;  ///< only callers in the contacts ring (added by hand, or the server's users)
 
-  /// True when the account or the server differ (the SIP client has to start again); the ringtone does not count.
+  /// True when the account or the server are the same (else the SIP client has to start again); the ringtone and
+  /// contactsOnly do not count.
   bool sameAccount(const PhoneConfig& o) const {
     return user == o.user && password == o.password && server == o.server && number == o.number;
   }

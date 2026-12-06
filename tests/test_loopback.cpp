@@ -1,6 +1,7 @@
 // Integration tests: a SipServer and SipClients talking over real UDP sockets
 // on the loopback interface (Arduino-Emulator WiFiUDP).
 
+#include <stdlib.h>
 #include <WiFiUdp.h>
 
 #include <functional>
@@ -186,6 +187,123 @@ TEST_CASE(loopback_self_registration_creates_account) {
   CHECK(saved.text.indexOf("\"carol\"") >= 0);
 }
 
+TEST_CASE(server_keeps_only_the_digest_of_the_passwords) {
+  Rig rig;
+  rig.server.setAuthRequired(true);
+  CHECK(rig.start());
+  LoopPrint saved;
+  CHECK(rig.server.saveUsers(saved));
+  CHECK(saved.text.indexOf("alice-secret") < 0);  // no password in the file
+  CHECK(saved.text.indexOf("\"password\"") < 0);
+  CHECK(saved.text.indexOf(SipDigest::computeHa1("alice", TINYSIP_REALM, "alice-secret")) >= 0);
+  CHECK(saved.text.indexOf("\"realm\":\"" TINYSIP_REALM "\"") >= 0);
+  CHECK(rig.server.checkPassword("alice", "alice-secret"));
+  CHECK(!rig.server.checkPassword("alice", "bob-secret"));
+
+  // a server restarted from the file: alice and bob register with their passwords
+  rig.server.removeAccount("alice");
+  rig.server.removeAccount("bob");
+  CHECK(rig.server.loadUsers(saved.text));
+  CHECK(rig.server.extensionOf("bob") == "102");
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+
+  // the realm of the file must be the server's: its HA1 are for that realm
+  SipServer other;
+  other.setRealm("elsewhere");
+  CHECK(!other.loadUsers(saved.text));
+  CHECK(other.userCount() == 0);
+  // a file written by hand with passwords is still read (and turned into HA1)
+  CHECK(other.loadUsers("{\"users\":[{\"name\":\"carol\",\"password\":\"c\"}]}"));
+  CHECK(other.checkPassword("carol", "c"));
+  // an entry has a password or an ha1, not both and not an ha1 that is not 32 hex digits
+  CHECK(!other.loadUsers("{\"users\":[{\"name\":\"d\",\"password\":\"p\",\"ha1\":\"0123456789abcdef0123456789abcdef\"}]}"));
+  CHECK(!other.loadUsers("{\"users\":[{\"name\":\"d\",\"ha1\":\"xyz\"}]}"));
+}
+
+// Edit user on the server screen (SipServer::editAccount): the password field starts empty, since the
+// server has only the digest. Left empty, the password stays: the phone still registers with it.
+TEST_CASE(account_edited_without_a_password_keeps_it) {
+  Rig rig;
+  rig.server.setAuthRequired(true);
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+
+  const uint32_t version = rig.server.userVersionNumber();
+  CHECK(rig.server.editAccount("bob", "", "105"));  // a new extension, the password field empty
+  CHECK(rig.server.extensionOf("bob") == "105");
+  CHECK(rig.server.userVersionNumber() != version);  // the users file is saved again
+  CHECK(rig.server.checkPassword("bob", "bob-secret"));
+  CHECK(rig.server.editAccount("bob", "", ""));      // nothing changed
+  CHECK(rig.server.extensionOf("bob") == "105");
+  CHECK(!rig.server.editAccount("bob", "", "100"));  // alice's number
+  CHECK(!rig.server.editAccount("nobody", "x", ""));  // only existing accounts
+
+  // the phone registers again (a new client, as after a restart) with the old password
+  bool registered = false;
+  rig.eve.onRegistration([&](bool ok, int) { registered = ok; });
+  CHECK(rig.eve.begin(rig.udpEve, 15063, IPAddress(127, 0, 0, 1), 15060, "127.0.0.1", "bob", "bob-secret"));
+  CHECK(pumpUntil(rig, [&] { return registered; }));
+
+  // a new password replaces the old one
+  CHECK(rig.server.editAccount("bob", "bob-new", ""));
+  CHECK(rig.server.checkPassword("bob", "bob-new"));
+  CHECK(!rig.server.checkPassword("bob", "bob-secret"));
+  CHECK(rig.server.extensionOf("bob") == "105");
+}
+
+// The digest is made with the name as the account spells it: an account created as "Carol" on the
+// server does not accept a phone set to "carol" (before HA1 it did), but accepts "Carol"
+TEST_CASE(phone_must_spell_the_account_name_as_the_server_does) {
+  Rig rig;
+  rig.server.setAuthRequired(true);
+  rig.server.setSelfRegistration(true);  // "carol" must not become a second account either
+  CHECK(rig.start());
+  CHECK(rig.server.addUser("Carol", "carol-pass"));
+  const size_t accounts = rig.server.userCount();
+
+  CHECK(rig.eve.begin(rig.udpEve, 15063, IPAddress(127, 0, 0, 1), 15060, "127.0.0.1", "carol", "carol-pass"));
+  CHECK(pumpUntil(rig, [&] { return rig.eveCode != 0; }));
+  CHECK(rig.eveCode == 403);
+  CHECK(!rig.eve.isRegistered());
+  CHECK(rig.server.userCount() == accounts);
+
+  CHECK(rig.dana.begin(rig.udpDana, 15064, IPAddress(127, 0, 0, 1), 15060, "127.0.0.1", "Carol", "carol-pass"));
+  CHECK(pumpUntil(rig, [&] { return rig.dana.isRegistered(); }));
+}
+
+TEST_CASE(challenge_realm_is_not_the_server_address) {
+  WiFiUDP udpServer, udpRaw;
+  SipServer server;
+  server.setAuthRequired(true);
+  CHECK(server.begin(udpServer, 15060, "127.0.0.1"));
+  CHECK(udpRaw.begin(15069));
+  SipMessage reg = SipMessage::makeRequest("REGISTER", "sip:127.0.0.1");
+  reg.addHeader("Via", "SIP/2.0/UDP 127.0.0.1:15069;branch=z9hG4bKrealm1");
+  reg.addHeader("From", "<sip:alice@127.0.0.1>;tag=r1");
+  reg.addHeader("To", "<sip:alice@127.0.0.1>");
+  reg.addHeader("Call-ID", "realm-test");
+  reg.addHeader("CSeq", "1 REGISTER");
+  reg.addHeader("Contact", "<sip:alice@127.0.0.1:15069>");
+  const String text = reg.serialize();
+  udpRaw.beginPacket(IPAddress(127, 0, 0, 1), 15060);
+  udpRaw.write(reinterpret_cast<const uint8_t*>(text.c_str()), text.length());
+  udpRaw.endPacket();
+  String challenge;
+  for (uint32_t start = millis(); millis() - start < 2000 && challenge.length() == 0;) {
+    server.loop();
+    const int n = udpRaw.parsePacket();
+    if (n > 0) {
+      std::string buf(static_cast<size_t>(n), '\0');
+      udpRaw.read(reinterpret_cast<uint8_t*>(&buf[0]), n);
+      SipMessage r;
+      if (SipMessage::parse(String(buf.c_str()), r)) challenge = r.header("WWW-Authenticate");
+    }
+    delay(1);
+  }
+  CHECK(challenge.indexOf("realm=\"" TINYSIP_REALM "\"") >= 0);
+  udpRaw.stop();
+}
+
 TEST_CASE(loopback_unknown_user_without_self_registration_is_refused) {
   Rig rig;
   rig.server.setAuthRequired(true);
@@ -321,6 +439,40 @@ TEST_CASE(a_phone_that_starts_is_heard_from_its_announcement) {
   CHECK(heard());
   alice.end();
   bob.end();
+}
+
+// Two phones named "bob" (here on one host, at two ports): the one at the higher port gives way. It no
+// longer announces the name, so carol lists only the other one, and it reports which phone has the name.
+TEST_CASE(a_phone_name_that_is_taken_is_given_up) {
+  WiFiUDP udpA, udpB, udpC;
+  ContactList listC("carol", 16);
+  PhoneDiscovery first, second, carol;
+  carol.onHeard([&listC](const PhoneInfo& p) { listC.discovered(p, millis()); });
+  CHECK(first.begin(udpA, "bob", "102", IPAddress(127, 0, 0, 1), 15094));
+  CHECK(second.begin(udpB, "Bob", "103", IPAddress(127, 0, 0, 1), 15095));  // the same name, other spelling
+  CHECK(carol.begin(udpC, "carol", "104", IPAddress(127, 0, 0, 1), 15096));
+  PhoneInfo other;
+  const uint32_t start = millis();
+  while (millis() - start < 6000 && !second.nameConflict(other)) delay(10);
+  CHECK(second.nameConflict(other));
+  CHECK(other.port == 15094);
+  CHECK(other.number == "102");
+  CHECK(!first.nameConflict(other));  // the first one keeps the name
+  // carol's next rounds hear only the first bob
+  delay(2 * kDefaultIntervalMs + 500);
+  listC.expireDiscovered(millis(), 1000);  // drops what was not heard in the last second
+  delay(kDefaultIntervalMs + 500);
+  bool found = false;
+  for (const auto& r : listC.rows()) {
+    if (r.name == "bob" || r.name == "Bob") {
+      found = true;
+      CHECK(r.port == 15094);
+    }
+  }
+  CHECK(found);
+  first.end();
+  second.end();
+  carol.end();
 }
 #endif
 
@@ -853,6 +1005,46 @@ TEST_CASE(direct_call_between_two_phones_without_a_server) {
   CHECK(pump([&] { return aliceState == SipCallState::Idle && bobState == SipCallState::Idle; }));
 }
 
+// A phone that takes calls from its contacts only: a stranger gets 403 and the phone does not ring, also
+// not for the retransmissions of that INVITE; a caller the filter knows rings as usual
+TEST_CASE(incoming_filter_refuses_calls_from_strangers) {
+  WiFiUDP udpA, udpB;
+  SipClient mallory, bob;
+  SipCallState malloryState = SipCallState::Idle;
+  int bobRang = 0;
+  mallory.onCallState([&](SipCallState s, const String&) { malloryState = s; });
+  bob.onCallState([&](SipCallState s, const String&) {
+    if (s == SipCallState::Incoming) bobRang++;
+  });
+  IPAddress lo(127, 0, 0, 1);
+  CHECK(mallory.beginDirect(udpA, 15083, lo, "mallory"));
+  CHECK(bob.beginDirect(udpB, 15084, lo, "bob"));
+  bob.setIncomingFilter([](const String& caller, IPAddress) { return caller == "alice"; });
+  auto pump = [&](uint32_t ms) {
+    for (uint32_t start = millis(); millis() - start < ms;) {
+      mallory.loop();
+      bob.loop();
+      delay(1);
+    }
+  };
+  CHECK(mallory.call("bob@127.0.0.1:15084"));
+  pump(1500);  // the INVITE and its retransmissions
+  CHECK(bobRang == 0);
+  CHECK(malloryState == SipCallState::Idle);  // the call failed at once (403)
+
+  // alice is known: her call rings
+  WiFiUDP udpC;
+  SipClient alice;
+  CHECK(alice.beginDirect(udpC, 15085, lo, "alice"));
+  CHECK(alice.call("bob@127.0.0.1:15084"));
+  for (uint32_t start = millis(); millis() - start < 2000 && bobRang == 0;) {
+    alice.loop();
+    bob.loop();
+    delay(1);
+  }
+  CHECK(bobRang == 1);
+}
+
 TEST_CASE(loopback_options_to_the_domain_answers_200) {
   Rig rig;
   CHECK(rig.start());
@@ -1094,6 +1286,91 @@ TEST_CASE(server_absorbs_a_retransmitted_bye) {
   runFor(server, caller, callee, 100);
   CHECK(callee.count(isBye) == 2);
   CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200; }) == 2);
+  server.end();
+}
+
+namespace {
+// registers bob (raw, no authentication) at the server on port serverPort
+void registerRawBob(SipServer& server, RawEndpoint& caller, RawEndpoint& callee, uint16_t serverPort) {
+  SipMessage reg = callee.request("REGISTER", "sip:127.0.0.1", "z9hG4bKregI" + String(serverPort), "regI@raw");
+  reg.setHeader("From", "<sip:bob@127.0.0.1>;tag=rI");
+  callee.send(reg, serverPort);
+  runFor(server, caller, callee, 100);
+  callee.inbox.clear();
+}
+bool isInviteRequest(const SipMessage& m) { return m.isRequest && m.method == "INVITE"; }
+bool isLongRun() { return getenv("TINYSIP_LONG_TESTS") != nullptr; }
+}  // namespace
+
+// The caller stops retransmitting its INVITE when the server's 100 Trying arrives: the server sends the
+// INVITE again itself (T1, 2*T1, ...) until the callee answers, so a lost INVITE does not lose the call
+TEST_CASE(server_retransmits_a_forwarded_invite_until_the_callee_answers) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15390, "127.0.0.1"));
+  RawEndpoint caller, callee;
+  CHECK(caller.begin(15391));
+  CHECK(callee.begin(15392));
+  registerRawBob(server, caller, callee, 15390);
+
+  caller.send(caller.request("INVITE", "sip:bob@127.0.0.1", "z9hG4bKinv1", "inv1@raw"), 15390);
+  runFor(server, caller, callee, TINYSIP_T1_MS * 3 + 300);  // sent at 0, T1 and 3*T1
+  CHECK(callee.count(isInviteRequest) == 3);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 100; }) == 1);
+  if (callee.inbox.size() >= 2) CHECK_STR(callee.inbox[0].topViaBranch(), callee.inbox[1].topViaBranch());
+
+  // the callee rings: no more copies
+  SipMessage ringing = SipMessage::makeResponse(callee.inbox[0], 180);
+  ringing.addToTag("callee1");
+  callee.t.send(IPAddress(127, 0, 0, 1), 15390, ringing);
+  const int copies = callee.count(isInviteRequest);
+  runFor(server, caller, callee, TINYSIP_T1_MS * 5);
+  CHECK(callee.count(isInviteRequest) == copies);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 180; }) == 1);
+  server.end();
+}
+
+// Slow (TINYSIP_LONG_TESTS=1): a callee that never answers: the caller gets 408 after 64*T1
+TEST_CASE(server_ends_an_unanswered_invite_with_408) {
+  if (!isLongRun()) return;
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15393, "127.0.0.1"));
+  RawEndpoint caller, callee;
+  CHECK(caller.begin(15394));
+  CHECK(callee.begin(15395));
+  registerRawBob(server, caller, callee, 15393);
+  caller.send(caller.request("INVITE", "sip:bob@127.0.0.1", "z9hG4bKinv2", "inv2@raw"), 15393);
+  runFor(server, caller, callee, TINYSIP_TRANSACTION_TIMEOUT_MS + 1000);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 408; }) == 1);
+  CHECK(callee.count(isInviteRequest) >= 6);  // 0, T1, 3, 7, 15, 31 * T1
+  server.end();
+}
+
+// Slow (TINYSIP_LONG_TESTS=1): a call that rings longer than 64*T1 can still be answered: the server
+// keeps the INVITE transaction open after the 180 (Timer C) and passes the 200 OK on
+TEST_CASE(a_call_answered_after_long_ringing_reaches_the_caller) {
+  if (!isLongRun()) return;
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15396, "127.0.0.1"));
+  RawEndpoint caller, callee;
+  CHECK(caller.begin(15397));
+  CHECK(callee.begin(15398));
+  registerRawBob(server, caller, callee, 15396);
+  caller.send(caller.request("INVITE", "sip:bob@127.0.0.1", "z9hG4bKinv3", "inv3@raw"), 15396);
+  runFor(server, caller, callee, 200);
+  CHECK(callee.count(isInviteRequest) == 1);
+  SipMessage ringing = SipMessage::makeResponse(callee.inbox[0], 180);
+  ringing.addToTag("callee3");
+  callee.t.send(IPAddress(127, 0, 0, 1), 15396, ringing);
+  runFor(server, caller, callee, TINYSIP_TRANSACTION_TIMEOUT_MS + 2000);  // rings longer than 64*T1
+  SipMessage ok = SipMessage::makeResponse(callee.inbox[0], 200);
+  ok.addToTag("callee3");
+  callee.t.send(IPAddress(127, 0, 0, 1), 15396, ok);
+  runFor(server, caller, callee, 200);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200; }) == 1);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 408; }) == 0);
   server.end();
 }
 

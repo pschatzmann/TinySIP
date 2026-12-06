@@ -59,7 +59,7 @@ class SipServer {
       std::function<void(const String& method, const String& fromUser, const String& toUser)>;
 
   /// Opens the SIP socket on port. domain is the host name / IP advertised in
-  /// the Via headers and used as the digest realm (e.g. "192.168.1.10").
+  /// the Via headers (e.g. "192.168.1.10"). The digest realm is set by setRealm().
   bool begin(UDP& udp, uint16_t port, const String& domain) {
     if (!transport.begin(udp, port)) return false;
     this->port = port;
@@ -79,7 +79,7 @@ class SipServer {
 
   /// Adds (or changes the password of) a user that may register. The server gives the account
   /// the lowest free number. Returns false when there is no room, no free number, or the name
-  /// is too long.
+  /// is too long. The password itself is not kept: only HA1 = MD5(user:realm:password).
   bool addUser(const String& user, const String& password) {
     return addAccount(user, password, String());
   }
@@ -87,10 +87,70 @@ class SipServer {
   /// Adds (or changes the password of) a user with the given extension; an empty extension
   /// gives the lowest free number instead.
   bool addAccount(const String& user, const String& password, const String& extension) {
-    String userName = user;
-    userName.trim();
     String userPassword = password;
     userPassword.trim();
+    String userName = user;
+    userName.trim();
+    // the digest is computed with the name as the account has it (an existing account keeps its spelling)
+    if (const User* existing = findUser(userName)) userName = existing->name;
+    return putAccount(userName, SipDigest::computeHa1(userName, realm, userPassword), extension);
+  }
+
+  /// Adds (or changes) an account with its HA1 (MD5(user:realm:password), see SipDigest::computeHa1())
+  /// instead of the password: for accounts that were saved by saveUsers().
+  bool addAccountHa1(const String& user, const String& ha1, const String& extension) {
+    if (!SipDigest::isHa1(ha1)) {
+      SIP_LOG_ERROR("SipServer", "user " + user + ": the ha1 is not 32 hex digits");
+      return false;
+    }
+    String lower = ha1;
+    lower.toLowerCase();
+    return putAccount(user, lower, extension);
+  }
+
+  /// Changes an existing account, as the server screen's Edit user does: a new password (empty: the
+  /// password stays, the server cannot show it), and a new extension (empty: it stays). false when the
+  /// account does not exist or the extension is not valid or taken.
+  bool editAccount(const String& user, const String& password, const String& extension) {
+    if (!findUser(user)) return false;
+    String newPassword = password;
+    newPassword.trim();
+    String newExtension = extension;
+    newExtension.trim();
+    if (newPassword.length() == 0) {
+      return newExtension.length() == 0 || setExtension(user, newExtension);
+    }
+    return addAccount(user, newPassword, newExtension);
+  }
+
+  /// True when password is the password of user (it gives the HA1 that is kept)
+  bool checkPassword(const String& user, const String& password) const {
+    const User* u = findUser(user);
+    if (!u) return false;
+    String userPassword = password;
+    userPassword.trim();
+    return SipDigest::computeHa1(u->name, realm, userPassword).equalsIgnoreCase(u->ha1);
+  }
+
+  /// The digest realm (default TINYSIP_REALM). The accounts keep HA1, which depends on the realm: set
+  /// it before the accounts are added or loaded. Accounts that exist then can no longer register
+  /// (their HA1 is for the old realm) until they get a password again.
+  void setRealm(const String& realmName) {
+    if (realmName == realm) return;
+    if (userCount() > 0) {
+      SIP_LOG_WARN("SipServer", "realm changed to '" + realmName + "': the " + String(userCount()) +
+                                    " account(s) need their passwords again");
+    }
+    realm = realmName;
+  }
+  /// The digest realm.
+  const String& realmName() const { return realm; }
+
+ private:
+  // adds or changes the account name with its HA1
+  bool putAccount(const String& user, const String& ha1, const String& extension) {
+    String userName = user;
+    userName.trim();
     String userExtension = extension;
     userExtension.trim();
 
@@ -114,8 +174,8 @@ class SipServer {
     for (auto& u : users) {
       if (u.used && sameUser(u.name, userName)) {
         bool changed = false;
-        if (u.password != userPassword) {
-          u.password = userPassword;
+        if (u.ha1 != ha1) {
+          u.ha1 = ha1;
           changed = true;
         }
         if (userExtension.length() && u.extension != userExtension) {
@@ -131,7 +191,7 @@ class SipServer {
     if (!slot) return false;
     slot->used = true;
     slot->name = userName;
-    slot->password = userPassword;
+    slot->ha1 = ha1;
     slot->extension = String();
     // the lowest free number, unless the caller gives one
     slot->extension = userExtension.length() ? userExtension : freeExtension();
@@ -145,6 +205,7 @@ class SipServer {
     return true;
   }
 
+ public:
   /// Removes an account (and its current registration), false when the user does not exist.
   bool removeAccount(const String& user) {
     String userName = user;
@@ -153,7 +214,7 @@ class SipServer {
       if (!u.used || !sameUser(u.name, userName)) continue;
       u.used = false;
       u.name = String();
-      u.password = String();
+      u.ha1 = String();
       u.extension = String();
       removeBinding(userName);
       usersVersion++;
@@ -202,18 +263,19 @@ class SipServer {
   /// The SIP domain of the server.
   const String& domainName() const { return domain; }
 
-  /// Writes the accounts as {"users":[{"name":"alice","password":"..."}, ...]}.
-  /// Returns false when the output failed.
+  /// Writes the accounts as {"realm":"tinysip","users":[{"name":"alice","ha1":"...","extension":"100"}, ...]}:
+  /// HA1 = MD5(name:realm:password), not the password. Returns false when the output failed.
   bool saveUsers(Print& out) const {
     PrintJsonSink sink(out);
     TinyJSON::Writer w(sink);
     w.beginObject();
+    w.write("realm", realm.c_str());
     w.beginArray("users");
     for (const auto& u : users) {
       if (!u.used) continue;
       w.beginObject();
       w.write("name", u.name.c_str());
-      w.write("password", u.password.c_str());
+      w.write("ha1", u.ha1.c_str());
       if (u.extension.length()) w.write("extension", u.extension.c_str());
       w.endObject();
     }
@@ -222,8 +284,10 @@ class SipServer {
     return sink.isOk();
   }
 
-  /// Adds the accounts of a document written by saveUsers(): {"users":[{"name", "password",
-  /// "extension"}, ...]}. The order of the fields inside a user does not matter. Users with an
+  /// Adds the accounts of a document written by saveUsers(): {"realm", "users":[{"name", "ha1",
+  /// "extension"}, ...]}, or written by hand with "password" in place of "ha1" (it is turned into
+  /// the HA1). An "ha1" is valid only for the realm it was made with: a document with another
+  /// "realm" is refused. The order of the fields inside a user does not matter. Users with an
   /// extension are added first, so the automatic numbering never takes a number of the document.
   /// Returns false when the document is malformed or a user does not fit (users added before
   /// the error are kept).
@@ -237,14 +301,18 @@ class SipServer {
     struct Entry {
       String name;
       String password;
+      String ha1;
       String extension;
       bool hasName = false;
       bool hasPassword = false;
+      bool hasHa1 = false;
       bool hasExtension = false;
     };
     std::vector<Entry> entries;
     Entry pending;
     bool ok = true;
+    String docRealm;
+    bool hasRealm = false;
     auto text = [](const TinyJSON::Value& v, String& out) {
       char buf[TINYSIP_JSON_TEXT_MAX];
       if (!v.decode(buf, sizeof(buf)).ok()) return false;
@@ -265,6 +333,20 @@ class SipServer {
       }
       pending.hasPassword = true;
     };
+    auto onHa1 = [&](const TinyJSON::Value& v) {
+      if (pending.hasHa1 || !text(v, pending.ha1)) {
+        ok = false;
+        return;
+      }
+      pending.hasHa1 = true;
+    };
+    auto onRealm = [&](const TinyJSON::Value& v) {
+      if (hasRealm || !text(v, docRealm)) {
+        ok = false;
+        return;
+      }
+      hasRealm = true;
+    };
     auto onExtension = [&](const TinyJSON::Value& v) {
       if (pending.hasExtension || !text(v, pending.extension)) {
         ok = false;
@@ -276,7 +358,8 @@ class SipServer {
     // complete
     auto onUser = [&](const TinyJSON::Value& v) {
       if (v.type() == TinyJSON::Type::ObjectStart) return;
-      if (v.type() != TinyJSON::Type::ObjectEnd || !pending.hasName || !pending.hasPassword) {
+      // a user has either a password or an ha1
+      if (v.type() != TinyJSON::Type::ObjectEnd || !pending.hasName || pending.hasPassword == pending.hasHa1) {
         ok = false;
         return;
       }
@@ -286,6 +369,8 @@ class SipServer {
     TinyJSON::Reader reader;
     reader.on("users[].name", onName);
     reader.on("users[].password", onPassword);
+    reader.on("users[].ha1", onHa1);
+    reader.on("realm", onRealm);
     reader.on("users[].extension", onExtension);
     reader.on("users[]", onUser);
     if (!reader.parse(json, length).ok()) {
@@ -296,14 +381,26 @@ class SipServer {
       SIP_LOG_ERROR("SipServer", "users: a user is incomplete or malformed");
       return false;
     }
+    if (hasRealm && docRealm != realm) {
+      bool anyHa1 = false;
+      for (const auto& e : entries) anyHa1 = anyHa1 || e.hasHa1;
+      if (anyHa1) {
+        SIP_LOG_ERROR("SipServer", "users: saved for realm '" + docRealm + "', the server's is '" + realm +
+                                       "': the accounts need their passwords again");
+        return false;
+      }
+    }
+    auto add = [this](const Entry& e, const String& extension) {
+      return e.hasHa1 ? addAccountHa1(e.name, e.ha1, extension) : addAccount(e.name, e.password, extension);
+    };
     for (const auto& e : entries) {
-      if (e.hasExtension && !addAccount(e.name, e.password, e.extension)) {
+      if (e.hasExtension && !add(e, e.extension)) {
         SIP_LOG_ERROR("SipServer", "users: " + e.name + " does not fit (name, extension or room)");
         return false;
       }
     }
     for (const auto& e : entries) {
-      if (!e.hasExtension && !addAccount(e.name, e.password, String())) {
+      if (!e.hasExtension && !add(e, String())) {
         SIP_LOG_ERROR("SipServer", "users: " + e.name + " does not fit (name or room)");
         return false;
       }
@@ -498,8 +595,11 @@ class SipServer {
     }
     for (auto& u : users) {
       if (u.used && sameUser(u.name, user)) {
-        u.extension = extension;
-        directoryChanged(millis());
+        if (u.extension != extension) {
+          u.extension = extension;
+          usersVersion++;  // the accounts file is saved again
+          directoryChanged(millis());
+        }
         return true;
       }
     }
@@ -513,13 +613,8 @@ class SipServer {
     return String();
   }
 
-  /// The password of a user, empty when the account does not exist.
-  String passwordOf(const String& user) const {
-    for (const auto& u : users) {
-      if (u.used && sameUser(u.name, user)) return u.password;
-    }
-    return String();
-  }
+  /// True when an account with this name exists.
+  bool hasUser(const String& user) const { return findUser(user) != nullptr; }
 
   /// Number of current registrations
   size_t bindingCount() const {
@@ -547,7 +642,7 @@ class SipServer {
     return String();
   }
 
-  /// Number of accounts (users with a password)
+  /// Number of accounts
   size_t userCount() const {
     size_t c = 0;
     for (const auto& u : users) {
@@ -592,6 +687,7 @@ class SipServer {
 #endif
     expireBindings(now);
     expireSubscriptions(now);
+    retransmitForwardedRequests(now);
     txs.expire(now);
     if (mdns_) mdns_->update();
   }
@@ -646,13 +742,14 @@ class SipServer {
   /**
    * @brief An account of the server.
    *
-   * An account of the server: the name, the password and the extension.  The
-   * extension is digits only, and empty when the account has none.
+   * An account of the server: the name, HA1 = MD5(name:realm:password) (the
+   * password itself is not kept) and the extension.  The extension is digits
+   * only, and empty when the account has none.
    */
   struct User {
     bool used = false;
     String name;
-    String password;
+    String ha1;
     String extension;  // digits; empty when the account has none
   };
 
@@ -794,8 +891,9 @@ class SipServer {
     SipTransaction* again = isAck ? nullptr : txs.findRetransmission(clientBranch, req.method, ip, p);
     if (again && req.method == "INVITE") return;  // the callee has it (the caller had the 100)
     String branch = again ? again->branch : sipRandomBranch();
+    SipTransaction* tx = nullptr;
     if (!isAck && !again) {  // ACK is not a transaction of its own
-      SipTransaction* tx = txs.create(SipTransaction::Server, now);
+      tx = txs.create(SipTransaction::Server, now);
       if (!tx) {
         reply(req, 503, ip, p);
         return;
@@ -817,6 +915,8 @@ class SipServer {
     req.prependHeader("Via", "SIP/2.0/UDP " + domain + ":" + String(port) + ";branch=" + branch);
     req.requestUri = target.contact;
     transport.send(target.ip, target.port, req);
+    // the caller has had the 100 and does not retransmit the INVITE: the server does, until the callee answers
+    if (tx && req.method == "INVITE") retransmitForwarded(*tx, target.ip, target.port, req.serialize(), now);
     if (again) {
       SIP_LOG_DEBUG("SipServer", "retransmitted " + req.method + " " + fromUser + " -> " + local);
       return;
@@ -845,10 +945,57 @@ class SipServer {
       return;
     }
     msg.removeHeader("Via", 0);
+    tx->forwarded = String();  // the callee has it: no more retransmissions
     tx->data = msg.serialize();  // the answer for a retransmission of the request
     transport.send(tx->ip, tx->port, tx->data);
     // a final response ends the forwarded request: the entry is kept only for its retransmissions
-    if (msg.statusCode >= 200) tx->completed = true;
+    if (msg.statusCode >= 200) {
+      tx->completed = true;
+    } else if (tx->method == "INVITE" && !tx->completed) {
+      // ringing: the call may be answered minutes later (Timer C), not only within 64*T1
+      tx->deadline = millis() + TINYSIP_INVITE_TIMEOUT_MS;
+    }
+  }
+
+  /// Starts the retransmissions of a forwarded INVITE towards the callee (Timer A, from T1 doubling;
+  /// Timer B: after 64*T1 without an answer the caller gets 408)
+  void retransmitForwarded(SipTransaction& tx, IPAddress to, uint16_t toPort, const String& text, uint32_t now) {
+    tx.forwarded = text;
+    tx.forwardIp = to;
+    tx.forwardPort = toPort;
+    tx.interval = TINYSIP_T1_MS;
+    tx.nextAt = now + TINYSIP_T1_MS;
+    tx.giveUpAt = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+    if ((int32_t)(tx.deadline - tx.giveUpAt) < 0) tx.deadline = tx.giveUpAt;  // freed after the 408, not before
+  }
+
+  /// Sends the forwarded INVITEs again that have no answer yet; the ones without an answer after
+  /// 64*T1 end with 408 to the caller
+  void retransmitForwardedRequests(uint32_t now) {
+    for (auto& tx : txs.entries) {
+      if (tx.role != SipTransaction::Server || tx.forwarded.length() == 0) continue;
+      if ((int32_t)(now - tx.giveUpAt) >= 0) {
+        SIP_LOG_WARN("SipServer", tx.method + " not answered by " + tx.forwardIp.toString() + ":" +
+                                      String(tx.forwardPort) + ", 408");
+        SipMessage forwarded;
+        if (SipMessage::parse(tx.forwarded, forwarded)) {
+          forwarded.removeHeader("Via", 0);  // our Via: the response goes to the caller
+          SipMessage timeout = SipMessage::makeResponse(forwarded, 408);
+          if (timeout.header("To").indexOf("tag=") < 0) timeout.addToTag(sipRandomTag());
+          tx.data = timeout.serialize();
+          transport.send(tx.ip, tx.port, tx.data);
+        }
+        freeTrunkCall(tx.branch);
+        tx.forwarded = String();
+        tx.completed = true;
+        continue;
+      }
+      if ((int32_t)(now - tx.nextAt) < 0) continue;
+      SIP_LOG_DEBUG("SipServer", tx.method + " retransmitted to " + tx.forwardIp.toString() + ":" + String(tx.forwardPort));
+      transport.send(tx.forwardIp, tx.forwardPort, tx.forwarded);
+      tx.interval *= 2;  // INVITE: no T2 limit (RFC 3261 17.1.1.2)
+      tx.nextAt = now + tx.interval;
+    }
   }
 
 #ifdef TINYSIP_HAS_AUDIOTOOLS
@@ -1100,6 +1247,7 @@ class SipServer {
     if (isInvite) reply(req, 100, ip, p);  // stops the client from retransmitting the INVITE
 
     String branch;
+    SipTransaction* tx = nullptr;
     if (isAck) {
       // ACK for a final response: hop by hop, same branch as the INVITE it acknowledges
       TrunkCall* call = findTrunkCallByCallId(req.callId());
@@ -1109,7 +1257,7 @@ class SipServer {
       branch = again->branch;
     } else {
       branch = sipRandomBranch();
-      SipTransaction* tx = txs.create(SipTransaction::Server, now);
+      tx = txs.create(SipTransaction::Server, now);
       if (!tx) {
         reply(req, 503, ip, p);
         return;
@@ -1143,6 +1291,7 @@ class SipServer {
       call->retried = false;
     }
     transport.send(trunk.ip, trunk.port, out);
+    if (tx && isInvite) retransmitForwarded(*tx, trunk.ip, trunk.port, out.serialize(), now);
     if (!isAck && !again) {
       SIP_LOG_INFO("SipServer", req.method + " " + fromUserOf(req) + " -> trunk " + target.user);
       if (routedCb) routedCb(req.method, fromUserOf(req), target.user);
@@ -1194,6 +1343,7 @@ class SipServer {
     SipTransaction* tx = txs.findServer(oldBranch);  // the caller's answers follow the new branch
     if (tx) tx->branch = newBranch;
     transport.send(trunk.ip, trunk.port, retry);
+    if (tx) retransmitForwarded(*tx, trunk.ip, trunk.port, retry.serialize(), millis());  // the new INVITE
     SIP_LOG_INFO("SipServer", "trunk challenge answered with the trunk account");
     return true;
   }
@@ -1471,9 +1621,8 @@ class SipServer {
       // self-registration: an unknown user creates its account with the password it sends
       String newPassword = req.header("X-TinySIP-Password");
       newPassword.trim();
-      String known;
-      if (selfRegistration && newPassword.length() && sameUser(a.username, user) && a.realm == domain &&
-          !findPassword(a.username, known)) {
+      if (selfRegistration && newPassword.length() && sameUser(a.username, user) && a.realm == realm &&
+          !findUser(a.username)) {
         if (!addUser(a.username, newPassword)) {
           SIP_LOG_ERROR("SipServer", "no room for account " + a.username + ", 403");
           reply(req, 403, ip, p);
@@ -1482,40 +1631,24 @@ class SipServer {
         SIP_LOG_INFO("SipServer", "new account " + a.username);
       }
 
-      String password;
-      if (!findPassword(a.username, password) || !sameUser(a.username, user) || a.realm != domain) {
+      const User* account = findUser(a.username);
+      if (!account || !sameUser(a.username, user) || a.realm != realm) {
         SIP_LOG_WARN("SipServer", "REGISTER " + a.username + ": unknown user or realm, 403");
         SipMessage refused = SipMessage::makeResponse(req, 403);
         // an unknown user may create its account: the client sends its password only then (once),
         // not with every REGISTER
-        if (selfRegistration && newPassword.length() == 0 && sameUser(a.username, user) && a.realm == domain) {
+        if (selfRegistration && newPassword.length() == 0 && sameUser(a.username, user) && a.realm == realm) {
           refused.addHeader("X-TinySIP-Self-Registration", "on");
         }
         answer(ip, p, refused);
         return;
       }
-      String expected = SipDigest::computeResponse(a.username, a.realm, password, "REGISTER",
-                                                   a.uri, a.nonce, a.qop, a.nc, a.cnonce);
-      if (!expected.equalsIgnoreCase(a.response)) {
-        String trimmedPassword = password;
-        trimmedPassword.trim();
-        if (trimmedPassword != password) {
-          String expectedTrimmed = SipDigest::computeResponse(a.username, a.realm, trimmedPassword,
-                                                              "REGISTER", a.uri, a.nonce, a.qop, a.nc,
-                                                              a.cnonce);
-          if (expectedTrimmed.equalsIgnoreCase(a.response)) {
-            // Legacy migration: keep account but normalize stored password.
-            addUser(a.username, trimmedPassword);
-          } else {
-            SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
-            reply(req, 403, ip, p);
-            return;
-          }
-        } else {
-          SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
-          reply(req, 403, ip, p);
-          return;
-        }
+      // HA1 was made with the account's spelling of the name: the client must use the same one
+      String expected = SipDigest::responseFromHa1(account->ha1, "REGISTER", a.uri, a.nonce, a.qop, a.nc, a.cnonce);
+      if (a.username != account->name || !expected.equalsIgnoreCase(a.response)) {
+        SIP_LOG_WARN("SipServer", "REGISTER " + user + ": wrong digest response, 403");
+        reply(req, 403, ip, p);
+        return;
       }
     }
 
@@ -1555,7 +1688,7 @@ class SipServer {
   void challenge(const SipMessage& req, IPAddress ip, uint16_t p, uint32_t now) {
     SIP_LOG_DEBUG("SipServer", "REGISTER without valid credentials, challenged");
     SipMessage r = SipMessage::makeResponse(req, 401);
-    r.addHeader("WWW-Authenticate", SipDigest::buildChallenge(domain, newNonce(now), true));
+    r.addHeader("WWW-Authenticate", SipDigest::buildChallenge(realm, newNonce(now), true));
     answer(ip, p, r);
   }
 
@@ -1584,14 +1717,11 @@ class SipServer {
 
   // ------------------------------------------------------ tables
 
-  bool findPassword(const String& user, String& password) const {
+  const User* findUser(const String& user) const {
     for (const auto& u : users) {
-      if (u.used && sameUser(u.name, user)) {
-        password = u.password;
-        return true;
-      }
+      if (u.used && sameUser(u.name, user)) return &u;
     }
-    return false;
+    return nullptr;
   }
 
   const Binding* findBinding(const String& user, uint32_t now) const {
@@ -1682,6 +1812,7 @@ class SipServer {
   uint32_t usersVersion = 0;      // counts the changes of the accounts table
   uint16_t port = TINYSIP_DEFAULT_PORT;
   String domain;
+  String realm = TINYSIP_REALM;  // the digest realm: the accounts' HA1 depend on it
   String secret;
   bool authRequired = false;
   bool selfRegistration = true;

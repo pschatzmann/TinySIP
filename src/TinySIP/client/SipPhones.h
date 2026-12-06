@@ -10,6 +10,10 @@
 //   onHeard(phone)  a phone answered (name, number, address, port)
 //   onTime(now)     once per pass of the task, so the owner can drop the phones not heard lately
 //   onStop()        when the task ends, so the owner can drop the phones it heard
+//
+// Names must be unique on the network. When another phone (another address or port) announces this
+// phone's name, the one with the higher address:port stops announcing it, so the calls for the name
+// reach one phone only; nameConflict() then tells which phone has the name.
 // The owner keeps the phones in its own list and guards that list with a LockGuard (see
 // SipContacts.h). Needs arduino-audio-tools (the Task and Mutex classes).
 
@@ -94,13 +98,18 @@ class PhoneDiscovery {
       return false;
     }
     name_ = name;
+    address_ = address;
+    port_ = sipPort;
     {
       audio_tools::LockGuard guard(mutex_);
       number_ = number;
       numberChanged_ = false;
+      conflict_ = false;
+      conflictWith_ = PhoneInfo();
     }
     mdns_->addServiceTxt(kPhoneServiceName, kPhoneProto, "number", number.c_str());
     lastQuery_ = 0;
+    keptLogged_ = false;
     running_ = true;
     return task_.begin([this]() { step(); });
   }
@@ -157,6 +166,14 @@ class PhoneDiscovery {
   /// True while discovery runs.
   bool isRunning() const { return running_; }
 
+  /// True when another phone has this phone's name and this one gave way: it no longer announces the
+  /// name (other phones do not list it), until the discovery starts again. other is that phone.
+  bool nameConflict(PhoneInfo& other) const {
+    audio_tools::LockGuard guard(mutex_);
+    if (conflict_) other = conflictWith_;
+    return conflict_;
+  }
+
  private:
   // One pass of the task: answer the queries of the others, ask the phones when due, tell the owner the time.
   // TinyMDNS is used only here (and in begin()/end() while the task is not running), so it needs no lock.
@@ -202,9 +219,15 @@ class PhoneDiscovery {
       const String instance = mdns_->instanceName(i);
       if (!instance.endsWith(suffix)) continue;
       const String name = instance.substring(0, instance.length() - suffix.length());
-      if (name.length() == 0 || name == name_) continue;  // our own answer
+      if (name.length() == 0) continue;
       const IPAddress address = mdns_->IP(i);
       if (static_cast<uint32_t>(address) == 0) continue;  // no address yet (the A record did not come)
+      if (name.equalsIgnoreCase(name_)) {
+        // our own answer, or another phone with our name
+        const uint16_t port = mdns_->port(i);
+        if (address != address_ || port != port_) onSameName(name, address, port, mdns_->txt(i, "number"));
+        continue;
+      }
       if (std::find(reported_.begin(), reported_.end(), name) != reported_.end()) continue;
       reported_.push_back(name);
       PhoneInfo phone;
@@ -216,13 +239,55 @@ class PhoneDiscovery {
     }
   }
 
+  // Another phone announces our name. Both phones see it; the one with the higher address:port gives way
+  // (the same decision on both sides), so one of them keeps the name.
+  void onSameName(const String& name, IPAddress address, uint16_t port, const String& number) {
+    {
+      audio_tools::LockGuard guard(mutex_);
+      if (conflict_) return;  // gave way already
+    }
+    if (!isAfter(address_, port_, address, port)) {
+      if (!keptLogged_) {
+        SIP_LOG_WARN("PhoneDiscovery", "the name '" + name + "' is also used by " + address.toString() + ":" +
+                                           String(port) + ": that phone gives way");
+        keptLogged_ = true;
+      }
+      return;
+    }
+    SIP_LOG_ERROR("PhoneDiscovery", "the name '" + name + "' is used by " + address.toString() + ":" + String(port) +
+                                        ": this phone no longer announces it, choose another name");
+    mdns_->removeService(kPhoneServiceName, kPhoneProto);
+    PhoneInfo other;
+    other.name = name;
+    other.number = number;
+    other.address = address;
+    other.port = port;
+    audio_tools::LockGuard guard(mutex_);
+    conflictWith_ = other;
+    conflict_ = true;
+  }
+
+  // a:aPort comes after b:bPort (the address byte by byte, then the port)
+  static bool isAfter(IPAddress a, uint16_t aPort, IPAddress b, uint16_t bPort) {
+    for (int i = 0; i < 4; i++) {
+      if (a[i] != b[i]) return a[i] > b[i];
+    }
+    return aPort > bPort;
+  }
+
   audio_tools::Task task_{"tinysip-phones", 4096, 1};
-  mutable audio_tools::Mutex mutex_;  // guards number_, numberChanged_, browseNow_ and interval_: set by the GUI, read by the task
+  mutable audio_tools::Mutex mutex_;  // guards number_, numberChanged_, browseNow_, interval_ (set by the GUI, read by
+                                      // the task) and conflict_, conflictWith_ (the other way round)
   HeardCallback heard_;
   TimeCallback time_;
   StopCallback stop_;
   std::optional<TinyMDNS> mdns_;  // created by begin(), used by the task
   String name_;
+  IPAddress address_;             // this phone's address and SIP port (begin())
+  uint16_t port_ = 0;
+  bool keptLogged_ = false;       // the other phone with our name was logged (task only)
+  bool conflict_ = false;         // guarded by mutex_: this phone gave way to conflictWith_
+  PhoneInfo conflictWith_;        // guarded by mutex_
   String number_;                 // guarded by mutex_
   bool numberChanged_ = false;    // guarded by mutex_
   uint32_t lastQuery_ = 0;

@@ -101,13 +101,35 @@ class SipDigest {
     return a.username.length() && a.response.length();
   }
 
+  /// HA1 of RFC 2617: MD5(user:realm:password) as 32 lower-case hex digits. A server can keep it
+  /// instead of the password: it checks the digest responses with responseFromHa1().
+  static String computeHa1(const String& user, const String& realm, const String& password) {
+    return SipMD5::hexDigest(user + ":" + realm + ":" + password);
+  }
+
+  /// True when text is an HA1: 32 hex digits
+  static bool isHa1(const String& text) {
+    if (text.length() != 32) return false;
+    for (unsigned i = 0; i < text.length(); i++) {
+      const char c = text.charAt(i);
+      if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) return false;
+    }
+    return true;
+  }
+
   /// RFC 2617 request-digest
   static String computeResponse(const String& user, const String& realm,
                                 const String& password, const String& method,
                                 const String& uri, const String& nonce,
                                 const String& qop, const String& nc,
                                 const String& cnonce) {
-    String ha1 = SipMD5::hexDigest(user + ":" + realm + ":" + password);
+    return responseFromHa1(computeHa1(user, realm, password), method, uri, nonce, qop, nc, cnonce);
+  }
+
+  /// RFC 2617 request-digest from HA1 (see computeHa1())
+  static String responseFromHa1(const String& ha1, const String& method, const String& uri,
+                                const String& nonce, const String& qop, const String& nc,
+                                const String& cnonce) {
     String ha2 = SipMD5::hexDigest(method + ":" + uri);
     if (qop.length()) {
       return SipMD5::hexDigest(ha1 + ":" + nonce + ":" + nc + ":" + cnonce + ":" + qop + ":" + ha2);

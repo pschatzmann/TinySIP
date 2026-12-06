@@ -39,6 +39,7 @@ struct TelephoneState {
   bool waitingServer = false;  // waiting for mDNS server while server field is empty
   bool serverSearchDone = false;  // the mDNS search is over (timed out or cancelled): no server
   bool wifi = false;                                 // the Wi-Fi is connected (setWifiConnected)
+  std::string nameUsedBy;  // direct calls: the address of another phone with this phone's name (it has the name)
 };
 
 /// The name of a peer or dial target, without the display name, the sip: scheme, the host, the port and

@@ -45,6 +45,9 @@ class SipClient {
   using CallStateCallback = std::function<void(SipCallState state, const String& peer)>;
   using RegistrationCallback = std::function<void(bool registered, int code)>;
   using PresenceCallback = std::function<void(const String& user, bool open)>;
+  /// Decides whether an incoming call may ring: caller is the user of its From header, ip the
+  /// address the INVITE came from. false: the call is refused with 403.
+  using IncomingFilter = std::function<bool(const String& caller, IPAddress ip)>;
 
   /// One account of the server's user list: name, number (assigned by the server) and online
   using UserEntry = DirectoryUser;
@@ -156,6 +159,9 @@ class SipClient {
 
   /// Sets the callback called when the call state changes.
   void onCallState(CallStateCallback cb) { callCb = cb; }
+  /// Sets the check of the incoming calls (e.g. callers in the contacts only); none: every call rings.
+  /// The caller's name is what its INVITE says: it is not authenticated.
+  void setIncomingFilter(IncomingFilter filter) { incomingFilter = filter; }
   /// Sets the callback called with the result of a REGISTER.
   void onRegistration(RegistrationCallback cb) { regCb = cb; }
 
@@ -752,6 +758,20 @@ class SipClient {
       reply(req, 486, ip, port);  // one call at a time
       return;
     }
+    if (incomingFilter) {
+      SipUri from;
+      const String caller = from.parse(req.fromUri()) ? from.user : String();
+      if (!incomingFilter(caller, ip)) {
+        SIP_LOG_INFO("SipClient", "call from '" + caller + "' (" + ip.toString() + ") refused, 403");
+        SipMessage refused = SipMessage::makeResponse(req, 403);
+        refused.addToTag(sipRandomTag());
+        // a retransmission of this INVITE gets the same answer (it does not ring)
+        endedIncomingCallId = req.callId();
+        endedFinalResponse = refused.serialize();
+        transport.send(ip, port, endedFinalResponse);
+        return;
+      }
+    }
     dialog.reset();
     dialog.outgoing = false;
     dialog.callId = req.callId();
@@ -1221,6 +1241,7 @@ class SipClient {
   uint32_t nonceCount = 0;
 
   CallStateCallback callCb;
+  IncomingFilter incomingFilter;
   String endedIncomingCallId;  // the last incoming call that ended: a retransmitted INVITE of it is not a new call
   String endedFinalResponse;   // the final response it got (603, 487), sent again for such a retransmission
   String cancelledCallId;     // the last call ended with CANCEL: its late final response is acknowledged

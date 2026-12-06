@@ -66,6 +66,13 @@
 #define TINYSIP_TRANSACTION_TIMEOUT_MS (64 * TINYSIP_T1_MS)
 #endif
 
+// Server: how long a forwarded INVITE stays open after a provisional response (180 Ringing), Timer C of
+// RFC 3261 (more than 3 minutes): each provisional response starts it again. Without it the
+// transaction would end after TINYSIP_TRANSACTION_TIMEOUT_MS and a call answered later would be lost.
+#ifndef TINYSIP_INVITE_TIMEOUT_MS
+#define TINYSIP_INVITE_TIMEOUT_MS 185000UL
+#endif
+
 // How long a transaction is kept once its final response is there (Timer K / T4 of RFC 3261 for UDP):
 // long enough to answer the retransmissions of that response, then the entry is free for new calls
 #ifndef TINYSIP_TRANSACTION_LINGER_MS
@@ -84,6 +91,13 @@
 // Server: how long a digest nonce stays valid (ms)
 #ifndef TINYSIP_NONCE_LIFETIME_MS
 #define TINYSIP_NONCE_LIFETIME_MS 300000UL
+#endif
+
+// Server: the digest realm (SipServer::setRealm() changes it). The server keeps HA1 =
+// MD5(user:realm:password) instead of the passwords, so the saved accounts are valid only for this
+// realm: it is a fixed name, not the server's address (which DHCP may change).
+#ifndef TINYSIP_REALM
+#define TINYSIP_REALM "tinysip"
 #endif
 
 // JSON (TinyJSON): longest user name or password that loadUsers() accepts

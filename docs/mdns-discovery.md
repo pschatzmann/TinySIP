@@ -83,6 +83,14 @@ A phone finds the other phones of the local network with the same multicast pack
   is five missed queries: a few lost packets do not remove a phone.
 - The phone's own answers are not listed. The number is the one of the settings page (**Number**);
   it is empty when none is set.
+- **Names must be unique.** When another phone (another address, or another port on the same address)
+  announces this phone's name, case ignored, the one with the higher address:port stops announcing it.
+  Both phones make the same decision, so the other phones list one phone with that name and the
+  calls for it reach that phone only. The phone that gave way logs an error and its status line reads
+  **Name used by &lt;address&gt;** (`discovery.nameConflict(other)` tells which phone has the name). It can
+  still call out; it announces itself again when the discovery starts again, e.g. after a new user
+  name is saved. TinyMDNS helps here: a phone hears its own answers from the multicast group, and
+  they do not replace another device's records of the same name in the query results.
 
 **The code**
 

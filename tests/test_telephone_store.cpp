@@ -164,6 +164,22 @@ TEST_CASE(direct_call_number_is_stored_with_the_settings) {
   CHECK(restarted.config().number == "301");
   CHECK(restarted.config().ringtone == 2);
   CHECK(restarted.config().ringVolume == 75);
+  CHECK(!restarted.config().contactsOnly);  // not in the file: everyone may call
+}
+
+TEST_CASE(calls_from_contacts_only_is_stored_with_the_settings) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  const char* json = "{\"user\":\"alice\",\"password\":\"secret\",\"server\":\"\",\"contactsOnly\":true}";
+  CHECK(phone.loadConfig(json, strlen(json)));
+  CHECK(phone.config().contactsOnly);
+  StringPrint out;
+  CHECK(phone.saveConfig(out));
+  CHECK(out.text.indexOf("\"contactsOnly\":true") >= 0);
+  Telephone app2(microphone, speaker);
+  TelephoneGUI<RGB565> restarted(app2);
+  CHECK(restarted.loadConfig(out.text));
+  CHECK(restarted.config().contactsOnly);
 }
 
 // A file of an older version has no ringtone: the classic one at half volume

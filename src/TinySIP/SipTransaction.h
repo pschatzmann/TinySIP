@@ -3,7 +3,8 @@
 //  - client transactions keep the request and retransmit it with the T1/T2
 //    back-off until a final response arrives or the 64*T1 timeout expires
 //  - server transactions remember where a forwarded request came from, so the
-//    responses can be routed back, and detect retransmitted requests
+//    responses can be routed back, and detect retransmitted requests; a forwarded
+//    INVITE is retransmitted towards the callee until it answers
 
 #include "TinySIP/SipLogger.h"
 #include <stddef.h>
@@ -37,6 +38,11 @@ struct SipTransaction {
   uint32_t nextAt = 0;     // next retransmission (client)
   uint32_t interval = 0;   // current retransmission interval (client)
   uint32_t deadline = 0;   // entry is freed after this time
+  // server: a forwarded INVITE, retransmitted towards the callee until it answers (Timer A/B)
+  String forwarded;        // the request as it was forwarded (empty: not retransmitted)
+  IPAddress forwardIp;     // where it was forwarded to
+  uint16_t forwardPort = 0;
+  uint32_t giveUpAt = 0;   // no answer by then: the caller gets 408
 };
 
 /**

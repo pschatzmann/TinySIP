@@ -39,7 +39,7 @@ void setup() {
   Serial.begin(115200);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   while (WiFi.status() != WL_CONNECTED) delay(200);
-  String address = WiFi.localIP().toString();  // used in the Via headers and as realm
+  String address = WiFi.localIP().toString();  // used in the Via headers
 
   app.begin();
   if (!server.begin(udp, TINYSIP_DEFAULT_PORT, address)) SIP_LOG_ERROR("SipServerGUI", "cannot open the SIP port");

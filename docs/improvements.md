@@ -17,16 +17,9 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **Media.** No RTCP, no jitter buffer, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes
   in-band tones only). No re-INVITE and no session timers. **Open.**
 - **Presence** is open / closed only (PIDF basic status). **Open.**
-- **Transactions** are simplified (fixed T1 retransmission, one call at a time). The server answers
-  a retransmitted request with the answer it gave (REGISTER, SUBSCRIBE, and the forwarded requests),
-  but does not retransmit a forwarded request towards the callee itself: that is left to the
-  caller's retransmissions. **Open.**
-
-## Calls without a server (direct calls)
-
-- **Phone names are not unique on the network.** Two phones with the same name would both answer
-  for it. **Open.**
-- **No accept-only-contacts setting.** Anyone on a direct network can ring a phone. **Open.**
+- **Transactions** are simplified (fixed T1 retransmission, one call at a time). A forwarded INVITE
+  that rings longer than Timer C (`TINYSIP_INVITE_TIMEOUT_MS`) is dropped without a CANCEL to the
+  callee. **Open.**
 
 ## Security
 
@@ -37,9 +30,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   directory or the presence SUBSCRIBE. **Open.**
 - **The directory is open.** Any client that can reach the server can read every account name and
   number (`docs/user-directory.md`). **Open.**
-- **Passwords are kept as plain text in the server's user table.** Digest authentication needs the
-  password (or HA1, RFC 2617). Storing HA1 instead would keep the password itself off the device.
-  **Open.**
 
 ## Storage and persistence
 
@@ -67,9 +57,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 - **Memory on boards without PSRAM.** Several buffers are sized for the desktop (1500-byte receive
   buffer per transport, 8 MB recording limit). A profile for a small board would help. **Open.**
-- **Background discovery needs a task.** On the ESP32 the discovery runs in a FreeRTOS task through
-  the audio-tools `Task` API. The desktop build needs `USE_CPP_TASK` and `USE_STD_CONCURRENCY`
-  (set in `CMakeLists.txt`). **In progress.**
 
 ## Telephone GUI
 

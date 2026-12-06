@@ -8,7 +8,12 @@
 - Without a server the phones call each other directly (`user@address`); there is no server-side
   routing, and a direct phone has no directory. Phones on the LAN are found by mDNS
   (`_sipphone._udp.local`), see [mDNS discovery](mdns-discovery.md).
-- Transactions are simplified: UDP retransmission with T1/T2, and a 64 × T1 timeout.
+- Transactions are simplified: UDP retransmission with T1/T2, and a 64 × T1 timeout. The server
+  answers a retransmitted request with the answer it gave, and retransmits a forwarded INVITE to the
+  callee itself (the caller stops when it has the server's 100 Trying) until the callee answers; with
+  no answer after 64 × T1 the caller gets 408. A forwarded INVITE that rings stays open for
+  `TINYSIP_INVITE_TIMEOUT_MS` (Timer C, 185 s) after each provisional response. Other forwarded requests
+  are retransmitted by their sender.
 - Local address: set it with `setLocalAddress()` on devices (default `127.0.0.1`).
 
 ## Transfer
@@ -42,7 +47,10 @@
   then does the client register again, once, with the password in plain text in the
   `X-TinySIP-Password` header. The REGISTER of an existing account never carries it. Use
   self-registration on a trusted network only.
-- Accounts are stored in RAM. Save them with `saveUsers()` (see [JSON storage](json-storage.md)).
+- Accounts are stored in RAM, with the digest of the password (HA1), not the password. Save them with
+  `saveUsers()` (see [JSON storage](json-storage.md)). The digest realm is a fixed name
+  (`TINYSIP_REALM`, "tinysip"; `setRealm()`), not the server's address. A phone registers with the
+  name as the account spells it.
 - Registrations are not stored; devices register again after a restart.
 - Numbers are assigned by the server (lowest free, with the extension length), see
   [User directory](user-directory.md#numbers).
