@@ -8,6 +8,6 @@ var searchData=
   ['message_5',['Message',['../classtinysip_1_1MessagesPage.html#a683993f3135c9a5c024c86ba412b7666',1,'tinysip::MessagesPage']]],
   ['messagecallback_6',['MessageCallback',['../classtinysip_1_1SipClient.html#af4200cfdc17ecfbbfe8f2a2a24023ee7',1,'tinysip::SipClient']]],
   ['messageresultcallback_7',['MessageResultCallback',['../classtinysip_1_1SipClient.html#ad075b2d6047956cd8fe6041b3760059f',1,'tinysip::SipClient']]],
-  ['messagespage_8',['messagespage',['../classtinysip_1_1MessagesPage.html',1,'tinysip::MessagesPage&lt; RGB_T &gt;'],['../classtinysip_1_1TelephoneGUI.html#ae093cc1e5492aa886e3fdb1755fe9b91',1,'tinysip::TelephoneGUI::messagesPage()'],['../classtinysip_1_1MessagesPage.html#aefefe0611a69a2c7896ab6533eb7e9d7',1,'tinysip::MessagesPage::MessagesPage()']]],
+  ['messagespage_8',['messagespage',['../classtinysip_1_1MessagesPage.html',1,'tinysip::MessagesPage&lt; RGB_T &gt;'],['../classtinysip_1_1MessagesPage.html#aefefe0611a69a2c7896ab6533eb7e9d7',1,'tinysip::MessagesPage::MessagesPage()'],['../classtinysip_1_1TelephoneGUI.html#ae093cc1e5492aa886e3fdb1755fe9b91',1,'tinysip::TelephoneGUI::messagesPage()']]],
   ['messagespage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_9',['MessagesPage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1MessagesPage.html',1,'tinysip']]]
 ];

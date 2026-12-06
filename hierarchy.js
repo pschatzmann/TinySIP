@@ -64,6 +64,7 @@ var hierarchy =
     [ "tinysip::SipDialog", "structtinysip_1_1SipDialog.html", null ],
     [ "tinysip::SipDigest", "classtinysip_1_1SipDigest.html", null ],
     [ "tinysip::SipHeader", "structtinysip_1_1SipHeader.html", null ],
+    [ "tinysip::SipJitterBuffer", "classtinysip_1_1SipJitterBuffer.html", null ],
     [ "tinysip::SipLogger", "classtinysip_1_1SipLogger.html", null ],
     [ "tinysip::SipMD5", "classtinysip_1_1SipMD5.html", null ],
     [ "tinysip::SipMessage", "classtinysip_1_1SipMessage.html", null ],

@@ -12,6 +12,7 @@ var classtinysip_1_1Telephone =
     [ "previewRingtone", "classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5", null ],
     [ "readFile", "classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902", null ],
     [ "ringing", "classtinysip_1_1Telephone.html#a5378eefb1faee1078bbd7759ef4255f2", null ],
+    [ "setEchoCancellation", "classtinysip_1_1Telephone.html#a3fde8017a6b825be85f2906c97758b8d", null ],
     [ "setRingtone", "classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c", null ],
     [ "startServerSearch", "classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4", null ],
     [ "stopServerSearch", "classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7", null ],

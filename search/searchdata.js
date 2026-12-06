@@ -3,7 +3,7 @@ var indexSectionsWithContent =
   0: "abcdefghiklmnoprstuvw",
   1: "acdfghilmnopst",
   2: "abcdefghilmnoprstuw",
-  3: "acdklmnoprsuv",
+  3: "acdeklmnoprsuv",
   4: "eimruv",
   5: "t"
 };

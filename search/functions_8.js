@@ -20,12 +20,13 @@ var searchData=
   ['isok_17',['isOk',['../classtinysip_1_1PrintJsonSink.html#a8436aa73568769f6faf5b304820da9bf',1,'tinysip::PrintJsonSink']]],
   ['isonline_18',['isOnline',['../structtinysip_1_1PhoneContact.html#a0d667c80bab8752561c12792657935d9',1,'tinysip::PhoneContact']]],
   ['isopen_19',['isOpen',['../classtinysip_1_1SipTransport.html#a9f0aedc4e35bfe65c6ac8578c6482483',1,'tinysip::SipTransport']]],
-  ['ispresenceopen_20',['isPresenceOpen',['../classtinysip_1_1SipClient.html#a9625ce42d9efa59440f9720ef0406a1c',1,'tinysip::SipClient']]],
-  ['isregistered_21',['isRegistered',['../classtinysip_1_1SipClient.html#a0182b738e50acc84405132f7c647a36c',1,'tinysip::SipClient']]],
-  ['isresponse_22',['isResponse',['../classtinysip_1_1SipMessage.html#acfeb4ce7fd269b181df5bf6f142fb617',1,'tinysip::SipMessage']]],
-  ['isselfregistration_23',['isSelfRegistration',['../classtinysip_1_1SipServer.html#aa61fc038fa02fcff079fca947df1643f',1,'tinysip::SipServer']]],
-  ['istelephoneactive_24',['isTelephoneActive',['../classtinysip_1_1TelephoneGUI.html#aacb6fc4c3493e125527df2f02132f06b',1,'tinysip::TelephoneGUI']]],
-  ['isvalidextension_25',['isValidExtension',['../classtinysip_1_1SipServer.html#a80330a81d1232856d2daa099bd0ae96e',1,'tinysip::SipServer']]],
-  ['isvalidusername_26',['isValidUserName',['../classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81',1,'tinysip::SipClient']]],
-  ['iswaitingforserver_27',['isWaitingForServer',['../classtinysip_1_1TelephoneGUI.html#a3cc1439e961fe456b7252d6862d5af35',1,'tinysip::TelephoneGUI']]]
+  ['isplaying_20',['isPlaying',['../classtinysip_1_1SipJitterBuffer.html#a432f650b69d74b3f4a6f3b1b7bd66930',1,'tinysip::SipJitterBuffer']]],
+  ['ispresenceopen_21',['isPresenceOpen',['../classtinysip_1_1SipClient.html#a9625ce42d9efa59440f9720ef0406a1c',1,'tinysip::SipClient']]],
+  ['isregistered_22',['isRegistered',['../classtinysip_1_1SipClient.html#a0182b738e50acc84405132f7c647a36c',1,'tinysip::SipClient']]],
+  ['isresponse_23',['isResponse',['../classtinysip_1_1SipMessage.html#acfeb4ce7fd269b181df5bf6f142fb617',1,'tinysip::SipMessage']]],
+  ['isselfregistration_24',['isSelfRegistration',['../classtinysip_1_1SipServer.html#aa61fc038fa02fcff079fca947df1643f',1,'tinysip::SipServer']]],
+  ['istelephoneactive_25',['isTelephoneActive',['../classtinysip_1_1TelephoneGUI.html#aacb6fc4c3493e125527df2f02132f06b',1,'tinysip::TelephoneGUI']]],
+  ['isvalidextension_26',['isValidExtension',['../classtinysip_1_1SipServer.html#a80330a81d1232856d2daa099bd0ae96e',1,'tinysip::SipServer']]],
+  ['isvalidusername_27',['isValidUserName',['../classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81',1,'tinysip::SipClient']]],
+  ['iswaitingforserver_28',['isWaitingForServer',['../classtinysip_1_1TelephoneGUI.html#a3cc1439e961fe456b7252d6862d5af35',1,'tinysip::TelephoneGUI']]]
 ];

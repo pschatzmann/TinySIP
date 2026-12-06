@@ -17,5 +17,6 @@ var searchData=
   ['documentation_14',['Documentation',['../md_README.html#autotoc_md1',1,'']]],
   ['domainname_15',['domainName',['../classtinysip_1_1SipServer.html#ac738ba59c1253f71d8ace2ec51ea6278',1,'tinysip::SipServer']]],
   ['draw_16',['draw',['../classtinysip_1_1FitLabel.html#ac2e4f3768b536310f19d2e816867f8c8',1,'tinysip::FitLabel::draw()'],['../classtinysip_1_1PresenceIcon.html#a4339764ff25f148e16f9e932dc290530',1,'tinysip::PresenceIcon::draw()'],['../classtinysip_1_1SourceIcons.html#a4705a209b2d11de02a646ab851064175',1,'tinysip::SourceIcons::draw()']]],
-  ['dropnonmanual_17',['dropNonManual',['../classtinysip_1_1ContactList.html#a4459aad45176c996c1310fef8b2e2b46',1,'tinysip::ContactList']]]
+  ['dropnonmanual_17',['dropNonManual',['../classtinysip_1_1ContactList.html#a4459aad45176c996c1310fef8b2e2b46',1,'tinysip::ContactList']]],
+  ['dropped_18',['dropped',['../classtinysip_1_1SipJitterBuffer.html#af5a05cc492b8cf6dfbef71ea9e210366',1,'tinysip::SipJitterBuffer']]]
 ];

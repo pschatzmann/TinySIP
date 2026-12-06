@@ -36,6 +36,7 @@ var annotated_dup =
       [ "SipFileMessageHistory", "classtinysip_1_1SipFileMessageHistory.html", "classtinysip_1_1SipFileMessageHistory" ],
       [ "SipFileMessageStore", "classtinysip_1_1SipFileMessageStore.html", "classtinysip_1_1SipFileMessageStore" ],
       [ "SipHeader", "structtinysip_1_1SipHeader.html", null ],
+      [ "SipJitterBuffer", "classtinysip_1_1SipJitterBuffer.html", "classtinysip_1_1SipJitterBuffer" ],
       [ "SipLogBuffer", "classtinysip_1_1SipLogBuffer.html", "classtinysip_1_1SipLogBuffer" ],
       [ "SipLogger", "classtinysip_1_1SipLogger.html", "classtinysip_1_1SipLogger" ],
       [ "SipMD5", "classtinysip_1_1SipMD5.html", "classtinysip_1_1SipMD5" ],
