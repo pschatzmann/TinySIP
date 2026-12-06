@@ -171,7 +171,7 @@
 // Echo cancellation of the calls (SipEchoCanceller: the MDF canceller of arduino-audio-tools), for a
 // phone whose speaker is close to its microphone. Built in with TINYSIP_USE_AUDIOTOOLS; it runs only
 // when turned on (SipMedia::setEchoCancellation, the Echo cancellation setting of the telephone).
-// It needs about 55 KB (G.711) or 95 KB (G.722) during a call (PSRAM on an ESP32). 0 leaves it out.
+// It needs about 70 KB (G.711) or 115 KB (G.722) during a call (PSRAM on an ESP32). 0 leaves it out.
 #ifndef TINYSIP_USE_ECHO_CANCELLATION
 #define TINYSIP_USE_ECHO_CANCELLATION 1
 #endif
@@ -181,4 +181,49 @@
 // in a G.711 call and 63 % in a G.722 call; 64 ms about half of that.
 #ifndef TINYSIP_ECHO_TAIL_MS
 #define TINYSIP_ECHO_TAIL_MS 128
+#endif
+
+// The latest echo the canceller finds, in ms. The echo comes after the audio waited in the speaker's and
+// the microphone's buffers: about 140 ms at 8 kHz and 90 ms at 16 kHz on the Hosyond ESP32-S3 board
+// with the I2S buffers below (tests/device/EchoMeasure measures it). The canceller measures the delay
+// during the call and needs 2 bytes a sample for it (about 20 KB at 16 kHz).
+#ifndef TINYSIP_ECHO_MAX_DELAY_MS
+#define TINYSIP_ECHO_MAX_DELAY_MS 600
+#endif
+
+// The I2S buffers of arduino-audio-tools (its own defines, here with smaller defaults): I2S_BUFFER_COUNT
+// DMA buffers of I2S_BUFFER_SIZE frames for each direction. During a call the speaker's buffers are full
+// (the jitter buffer writes at the pace of the clock), so they are the delay of the audio: 6 x 128 frames
+// are 96 ms at 8 kHz and 48 ms at 16 kHz (the arduino-audio-tools default, 6 x 512, is 384 ms at 8 kHz).
+// They must outlast the longest pause of the audio (with TINYSIP_USE_AUDIO_TASK the audio task's, else
+// the longest loop()), else the speaker runs dry for a moment. They apply to every I2S stream of the
+// sketch, and only when TinySIP.h is included before AudioTools.h.
+#ifndef I2S_BUFFER_COUNT
+#define I2S_BUFFER_COUNT 6
+#endif
+#ifndef I2S_BUFFER_SIZE
+#define I2S_BUFFER_SIZE 128
+#endif
+
+// The audio of a call in its own task (the Task of arduino-audio-tools, FreeRTOS): receiving the RTP
+// packets, playing them and reading the microphone do not wait for the sketch's loop() (a redraw of the
+// screen takes up to 225 ms). SipMedia::loop() then does nothing. On an ESP32 only (FreeRTOS), on by
+// default; elsewhere the audio runs in loop().
+#if !defined(ESP32)
+#undef TINYSIP_USE_AUDIO_TASK
+#define TINYSIP_USE_AUDIO_TASK 0
+#elif !defined(TINYSIP_USE_AUDIO_TASK)
+#define TINYSIP_USE_AUDIO_TASK 1
+#endif
+
+// The audio task: its stack (bytes on an ESP32), its priority (above loop()'s 1) and its core (0: the
+// sketch's loop() runs on core 1 on an ESP32; -1 lets the scheduler choose).
+#ifndef TINYSIP_AUDIO_TASK_STACK
+#define TINYSIP_AUDIO_TASK_STACK 8192
+#endif
+#ifndef TINYSIP_AUDIO_TASK_PRIORITY
+#define TINYSIP_AUDIO_TASK_PRIORITY 3
+#endif
+#ifndef TINYSIP_AUDIO_TASK_CORE
+#define TINYSIP_AUDIO_TASK_CORE 0
 #endif

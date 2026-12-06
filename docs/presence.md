@@ -46,7 +46,11 @@ Nothing to configure: `SipServer` answers SUBSCRIBE for the event `presence` and
   its lifetime.
 
 Subscriptions are kept in a table of `TINYSIP_MAX_SUBSCRIPTIONS` (default 16) entries, shared
-with the directory subscriptions. `subscriptionCount()` returns the number of active ones.
+with the directory subscriptions. `subscriptionCount()` returns the number of active ones. When the table is
+full a new subscription gets `503`. A phone that starts again does not unsubscribe first: it subscribes
+with a new Call-ID. The server then replaces the subscription of the same phone (the same user, address
+and port) to the same user or directory, so a restarted phone does not take a second entry until the
+first one expires (up to 2 hours).
 
 ## Limits
 

@@ -11,6 +11,8 @@
 //   - When the buffer runs empty, playing stops and starts again with the prefill.
 //   - When the buffer has held more than kMaxExtra packets for a whole second, one packet is dropped:
 //     the delay goes down again after the network was slow for a while.
+//   - At most 40 ms are handed out at once: after loop() was not called for longer, the packets of
+//     that time are dropped (the speaker played silence meanwhile; writing them would block).
 
 #include <stddef.h>
 #include <stdint.h>
@@ -32,7 +34,11 @@ class SipJitterBuffer {
   static constexpr uint32_t kPrefillMs = 40;    // the delay before playing starts
   static constexpr size_t kPrefillPackets = 2;
   static constexpr size_t kMaxExtra = 3;        // packets more than the prefill that are tolerated
-  static constexpr uint32_t kMaxCatchUpMs = 200;  // a longer pause of the caller is not made up
+  // At most this much is handed out at once. After loop() was not called for longer, the speaker has
+  // played silence meanwhile: the packets of that time are dropped, so the delay stays the same and the
+  // speaker's buffer (only a few frames, it is the delay of the audio) is not written beyond its size,
+  // which would block.
+  static constexpr uint32_t kMaxCatchUpMs = 40;
 
   /// Forgets all packets: a new call
   void reset() {
@@ -104,9 +110,20 @@ class SipJitterBuffer {
       if (!find(nextSeq_)) nextSeq_ = oldest();  // after a pause of the sender
     }
     uint64_t due = static_cast<uint64_t>(nowMs - startMs_) * kBytesPerMs;
-    if (due > playedBytes_ + kMaxCatchUpMs * kBytesPerMs) {
-      playedBytes_ = due - kMaxCatchUpMs * kBytesPerMs;  // loop() was not called for a long time
+    while (due > playedBytes_ + kMaxCatchUpMs * kBytesPerMs && count_ > 0) {  // loop() was not called for long
+      Slot* s = find(nextSeq_);
+      const size_t len = s ? s->len : lastLen_;
+      if (s) {
+        s->used = false;
+        count_--;
+        dropped_++;
+      } else {
+        lost_++;
+      }
+      playedBytes_ += len;
+      nextSeq_++;
     }
+    if (due > playedBytes_ + kMaxCatchUpMs * kBytesPerMs) playedBytes_ = due - kMaxCatchUpMs * kBytesPerMs;
     while (playedBytes_ < due) {
       if (count_ == 0) {  // ran empty: wait for the prefill again
         playing_ = false;

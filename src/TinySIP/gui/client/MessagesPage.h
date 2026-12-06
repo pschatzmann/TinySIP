@@ -3,7 +3,8 @@
 //
 //   List          one row per conversation: the name, the last message ("You: ..." for one that
 //                 was sent), how long ago, and a badge with the number of unread messages. The newest
-//                 conversation is on top. New starts a conversation.
+//                 conversation is on top. The menu in the title row has New message (starts a
+//                 conversation) and Settings.
 //   Conversation  Back, the name, and the messages as bubbles (tinymd::BubbleView): the ones that
 //                 came in on the left, the ones sent on the right, the newest at the bottom; drag to
 //                 see the older ones. Under the last message sent its state: Sending, Delivered,
@@ -28,6 +29,7 @@
 
 #include "TinySIP/client/SipMessageHistory.h"
 #include "TinySIP/gui/client/TelephoneContext.h"
+#include "TinySIP/gui/client/PageMenu.h"
 #include "TinySIP/gui/client/TelephoneWidgets.h"
 
 namespace tinysip {
@@ -82,9 +84,6 @@ class MessagesPage {
     title_ = tinymd::Label<RGB_T>(tinymd::Bounds(x_ + m, y_ + 4, w_ - 2 * m, 28), "Messages",
                                   tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);
     title_.setOnBackground(true);
-    newButton_ = tinymd::Button<RGB_T>(tinymd::Bounds(x_ + w_ - m - 56, y_ + 4, 56, 28), "New",
-                                       tinymd::ButtonVariant::kText);
-    newButton_.onClick = [this]() { compose(); };
     list_.bounds = tinymd::Bounds(x_, y_ + kHeaderH, w_, h_ - kHeaderH);
     for (size_t i = 0; i < kMaxConversations; i++) {
       rows_[i] = tinymd::ListItem<RGB_T>(
@@ -96,7 +95,11 @@ class MessagesPage {
                                   tinymd::TypographyRole::kBody, tinymd::TextAlign::kCenter);
     empty_.setOnBackground(true);
     view.addChild(title_);
-    view.addChild(newButton_);
+    menu_.add("New message", [this]() { compose(); });
+    menu_.add("Settings", [this]() {
+      if (ctx_.showSettings) ctx_.showSettings();
+    });
+    menu_.begin(pages, view);
     view.addChild(list_);
     view.addChild(empty_);
 
@@ -451,7 +454,7 @@ class MessagesPage {
     keyboardShown_ = keyboard_.visible;
     const bool list = !chatOpen_;
     title_.visible = list;
-    newButton_.visible = list;
+    menu_.button.visible = list;
     list_.visible = list;
     back_.visible = !list;
     bubbles_.visible = !list;
@@ -541,7 +544,7 @@ class MessagesPage {
   int32_t x_ = 0, y_ = 0, w_ = 0, h_ = 0;
   // the list
   tinymd::Label<RGB_T> title_;
-  tinymd::Button<RGB_T> newButton_;
+  PageMenu<RGB_T> menu_{ctx_};  // the menu icon in the title row: New message, Settings
   tinymd::Container<RGB_T> list_;
   tinymd::ListItem<RGB_T> rows_[kMaxConversations];
   tinymd::Label<RGB_T> empty_;

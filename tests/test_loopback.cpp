@@ -1843,3 +1843,63 @@ TEST_CASE(refer_from_a_stranger_does_not_transfer_the_call) {
   rig.bob.hangup();
   for (int i = 0; i < 50; i++) rig.step();
 }
+
+namespace {
+// Sends a SUBSCRIBE from udp (as user, with callId) to the server and returns the code of its answer
+int rawSubscribe(SipServer& server, WiFiUDP& udp, uint16_t localPort, const char* user, const char* callId,
+                 const char* target, const char* event) {
+  String req = String("SUBSCRIBE sip:") + target + "@127.0.0.1 SIP/2.0\r\n" +
+               "Via: SIP/2.0/UDP 127.0.0.1:" + String(localPort) + ";branch=z9hG4bK" + callId + "\r\n" +
+               "From: <sip:" + user + "@127.0.0.1>;tag=t" + callId + "\r\n" + "To: <sip:" + target +
+               "@127.0.0.1>\r\n" + "Call-ID: " + callId + "\r\n" + "CSeq: 1 SUBSCRIBE\r\n" +
+               "Contact: <sip:" + user + "@127.0.0.1:" + String(localPort) + ">\r\n" + "Event: " + event + "\r\n" +
+               "Expires: 3600\r\n" + "Content-Length: 0\r\n\r\n";
+  udp.beginPacket(IPAddress(127, 0, 0, 1), 15060);
+  udp.write(reinterpret_cast<const uint8_t*>(req.c_str()), req.length());
+  udp.endPacket();
+  uint32_t start = millis();
+  while (millis() - start < 1000) {
+    server.loop();
+    const int size = udp.parsePacket();
+    if (size > 0) {
+      uint8_t buf[1500];
+      size_t total = 0;
+      while (total < sizeof(buf) && udp.available() > 0) {
+        total += static_cast<size_t>(udp.read(buf + total, sizeof(buf) - total));
+      }
+      udp.flush();
+      SipMessage msg;
+      if (SipMessage::parse(buf, total, msg) && msg.isResponse() && msg.header("CSeq").endsWith("SUBSCRIBE")) {
+        return msg.statusCode;
+      }
+    }
+    delay(1);
+  }
+  return 0;
+}
+}  // namespace
+
+// A phone that starts again subscribes with new Call-IDs: its old subscriptions are replaced, so they do
+// not fill the table until they expire. Another phone (another port) keeps its own.
+TEST_CASE(server_replaces_the_subscription_of_a_phone_that_started_again) {
+  WiFiUDP udpServer, phone, other;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15060, "127.0.0.1"));
+  server.addUser("alice", "alice-secret");
+  server.addUser("bob", "bob-secret");
+  CHECK(phone.begin(15091));
+  CHECK(other.begin(15092));
+  CHECK(rawSubscribe(server, phone, 15091, "alice", "first", "bob", "presence") == 200);
+  CHECK(rawSubscribe(server, phone, 15091, "alice", "firstdir", "directory", "directory") == 200);
+  CHECK(server.subscriptionCount() == 2);
+  // started again: the same subscriptions with new Call-IDs
+  for (int i = 0; i < TINYSIP_MAX_SUBSCRIPTIONS + 2; i++) {
+    const String id = "again" + String(i);
+    CHECK(rawSubscribe(server, phone, 15091, "alice", id.c_str(), "bob", "presence") == 200);
+    CHECK(rawSubscribe(server, phone, 15091, "alice", (id + "dir").c_str(), "directory", "directory") == 200);
+  }
+  CHECK(server.subscriptionCount() == 2);
+  // alice on a second phone: its own subscription
+  CHECK(rawSubscribe(server, other, 15092, "alice", "second", "bob", "presence") == 200);
+  CHECK(server.subscriptionCount() == 3);
+}

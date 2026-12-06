@@ -102,6 +102,11 @@ class SipRtp {
 #include "TinySIP/SipJitterBuffer.h"
 #include "TinySIP/SipLogger.h"
 #include "TinySIP/SipEchoCanceller.h"
+#include "AudioTools/Concurrency/LockGuard.h"
+#if TINYSIP_USE_AUDIO_TASK
+#include "AudioTools/Concurrency/RTOS/MutexRTOS.h"
+#include "AudioTools/Concurrency/RTOS/Task.h"
+#endif
 
 namespace tinysip {
 
@@ -111,8 +116,13 @@ namespace tinysip {
  * Audio over RTP, one 20 ms frame per packet. Audio is pulled from a Stream and
  * pushed to a Print, both 16 bit mono PCM at sampleRate(): 8 kHz for G.711 (160
  * samples a frame), 16 kHz for G.722 (320 samples a frame, 160 bytes a packet;
- * its RTP clock is 8000 Hz, RFC 3551). Call loop() regularly. There is no jitter
- * buffer: each received packet is decoded as it arrives.
+ * its RTP clock is 8000 Hz, RFC 3551). The packets wait in a jitter buffer and are
+ * played at the pace of the clock.
+ *
+ * With TINYSIP_USE_AUDIO_TASK (an ESP32) the audio runs in its own task (the Task of
+ * arduino-audio-tools), started with the first call: loop() does nothing. Else call
+ * loop() regularly. begin(), end() and sendSamples() may be called from any task; the
+ * counters and timings may be read from any task while the call runs.
  */
 class SipMedia {
  public:
@@ -120,51 +130,35 @@ class SipMedia {
   static constexpr size_t MAX_FRAME_SAMPLES = 320;  // 20 ms @ 16 kHz (G.722)
   static constexpr size_t MAX_PACKET = 512;
 
-  ~SipMedia() { end(); }
+  ~SipMedia() {
+    {
+      audio_tools::LockGuard guard(p_lock);
+      stop();
+#if TINYSIP_USE_AUDIO_TASK
+      task.remove();  // it waits for the lock or sleeps: it does not hold it
+#endif
+    }
+    delete p_lock;
+  }
 
   /// Opens the RTP socket on localPort and sends to remote
   bool begin(UDP& udp, uint16_t localPort, IPAddress remoteIp, uint16_t remotePort,
              int payloadType) {
-    end();
-#if TINYSIP_USE_G722
-    if (payloadType == SipSdp::PT_G722) {
-      g722Encoder = g722_encoder_new(64000, G722_DEFAULT);
-      g722Decoder = g722_decoder_new(64000, G722_DEFAULT);
-      if (!g722Encoder || !g722Decoder) {
-        freeCodec();
-        return false;
-      }
-    }
-#else
-    if (payloadType == SipSdp::PT_G722) return false;  // not built in
+#if TINYSIP_USE_AUDIO_TASK
+    if (!p_lock) p_lock = new audio_tools::MutexRTOS();
 #endif
-    p_udp = &udp;
-    if (!p_udp->begin(localPort)) {
-      freeCodec();
-      return false;
+    bool ok;
+    {
+      audio_tools::LockGuard guard(p_lock);
+      ok = start(udp, localPort, remoteIp, remotePort, payloadType);
     }
-    remoteAddress = remoteIp;
-    remotePortNumber = remotePort;
-    payload = (uint8_t)payloadType;
-    sequence = (uint16_t)sipRandom32();
-    timestamp = sipRandom32();
-    ssrc = sipRandom32();
-    frameFill = 0;
-    jitter.reset();
-    concealed = 0;
-    hasSource = false;
-    micClock = false;
-    timing = Timing();
-    sent = 0;
-    received = 0;
-#if TINYSIP_USE_ECHO_CANCELLATION
-    if (echoWanted && !echo.begin(sampleRate())) {
-      SIP_LOG_WARN("SipMedia", "no memory for the echo cancellation: the call runs without it");
-      echo.end();
+#if TINYSIP_USE_AUDIO_TASK
+    if (ok && !inTask) {
+      inTask = task.begin([this]() { taskStep(); });
+      if (!inTask) SIP_LOG_WARN("SipMedia", "could not start the audio task: the audio runs in loop()");
     }
 #endif
-    active = true;
-    return true;
+    return ok;
   }
 
   /// Sets the stream the outgoing audio is read from.
@@ -174,12 +168,19 @@ class SipMedia {
 
   /// Stops the stream.
   void end() {
-    if (active && p_udp) p_udp->stop();
-    active = false;
-    freeCodec();
-#if TINYSIP_USE_ECHO_CANCELLATION
-    echo.end();
+    audio_tools::LockGuard guard(p_lock);
+    stop();
+  }
+
+  /// True when the audio runs in its own task (TINYSIP_USE_AUDIO_TASK): loop() does nothing
+  bool isInTask() const { return inTask; }
+
+  /// The smallest free stack of the audio task so far, in bytes (-1 without the task)
+  int taskStackFree() {
+#if TINYSIP_USE_AUDIO_TASK
+    if (inTask) return static_cast<int>(uxTaskGetStackHighWaterMark(task.getTaskHandle()));
 #endif
+    return -1;
   }
 
   /// Echo cancellation of the microphone's audio, from the next call on (off by default). False when
@@ -214,18 +215,11 @@ class SipMedia {
   /// True while the stream runs.
   bool isActive() const { return active; }
 
-  /// Sends received audio and reads the microphone; call from loop()
+  /// Plays the received audio and reads the microphone; call from loop() (nothing to do when the audio
+  /// runs in its own task)
   void loop() {
-    if (!active) return;
-    uint32_t t = micros();
-    receive();
-    uint32_t t2 = micros();
-    timing.noteReceive(t2 - t);
-    play();
-    t = micros();
-    timing.notePlay(t - t2);
-    capture();
-    timing.noteCapture(micros() - t);
+    if (inTask || !active) return;
+    step();
   }
 
   /// The longest time (in microseconds) that a part of loop() took since the call started: reading
@@ -236,6 +230,7 @@ class SipMedia {
     uint32_t receiveUs = 0;
     uint32_t playUs = 0;
     uint32_t captureUs = 0;
+    uint64_t busyUs = 0;  // all parts together since the call started: busyUs / the call's time is the CPU share
     void noteReceive(uint32_t us) { receiveUs = us > receiveUs ? us : receiveUs; }
     void notePlay(uint32_t us) { playUs = us > playUs ? us : playUs; }
     void noteCapture(uint32_t us) { captureUs = us > captureUs ? us : captureUs; }
@@ -244,6 +239,20 @@ class SipMedia {
 
   /// Encodes samples (at most one frame) and sends one RTP packet
   bool sendSamples(const int16_t* samples, size_t count) {
+    audio_tools::LockGuard guard(p_lock);
+    return send(samples, count);
+  }
+
+  /// Packets sent so far.
+  uint32_t packetsSent() const { return sent; }
+  /// Packets received so far.
+  uint32_t packetsReceived() const { return received; }
+  /// Samples of the microphone skipped because the audio was not served in time
+  uint32_t samplesSkipped() const { return skipped; }
+
+ private:
+  // Encodes samples (at most one frame) and sends one RTP packet (with the lock)
+  bool send(const int16_t* samples, size_t count) {
     if (!active || count == 0 || count > frameSamples()) return false;
     uint8_t packet[SipRtp::HEADER_SIZE + FRAME_SAMPLES];  // a G.711 frame, or a G.722 frame (2 samples a byte)
     SipRtpHeader h;
@@ -274,12 +283,93 @@ class SipMedia {
     return ok;
   }
 
-  /// Packets sent so far.
-  uint32_t packetsSent() const { return sent; }
-  /// Packets received so far.
-  uint32_t packetsReceived() const { return received; }
+  // Starts a call (with the lock)
+  bool start(UDP& udp, uint16_t localPort, IPAddress remoteIp, uint16_t remotePort, int payloadType) {
+    stop();
+#if TINYSIP_USE_G722
+    if (payloadType == SipSdp::PT_G722) {
+      g722Encoder = g722_encoder_new(64000, G722_DEFAULT);
+      g722Decoder = g722_decoder_new(64000, G722_DEFAULT);
+      if (!g722Encoder || !g722Decoder) {
+        freeCodec();
+        return false;
+      }
+    }
+#else
+    if (payloadType == SipSdp::PT_G722) return false;  // not built in
+#endif
+    p_udp = &udp;
+    if (!p_udp->begin(localPort)) {
+      freeCodec();
+      return false;
+    }
+    remoteAddress = remoteIp;
+    remotePortNumber = remotePort;
+    payload = (uint8_t)payloadType;
+    sequence = (uint16_t)sipRandom32();
+    timestamp = sipRandom32();
+    ssrc = sipRandom32();
+    frameFill = 0;
+    jitter.reset();
+    concealed = 0;
+    hasSource = false;
+    micClock = false;
+    timing = Timing();
+    sent = 0;
+    received = 0;
+    skipped = 0;
+#if TINYSIP_USE_ECHO_CANCELLATION
+    if (echoWanted && !echo.begin(sampleRate())) {
+      SIP_LOG_WARN("SipMedia", "no memory for the echo cancellation: the call runs without it");
+      echo.end();
+    }
+#endif
+    active = true;
+    return true;
+  }
 
- private:
+  // Ends the call (with the lock)
+  void stop() {
+    if (active && p_udp) p_udp->stop();
+    active = false;
+    freeCodec();
+#if TINYSIP_USE_ECHO_CANCELLATION
+    echo.end();
+#endif
+  }
+
+  // One round of the audio: the packets that came, the ones to play, the microphone (with the lock)
+  void step() {
+    const uint32_t t0 = micros();
+    uint32_t t = t0;
+    receive();
+    uint32_t t2 = micros();
+    timing.noteReceive(t2 - t);
+    play();
+    t = micros();
+    timing.notePlay(t - t2);
+    capture();
+    const uint32_t t3 = micros();
+    timing.noteCapture(t3 - t);
+    timing.busyUs += t3 - t0;
+  }
+
+#if TINYSIP_USE_AUDIO_TASK
+  // The audio task: a round every millisecond during a call. It sleeps without the lock, so begin() and
+  // end() get it.
+  void taskStep() {
+    bool ran = false;
+    {
+      audio_tools::LockGuard guard(p_lock);
+      if (active) {
+        step();
+        ran = true;
+      }
+    }
+    delay(ran ? 1 : 20);
+  }
+#endif
+
   uint8_t encode(int16_t s) const {
     return payload == 8 ? linear2alaw(s) : linear2ulaw(s);
   }
@@ -302,13 +392,19 @@ class SipMedia {
     const size_t frameLen = frameSamples();
     uint64_t due = static_cast<uint64_t>(now - micStartMs) * sampleRate() / 1000;
     due = due > frameLen ? due - frameLen : 0;
-    if (due > micRead + 4 * frameLen) micRead = due - frameLen;  // loop() was not called for long
-    for (int frames = 0; frames < 4 && micRead < due; ++frames) {
+    if (due > micRead + 4 * frameLen) {  // the audio was not served for long: what is older is skipped
+      skipped += static_cast<uint32_t>(due - frameLen - micRead);
+      micRead = due - frameLen;
+    }
+    // in the audio task a round comes every millisecond: one frame a round lets the playing in between
+    // (with the echo cancellation a G.722 frame takes about 13 ms on an ESP32-S3)
+    const uint64_t until = micRead + (inTask ? 1 : 4) * frameLen;
+    for (int reads = 0; reads < 16 && micRead < due && micRead < until; ++reads) {
       int avail = p_in->available();
       size_t want = (frameLen - frameFill) * 2;
       size_t n = avail & ~1;  // whole samples only
       if (n > want) n = want;
-      const size_t allowed = static_cast<size_t>(due - micRead) * 2;
+      const size_t allowed = static_cast<size_t>((due < until ? due : until) - micRead) * 2;
       if (n > allowed) n = allowed;
       if (n == 0) break;
       size_t got = p_in->readBytes((char*)(frame + frameFill), n);
@@ -318,7 +414,7 @@ class SipMedia {
 #endif
       frameFill += got / 2;
       if (frameFill == frameLen) {
-        sendSamples(frame, frameFill);
+        send(frame, frameFill);
         frameFill = 0;
       }
       if (got < n) break;
@@ -422,9 +518,16 @@ class SipMedia {
     g722Decoder = nullptr;
 #endif
   }
-  bool active = false;
+  volatile bool active = false;
+  bool inTask = false;  // the audio runs in the audio task
+  audio_tools::MutexBase* p_lock = nullptr;  // with the audio task: between it and the callers
+#if TINYSIP_USE_AUDIO_TASK
+  audio_tools::Task task{"sip-audio", TINYSIP_AUDIO_TASK_STACK, TINYSIP_AUDIO_TASK_PRIORITY,
+                         TINYSIP_AUDIO_TASK_CORE};
+#endif
   uint32_t sent = 0;
   uint32_t received = 0;
+  uint32_t skipped = 0;
 };
 
 }  // namespace tinysip

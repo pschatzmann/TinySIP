@@ -12,6 +12,12 @@
 #define TINYSIP_HOSYOND_CHANNEL_SELECT audio_tools::I2SChannelSelect::Default
 #endif
 
+// The I2S DMA buffers of the codec are I2S_BUFFER_COUNT buffers of I2S_BUFFER_SIZE frames for each
+// direction (the defines of arduino-audio-tools). During a call the speaker's
+// buffers are full (the jitter buffer writes at the pace of the clock), so they are the delay of the
+// audio: 6 x 512 frames are 384 ms at 8 kHz, 6 x 128 frames 96 ms. They must outlast the longest
+// loop(), else the speaker runs dry for a moment. The defaults of TinySIP are in SipConfig.h (6 x 128).
+
 namespace tinysip {
 
 /**
@@ -54,6 +60,8 @@ class HosyondAudioStream : public audio_tools::AudioBoardStream {
 		// driver's standard route; override with -DTINYSIP_HOSYOND_CHANNEL_SELECT=
 		// audio_tools::I2SChannelSelect::Left or ::Right if needed.
 		cfg.channel_format = TINYSIP_HOSYOND_CHANNEL_SELECT;
+		cfg.buffer_count = I2S_BUFFER_COUNT;  // the total buffer: buffer_count x buffer_size frames (see above)
+		cfg.buffer_size = I2S_BUFFER_SIZE;
 		return begin(cfg);
 	}
 };

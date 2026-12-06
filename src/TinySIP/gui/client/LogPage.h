@@ -8,6 +8,7 @@
 #include "TinySIP/SipLogBuffer.h"
 #include "TinySIP/SipLogger.h"
 #include "TinySIP/gui/client/TelephoneContext.h"
+#include "TinySIP/gui/client/PageMenu.h"
 #include "TinySIP/gui/client/TelephoneWidgets.h"
 
 namespace tinysip {
@@ -49,6 +50,10 @@ class LogPage {
                                   tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);
     title_.setOnBackground(true);
     view.addChild(title_);
+    menu_.add("Settings", [this]() {
+      if (ctx_.showSettings) ctx_.showSettings();
+    });
+    menu_.begin(pages, view);
     rows_.resize(kLines);
     for (int32_t r = 0; r < kLines; r++) {
       rows_[r] = tinymd::Label<RGB_T>(tinymd::Bounds(x + kTelephoneMargin, y + 40 + r * 15, w - 2 * kTelephoneMargin, 14),
@@ -78,6 +83,7 @@ class LogPage {
 
  private:
   TelephoneContext<RGB_T>& ctx_;
+  PageMenu<RGB_T> menu_{ctx_};  // the menu icon in the title row: Settings
   SipLogBuffer buffer_;  // captures SipLogger's output
   tinymd::Label<RGB_T> title_;
   std::vector<tinymd::Label<RGB_T>> rows_;  // sized in begin()

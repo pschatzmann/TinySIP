@@ -28,7 +28,7 @@
 //   +-----------------------------+
 //
 //   Tabs (bottom): Phone, Messages, Contacts, Log (the last lines of the SIP log). The settings are not
-//   a tab: a tap on the status bar (its menu icon at the right) or Settings in the Contacts menu opens them.
+//   a tab: the menu of each page (the icon at the right of its title row) has Settings.
 //   Contacts:  all users of the server with a presence icon (filled dot online, ring offline);
 //              tap one to put its name in the dial display, then press Call
 //              Without a server (setDirectMode) the list is the phone's own (Add, Edit) and the
@@ -225,10 +225,6 @@ class TelephoneGUI {
     statusBar_.battery().setVisible(false);
     statusBar_.wifi().setStrength(4);
     statusBar_.addLeft(addressItem_);
-    statusBar_.addRight(menuItem_);  // a tap on the bar opens the settings, from any page
-    statusBar_.onClick = [this]() {
-      if (!settings_.view.visible) showSettings();
-    };
     screen.addFixedWidget(statusBar_);
 
     if (!telephoneActive_ && !messagesActive_) {
@@ -1090,7 +1086,6 @@ class TelephoneGUI {
   TelephoneContext<RGB_T> ctx_;
   tinymd::StatusBar<RGB_T> statusBar_;
   tinymd::StatusIconItem<RGB_T> addressItem_;  // the SIP user name
-  tinymd::StatusIconItem<RGB_T> menuItem_{tinymd::drawMenu<RGB_T>};  // the settings: the bar is tapped
   tinymd::TabBar<RGB_T> tabs_;
   PhonePage<RGB_T> phone_;
   ContactsPage<RGB_T> contactsPage_;

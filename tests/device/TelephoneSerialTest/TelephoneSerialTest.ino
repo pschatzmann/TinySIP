@@ -8,8 +8,13 @@
 // Events:    READY <ip> | REG ok|fail | STATE <idle|calling|ringing|incoming|connected> <peer> |
 //            MODE direct|server | SLOW <part> <ms> | ERR <text> |
 //            MEDIA pt=<payload type> sent=<n> received=<n> lost=<n> late=<n> dropped=<n> echo=<0|1>
-//                  worst_us=<receive>/<play>/<capture> heap=<free bytes> minheap=<lowest free bytes>
-//                  (the answer to media; worst_us: the longest time of each part of SipMedia::loop)
+//                  worst_us=<receive>/<play>/<capture> busy_ms=<time the audio took in the call>
+//                  loop_max_ms=<longest loop() in the call>
+//                  heap=<free bytes> minheap=<lowest free bytes>
+//                  skipped=<microphone samples skipped: the audio was not served in time>
+//                  task=<0|1> stack_free=<bytes of the audio task's stack never used, -1 without it>
+//                  (the answer to media; worst_us: the longest time of each part of the audio's loop,
+//                  in the audio task with TINYSIP_USE_AUDIO_TASK)
 //
 // WiFi: with WIFI_SSID left as "your-ssid", the board joins the network it joined last (the ESP32 keeps
 // it in flash, e.g. from the TelephoneGUI example), so the sketch needs no password.
@@ -35,6 +40,7 @@ String line;
 bool lastRegistered = false;
 bool lastDirect = false;
 bool ready = false;
+uint32_t loopMaxMs = 0;  // the longest loop() since the call was connected: the I2S buffers must outlast it
 
 void emit(const String& text) { Serial.println(text); }
 
@@ -70,16 +76,17 @@ void command(const String& text) {
   } else if (cmd == "echo") {
     ok = telephone.setEchoCancellation(arg == "on");
   } else if (cmd == "media") {
-    const SipMedia& m = client.media();
+    SipMedia& m = client.media();
     emit(String("MEDIA pt=") + String(client.remoteMedia().payloadType) + " sent=" + String(m.packetsSent()) +
          " received=" + String(m.packetsReceived()) + " lost=" + String(m.jitterBuffer().lost()) +
-         " late=" + String(m.jitterBuffer().late()) + " dropped=" + String(m.jitterBuffer().dropped()) +
+         " late=" + String(m.jitterBuffer().late()) + " dropped=" + String(m.jitterBuffer().dropped()) + " skipped=" + String(m.samplesSkipped()) +
          " echo=" + String(m.isEchoCancelling() ? 1 : 0) + " worst_us=" + String(m.worstTiming().receiveUs) +
-         "/" + String(m.worstTiming().playUs) + "/" + String(m.worstTiming().captureUs)
+         "/" + String(m.worstTiming().playUs) + "/" + String(m.worstTiming().captureUs) +
+         " busy_ms=" + String(static_cast<uint32_t>(m.worstTiming().busyUs / 1000)) + " loop_max_ms=" + String(loopMaxMs)
 #if defined(ESP32)
          + " heap=" + String(ESP.getFreeHeap()) + " minheap=" + String(ESP.getMinFreeHeap())
 #endif
-    );
+         + " task=" + String(m.isInTask() ? 1 : 0) + " stack_free=" + String(m.taskStackFree()));
   } else if (cmd == "ip") {
     emit("READY " + WiFi.localIP().toString());
   } else if (cmd.length()) {
@@ -94,6 +101,7 @@ void setup() {
   gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));
   // every change of the call state, after the screen has been updated
   gui.onCallStateChanged = [](SipCallState s, const String& peer) {
+    if (s == SipCallState::Connected) loopMaxMs = 0;
     emit(String("STATE ") + sipCallStateName(s) + " " + peer);
   };
 #if defined(ESP32)
@@ -114,6 +122,10 @@ void timed(const char* part, uint32_t startMs) {
 }
 
 void loop() {
+  static uint32_t lastLoop = millis();
+  const uint32_t loopStart = millis();
+  if (loopStart - lastLoop > loopMaxMs) loopMaxMs = loopStart - lastLoop;
+  lastLoop = loopStart;
   uint32_t t = millis();
   telephone.loop();
   timed("telephone.loop", t);

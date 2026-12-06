@@ -1485,6 +1485,14 @@ class SipServer {
     }
 
     if (!s) {
+      // a phone that started again subscribes with a new Call-ID: its old subscription to the same
+      // target is replaced (it would keep a place until it expires, up to 2 hours)
+      SipUri watcher;
+      watcher.parse(req.fromUri());
+      s = findSameWatcher(watcher.user, ip, p, target.user, directory);
+      if (s) SIP_LOG_INFO("SipServer", "SUBSCRIBE of " + watcher.user + " replaces its earlier one to " + target.user);
+    }
+    if (!s) {
       s = allocSubscription();
       if (!s) {
         SIP_LOG_ERROR("SipServer", "no free subscription, 503");
@@ -1492,6 +1500,8 @@ class SipServer {
         return;
       }
       s->used = true;
+    }
+    if (s->callId != req.callId() || s->watcherTag != watcherTag) {  // a new dialog
       s->callId = req.callId();
       s->watcherTag = watcherTag;
       s->tag = sipRandomTag();
@@ -1611,6 +1621,18 @@ class SipServer {
   Subscription* findSubscription(const String& callId, const String& watcherTag) {
     for (auto& s : subscriptions) {
       if (s.used && s.callId == callId && s.watcherTag == watcherTag) return &s;
+    }
+    return nullptr;
+  }
+
+  /// The subscription of the same phone (user, address and port) to the same target and event
+  Subscription* findSameWatcher(const String& user, IPAddress ip, uint16_t p, const String& target, bool directory) {
+    if (user.length() == 0) return nullptr;
+    for (auto& s : subscriptions) {
+      if (!s.used || s.ip != ip || s.port != p || s.directory != directory || s.target != target) continue;
+      SipUri watcher;
+      watcher.parse(SipUri::fromHeaderValue(s.watcherFrom));
+      if (watcher.user.equalsIgnoreCase(user)) return &s;
     }
     return nullptr;
   }

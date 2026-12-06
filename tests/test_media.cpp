@@ -307,10 +307,31 @@ TEST_CASE(echo_canceller_removes_the_echo_at_8_and_16_khz) {
   // the delay of the speaker's and microphone's buffers. (Not a multiple of the block: speexdsp's MDF,
   // and so this one, learns an echo of three single paths that starts at a block's edge more slowly.)
   const double late = echoReduction(8000, 75);
-  printf("    echo reduced: 8 kHz %.1f dB, 16 kHz %.1f dB, 75 ms delay %.1f dB\n", at8, at16, late);
+  // the delays of the Hosyond ESP32-S3 board (its I2S buffers): found by the canceller
+  const double board8 = echoReduction(8000, 425, 8);
+  const double board16 = echoReduction(16000, 195, 8);
+  printf("    echo reduced: 8 kHz %.1f dB, 16 kHz %.1f dB, 75 ms delay %.1f dB, 425 ms %.1f dB, 195 ms (16 kHz) %.1f dB\n",
+         at8, at16, late, board8, board16);
   CHECK(at8 > 20);
   CHECK(at16 > 20);
   CHECK(late > 20);
+  CHECK(board8 > 20);
+  CHECK(board16 > 20);
+}
+
+TEST_CASE(echo_canceller_finds_the_delay_of_the_echo) {
+  std::vector<int16_t> far, mic;
+  makeEcho(8000, 300, 4, far, mic);
+  SipEchoCanceller aec;
+  CHECK(aec.begin(8000));
+  for (size_t f = 0; f + 160 <= far.size(); f += 160) {
+    aec.played(&far[f], 160);
+    aec.process(&mic[f], 160);
+  }
+  CHECK(aec.hasDelay());
+  // 300 ms are 2400 samples; the filter starts 8 ms (64 samples) before the echo
+  printf("    delay found: %u samples\n", (unsigned)aec.delaySamples());
+  CHECK(aec.delaySamples() + 64 >= 2400 - 32 && aec.delaySamples() + 64 <= 2400 + 32);
 }
 
 TEST_CASE(echo_canceller_passes_the_voice_when_nothing_is_played) {

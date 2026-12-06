@@ -17,13 +17,23 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **More codecs.** G.711 (PCMU, PCMA) and, with `TINYSIP_USE_G722`, G.722 (wideband, 16 kHz) are
   offered. Opus, GSM or iLBC would need their encoders and decoders. The server forwards the SDP of a
   call unchanged, but its auto reply takes G.711 only. **Open.**
-- **Echo cancellation is slow and not measured on real echo.** The MDF canceller of arduino-audio-tools
-  removes about 40 dB of a simulated echo up to 128 ms late. On an ESP32-S3 it takes 26 % of a core in a
-  G.711 call and 63 % in a G.722 call, with the generic FFT (`AudioRealFFT`); the FFT of esp-dsp
-  (`AudioEspressifFFT`, not verified with MDF) or speexdsp's fixed-point build would be faster. How
-  late the echo of a board comes (its I2S buffers) and how much is removed in a room is not measured,
-  and there is no residual echo suppression after it. Off by default (the **Echo cancel** setting).
-  **Open.**
+- **Echo cancellation removes about 17 dB of the board's real echo, and is slow.** The MDF canceller
+  of arduino-audio-tools finds the delay of the echo (136 ms at 8 kHz on the Hosyond board; `tests/device/EchoMeasure` measures it) and removes
+  about 40 dB of a simulated echo, but only about 17 dB of the real one: the rest needs a residual echo
+  suppressor (as speexdsp's preprocessor), which is missing. It takes 28 % of a core in a G.711 call and
+  64 % in a G.722 call on an ESP32-S3 with the generic FFT (`AudioRealFFT`); the FFT of esp-dsp
+  (`AudioEspressifFFT`, not verified with MDF) or speexdsp's fixed-point build would be faster. Off by
+  default (the **Echo cancel** setting). **Open.**
+- **The board's audio adds about 100 ms of delay.** The I2S buffers are 6 x 128 frames
+  (`I2S_BUFFER_COUNT`, `I2S_BUFFER_SIZE` in `SipConfig.h`; the defaults of arduino-audio-tools, 6 x 512,
+  gave 426 ms of echo delay at 8 kHz). A click played on the Hosyond board's speaker comes back after
+  136 ms (8 kHz) and 86 ms (16 kHz). On an ESP32 the audio runs in its own task, so the screen's redraws
+  (up to 225 ms) do not let these small buffers run dry; elsewhere the audio still runs in `loop()`.
+  **Done on the ESP32.**
+- **G.722 with echo cancellation is too slow on an ESP32-S3.** The audio task of a G.722 call takes
+  41 % of a core, the canceller another 64 %: the task falls behind and skips 40 % of the microphone's
+  audio. G.711 with echo cancellation works (57 %). A faster FFT (esp-dsp), a fixed-point canceller, or
+  offering only G.711 when echo cancellation is on would fix it. **Open.**
 - **Packets lost on the board's WiFi.** In the device tests the ESP32-S3 sometimes cannot send
   (`endPacket(): could not send data: 12`, no buffer): RTP packets and even an INVITE are lost. 40 ms
   packets would halve the packet rate. **Open.**

@@ -572,8 +572,7 @@ TEST_CASE(jitter_buffer_conceals_a_lost_packet_and_drops_a_late_one) {
   JitterLog log;
   pushPacket(jb, 1, 1, 0);
   pushPacket(jb, 3, 3, 0);  // 2 is missing
-  jb.playout(0, std::ref(log));
-  jb.playout(60, std::ref(log));
+  for (uint32_t t = 0; t <= 60; t += 10) jb.playout(t, std::ref(log));
   CHECK(log.played.size() == 3);
   CHECK(log.played[0] == 1 && log.played[1] == -1 && log.played[2] == 3);
   CHECK(jb.lost() == 1);
@@ -598,14 +597,12 @@ TEST_CASE(jitter_buffer_waits_again_after_it_ran_empty) {
   JitterLog log;
   pushPacket(jb, 10, 1, 0);
   pushPacket(jb, 11, 2, 0);
-  jb.playout(0, std::ref(log));
-  jb.playout(100, std::ref(log));  // both played, then empty
+  for (uint32_t t = 0; t <= 100; t += 10) jb.playout(t, std::ref(log));  // both played, then empty
   CHECK(log.played.size() == 2);
   CHECK(!jb.isPlaying());
   pushPacket(jb, 14, 5, 200);  // the sender paused (12, 13 were never sent)
   pushPacket(jb, 15, 6, 200);
-  jb.playout(200, std::ref(log));
-  jb.playout(240, std::ref(log));
+  for (uint32_t t = 200; t <= 240; t += 10) jb.playout(t, std::ref(log));
   CHECK(log.played.size() == 4);
   CHECK(log.played[2] == 5 && log.played[3] == 6);  // no lost packets for the pause
   CHECK(jb.lost() == 0);
@@ -640,4 +637,24 @@ TEST_CASE(jitter_buffer_handles_the_sequence_wrap_and_a_new_sequence) {
   jb.playout(50, std::ref(log));
   jb.playout(90, std::ref(log));
   CHECK(log.played.size() == 4 && log.played[2] == 3 && log.played[3] == 4);
+}
+
+TEST_CASE(jitter_buffer_drops_what_was_due_while_loop_was_not_called) {
+  tinysip::SipJitterBuffer jb;
+  jb.reset();
+  JitterLog log;
+  uint16_t seq = 0;
+  for (int i = 0; i < 2; i++) pushPacket(jb, seq++, 1, 0);
+  jb.playout(0, std::ref(log));
+  uint32_t t = 0;
+  for (; t <= 200; t += 20) {  // steady: one packet in, one played
+    pushPacket(jb, seq++, 1, t);
+    jb.playout(t, std::ref(log));
+  }
+  // loop() stalls for 160 ms: the packets of that time arrive together afterwards
+  for (int i = 0; i < 8; i++) pushPacket(jb, seq++, 1, t + 160);
+  const size_t before = log.played.size();
+  jb.playout(t + 160, std::ref(log));
+  CHECK(log.played.size() - before <= 3);  // at most 40 ms at once (and the one in progress)
+  CHECK(jb.dropped() >= 5);
 }

@@ -74,7 +74,7 @@ or `arduino-cli compile --upload`. The data is kept on the SD card.
    the settings are in the menu of the **Contacts** page.
 3. Start a second phone (another board, or the desktop and a board) with another user name.
 4. On the **Phone** tab, type the other user's name or number and press **Call**. On the
-   **Messages** tab, press **New**, enter the name in **To**, type a text and press **Send**.
+   **Messages** tab, choose **New message** in the menu, enter the name in **To**, type a text and press **Send**.
    A message for a user that is offline is kept by the server and delivered when that phone
    registers again.
 

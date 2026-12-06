@@ -39,7 +39,7 @@ sketch. The settings page is in the menu of the Contacts page, so there is room 
   message (`You: ...` when this phone sent it) and how long ago (`now`, `5 min`, `2 h`, `1 d`).
 - A conversation with unread messages has a badge with their number under the time. While any
   message is unread the tab says **Messages\***.
-- **New** starts a conversation: the header shows a **To** field for a name, a number or an address.
+- **New message** (in the menu at the right of the title) starts a conversation: the header shows a **To** field for a name, a number or an address.
 - A tap on a row opens the conversation.
 
 ## A conversation

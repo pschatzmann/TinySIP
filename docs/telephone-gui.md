@@ -54,6 +54,7 @@ and the contacts' logic, and it keeps the public API (the sketch and the tests u
 | `PhonePage.h` | the keypad, the dial display and the Call, End and DEL actions |
 | `ContactsPage.h` | the list of the addresses, the menu button and the rows' Edit icons |
 | `ContactMenu.h` | the menu of the Contacts page: Add, Edit, Discover and Settings |
+| `PageMenu.h` | the menu icon in the title row of Phone, Messages and Log, and its menu (Settings; Messages also New message) |
 | `ContactEditDialog.h` | the Add and Edit panel: the fields, Delete and OK |
 | `DeleteContactDialog.h` | the delete confirmation |
 | `NumberChooserDialog.h` | the numbers of an address: a tap calls one of them |
@@ -69,8 +70,9 @@ parts they have in common (the presence icon, the source icons and the sizes).
 ## Tabs and settings
 
 Tabs at the bottom of the screen select the page: **Phone**, **Messages**, **Contacts** and **Log**.
-**Settings** is not a tab: a tap on the status bar (it has a menu icon at the right) opens it from any
-page, and so does Settings in the menu of the Contacts page. The phone also shows it by itself while the
+**Settings** is not a tab: each page has a menu icon at the right of its title row, and each menu has
+**Settings** (Phone and Log: only Settings; Messages: New message and Settings; Contacts: Add, Edit,
+Discover and Settings). The phone also shows it by itself while the
 configuration is not complete. While it is open no tab is selected; Cancel goes back to the
 page it was opened from. Calls and text messages can be turned off separately before `begin()`:
 
@@ -83,7 +85,7 @@ gui.begin(...);
 With both false the telephone is turned on. Without the Phone tab, a tap on a contact opens a
 conversation with it instead of dialing.
 
-- **Settings** (the status bar, or the Contacts menu) holds the fields, edited with the on-screen keyboard:
+- **Settings** (the menu of any page) holds the fields, edited with the on-screen keyboard:
   - **User** and **Password**: the account the phone registers with;
   - **Number**: the phone number the other phones show in direct mode (digits only; with a server,
     the server's number is used);

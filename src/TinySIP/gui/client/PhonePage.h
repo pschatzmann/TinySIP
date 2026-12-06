@@ -19,6 +19,7 @@
 #include <string>
 
 #include "TinySIP/gui/client/TelephoneContext.h"
+#include "TinySIP/gui/client/PageMenu.h"
 #include "TinySIP/gui/client/TelephoneWidgets.h"
 
 namespace tinysip {
@@ -53,7 +54,8 @@ class PhonePage {
     const int32_t rowH = (h - statusH - displayH) / actionRows;
     const int32_t colW = (w - margin * 4) / 3;
 
-    status_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, statusH - 8),
+    // the status line leaves room for the menu icon at its right (and stays centered)
+    status_ = tinymd::Label<RGB_T>(tinymd::Bounds(x + 44, y + 4, w - 88, statusH - 8),
                                    "Not registered", tinymd::TypographyRole::kLabel, tinymd::TextAlign::kCenter);
     status_.setOnBackground(true);
     // the big font for a number; a longer text (a full address) gets a smaller font that fits
@@ -62,6 +64,10 @@ class PhonePage {
     display_.setOnBackground(true);
     view.addChild(status_);
     view.addChild(display_);
+    menu_.add("Settings", [this]() {
+      if (ctx_.showSettings) ctx_.showSettings();
+    });
+    menu_.begin(pages, view);
 
     static const char* const keys[4][3] = {{"1", "2", "3"}, {"4", "5", "6"}, {"7", "8", "9"}, {"*", "0", "#"}};
     for (int32_t r = 0; r < 4; r++) {
@@ -180,6 +186,7 @@ class PhonePage {
   }
 
   TelephoneContext<RGB_T>& ctx_;
+  PageMenu<RGB_T> menu_{ctx_};  // the menu icon in the status line: Settings
   tinymd::Label<RGB_T> status_;
   FitLabel<RGB_T> display_;
   std::vector<tinymd::Button<RGB_T>> digits_;  // sized in begin()

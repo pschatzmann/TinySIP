@@ -82,11 +82,19 @@ The agents and the device can also check the audio of a call (not part of `call_
 - TelephoneSerialTest has `media` too
   (`MEDIA pt=9 sent=500 received=497 lost=2 late=0 dropped=5 echo=0 worst_us=1124/7148/12043 heap=...`,
   `worst_us`: the longest time of reading the packets, playing and capturing in `SipMedia::loop()`) and
-  `echo on|off` (the echo cancellation from the next call on; not saved). For G.722, build it with
+  `echo on|off` (the echo cancellation from the next call on; not saved). `media` also gives `skipped` (the
+  microphone's samples skipped because the audio fell behind), `busy_ms` (the time the audio worked
+  during the call), `task` (1: the audio runs in its own task) and `stack_free` (the task's stack never
+  used). For G.722, build it with
   `--build-property "compiler.cpp.extra_flags=-DTINYSIP_USE_G722=1"`.
 
 A call of 10 s between an agent and the ESP32-S3 through the server should show about 500 packets
-each way, with `lost` and `dropped` in the single digits.
+each way, with `lost` and `dropped` in the single digits and `skipped=0`. G.722 with echo
+cancellation is too slow on the ESP32-S3 (see [Audio](audio.md#the-audio-task)): the board then sends
+only about 300 packets.
+
+`tests/device/EchoMeasure` measures the echo of the board without a call: see
+[Measuring the echo of a board](audio.md#measuring-the-echo-of-a-board).
 
 ## Notes
 
