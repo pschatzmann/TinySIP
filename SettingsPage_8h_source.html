@@ -99,221 +99,283 @@ $(document).ready(function(){initNavTree('SettingsPage_8h_source.html',''); init
 </div><!--header-->
 <div class="contents">
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// The settings page: the user, the password (shown as &#39;*&#39; until Show is tapped) and the server&#39;s address</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// (empty: the server is found by mDNS). Cancel returns to the phone (only when the configuration is complete),</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// Save applies it. The on-screen keyboard replaces the buttons while a field is edited.</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cctype&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;TinySIP/gui/client/TelephoneContext.h&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;TinySIP/gui/client/TelephoneWidgets.h&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span>tinysip {</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"></span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * @brief The settings page of the phone.</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * The settings page: the user, the password and the server of the phone, with</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> * the on-screen keyboard for the fields.</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> RGB_T&gt;</div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html">   23</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1SettingsPage.html">SettingsPage</a> {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> <span class="keyword">public</span>:<span class="comment"></span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">  /// The page: TelephoneGUI adds it to the screen</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">   26</a></span><span class="comment"></span>  tinymd::Container&lt;RGB_T&gt; <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"></span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">  /// Creates the page on the telephone&#39;s context.</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">   29</a></span><span class="comment"></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">SettingsPage</a>(<a class="code hl_class" href="classtinysip_1_1TelephoneContext.html">TelephoneContext&lt;RGB_T&gt;</a>&amp; ctx) : ctx_(ctx) {}</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"></span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">  /// Builds the page in pages</span></div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">   32</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>(<span class="keyword">const</span> tinymd::Bounds&amp; pages) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">const</span> int32_t x = pages.x;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> int32_t y = pages.y;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> int32_t w = pages.w;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">const</span> int32_t h = pages.h;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">const</span> int32_t margin = kTelephoneMargin;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">const</span> int32_t fieldH = 32;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">const</span> int32_t fieldGap = 36;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">const</span> int32_t fieldsY = y + 40;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">const</span> int32_t buttonsY = fieldsY + 2 * fieldGap + fieldH + 8;  <span class="comment">// below the last field</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    waitY_ = buttonsY + 40;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">const</span> int32_t halfW = (w - margin * 3) / 2;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// the keyboard replaces the buttons while typing: at the bottom of the page, the fields above it</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">const</span> int32_t keyboardRowH = keyboardRowHeight(h, fieldsY - y + 2 * fieldGap + fieldH + 4);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">const</span> int32_t keyboardY = y + h - 5 * keyboardRowH;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.bounds = pages;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    title_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, 32), <span class="stringliteral">&quot;Settings&quot;</span>,</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                                  tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    title_.setOnBackground(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(title_);</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    userField_ = tinymd::TextField&lt;RGB_T&gt;(tinymd::Bounds(x + margin, fieldsY, w - 2 * margin, fieldH), <span class="stringliteral">&quot;User&quot;</span>,</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                                          <span class="stringliteral">&quot;sip user name&quot;</span>);</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// The settings page: the user and the phone number for direct calls, the password (shown as &#39;*&#39; until</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Show is tapped), the server&#39;s address (empty: the server is found by mDNS), and the ringtone with its</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// volume (a tap chooses the next one and plays it). Cancel returns to the phone (only when the configuration is complete),</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// Save applies it. The on-screen keyboard replaces the buttons while a field is edited.</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;cctype&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;TinySIP/gui/client/TelephoneContext.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;TinySIP/gui/client/TelephoneWidgets.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span>tinysip {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"></span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * @brief The settings page of the phone.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> * The settings page: the user, the password and the server of the phone, with</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * the on-screen keyboard for the fields.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> RGB_T&gt;</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html">   24</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1SettingsPage.html">SettingsPage</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> <span class="keyword">public</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">  /// The page: TelephoneGUI adds it to the screen</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">   27</a></span><span class="comment"></span>  tinymd::Container&lt;RGB_T&gt; <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"></span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">  /// Creates the page on the telephone&#39;s context.</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">   30</a></span><span class="comment"></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">SettingsPage</a>(<a class="code hl_class" href="classtinysip_1_1TelephoneContext.html">TelephoneContext&lt;RGB_T&gt;</a>&amp; ctx) : ctx_(ctx) {}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"></span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">  /// Builds the page in pages</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">   33</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>(<span class="keyword">const</span> tinymd::Bounds&amp; pages) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> int32_t x = pages.x;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> int32_t y = pages.y;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">const</span> int32_t w = pages.w;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">const</span> int32_t h = pages.h;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">const</span> int32_t margin = kTelephoneMargin;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">const</span> int32_t fieldH = 32;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">const</span> int32_t fieldGap = 36;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">const</span> int32_t fieldsY = y + 40;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">const</span> int32_t ringY = fieldsY + 3 * fieldGap;                  <span class="comment">// the ringtone, below the fields</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">const</span> int32_t buttonsY = ringY + fieldH + 8;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    waitY_ = buttonsY + 40;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">const</span> int32_t halfW = (w - margin * 3) / 2;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// the keyboard replaces the buttons while typing: at the bottom of the page, the fields above it</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">const</span> int32_t keyboardRowH = keyboardRowHeight(h, fieldsY - y + 2 * fieldGap + fieldH + 4);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">const</span> int32_t keyboardY = y + h - 5 * keyboardRowH;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.bounds = pages;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    title_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, 32), <span class="stringliteral">&quot;Settings&quot;</span>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                  tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    title_.setOnBackground(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(title_);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">const</span> int32_t toggleW = 64;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    passwordField_ = tinymd::TextField&lt;RGB_T&gt;(</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        tinymd::Bounds(x + margin, fieldsY + fieldGap, w - 3 * margin - toggleW, fieldH), <span class="stringliteral">&quot;Password&quot;</span>, <span class="stringliteral">&quot;password&quot;</span>);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    passwordField_.setPasswordMode(<span class="keyword">true</span>);  <span class="comment">// shown as &#39;*&#39; until the user asks to see it</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    showPassword_ = tinymd::Button&lt;RGB_T&gt;(</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        tinymd::Bounds(x + w - margin - toggleW, fieldsY + fieldGap, toggleW, fieldH), <span class="stringliteral">&quot;Show&quot;</span>,</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        tinymd::ButtonVariant::kText);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    showPassword_.onClick = [<span class="keyword">this</span>]() { togglePasswordVisible(); };</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(showPassword_);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    serverField_ = tinymd::TextField&lt;RGB_T&gt;(tinymd::Bounds(x + margin, fieldsY + 2 * fieldGap, w - 2 * margin, fieldH),</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                                            <span class="stringliteral">&quot;Server&quot;</span>, <span class="stringliteral">&quot;empty: find by mDNS&quot;</span>);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(userField_);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(passwordField_);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(serverField_);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    cancel_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + margin, buttonsY, halfW, 32), <span class="stringliteral">&quot;Cancel&quot;</span>,</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                                    tinymd::ButtonVariant::kOutlined);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    cancel_.onClick = [<span class="keyword">this</span>]() {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      <span class="keywordflow">if</span> (ctx_.cancelSettings) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        ctx_.cancelSettings();</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        ctx_.showPage(0);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      }</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    };</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    save_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + 2 * margin + halfW, buttonsY, halfW, 32), <span class="stringliteral">&quot;Save&quot;</span>,</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                                  tinymd::ButtonVariant::kFilled);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    save_.onClick = [<span class="keyword">this</span>]() { save(); };</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(cancel_);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(save_);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    waitingLabel_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), <span class="stringliteral">&quot;&quot;</span>,</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                       tinymd::TypographyRole::kLabel, tinymd::TextAlign::kCenter);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    waitingLabel_.visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    waitingLabel_.setOnBackground(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(waitingLabel_);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    keyboard_ = tinymd::Keyboard&lt;RGB_T&gt;(tinymd::Bounds(x, keyboardY, w, 5 * keyboardRowH));</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    keyboard_.manage(userField_);</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    keyboard_.manage(passwordField_);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    keyboard_.manage(serverField_);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(keyboard_);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> int32_t numberW = 80;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    userField_ = tinymd::TextField&lt;RGB_T&gt;(tinymd::Bounds(x + margin, fieldsY, w - 3 * margin - numberW, fieldH),</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                                          <span class="stringliteral">&quot;User&quot;</span>, <span class="stringliteral">&quot;sip user name&quot;</span>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">// the number the other phones show in direct mode (a server gives its own)</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    numberField_ = tinymd::TextField&lt;RGB_T&gt;(tinymd::Bounds(x + w - margin - numberW, fieldsY, numberW, fieldH),</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                            <span class="stringliteral">&quot;Number&quot;</span>, <span class="stringliteral">&quot;direct&quot;</span>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    passwordField_ = tinymd::TextField&lt;RGB_T&gt;(</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        tinymd::Bounds(x + margin, fieldsY + fieldGap, w - 3 * margin - toggleW, fieldH), <span class="stringliteral">&quot;Password&quot;</span>, <span class="stringliteral">&quot;password&quot;</span>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    passwordField_.setPasswordMode(<span class="keyword">true</span>);  <span class="comment">// shown as &#39;*&#39; until the user asks to see it</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    showPassword_ = tinymd::Button&lt;RGB_T&gt;(</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        tinymd::Bounds(x + w - margin - toggleW, fieldsY + fieldGap, toggleW, fieldH), <span class="stringliteral">&quot;Show&quot;</span>,</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        tinymd::ButtonVariant::kText);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    showPassword_.onClick = [<span class="keyword">this</span>]() { togglePasswordVisible(); };</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(showPassword_);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    serverField_ = tinymd::TextField&lt;RGB_T&gt;(tinymd::Bounds(x + margin, fieldsY + 2 * fieldGap, w - 2 * margin, fieldH),</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                                            <span class="stringliteral">&quot;Server&quot;</span>, <span class="stringliteral">&quot;empty: find by mDNS&quot;</span>);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(userField_);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(numberField_);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(passwordField_);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(serverField_);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    cancel_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + margin, buttonsY, halfW, 32), <span class="stringliteral">&quot;Cancel&quot;</span>,</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                                    tinymd::ButtonVariant::kOutlined);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    cancel_.onClick = [<span class="keyword">this</span>]() {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      <span class="keywordflow">if</span> (ctx_.cancelSettings) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        ctx_.cancelSettings();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        ctx_.showPage(0);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>      }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    };</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    save_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + 2 * margin + halfW, buttonsY, halfW, 32), <span class="stringliteral">&quot;Save&quot;</span>,</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                                  tinymd::ButtonVariant::kFilled);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    save_.onClick = [<span class="keyword">this</span>]() { save(); };</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    ringtone_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + margin, ringY, halfW, fieldH), <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                                      tinymd::ButtonVariant::kTonal);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    ringtone_.onClick = [<span class="keyword">this</span>]() {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>      ringIndex_ = (ringIndex_ + 1) % <a class="code hl_function" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158">Telephone::ringtoneCount</a>();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>      showRingtone();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>      <span class="keywordflow">if</span> (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    };</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    volume_ = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + 2 * margin + halfW, ringY, halfW, fieldH), <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                                    tinymd::ButtonVariant::kTonal);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    volume_.onClick = [<span class="keyword">this</span>]() {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      ringVolume_ = ringVolume_ &gt;= 100 ? 0 : ringVolume_ + 25;  <span class="comment">// 0, 25, 50, 75, 100</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>      showRingtone();</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      <span class="keywordflow">if</span> (ctx_.previewRingtone) ctx_.previewRingtone(ringIndex_, ringVolume_);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    };</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(ringtone_);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(volume_);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(cancel_);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(save_);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    waitingLabel_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, waitY_, w - 2 * margin, 24), <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                       tinymd::TypographyRole::kLabel, tinymd::TextAlign::kCenter);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    waitingLabel_.visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    waitingLabel_.setOnBackground(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(waitingLabel_);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    keyboard_ = tinymd::Keyboard&lt;RGB_T&gt;(tinymd::Bounds(x, keyboardY, w, 5 * keyboardRowH));</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    keyboard_.manage(userField_);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    keyboard_.manage(numberField_);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    keyboard_.manage(passwordField_);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    keyboard_.manage(serverField_);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_variable" href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">view</a>.addChild(keyboard_);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  }</div>
 </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment"></span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">  /// Shows the page with the configuration in use (the password hidden)</span></div>
-<div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">   95</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">show</a>() {</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    setPasswordVisible(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">fill</a>();</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    ctx_.showPage(2);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"></span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">  /// Shows the page with the configuration in use (the password hidden)</span></div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">  119</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">show</a>() {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    setPasswordVisible(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">fill</a>();</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    ctx_.showPage(2);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  }</div>
 </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"></span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">  /// The fields show the configuration in use. Tabs keep what was typed, but a configuration that is</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">  /// applied (Save, applyConfig) replaces it.</span></div>
-<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">  103</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">fill</a>() {</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a>&amp; cfg = ctx_.state.config;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    userField_.setText(cfg.user.c_str());</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    passwordField_.setText(cfg.password.c_str());</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    serverField_.setText(cfg.server.c_str());</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    cancel_.enabled = cfg.<a class="code hl_function" href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">isComplete</a>();  <span class="comment">// the phone is useless without a configuration</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="comment"></span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">  /// The fields show the configuration in use. Tabs keep what was typed, but a configuration that is</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">  /// applied (Save, applyConfig) replaces it.</span></div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">  127</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">fill</a>() {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a>&amp; cfg = ctx_.state.config;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    userField_.setText(cfg.user.c_str());</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    numberField_.setText(cfg.<a class="code hl_variable" href="structtinysip_1_1PhoneConfig.html#a40676e6732b4e848c1deca1cab204166">number</a>.c_str());</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    passwordField_.setText(cfg.password.c_str());</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    serverField_.setText(cfg.server.c_str());</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    ringIndex_ = cfg.<a class="code hl_variable" href="structtinysip_1_1PhoneConfig.html#a2d026f0787495d07822dc5a51ad95a77">ringtone</a>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    ringVolume_ = cfg.<a class="code hl_variable" href="structtinysip_1_1PhoneConfig.html#a407a0618c74d93b7555fc3e124b0d24f">ringVolume</a>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    showRingtone();</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    cancel_.enabled = cfg.<a class="code hl_function" href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">isComplete</a>();  <span class="comment">// the phone is useless without a configuration</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  }</div>
 </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment"></span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment">  /// Hides the on-screen keyboard (when another page is shown)</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">  112</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">hideKeyboard</a>() { keyboard_.hide(); }</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment"></span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">  /// Waiting mode while server is discovered in the background.</span></div>
-<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">  115</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">setWaiting</a>(<span class="keywordtype">bool</span> waiting) {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    waiting_ = waiting;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    userField_.enabled = !waiting;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    passwordField_.enabled = !waiting;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    serverField_.enabled = !waiting;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    showPassword_.enabled = !waiting;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    save_.enabled = !waiting;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    cancel_.enabled = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    waitingLabel_.visible = waiting;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    spinIndex_ = 0;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    lastSpinMs_ = 0;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    waitingLabel_.setText(waiting ? <span class="stringliteral">&quot;Waiting for SIP server |&quot;</span> : <span class="stringliteral">&quot;&quot;</span>);</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    ctx_.invalidate();</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  }</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment"></span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">  /// Hides the on-screen keyboard (when another page is shown)</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">  140</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">hideKeyboard</a>() { keyboard_.hide(); }</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment"></span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">  /// Waiting mode while server is discovered in the background.</span></div>
+<div class="foldopen" id="foldopen00143" data-start="{" data-end="}">
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">  143</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">setWaiting</a>(<span class="keywordtype">bool</span> waiting) {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    waiting_ = waiting;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    userField_.enabled = !waiting;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    numberField_.enabled = !waiting;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    passwordField_.enabled = !waiting;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    serverField_.enabled = !waiting;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    showPassword_.enabled = !waiting;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    save_.enabled = !waiting;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    cancel_.enabled = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    waitingLabel_.visible = waiting;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    spinIndex_ = 0;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    lastSpinMs_ = 0;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    waitingLabel_.setText(waiting ? <span class="stringliteral">&quot;Waiting for SIP server |&quot;</span> : <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    ctx_.invalidate();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>  }</div>
 </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  <span class="keywordtype">bool</span> isWaiting()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> waiting_; }</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment"></span> </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">  /// Animate the waiting hint.</span></div>
-<div class="foldopen" id="foldopen00133" data-start="{" data-end="}">
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">  133</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">tick</a>(uint32_t nowMs) {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">if</span> (!waiting_) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordflow">if</span> (nowMs - lastSpinMs_ &lt; 180) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    lastSpinMs_ = nowMs;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> spin[4] = {<span class="charliteral">&#39;|&#39;</span>, <span class="charliteral">&#39;/&#39;</span>, <span class="charliteral">&#39;-&#39;</span>, <span class="charliteral">&#39;\\&#39;</span>};</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    String text = <span class="stringliteral">&quot;Waiting for SIP server &quot;</span>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    text += spin[spinIndex_];</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    spinIndex_ = (spinIndex_ + 1) &amp; 3;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    waitingLabel_.setText(text.c_str());</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    ctx_.invalidate();</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>  }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>  <span class="keywordtype">bool</span> isWaiting()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> waiting_; }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="comment"></span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">  /// Animate the waiting hint.</span></div>
+<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">  162</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">tick</a>(uint32_t nowMs) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordflow">if</span> (!waiting_) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">if</span> (nowMs - lastSpinMs_ &lt; 180) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    lastSpinMs_ = nowMs;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> spin[4] = {<span class="charliteral">&#39;|&#39;</span>, <span class="charliteral">&#39;/&#39;</span>, <span class="charliteral">&#39;-&#39;</span>, <span class="charliteral">&#39;\\&#39;</span>};</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    String text = <span class="stringliteral">&quot;Waiting for SIP server &quot;</span>;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    text += spin[spinIndex_];</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    spinIndex_ = (spinIndex_ + 1) &amp; 3;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    waitingLabel_.setText(text.c_str());</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    ctx_.invalidate();</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>  }</div>
 </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>  <span class="keyword">static</span> std::string trimCopy(<span class="keyword">const</span> std::string&amp; value) {</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> = 0;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">size_t</span> end = value.size();</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordflow">while</span> (<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> &lt; end &amp;&amp; std::isspace(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(value[<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>]))) {</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>      ++<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keywordflow">while</span> (end &gt; <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> &amp;&amp; std::isspace(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(value[end - 1]))) {</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>      --end;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    }</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">return</span> value.substr(<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>, end - <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>);</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>  }</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>  <span class="keywordtype">void</span> togglePasswordVisible() { setPasswordVisible(!passwordVisible_); }</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>  <span class="keywordtype">void</span> setPasswordVisible(<span class="keywordtype">bool</span> visible) {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    passwordVisible_ = visible;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    passwordField_.setPasswordMode(!visible);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    showPassword_.setLabel(visible ? <span class="stringliteral">&quot;Hide&quot;</span> : <span class="stringliteral">&quot;Show&quot;</span>);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    ctx_.invalidate();</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>  }</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  <span class="keywordtype">void</span> save() {</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    PhoneConfig cfg;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    cfg.user = trimCopy(userField_.text());</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    cfg.password = trimCopy(passwordField_.text());</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    cfg.server = serverField_.text();</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    ctx_.applyConfig(cfg);</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  }</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  TelephoneContext&lt;RGB_T&gt;&amp; ctx_;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>  tinymd::Label&lt;RGB_T&gt; title_;</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>  tinymd::TextField&lt;RGB_T&gt; userField_;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>  tinymd::TextField&lt;RGB_T&gt; passwordField_;</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>  tinymd::TextField&lt;RGB_T&gt; serverField_;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  tinymd::Button&lt;RGB_T&gt; showPassword_;</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keywordtype">bool</span> passwordVisible_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>  tinymd::Button&lt;RGB_T&gt; cancel_;</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>  tinymd::Button&lt;RGB_T&gt; save_;</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>  tinymd::Label&lt;RGB_T&gt; waitingLabel_;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  tinymd::Keyboard&lt;RGB_T&gt; keyboard_;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  <span class="keywordtype">bool</span> waiting_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  uint32_t lastSpinMs_ = 0;</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  uint8_t spinIndex_ = 0;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  int32_t waitY_ = 0;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>};</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  <span class="keyword">static</span> std::string trimCopy(<span class="keyword">const</span> std::string&amp; value) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> = 0;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordtype">size_t</span> end = value.size();</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">while</span> (<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> &lt; end &amp;&amp; std::isspace(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(value[<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>]))) {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>      ++<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">while</span> (end &gt; <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a> &amp;&amp; std::isspace(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(value[end - 1]))) {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>      --end;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">return</span> value.substr(<a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>, end - <a class="code hl_function" href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">begin</a>);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  }</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="comment"></span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="comment">  /// The digits of text (a phone number: the rest is dropped)</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment"></span>  <span class="keyword">static</span> std::string digitsOf(<span class="keyword">const</span> std::string&amp; text) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    std::string digits;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">for</span> (<span class="keywordtype">char</span> c : text) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>      <span class="keywordflow">if</span> (std::isdigit(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>(c))) digits += c;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordflow">return</span> digits;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  <span class="keywordtype">void</span> showRingtone() {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="comment">// the buttons keep a pointer to the text: it lives in the page</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    ringLabel_ = std::string(<span class="stringliteral">&quot;Ring: &quot;</span>) + <a class="code hl_function" href="classtinysip_1_1Telephone.html#ab83a7efc2c161cb6b3faf85a72d219e6">Telephone::ringtoneName</a>(ringIndex_);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    volumeLabel_ = ringVolume_ == 0 ? std::string(<span class="stringliteral">&quot;Silent&quot;</span>) : <span class="stringliteral">&quot;Volume &quot;</span> + std::to_string(ringVolume_) + <span class="stringliteral">&quot;%&quot;</span>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    ringtone_.setLabel(ringLabel_.c_str());</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    volume_.setLabel(volumeLabel_.c_str());</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    ctx_.invalidate();</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  }</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>  <span class="keywordtype">void</span> togglePasswordVisible() { setPasswordVisible(!passwordVisible_); }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>  <span class="keywordtype">void</span> setPasswordVisible(<span class="keywordtype">bool</span> visible) {</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    passwordVisible_ = visible;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    passwordField_.setPasswordMode(!visible);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    showPassword_.setLabel(visible ? <span class="stringliteral">&quot;Hide&quot;</span> : <span class="stringliteral">&quot;Show&quot;</span>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    ctx_.invalidate();</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>  }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>  <span class="keywordtype">void</span> save() {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    PhoneConfig cfg;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    cfg.user = trimCopy(userField_.text());</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    cfg.password = trimCopy(passwordField_.text());</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    cfg.server = serverField_.text();</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    cfg.number = digitsOf(numberField_.text());</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    cfg.ringtone = ringIndex_;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    cfg.ringVolume = ringVolume_;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    ctx_.applyConfig(cfg);</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  }</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  TelephoneContext&lt;RGB_T&gt;&amp; ctx_;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  tinymd::Label&lt;RGB_T&gt; title_;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>  tinymd::TextField&lt;RGB_T&gt; userField_;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>  tinymd::TextField&lt;RGB_T&gt; numberField_;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  tinymd::TextField&lt;RGB_T&gt; passwordField_;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>  tinymd::TextField&lt;RGB_T&gt; serverField_;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  tinymd::Button&lt;RGB_T&gt; showPassword_;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>  <span class="keywordtype">bool</span> passwordVisible_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>  tinymd::Button&lt;RGB_T&gt; ringtone_;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>  tinymd::Button&lt;RGB_T&gt; volume_;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>  <span class="keywordtype">int</span> ringIndex_ = 0;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  <span class="keywordtype">int</span> ringVolume_ = 50;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  std::string ringLabel_;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>  std::string volumeLabel_;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>  tinymd::Button&lt;RGB_T&gt; cancel_;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>  tinymd::Button&lt;RGB_T&gt; save_;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>  tinymd::Label&lt;RGB_T&gt; waitingLabel_;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>  tinymd::Keyboard&lt;RGB_T&gt; keyboard_;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>  <span class="keywordtype">bool</span> waiting_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  uint32_t lastSpinMs_ = 0;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>  uint8_t spinIndex_ = 0;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>  int32_t waitY_ = 0;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>};</div>
 </div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}  <span class="comment">// namespace tinysip</span></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html">tinysip::SettingsPage</a></div><div class="ttdoc">The settings page of the phone.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00023">SettingsPage.h:23</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a112b781ba9a47f802565c84e70403478"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">tinysip::SettingsPage::tick</a></div><div class="ttdeci">void tick(uint32_t nowMs)</div><div class="ttdoc">Animate the waiting hint.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00133">SettingsPage.h:133</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a1bb8001b5b362b5e5a680566463c7017"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">tinysip::SettingsPage::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Shows the page with the configuration in use (the password hidden)</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00095">SettingsPage.h:95</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a36b3eab0155a4d253f016394b6c48d34"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">tinysip::SettingsPage::begin</a></div><div class="ttdeci">void begin(const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the page in pages.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00032">SettingsPage.h:32</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a3bb06fa01ef7dab4029eadcc6fa7f02b"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">tinysip::SettingsPage::hideKeyboard</a></div><div class="ttdeci">void hideKeyboard()</div><div class="ttdoc">Hides the on-screen keyboard (when another page is shown)</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00112">SettingsPage.h:112</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a70ef044436e22c6c8025e18ca52882ee"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">tinysip::SettingsPage::SettingsPage</a></div><div class="ttdeci">SettingsPage(TelephoneContext&lt; RGB_T &gt; &amp;ctx)</div><div class="ttdoc">Creates the page on the telephone's context.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00029">SettingsPage.h:29</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_aaa7db8e103bc1cb67ebc4509b8530bc0"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">tinysip::SettingsPage::setWaiting</a></div><div class="ttdeci">void setWaiting(bool waiting)</div><div class="ttdoc">Waiting mode while server is discovered in the background.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00115">SettingsPage.h:115</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_ab7a41cd6c0fbcad4280330aa2a053b9a"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">tinysip::SettingsPage::view</a></div><div class="ttdeci">tinymd::Container&lt; RGB_T &gt; view</div><div class="ttdoc">The page: TelephoneGUI adds it to the screen.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00026">SettingsPage.h:26</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_adc69fa811b7fcf94ebf7b216ab9b4b63"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">tinysip::SettingsPage::fill</a></div><div class="ttdeci">void fill()</div><div class="ttdoc">The fields show the configuration in use.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00103">SettingsPage.h:103</a></div></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html">tinysip::SettingsPage</a></div><div class="ttdoc">The settings page of the phone.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00024">SettingsPage.h:24</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a112b781ba9a47f802565c84e70403478"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478">tinysip::SettingsPage::tick</a></div><div class="ttdeci">void tick(uint32_t nowMs)</div><div class="ttdoc">Animate the waiting hint.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00162">SettingsPage.h:162</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a1bb8001b5b362b5e5a680566463c7017"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a1bb8001b5b362b5e5a680566463c7017">tinysip::SettingsPage::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Shows the page with the configuration in use (the password hidden)</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00119">SettingsPage.h:119</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a36b3eab0155a4d253f016394b6c48d34"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a36b3eab0155a4d253f016394b6c48d34">tinysip::SettingsPage::begin</a></div><div class="ttdeci">void begin(const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the page in pages.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00033">SettingsPage.h:33</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a3bb06fa01ef7dab4029eadcc6fa7f02b"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b">tinysip::SettingsPage::hideKeyboard</a></div><div class="ttdeci">void hideKeyboard()</div><div class="ttdoc">Hides the on-screen keyboard (when another page is shown)</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00140">SettingsPage.h:140</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_a70ef044436e22c6c8025e18ca52882ee"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#a70ef044436e22c6c8025e18ca52882ee">tinysip::SettingsPage::SettingsPage</a></div><div class="ttdeci">SettingsPage(TelephoneContext&lt; RGB_T &gt; &amp;ctx)</div><div class="ttdoc">Creates the page on the telephone's context.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00030">SettingsPage.h:30</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_aaa7db8e103bc1cb67ebc4509b8530bc0"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#aaa7db8e103bc1cb67ebc4509b8530bc0">tinysip::SettingsPage::setWaiting</a></div><div class="ttdeci">void setWaiting(bool waiting)</div><div class="ttdoc">Waiting mode while server is discovered in the background.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00143">SettingsPage.h:143</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_ab7a41cd6c0fbcad4280330aa2a053b9a"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a">tinysip::SettingsPage::view</a></div><div class="ttdeci">tinymd::Container&lt; RGB_T &gt; view</div><div class="ttdoc">The page: TelephoneGUI adds it to the screen.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00027">SettingsPage.h:27</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SettingsPage_html_adc69fa811b7fcf94ebf7b216ab9b4b63"><div class="ttname"><a href="classtinysip_1_1SettingsPage.html#adc69fa811b7fcf94ebf7b216ab9b4b63">tinysip::SettingsPage::fill</a></div><div class="ttdeci">void fill()</div><div class="ttdoc">The fields show the configuration in use.</div><div class="ttdef"><b>Definition</b> <a href="SettingsPage_8h_source.html#l00127">SettingsPage.h:127</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1TelephoneContext_html"><div class="ttname"><a href="classtinysip_1_1TelephoneContext.html">tinysip::TelephoneContext</a></div><div class="ttdoc">Context shared by the pages.</div><div class="ttdef"><b>Definition</b> <a href="TelephoneContext_8h_source.html#l00088">TelephoneContext.h:88</a></div></div>
-<div class="ttc" id="astructtinysip_1_1PhoneConfig_html"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html">tinysip::PhoneConfig</a></div><div class="ttdoc">The account of the phone, as in settings.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00040">Telephone.h:40</a></div></div>
-<div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a22342f19129297b8d9d2b41a7f6bef5b"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">tinysip::PhoneConfig::isComplete</a></div><div class="ttdeci">bool isComplete() const</div><div class="ttdoc">True when the user and the password are set.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00046">Telephone.h:46</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_aa8345ae62b0480391fa1ce98f5d62158"><div class="ttname"><a href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158">tinysip::Telephone::ringtoneCount</a></div><div class="ttdeci">static int ringtoneCount()</div><div class="ttdoc">The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00131">Telephone.h:131</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_ab83a7efc2c161cb6b3faf85a72d219e6"><div class="ttname"><a href="classtinysip_1_1Telephone.html#ab83a7efc2c161cb6b3faf85a72d219e6">tinysip::Telephone::ringtoneName</a></div><div class="ttdeci">static const char * ringtoneName(int index)</div><div class="ttdoc">The name of ringtone index (&quot;Classic&quot;, &quot;Double&quot;, &quot;Beeps&quot;), &quot;&quot; when there is none.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00133">Telephone.h:133</a></div></div>
+<div class="ttc" id="astructtinysip_1_1PhoneConfig_html"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html">tinysip::PhoneConfig</a></div><div class="ttdoc">The account of the phone, as in settings.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00041">Telephone.h:41</a></div></div>
+<div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a22342f19129297b8d9d2b41a7f6bef5b"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">tinysip::PhoneConfig::isComplete</a></div><div class="ttdeci">bool isComplete() const</div><div class="ttdoc">True when the user and the password are set.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00055">Telephone.h:55</a></div></div>
+<div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a2d026f0787495d07822dc5a51ad95a77"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a2d026f0787495d07822dc5a51ad95a77">tinysip::PhoneConfig::ringtone</a></div><div class="ttdeci">int ringtone</div><div class="ttdoc">the tone of an incoming call: an index of Telephone::ringtoneName()</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00046">Telephone.h:46</a></div></div>
+<div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a40676e6732b4e848c1deca1cab204166"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a40676e6732b4e848c1deca1cab204166">tinysip::PhoneConfig::number</a></div><div class="ttdeci">std::string number</div><div class="ttdoc">the phone number for direct calls (discovery sends it); with a server, the server's</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00045">Telephone.h:45</a></div></div>
+<div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a407a0618c74d93b7555fc3e124b0d24f"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a407a0618c74d93b7555fc3e124b0d24f">tinysip::PhoneConfig::ringVolume</a></div><div class="ttdeci">int ringVolume</div><div class="ttdoc">the volume of the ringtone in percent (0 is silent)</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00047">Telephone.h:47</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

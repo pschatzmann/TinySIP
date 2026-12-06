@@ -20,5 +20,6 @@ var searchData=
   ['isresponse_17',['isResponse',['../classtinysip_1_1SipMessage.html#acfeb4ce7fd269b181df5bf6f142fb617',1,'tinysip::SipMessage']]],
   ['isselfregistration_18',['isSelfRegistration',['../classtinysip_1_1SipServer.html#aa61fc038fa02fcff079fca947df1643f',1,'tinysip::SipServer']]],
   ['isvalidextension_19',['isValidExtension',['../classtinysip_1_1SipServer.html#a80330a81d1232856d2daa099bd0ae96e',1,'tinysip::SipServer']]],
-  ['isvalidusername_20',['isValidUserName',['../classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81',1,'tinysip::SipClient']]]
+  ['isvalidusername_20',['isValidUserName',['../classtinysip_1_1SipClient.html#a76148ad19d309a9c3d2ab6d530103c81',1,'tinysip::SipClient']]],
+  ['iswaitingforserver_21',['isWaitingForServer',['../classtinysip_1_1TelephoneGUI.html#a3cc1439e961fe456b7252d6862d5af35',1,'tinysip::TelephoneGUI']]]
 ];

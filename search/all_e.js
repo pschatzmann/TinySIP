@@ -11,8 +11,10 @@ var searchData=
   ['phoneinfo_8',['PhoneInfo',['../structtinysip_1_1PhoneInfo.html',1,'tinysip']]],
   ['phonepage_9',['phonepage',['../classtinysip_1_1PhonePage.html',1,'tinysip::PhonePage&lt; RGB_T &gt;'],['../classtinysip_1_1PhonePage.html#adb0014eee466bad59cc497faabea94b4',1,'tinysip::PhonePage::PhonePage()']]],
   ['phonepage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_10',['PhonePage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PhonePage.html',1,'tinysip']]],
-  ['prependheader_11',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
-  ['presenceicon_12',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
-  ['presenceicon_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_13',['PresenceIcon&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
-  ['printjsonsink_14',['printjsonsink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip::PrintJsonSink'],['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink::PrintJsonSink()']]]
+  ['pollserversearch_11',['pollServerSearch',['../classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07',1,'tinysip::Telephone']]],
+  ['prependheader_12',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
+  ['presenceicon_13',['PresenceIcon',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
+  ['presenceicon_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_14',['PresenceIcon&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1PresenceIcon.html',1,'tinysip']]],
+  ['previewringtone_15',['previewringtone',['../classtinysip_1_1TelephoneContext.html#a6d2e67d0c56b57a04b5e9275a911d779',1,'tinysip::TelephoneContext::previewRingtone'],['../classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5',1,'tinysip::Telephone::previewRingtone()']]],
+  ['printjsonsink_16',['printjsonsink',['../classtinysip_1_1PrintJsonSink.html',1,'tinysip::PrintJsonSink'],['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink::PrintJsonSink()']]]
 ];

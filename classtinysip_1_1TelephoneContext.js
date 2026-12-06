@@ -8,6 +8,7 @@ var classtinysip_1_1TelephoneContext =
     [ "deleteContact", "classtinysip_1_1TelephoneContext.html#ab456c833f9d066eb75a728d567ae847a", null ],
     [ "dial", "classtinysip_1_1TelephoneContext.html#acf9d285451537ae586060ce6e2f88b18", null ],
     [ "discover", "classtinysip_1_1TelephoneContext.html#a4d22352b690669c22cfe12081bb0f812", null ],
+    [ "previewRingtone", "classtinysip_1_1TelephoneContext.html#a6d2e67d0c56b57a04b5e9275a911d779", null ],
     [ "renameContact", "classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863", null ],
     [ "screen", "classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053", null ],
     [ "setContactNumbers", "classtinysip_1_1TelephoneContext.html#a0bd49ba9517a5b1e5235d0e9634075e1", null ],

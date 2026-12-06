@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['view_0',['view',['../classtinysip_1_1ContactEditDialog.html#af3c3d49091f68a6d9718205543c77f73',1,'tinysip::ContactEditDialog::view'],['../classtinysip_1_1ContactMenu.html#a3c9cbfcb31aaf30ecbb5b13f392f671a',1,'tinysip::ContactMenu::view'],['../classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab',1,'tinysip::ContactsPage::view'],['../classtinysip_1_1DeleteContactDialog.html#a43a2e4327201f5ed9ddb2d11d344caca',1,'tinysip::DeleteContactDialog::view'],['../classtinysip_1_1IncomingCallDialog.html#af5bd22fe46063274fdfa69b32cca6dcf',1,'tinysip::IncomingCallDialog::view'],['../classtinysip_1_1LogPage.html#ade36ee509d270522d330cc695b3c05aa',1,'tinysip::LogPage::view'],['../classtinysip_1_1NumberChooserDialog.html#ad11139eeca0f0f5fc77ff22fe8f80f77',1,'tinysip::NumberChooserDialog::view'],['../classtinysip_1_1PhonePage.html#aed32e8128595ded149a7687daeb3e9f8',1,'tinysip::PhonePage::view'],['../classtinysip_1_1SettingsPage.html#ab7a41cd6c0fbcad4280330aa2a053b9a',1,'tinysip::SettingsPage::view'],['../classtinysip_1_1AddUserDialog.html#a5d1b7c6b215dbdb3badae37f88f29fad',1,'tinysip::AddUserDialog::view']]]
+  ['rate_0',['RATE',['../classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49',1,'tinysip::SipRecording']]],
+  ['renamecontact_1',['renameContact',['../classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863',1,'tinysip::TelephoneContext']]],
+  ['ringtone_2',['ringtone',['../structtinysip_1_1PhoneConfig.html#a2d026f0787495d07822dc5a51ad95a77',1,'tinysip::PhoneConfig']]],
+  ['ringvolume_3',['ringVolume',['../structtinysip_1_1PhoneConfig.html#a407a0618c74d93b7555fc3e124b0d24f',1,'tinysip::PhoneConfig']]]
 ];

@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['screen_0',['screen',['../classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053',1,'tinysip::TelephoneContext']]],
-  ['setcontactnumbers_1',['setContactNumbers',['../classtinysip_1_1TelephoneContext.html#a0bd49ba9517a5b1e5235d0e9634075e1',1,'tinysip::TelephoneContext']]],
-  ['showpage_2',['showPage',['../classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344',1,'tinysip::TelephoneContext']]]
+  ['previewringtone_0',['previewRingtone',['../classtinysip_1_1TelephoneContext.html#a6d2e67d0c56b57a04b5e9275a911d779',1,'tinysip::TelephoneContext']]]
 ];

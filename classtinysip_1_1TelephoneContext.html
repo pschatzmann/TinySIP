@@ -160,6 +160,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aca03f417f140a787c2600f6ece58b8f9" id="r_aca03f417f140a787c2600f6ece58b8f9"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneContext.html#aca03f417f140a787c2600f6ece58b8f9">cancelSettings</a></td></tr>
 <tr class="memdesc:aca03f417f140a787c2600f6ece58b8f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel on Settings (abort background waiting when active)  <br /></td></tr>
 <tr class="separator:aca03f417f140a787c2600f6ece58b8f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d2e67d0c56b57a04b5e9275a911d779" id="r_a6d2e67d0c56b57a04b5e9275a911d779"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(int, int)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneContext.html#a6d2e67d0c56b57a04b5e9275a911d779">previewRingtone</a></td></tr>
+<tr class="memdesc:a6d2e67d0c56b57a04b5e9275a911d779"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page.  <br /></td></tr>
+<tr class="separator:a6d2e67d0c56b57a04b5e9275a911d779"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a210637fca6bfa324c271b0e88942c4c4" id="r_a210637fca6bfa324c271b0e88942c4c4"><td class="memItemLeft" align="right" valign="top">std::function&lt; bool(const std::string &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1TelephoneContext.html#a210637fca6bfa324c271b0e88942c4c4">addContact</a></td></tr>
 <tr class="memdesc:a210637fca6bfa324c271b0e88942c4c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a manual address; false when it is not valid, own or listed already.  <br /></td></tr>
 <tr class="separator:a210637fca6bfa324c271b0e88942c4c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -262,7 +265,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Asks the screen to redraw. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00122">122</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00124">124</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
 <p class="reference">References <a class="el" href="TelephoneContext_8h_source.html#l00100">tinysip::TelephoneContext&lt; RGB_T &gt;::screen</a>.</p>
 
@@ -285,7 +288,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Adds a manual address; false when it is not valid, own or listed already. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00113">113</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00115">115</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
 </div>
 </div>
@@ -399,7 +402,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Takes the manual part of an address away. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00119">119</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00121">121</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
 </div>
 </div>
@@ -443,6 +446,26 @@ template&lt;typename RGB_T &gt; </div>
 
 </div>
 </div>
+<a id="a6d2e67d0c56b57a04b5e9275a911d779" name="a6d2e67d0c56b57a04b5e9275a911d779"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d2e67d0c56b57a04b5e9275a911d779">&#9670;&#160;</a></span>previewRingtone</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void(int, int)&gt; <a class="el" href="classtinysip_1_1TelephoneContext.html">tinysip::TelephoneContext</a>&lt; RGB_T &gt;::previewRingtone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page. </p>
+
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00113">113</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+
+</div>
+</div>
 <a id="a020ae3d0d1108be83bd352aae9d43863" name="a020ae3d0d1108be83bd352aae9d43863"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a020ae3d0d1108be83bd352aae9d43863">&#9670;&#160;</a></span>renameContact</h2>
 
@@ -459,7 +482,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Renames a manual address; false when the new name is not valid. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00115">115</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00117">117</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
 </div>
 </div>
@@ -481,7 +504,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00100">100</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneContext_8h_source.html#l00122">tinysip::TelephoneContext&lt; RGB_T &gt;::invalidate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneContext_8h_source.html#l00124">tinysip::TelephoneContext&lt; RGB_T &gt;::invalidate()</a>.</p>
 
 </div>
 </div>
@@ -501,7 +524,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Replaces the manual numbers of an address; false when they are not valid. </p>
 
-<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00117">117</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TelephoneContext_8h_source.html#l00119">119</a> of file <a class="el" href="TelephoneContext_8h_source.html">TelephoneContext.h</a>.</p>
 
 </div>
 </div>

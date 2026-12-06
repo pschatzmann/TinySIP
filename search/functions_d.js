@@ -7,6 +7,8 @@ var searchData=
   ['peer_4',['peer',['../classtinysip_1_1SipClient.html#a9a94322c8d077dc603d4e4ec9022f36c',1,'tinysip::SipClient']]],
   ['peercontact_5',['peerContact',['../classtinysip_1_1SipClient.html#ab35725646f291abcadd067a0b31749d9',1,'tinysip::SipClient']]],
   ['phonepage_6',['PhonePage',['../classtinysip_1_1PhonePage.html#adb0014eee466bad59cc497faabea94b4',1,'tinysip::PhonePage']]],
-  ['prependheader_7',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
-  ['printjsonsink_8',['PrintJsonSink',['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink']]]
+  ['pollserversearch_7',['pollServerSearch',['../classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07',1,'tinysip::Telephone']]],
+  ['prependheader_8',['prependHeader',['../classtinysip_1_1SipMessage.html#a128f32700e1db5dcf915cf3bc9d5a591',1,'tinysip::SipMessage']]],
+  ['previewringtone_9',['previewRingtone',['../classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5',1,'tinysip::Telephone']]],
+  ['printjsonsink_10',['PrintJsonSink',['../classtinysip_1_1PrintJsonSink.html#abdc0591efdd80d67c86602047c1b53eb',1,'tinysip::PrintJsonSink']]]
 ];
