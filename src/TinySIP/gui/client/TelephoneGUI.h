@@ -292,6 +292,8 @@ class TelephoneGUI {
 #endif
     loadSettings();  // the settings and the addresses added by hand of the last run
     loadContactsFile();
+    // the text messages are kept in their file (else in RAM, and lost at a restart)
+    if (messagesActive_ && app_.hasStorage() && messageFile_.begin()) messages_.setHistory(messageFile_);
     showConfigInUse();  // the fields are created above, so they are filled here
     refresh();
     if (state_.config.isComplete() && state_.config.server.empty()) {
@@ -1081,6 +1083,10 @@ class TelephoneGUI {
   SettingsPage<RGB_T> settings_;
   LogPage<RGB_T> log_;
   MessagesPage<RGB_T> messages_;
+  // the text messages of the Messages page, in the file of the storage
+  SipFileMessageHistory<decltype(SD_MMC)> messageFile_{SD_MMC, Telephone::MESSAGES_FILE,
+                                                       MessagesPage<RGB_T>::kMaxMessages,
+                                                       MessagesPage<RGB_T>::kMaxConversations};
   IncomingCallDialog<RGB_T> incoming_;
   bool telephoneActive_ = true;   // setTelephoneActive()
   bool messagesActive_ = false;   // setMessagesActive()

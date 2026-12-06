@@ -1,6 +1,6 @@
 #pragma once
 // The telephone without a screen: the SIP client, the phones found on the network (PhoneDiscovery),
-// the files of the settings and the contacts (SD_MMC: the SD card of the ESP32, a directory of the
+// the files of the settings, the contacts and the text messages (SD_MMC: the SD card of the ESP32, a directory of the
 // computer in the emulator) and the audio: the microphone and the speaker are the AudioStreams the sketch passes. tinysip::TelephoneGUI is the screen and uses this class; a sketch sets up
 // the board, the speaker and the WiFi and calls begin() and loop() of both (examples/TelephoneGUI).
 // Arduino sketches include this via <TinySIP/gui/GUI.h>.
@@ -70,9 +70,11 @@ class Telephone {
   /// The files of the settings and of the addresses added by hand (in the storage of the board)
   static constexpr const char* CONFIG_FILE = "/config.json";
   static constexpr const char* CONTACTS_FILE = "/contacts.json";
+  static constexpr const char* MESSAGES_FILE = "/messages.json";  // the text messages (TelephoneGUI)
 
   /// The telephone's audio: in is the microphone and out the speaker (e.g. AnalogAudioStream objects of
-  /// the board). The calls and the ringtone use 16 bit mono 8 kHz PCM, so both are opened at that format.
+  /// the board). The ringtone and the G.711 calls use 16 bit mono 8 kHz PCM, so both are opened at that
+  /// format; a G.722 call switches them to 16 kHz while it lasts (SipClient::onAudioFormat).
   Telephone(audio_tools::AudioStream& in, audio_tools::AudioStream& out, const char* fallbackServer = "")
       : in_(in), out_(out), fallbackServer_(fallbackServer) {}
 
@@ -101,6 +103,12 @@ class Telephone {
       if (!ringtoneReady_) SIP_LOG_WARN("Telephone", "no audio output: the phone is silent");
 #if TINYSIP_HAS_AUDIOTOOLS
       client_.setAudio(rtpUdp_, in_, out_);  // the RTP audio of the calls: microphone and speaker
+      // a G.722 call has 16 kHz audio: the microphone and the speaker follow the codec of the call
+      client_.onAudioFormat([this](uint32_t rate) {
+        const audio_tools::AudioInfo info(rate, 1, 16);
+        if (in_.audioInfo().sample_rate != rate) in_.setAudioInfo(info);
+        if (out_.audioInfo().sample_rate != rate) out_.setAudioInfo(info);
+      });
 #endif
       discovery_.setInterval(TINYSIP_DISCOVERY_INTERVAL_MS);  // before the discovery begins
     }
@@ -166,6 +174,12 @@ class Telephone {
   SipClient& client() { return client_; }
   /// The phone discovery.
   PhoneDiscovery& discovery() { return discovery_; }
+  /// True when the storage (the SD card) can be used; it is opened on the first call
+  bool hasStorage() {
+    openStorage();
+    return storageOpen_;
+  }
+
   /// Reads a whole file of the storage into text; false when the file does not exist
   bool readFile(const char* path, std::string& text) {
     openStorage();

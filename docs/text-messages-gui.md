@@ -78,9 +78,15 @@ A conversation is the other side's **name** (case is ignored):
 
 ## Limits
 
-- The messages are kept in RAM only: the last 30 of each conversation and the last 10
-  conversations (`MessagesPage::kMaxMessages`, `kMaxConversations`). A restart of the phone loses
-  them; the oldest conversation is dropped for a new one.
+- The messages are kept in `/messages.json` on the board's SD card (SD_MMC), or in the working
+  directory on the desktop (`SipFileMessageHistory`, `src/TinySIP/client/SipMessageHistory.h`). Only
+  the list of conversations and the open conversation are in RAM. Without storage they are kept in RAM
+  (`SipRamMessageHistory`) and a restart loses them.
+- The file keeps the last 30 messages of each conversation and the last 10 conversations
+  (`MessagesPage::kMaxMessages`, `kMaxConversations`); the conversation with the oldest last message
+  is dropped for a new one. Each change writes the file again (through `/messages.json.tmp`).
+- Unread counts and times are not stored: after a restart no conversation is unread and the times are
+  empty. A message that was still being sent when the phone stopped shows as not sent.
 - Messages that come while the phone is off are kept by the server only when the phone has an
   account there (see [Text messages](text-messages.md#the-server)). In direct mode the other phone
   must be on.
@@ -101,6 +107,7 @@ The GUI connects it to the client; the methods are public for sketches and tests
 | `compose()`, `open(row)`, `showList()` | New, a tap on a row, Back |
 | `setText(text)`, `send()` | the text field and Send; `send()` is `false` when nothing was sent |
 | `unread()`, `conversations()`, `isConversationOpen()` | the state |
+| `setHistory(history)` | where the messages are kept: a `SipFileMessageHistory` (the GUI uses `/messages.json` when it has storage) or a `SipRamMessageHistory` (the default) |
 
 The bubbles are `tinymd::Bubble` and `tinymd::BubbleView` of TinyMaterialDesign; the rows are
 `tinymd::ListItem`.
@@ -108,8 +115,8 @@ The bubbles are `tinymd::Bubble` and `tinymd::BubbleView` of TinyMaterialDesign;
 ## Tests and pictures
 
 - `tests/test_telephone_store.cpp` tests the page without a screen: grouping by name, unread
-  counts, a message that cannot be sent, and the limits.
+  counts, a message that cannot be sent, the limits, and the messages file.
 - `tests/test_loopback.cpp` tests the messages themselves between clients and the server.
 - The pictures come from the screen test: `TEL_HOOK=messages` (the list) and
   `TEL_HOOK=conversation` (the conversation with bob) with `tinysip_telephone_screen_test`. Run it in
-  an empty folder: it writes `config.json`, `contacts.json` and `telephone-screen.bmp` where it runs.
+  an empty folder: it writes `config.json`, `contacts.json`, `messages.json` and `telephone-screen.bmp` where it runs.

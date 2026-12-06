@@ -29,6 +29,9 @@ set(TINYSIP_CODEC_HELIX_DIR "$ENV{CODEC_HELIX_DIR}" CACHE PATH
 tinysip_arduino_lib_default(TINYSIP_AUDIOTOOLS_DIR arduino-audio-tools)
 tinysip_arduino_lib_default(TINYSIP_CODEC_G7XX_DIR codec-g7xx)
 tinysip_arduino_lib_default(TINYSIP_CODEC_HELIX_DIR codec-helix)
+set(TINYSIP_CODEC_G722_DIR "$ENV{CODEC_G722_DIR}" CACHE PATH
+    "Local clone of pschatzmann/codec-g722 (G.722 wideband audio, optional)")
+tinysip_arduino_lib_default(TINYSIP_CODEC_G722_DIR codec-g722)
 
 # A dependency that is empty (not in the environment, or empty in the cache of an earlier configure)
 # is taken from the sibling folder of this library, as TinyJSON and TinyFonts are.
@@ -40,6 +43,9 @@ endmacro()
 tinysip_sibling(TINYSIP_AUDIOTOOLS_DIR arduino-audio-tools)
 tinysip_sibling(TINYSIP_CODEC_G7XX_DIR codec-g7xx)
 tinysip_sibling(TINYSIP_CODEC_HELIX_DIR codec-helix)
+if(NOT TINYSIP_CODEC_G722_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../codec-g722/g722_codec.h)
+  set(TINYSIP_CODEC_G722_DIR ${CMAKE_SOURCE_DIR}/../codec-g722)
+endif()
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
@@ -135,6 +141,17 @@ if(TINYSIP_USE_AUDIOTOOLS AND TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYSIP_AUDI
     target_link_libraries(tinysip_desktop_audio INTERFACE tinysip_arduino m)
     message(STATUS "TinySIP: desktop sound (MiniAudio) available")
   endif()
+  # codec-g722: G.722 wideband audio for the calls (TINYSIP_USE_G722). Only its two sources: its own
+  # CMakeLists.txt builds every .c of the folder, its test program too.
+  if(EXISTS ${TINYSIP_CODEC_G722_DIR}/g722_codec.h)
+    add_library(tinysip_g722 STATIC ${TINYSIP_CODEC_G722_DIR}/g722_encode.c ${TINYSIP_CODEC_G722_DIR}/g722_decode.c)
+    target_include_directories(tinysip_g722 PUBLIC ${TINYSIP_CODEC_G722_DIR})
+    target_link_libraries(tinysip_arduino INTERFACE tinysip_g722)
+    target_compile_definitions(tinysip_arduino INTERFACE TINYSIP_USE_G722=1)
+    message(STATUS "TinySIP: G.722 (codec-g722) enabled")
+  else()
+    message(STATUS "TinySIP: codec-g722 not found (set CODEC_G722_DIR): G.711 only")
+  endif()
   # codec-helix: the Helix MP3/AAC/WAV decoder (SipRecording.h decodes the auto reply recording)
   if(EXISTS ${TINYSIP_CODEC_HELIX_DIR}/CMakeLists.txt)
     set(HELIX_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -145,6 +162,8 @@ if(TINYSIP_USE_AUDIOTOOLS AND TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYSIP_AUDI
     message(STATUS "TinySIP: codec-helix not found (set CODEC_HELIX_DIR): recordings cannot be decoded")
   endif()
 else()
+  # SipConfig.h turns the audio on by default: off when arduino-audio-tools is not there
+  target_compile_definitions(tinysip_arduino INTERFACE TINYSIP_USE_AUDIOTOOLS=0)
   message(STATUS "TinySIP: RTP audio (arduino-audio-tools) not available, signalling only")
 endif()
 

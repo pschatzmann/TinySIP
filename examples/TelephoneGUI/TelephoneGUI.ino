@@ -8,6 +8,11 @@
 // Tap the keypad to dial a user name (e.g. "bob"), Call to dial, End to hang up.
 // The telephone itself (SIP client, screen, discovery, settings, contacts, ringtone) is Telephone.
 
+// G.722 wideband calls (16 kHz audio) with phones that have it, G.711 with the others. Needs the
+// library codec-g722 (libg722); set it to 0 to build without it.
+#ifndef TINYSIP_USE_G722
+#define TINYSIP_USE_G722 1
+#endif
 #include <TinySIP.h>
 #include <TinySIP/gui/GUI.h>  // the screen; it uses Telephone (the logic)
 #ifdef IS_DESKTOP

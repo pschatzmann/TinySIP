@@ -13,10 +13,9 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   any use outside a trusted network. **Open.**
 - **Media.** No RTCP, no jitter buffer, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes
   in-band tones only). No re-INVITE and no session timers. **Open.**
-- **More codecs.** Only G.711 (PCMU, PCMA) is offered and accepted. Wideband or compressed codecs
-  (G.722, Opus, GSM, iLBC, ...) would need their encoders and decoders and an SDP offer with several
-  payload types in order of preference; the server would have to accept codecs it does not decode or
-  transcode between the legs. **Open.**
+- **More codecs.** G.711 (PCMU, PCMA) and, with `TINYSIP_USE_G722`, G.722 (wideband, 16 kHz) are
+  offered. Opus, GSM or iLBC would need their encoders and decoders. The server forwards the SDP of a
+  call unchanged, but its auto reply takes G.711 only. **Open.**
 - **Echo cancellation.** A phone with a loudspeaker and a microphone close to it sends the far end's
   voice back. arduino-audio-tools provides automatic echo cancellation (`AudioTools/AEC.h`:
   `MDFEchoCancellationStream`, `LMSEchoCancellationStream`); it could be put between the received
@@ -45,10 +44,9 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   (`docs/telephone-gui.md`). Keeping only a digest is not possible while digest authentication needs
   the password. **Open.**
 - **Registrations are not stored.** Phones register again after a restart. **Open.**
-- **The phone's messages are in RAM.** The Messages page keeps up to 30 messages of 10 conversations
-  (up to 800 bytes each, so up to about 240 KB) in RAM and loses them at a restart. They could be kept
-  in a JSON file like the server's (`SipFileMessageStore`), with only the list and the open
-  conversation in RAM (`src/TinySIP/gui/client/MessagesPage.h`). **Open.**
+- **Unread counts and times of the phone's messages are not stored.** The messages are kept in
+  `/messages.json`, but after a restart no conversation is marked unread and the times are empty.
+  **Open.**
 - **Stored messages never expire.** The server keeps the messages for offline users until they
   register or the account is deleted. An age limit needs a clock (NTP) for the time a message came.
   **Open.**

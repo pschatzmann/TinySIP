@@ -159,3 +159,11 @@
 #ifndef TINYSIP_USE_AUDIOTOOLS
 #define TINYSIP_USE_AUDIOTOOLS 1
 #endif
+
+// G.722 wideband audio (16 kHz) for the calls: needs codec-g722 (https://github.com/pschatzmann/codec-g722,
+// the library libg722) and TINYSIP_USE_AUDIOTOOLS. With it the phones offer G.722 first and G.711
+// after it, and use it when the other side takes it; the audio of such a call is 16 kHz. Default off,
+// so the library does not need codec-g722; the CMake build turns it on when it finds codec-g722.
+#ifndef TINYSIP_USE_G722
+#define TINYSIP_USE_G722 0
+#endif

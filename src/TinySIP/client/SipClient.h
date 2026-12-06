@@ -164,6 +164,19 @@ class SipClient {
   SipMedia& media() { return rtpMedia; }
 #endif
 
+  /// Called with the sample rate of the audio when a call starts its audio (16000 for G.722, else
+  /// 8000) and with 8000 when it ends: the microphone and the speaker are set to it.
+  void onAudioFormat(std::function<void(uint32_t sampleRate)> cb) { audioFormatCb = cb; }
+
+  /// G.722 (wideband, 16 kHz audio) for the calls: offered first and taken when the other side offers
+  /// it. On by default when the library is built with it (TINYSIP_USE_G722); false keeps to G.711.
+  void setG722(bool on) {
+    if (on && !TINYSIP_USE_G722) SIP_LOG_WARN("SipClient", "G.722 is not built in (TINYSIP_USE_G722)");
+    g722 = on && TINYSIP_USE_G722;
+  }
+  /// True when G.722 is offered and taken
+  bool isG722() const { return g722; }
+
   /// Sets the callback called when the call state changes.
   void onCallState(CallStateCallback cb) { callCb = cb; }
   /// Sets the callback called with each text message that arrives. Without one, a MESSAGE gets 405.
@@ -608,7 +621,7 @@ class SipClient {
     req.addHeader("Contact", "<" + myContact() + ">");
     if (auth.length()) req.addHeader(authName, auth);
     req.addHeader("Content-Type", "application/sdp");
-    req.body = SipSdp::offer(localIp.toString(), rtpPort);
+    req.body = SipSdp::offer(localIp.toString(), rtpPort, g722);
     String branch = sipRandomBranch();
     dialog.inviteBranch = branch;
     sendDialog(req, branch);
@@ -683,17 +696,22 @@ class SipClient {
     if (dialog.remoteSdp.address.length()) ip.fromString(dialog.remoteSdp.address.c_str());
     if (p_mic) rtpMedia.setInput(*p_mic);
     if (p_speaker) rtpMedia.setOutput(*p_speaker);
-    if (!rtpMedia.begin(*p_rtpUdp, rtpPort, ip, dialog.remoteSdp.audioPort, dialog.remoteSdp.payloadType)) {
+    const int payload = dialog.remoteSdp.payloadType;
+    if (audioFormatCb) audioFormatCb(SipSdp::sampleRateOf(payload));  // before the first sample
+    if (!rtpMedia.begin(*p_rtpUdp, rtpPort, ip, dialog.remoteSdp.audioPort, payload)) {
       SIP_LOG_ERROR("SipClient", "cannot open the RTP port " + String(rtpPort));
     } else {
-      SIP_LOG_INFO("SipClient", "audio to " + ip.toString() + ":" + String(dialog.remoteSdp.audioPort));
+      SIP_LOG_INFO("SipClient", "audio to " + ip.toString() + ":" + String(dialog.remoteSdp.audioPort) +
+                                    (payload == SipSdp::PT_G722 ? " (G.722)" : payload == SipSdp::PT_PCMA ? " (PCMA)" : " (PCMU)"));
     }
 #endif
   }
 
   void stopMedia() {
 #if TINYSIP_HAS_AUDIOTOOLS
+    const bool wasActive = rtpMedia.isActive();
     rtpMedia.end();
+    if (wasActive && audioFormatCb) audioFormatCb(8000);  // the ringtone's format again
 #endif
   }
 
@@ -896,7 +914,7 @@ class SipClient {
     dialog.localUri = toUri.length() ? toUri : myUri();
     String contact = req.contactUri();
     dialog.remoteTarget = contact.length() ? contact : dialog.remoteUri;
-    dialog.remoteSdp = SipSdp::parse(req.body);
+    dialog.remoteSdp = SipSdp::parse(req.body, g722);
     dialog.incoming = req;
     dialog.peerIp = ip;
     dialog.direct = directMode || ip != serverIp;
@@ -1237,7 +1255,7 @@ class SipClient {
       dialog.remoteTag = msg.toTag();
       String target = msg.contactUri();
       dialog.remoteTarget = target.length() ? target : dialog.inviteUri;
-      dialog.remoteSdp = SipSdp::parse(msg.body);
+      dialog.remoteSdp = SipSdp::parse(msg.body, g722);
 
       SipMessage ack = SipMessage::makeRequest("ACK", dialog.remoteTarget);
       ack.addHeader("From", "<" + dialog.localUri + ">;tag=" + dialog.localTag);
@@ -1384,6 +1402,8 @@ class SipClient {
   long dirLastExpires = TINYSIP_DEFAULT_EXPIRES;
   Buddy buddies[TINYSIP_MAX_BUDDIES];
 
+  std::function<void(uint32_t)> audioFormatCb;
+  bool g722 = TINYSIP_USE_G722;  // offer and take G.722 (setG722)
 #if TINYSIP_HAS_AUDIOTOOLS
   SipMedia rtpMedia;
   UDP* p_rtpUdp = nullptr;

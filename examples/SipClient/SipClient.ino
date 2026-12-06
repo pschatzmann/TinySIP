@@ -12,6 +12,7 @@
 #include <WiFiUdp.h>
 
 #include <TinySIP.h>
+#include <WiFi.h>
 
 #if defined(TINYSIP_ARDUINO_EMULATOR)
 #include <stdlib.h>

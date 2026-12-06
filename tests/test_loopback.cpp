@@ -92,7 +92,8 @@ TEST_CASE(loopback_register_call_and_hangup) {
     return rig.aliceState == SipCallState::Connected && rig.bobState == SipCallState::Connected;
   }));
   CHECK(rig.alice.remoteMedia().valid);
-  CHECK(rig.alice.remoteMedia().payloadType == SipSdp::PT_PCMU);
+  // G.722 when both phones have it (the default when it is built in), else G.711 PCMU
+  CHECK(rig.alice.remoteMedia().payloadType == (TINYSIP_USE_G722 ? SipSdp::PT_G722 : SipSdp::PT_PCMU));
 
   // alice hangs up: BYE is routed to bob
   CHECK(rig.alice.hangup());
@@ -108,6 +109,63 @@ TEST_CASE(loopback_register_call_and_hangup) {
     return rig.aliceState == SipCallState::Idle && rig.bobState == SipCallState::Idle;
   }));
 }
+
+#if TINYSIP_USE_G722 && defined(TINYSIP_HAS_AUDIOTOOLS)
+namespace {
+// a silent microphone and a speaker that drops what it gets
+class SilentMic : public Stream {
+ public:
+  int available() override { return 0; }
+  int read() override { return -1; }
+  int peek() override { return -1; }
+  size_t write(uint8_t) override { return 0; }
+};
+class NullSpeaker : public Print {
+ public:
+  size_t write(uint8_t) override { return 1; }
+  size_t write(const uint8_t*, size_t n) override { return n; }
+};
+}  // namespace
+
+// The codec of a call: G.722 when both phones take it (the audio is then 16 kHz, and back to 8 kHz when
+// the call ends), G.711 when one of them does not
+TEST_CASE(call_uses_g722_when_both_phones_have_it) {
+  Rig rig;
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+  WiFiUDP rtpAlice;
+  SilentMic mic;
+  NullSpeaker speaker;
+  rig.alice.setRtpPort(16030);
+  rig.alice.setAudio(rtpAlice, mic, speaker);
+  std::vector<uint32_t> rates;
+  rig.alice.onAudioFormat([&](uint32_t rate) { rates.push_back(rate); });
+  CHECK(rig.alice.isG722() && rig.bob.isG722());
+
+  CHECK(rig.alice.call("bob"));
+  CHECK(pumpUntil(rig, [&] { return rig.bobState == SipCallState::Incoming; }));
+  CHECK(rig.bob.answer());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Connected && rig.bobState == SipCallState::Connected; }));
+  CHECK(rig.alice.remoteMedia().payloadType == SipSdp::PT_G722);
+  CHECK(rig.bob.remoteMedia().payloadType == SipSdp::PT_G722);
+  CHECK(rig.alice.media().sampleRate() == 16000);
+  CHECK(rig.alice.hangup());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Idle && rig.bobState == SipCallState::Idle; }));
+  CHECK(rates.size() == 2 && rates[0] == 16000 && rates[1] == 8000);
+
+  // bob keeps to G.711: alice offers G.722 first, bob takes PCMU
+  rig.bob.setG722(false);
+  CHECK(rig.alice.call("bob"));
+  CHECK(pumpUntil(rig, [&] { return rig.bobState == SipCallState::Incoming; }));
+  CHECK(rig.bob.answer());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Connected && rig.bobState == SipCallState::Connected; }));
+  CHECK(rig.alice.remoteMedia().payloadType == SipSdp::PT_PCMU);
+  CHECK(rig.alice.media().sampleRate() == 8000);
+  CHECK(rig.alice.hangup());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceState == SipCallState::Idle && rig.bobState == SipCallState::Idle; }));
+  CHECK(rates.size() == 4 && rates[2] == 8000);
+}
+#endif
 
 TEST_CASE(loopback_cancel_while_ringing) {
   Rig rig;

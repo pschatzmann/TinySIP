@@ -2,7 +2,8 @@
 // The messages page: text messages (SIP MESSAGE, see docs/text-messages.md), as conversations.
 //
 //   List          one row per conversation: the name, the last message ("You: ..." for one that
-//                 was sent), how long ago, and a badge with the number of unread messages. The newest conversation is on top. New starts a conversation.
+//                 was sent), how long ago, and a badge with the number of unread messages. The newest
+//                 conversation is on top. New starts a conversation.
 //   Conversation  Back, the name, and the messages as bubbles (tinymd::BubbleView): the ones that
 //                 came in on the left, the ones sent on the right, the newest at the bottom; drag to
 //                 see the older ones. Under the last message sent its state: Sending, Delivered,
@@ -10,8 +11,12 @@
 //                 The text field and Send are at the bottom, above the keyboard while typing.
 //
 // A conversation is the other side's name: "bob" from the server and "bob@192.168.1.23:5062" without
-// one are the same conversation, and the answer goes to the address it last came from. The messages
-// are kept in RAM only: the last kMaxMessages of the last kMaxConversations conversations.
+// one are the same conversation, and the answer goes to the address it last came from.
+//
+// The messages are kept by a SipMessageHistory: in a JSON file when the telephone has storage
+// (TelephoneGUI sets it), else in RAM. The last kMaxMessages of the last kMaxConversations conversations
+// are kept. In RAM are only the rows of the list (with a short preview of the last message) and the
+// messages of the open conversation.
 
 #include <stddef.h>
 #include <stdint.h>
@@ -21,6 +26,7 @@
 #include <string>
 #include <vector>
 
+#include "TinySIP/client/SipMessageHistory.h"
 #include "TinySIP/gui/client/TelephoneContext.h"
 #include "TinySIP/gui/client/TelephoneWidgets.h"
 
@@ -39,24 +45,29 @@ class MessagesPage {
   static constexpr size_t kMaxMessages = 30;  // per conversation
 
   /// One message of a conversation
-  struct Message {
-    bool outgoing = false;
-    std::string text;
-    int code = 0;  // outgoing: 0 while sending, -1 not sent, then the answer (200, 202, 404, ...)
-  };
+  using Message = SipChatMessage;
 
-  /// The messages with one other side
+  /// A row of the list: one conversation (its messages are in the history)
   struct Conversation {
     std::string name;     // as shown (the user part of the address)
     std::string address;  // where an answer goes (what sendMessage() takes)
-    std::vector<Message> messages;
-    size_t unread = 0;
-    uint32_t lastMs = 0;  // millis() of the last message
-    uint32_t order = 0;   // the list is sorted by it: higher for a later message
+    std::string preview;  // the start of the last message
+    bool lastOutgoing = false;
+    size_t unread = 0;    // since the phone started
+    uint32_t lastMs = 0;  // millis() of the last message (timeKnown: since the phone started)
+    bool timeKnown = false;
+    uint32_t order = 0;   // the id of the last message: the list is sorted by it (0: no message yet)
   };
 
   /// Creates the page on the telephone's context.
   explicit MessagesPage(TelephoneContext<RGB_T>& ctx) : ctx_(ctx) {}
+
+  /// Where the messages are kept (default: in RAM). The list is read from it again. The history must
+  /// live as long as the page.
+  void setHistory(SipMessageHistory& history) {
+    history_ = &history;
+    reload();
+  }
 
   /// Builds the page in pages
   void begin(const tinymd::Bounds& pages) {
@@ -122,26 +133,27 @@ class MessagesPage {
 
   /// A message came in: added to the conversation with its sender (a new one on top of the list)
   void received(const std::string& from, const std::string& text) {
-    Conversation& c = conversationFor(from);
-    c.address = from;  // the answer goes where it came from
-    Message msg;
-    msg.text = text;
-    add(c, msg);
+    Message m;
+    m.peer = nameOf(from);
+    m.address = from;  // the answer goes where it came from
+    m.text = text;
+    Conversation& c = addMessage(m);
     if (!(view.visible && chatOpen_ && &c == current())) c.unread++;
     update();
   }
 
   /// The answer to a message sent to target: the oldest of its messages that is still sending
   void result(const std::string& target, int code) {
-    for (auto& c : conversations_) {
-      if (c.address != target) continue;
-      for (auto& msg : c.messages) {
-        if (msg.outgoing && msg.code == 0) {
-          msg.code = code;
-          update();
-          return;
-        }
+    for (size_t i = 0; i < pending_.size(); i++) {
+      if (pending_[i].second != target) continue;
+      const uint32_t id = pending_[i].first;
+      pending_.erase(pending_.begin() + static_cast<long>(i));
+      if (id != 0) history_->setCode(id, code);
+      for (auto& m : open_) {
+        if (m.id == id) m.code = code;
       }
+      update();
+      return;
     }
   }
 
@@ -150,8 +162,8 @@ class MessagesPage {
   /// Opens the conversation with target (e.g. a contact), a new one when there is none
   void writeTo(const std::string& target) {
     const std::string address = addressOf(target);
-    Conversation& c = conversationFor(address);
-    if (c.messages.empty() || address.find('@') != std::string::npos) c.address = address;
+    Conversation& c = conversationFor(nameOf(address), address);
+    if (c.order == 0 || address.find('@') != std::string::npos) c.address = address;
     currentName_ = c.name;
     openCurrent();
     text_.focus();
@@ -167,7 +179,7 @@ class MessagesPage {
 
   /// Starts a new conversation: the To field instead of the name
   void compose() {
-    currentName_.clear();
+    closeCurrent();
     to_.setText("");
     to_.setError("");
     chatOpen_ = true;
@@ -177,6 +189,7 @@ class MessagesPage {
 
   /// Back to the list of conversations
   void showList() {
+    closeCurrent();
     chatOpen_ = false;
     keyboard_.hide();
     to_.blur();
@@ -197,17 +210,21 @@ class MessagesPage {
         ctx_.invalidate();
         return false;
       }
-      c = &conversationFor(addressOf(target));
-      c->address = addressOf(target);
+      const std::string address = addressOf(target);
+      c = &conversationFor(nameOf(address), address);
+      c->address = address;
       currentName_ = c->name;
     }
-    Message msg;
-    msg.outgoing = true;
-    msg.text = text;
-    const bool sent = ctx_.client.sendMessage(String(c->address.c_str()), String(text.c_str()));
-    msg.code = sent ? 0 : -1;
+    Message m;
+    m.peer = c->name;
+    m.address = c->address;
+    m.outgoing = true;
+    m.text = text;
+    const bool sent = ctx_.client.sendMessage(String(m.address.c_str()), String(text.c_str()));
+    m.code = sent ? 0 : -1;
     if (sent) text_.setText("");
-    add(*c, msg);
+    const uint32_t id = addMessage(m).order;
+    if (sent) pending_.push_back({id, m.address});
     keyboard_.hide();
     text_.blur();
     layout();
@@ -235,8 +252,11 @@ class MessagesPage {
   /// True while one conversation (or a new one) is shown instead of the list
   bool isConversationOpen() const { return chatOpen_; }
 
-  /// The conversations, in the order they were started
+  /// The rows of the list, in the order the conversations were started
   const std::vector<Conversation>& conversations() const { return conversations_; }
+
+  /// The messages of the open conversation (empty with the list); the others are in the history
+  const std::vector<Message>& openMessages() const { return open_; }
 
   /// Hides the on-screen keyboard (when another page is shown)
   void hideKeyboard() {
@@ -258,6 +278,7 @@ class MessagesPage {
   static constexpr int32_t kRowH = 56;
   static constexpr int32_t kInputH = 30;
   static constexpr int32_t kSendW = 60;
+  static constexpr size_t kPreviewBytes = 48;  // of the last message, in the list
 
   static std::string trim(const std::string& s) {
     size_t b = 0;
@@ -285,11 +306,11 @@ class MessagesPage {
     return target;
   }
 
-  // the conversation with the name of address; a new one (the oldest is dropped when there are too many)
-  Conversation& conversationFor(const std::string& address) {
-    const std::string name = nameOf(address);
+  // the row of the conversation with name; a new one (the oldest row goes when there are too many: the
+  // history drops its messages too)
+  Conversation& conversationFor(const std::string& name, const std::string& address) {
     for (auto& c : conversations_) {
-      if (lower(c.name) == lower(name)) return c;
+      if (SipMessageHistory::samePeer(c.name, name)) return c;
     }
     if (conversations_.size() >= kMaxConversations) {
       size_t oldest = 0;
@@ -301,8 +322,6 @@ class MessagesPage {
     Conversation c;
     c.name = name;
     c.address = address;
-    c.lastMs = millis();
-    c.order = ++order_;
     conversations_.push_back(c);
     return conversations_.back();
   }
@@ -310,16 +329,73 @@ class MessagesPage {
   Conversation* current() {
     if (currentName_.empty()) return nullptr;
     for (auto& c : conversations_) {
-      if (lower(c.name) == lower(currentName_)) return &c;
+      if (SipMessageHistory::samePeer(c.name, currentName_)) return &c;
     }
     return nullptr;
   }
 
-  void add(Conversation& c, const Message& msg) {
-    if (c.messages.size() >= kMaxMessages) c.messages.erase(c.messages.begin());
-    c.messages.push_back(msg);
+  // Keeps a message: in the history, in its row, and in the open conversation when it is the one
+  Conversation& addMessage(Message m) {
+    Conversation& c = conversationFor(m.peer, m.address);
+    m.id = history_->add(m);
+    if (m.id == 0) SIP_LOG_WARN("MessagesPage", "the message cannot be kept");
+    c.address = m.address;
+    c.preview = previewOf(m.text);
+    c.lastOutgoing = m.outgoing;
     c.lastMs = millis();
-    c.order = ++order_;
+    c.timeKnown = true;
+    c.order = m.id != 0 ? m.id : c.order + 1;
+    if (chatOpen_ && &c == current()) {
+      if (open_.size() >= kMaxMessages) open_.erase(open_.begin());
+      open_.push_back(m);
+    }
+    return c;
+  }
+
+  // The rows of the list from the history (at start, or with another history)
+  void reload() {
+    conversations_.clear();
+    history_->forEach([this](const Message& m) {
+      Conversation& c = conversationFor(m.peer, m.address);
+      c.address = m.address;
+      c.preview = previewOf(m.text);
+      c.lastOutgoing = m.outgoing;
+      c.order = m.id;
+      return true;
+    });
+    if (chatOpen_ && current()) loadOpen();
+    layout();
+  }
+
+  // The messages of the open conversation from the history
+  void loadOpen() {
+    open_.clear();
+    history_->forEach([this](const Message& m) {
+      if (!SipMessageHistory::samePeer(m.peer, currentName_)) return true;
+      if (open_.size() >= kMaxMessages) open_.erase(open_.begin());
+      open_.push_back(m);
+      return true;
+    });
+  }
+
+  // The conversation is closed: its messages leave the RAM; a row without messages (writeTo() and
+  // Back) goes
+  void closeCurrent() {
+    open_.clear();
+    open_.shrink_to_fit();
+    for (size_t i = 0; i < conversations_.size(); i++) {
+      if (conversations_[i].order == 0) conversations_.erase(conversations_.begin() + static_cast<long>(i--));
+    }
+    currentName_.clear();
+    shownMessages_ = static_cast<size_t>(-1);
+  }
+
+  // the start of a text for the list (whole UTF-8 characters)
+  static std::string previewOf(const std::string& text) {
+    if (text.size() <= kPreviewBytes) return text;
+    size_t n = kPreviewBytes;
+    while (n > 0 && (static_cast<unsigned char>(text[n]) & 0xC0) == 0x80) n--;
+    return text.substr(0, n);
   }
 
   // the indexes of the conversations, the latest message first
@@ -333,7 +409,9 @@ class MessagesPage {
   }
 
   void openCurrent() {
+    open_.clear();
     chatOpen_ = true;
+    loadOpen();
     if (current()) current()->unread = 0;
     if (ctx_.updateTabs) ctx_.updateTabs();
     layout();
@@ -393,7 +471,7 @@ class MessagesPage {
       bubbles_.bounds = tinymd::Bounds(x_, y_ + kHeaderH, w_, inputY - 4 - (y_ + kHeaderH));
       if (c) {
         name_.setText(c->name.c_str());
-        fillBubbles(*c);
+        fillBubbles();
       } else {
         bubbles_.clear();
       }
@@ -409,18 +487,14 @@ class MessagesPage {
       row.visible = i < order.size();
       if (!row.visible) continue;
       const Conversation& c = conversations_[order[i]];
-      std::string preview;
-      if (!c.messages.empty()) {
-        const Message& last = c.messages.back();
-        preview = (last.outgoing ? "You: " : "") + last.text;
-      }
+      const std::string preview = (c.lastOutgoing ? "You: " : "") + c.preview;
       const std::string initial(
           1, static_cast<char>(std::toupper(static_cast<unsigned char>(c.name.empty() ? '?' : c.name[0]))));
       row.setLeadingText(initial.c_str());
       row.setTitle(c.name.c_str());
       row.setSupportingText(preview.c_str());
       // the time over a badge with the number of unread messages
-      row.setTrailingText(ago(now - c.lastMs).c_str());
+      row.setTrailingText(c.timeKnown ? ago(now - c.lastMs).c_str() : "");
       const std::string count = c.unread > 9 ? std::string("9+") : std::to_string(c.unread);
       row.setBadge(c.unread ? count.c_str() : "");
       if (ctx_.screen != nullptr) {  // each name has its color
@@ -436,20 +510,19 @@ class MessagesPage {
     empty_.visible = order.empty();
   }
 
-  void fillBubbles(const Conversation& c) {
+  void fillBubbles() {
     // the bubbles are made again: the view stays where it was scrolled to, unless a message was added
-    // to this conversation (then it shows the newest)
-    const bool same = &c == shownConversation_ && c.messages.size() == shownMessages_;
+    // (then it shows the newest)
+    const bool same = open_.size() == shownMessages_;
     const int32_t scroll = bubbles_.scrollOffset();
-    shownConversation_ = &c;
-    shownMessages_ = c.messages.size();
+    shownMessages_ = open_.size();
     bubbles_.clear();
-    size_t lastOut = c.messages.size();
-    for (size_t i = 0; i < c.messages.size(); i++) {
-      if (c.messages[i].outgoing) lastOut = i;
+    size_t lastOut = open_.size();
+    for (size_t i = 0; i < open_.size(); i++) {
+      if (open_[i].outgoing) lastOut = i;
     }
-    for (size_t i = 0; i < c.messages.size(); i++) {
-      const Message& msg = c.messages[i];
+    for (size_t i = 0; i < open_.size(); i++) {
+      const Message& msg = open_[i];
       const size_t b =
           bubbles_.add(msg.text.c_str(), msg.outgoing ? tinymd::BubbleSide::kEnd : tinymd::BubbleSide::kStart);
       if (!msg.outgoing) continue;
@@ -483,13 +556,15 @@ class MessagesPage {
   int32_t keyboardH_ = 0;
   bool keyboardShown_ = false;
   // the data
-  std::vector<Conversation> conversations_;
+  SipRamMessageHistory ramHistory_{kMaxMessages, kMaxConversations};
+  SipMessageHistory* history_ = &ramHistory_;
+  std::vector<Conversation> conversations_;  // the rows of the list
+  std::vector<Message> open_;                // the messages of the open conversation
+  std::vector<std::pair<uint32_t, std::string>> pending_;  // the messages sending: id and address
   std::string currentName_;  // the open conversation ("" with the list, or a new one)
   bool chatOpen_ = false;
   uint32_t lastListMs_ = 0;
-  uint32_t order_ = 0;  // counts the messages, for the order of the list
-  const Conversation* shownConversation_ = nullptr;  // the bubbles show it (see fillBubbles())
-  size_t shownMessages_ = 0;
+  size_t shownMessages_ = static_cast<size_t>(-1);  // the bubbles show that many (see fillBubbles())
 };
 
 }  // namespace tinysip

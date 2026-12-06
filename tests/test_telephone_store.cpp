@@ -5,6 +5,8 @@
 #include "TinySIP/gui/client/TelephoneGUI.h"
 #include "AudioTools/CoreAudio/AnalogAudioStream.h"
 #include <string.h>
+#include <unistd.h>
+#include <SD_MMC.h>
 
 using namespace tinysip;
 
@@ -361,10 +363,16 @@ TEST_CASE(messages_are_grouped_by_the_name_of_the_other_side) {
   if (list.size() != 2) return;
   CHECK(list[0].name == "bob");
   CHECK(list[0].address == "Bob");  // the answer goes where the last one came from
-  CHECK(list[0].messages.size() == 2);
-  CHECK(!list[0].messages[0].outgoing);
+  CHECK(list[0].preview == "through the server");
+  CHECK(!list[0].lastOutgoing);
   CHECK(list[1].name == "carol");
   CHECK(page.unread() == 3);
+  CHECK(page.openMessages().empty());  // only the open conversation is in RAM
+  page.open(1);                        // bob: carol wrote last
+  CHECK(page.openMessages().size() == 2);
+  CHECK(page.unread() == 1);
+  page.showList();
+  CHECK(page.openMessages().empty());
 }
 
 // Opening a conversation reads it; the list has the latest conversation on top
@@ -378,6 +386,7 @@ TEST_CASE(opening_a_conversation_marks_it_read) {
   CHECK(!page.isConversationOpen());
   page.open(0);  // the top row: carol, who wrote last
   CHECK(page.isConversationOpen());
+  CHECK(page.openMessages().size() == 2);
   CHECK(page.unread() == 1);  // bob's is still unread
   page.showList();
   CHECK(!page.isConversationOpen());
@@ -396,15 +405,20 @@ TEST_CASE(a_message_that_cannot_be_sent_is_listed_as_not_sent) {
   page.writeTo("bob@192.168.1.23:5062");
   page.setText("   ");
   CHECK(!page.send());
-  CHECK(page.conversations().size() == 1 && page.conversations()[0].messages.empty());
+  CHECK(page.conversations().size() == 1 && page.openMessages().empty());
   page.setText("are you there?");
   CHECK(!page.send());
-  const auto& list = page.conversations();
-  CHECK(list.size() == 1 && list[0].messages.size() == 1);
-  if (list.size() != 1 || list[0].messages.size() != 1) return;
-  CHECK(list[0].messages[0].outgoing);
-  CHECK(list[0].messages[0].code == -1);
+  const auto& open = page.openMessages();
+  CHECK(open.size() == 1);
+  if (open.size() != 1) return;
+  CHECK(open[0].outgoing);
+  CHECK(open[0].code == -1);
+  CHECK(page.conversations()[0].lastOutgoing);
   CHECK(page.unread() == 0);
+  page.showList();
+  page.writeTo("dave");  // a new conversation without a message is not kept
+  page.showList();
+  CHECK(page.conversations().size() == 1);
 }
 
 // The page keeps the last kMaxMessages of each conversation and the last kMaxConversations conversations
@@ -415,11 +429,58 @@ TEST_CASE(messages_page_keeps_the_latest_messages_and_conversations) {
   auto& page = phone.messagesPage();
   for (size_t i = 0; i < Page::kMaxMessages + 5; i++) page.received("bob", "text " + std::to_string(i));
   CHECK(page.conversations().size() == 1);
-  CHECK(page.conversations()[0].messages.size() == Page::kMaxMessages);
-  CHECK(page.conversations()[0].messages[0].text == "text 5");  // the oldest went
+  page.open(0);
+  CHECK(page.openMessages().size() == Page::kMaxMessages);
+  CHECK(page.openMessages().size() && page.openMessages()[0].text == "text 5");  // the oldest went
+  page.showList();
   for (size_t i = 0; i < Page::kMaxConversations; i++) page.received("user" + std::to_string(i), "hi");
   CHECK(page.conversations().size() == Page::kMaxConversations);
   bool bob = false;
   for (const auto& c : page.conversations()) bob = bob || c.name == "bob";
   CHECK(!bob);  // bob's was the oldest conversation
+}
+
+// With a file the messages survive a restart of the phone: the list comes back from the file, and a
+// conversation is read from it when it is opened
+TEST_CASE(messages_are_kept_in_their_file) {
+  char dir[] = "/tmp/tinysip-historyXXXXXX";
+  CHECK(mkdtemp(dir) != nullptr);
+  SDMMCFS fs;
+  fs.setRoot(dir);
+  {
+    SipFileMessageHistory<SDMMCFS> file(fs, "/messages.json", 30, 10);
+    CHECK(file.begin());
+    Telephone app(microphone, speaker);
+    TelephoneGUI<RGB565> phone(app);
+    auto& page = phone.messagesPage();
+    page.setHistory(file);
+    page.received("bob@192.168.1.23:5062", "Lunch at 12? \"The\" new place");
+    page.received("carol@192.168.1.31:5062", "hello");
+    SipChatMessage sending;  // a message that was still waiting for its answer
+    sending.peer = "carol";
+    sending.address = "carol@192.168.1.31:5062";
+    sending.outgoing = true;
+    sending.text = "are you there?";
+    CHECK(file.add(sending) != 0);
+  }
+  SipFileMessageHistory<SDMMCFS> file(fs, "/messages.json", 30, 10);
+  CHECK(file.begin());
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  page.setHistory(file);
+  const auto& list = page.conversations();
+  CHECK(list.size() == 2);
+  if (list.size() == 2) {
+    CHECK(list[0].name == "bob");
+    CHECK(list[0].address == "bob@192.168.1.23:5062");
+    CHECK(list[1].preview == "are you there?" && list[1].lastOutgoing);
+  }
+  page.open(0);  // carol: the latest
+  CHECK(page.openMessages().size() == 2);
+  if (page.openMessages().size() == 2) CHECK(page.openMessages()[1].code == -1);  // the answer cannot come now
+  page.open(1);
+  CHECK(page.openMessages().size() == 1 && page.openMessages()[0].text == "Lunch at 12? \"The\" new place");
+  fs.remove("/messages.json");
+  rmdir(dir);
 }

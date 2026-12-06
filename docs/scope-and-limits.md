@@ -73,7 +73,8 @@
 
 Needs arduino-audio-tools (see [Audio](audio.md)).
 
-- One call at a time. The server accepts G.711 (PCMU or PCMA) and uses the same codec on both legs.
+- One call at a time. The auto reply accepts G.711 (PCMU or PCMA) and uses the same codec on both legs
+  (G.722 is not offered to it). Calls between phones are forwarded with any codec the phones agree on.
 - DTMF is decoded from the audio only (in-band tones). RFC 2833 / RFC 4733 key events are not
   decoded.
 - The recording is played once. The server does not record calls.

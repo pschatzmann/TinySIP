@@ -3,7 +3,7 @@
 //
 // SipRtp      : RTP header build / parse (no dependencies)
 // SipMedia    : G.711 (PCMU/PCMA) audio over RTP, using the G.711 codec of
-//               arduino-audio-tools 
+//               arduino-audio-tools, and G.722 (TINYSIP_USE_G722, codec-g722)
 
 #include <stddef.h>
 #include <Arduino.h>
@@ -83,31 +83,61 @@ class SipRtp {
 
 }  // namespace tinysip
 
-#if defined(TINYSIP_HAS_AUDIOTOOLS) && __has_include("AudioTools/AudioCodecs/CodecG7xx.h")
-// only the G.711 codec of arduino-audio-tools (AudioTools.h needs the full core)
+#if TINYSIP_USE_AUDIOTOOLS
+// RTP audio: TINYSIP_USE_AUDIOTOOLS (SipConfig.h, default 1) needs arduino-audio-tools with codec-g7xx.
+// TINYSIP_HAS_AUDIOTOOLS tells the other headers that the audio is there.
+#define TINYSIP_HAS_AUDIOTOOLS 1
+#if !defined(TINYSIP_ARDUINO_EMULATOR)
+// on a board: the Arduino build finds a library by a header at its top, so AudioTools.h comes first
+#include <AudioTools.h>
+#endif
+// the G.711 codec of arduino-audio-tools (on the desktop only it: AudioTools.h needs the full core)
 #include "AudioTools/AudioCodecs/CodecG7xx.h"
+#if TINYSIP_USE_G722
+#include "g722_codec.h"  // codec-g722
+#endif
+#include "TinySIP/SipSdp.h"
 
 namespace tinysip {
 
 /**
- * @brief G.711 audio over RTP, 20 ms frames.
+ * @brief G.711 or G.722 audio over RTP, 20 ms frames.
  *
- * G.711 audio over RTP, one 20 ms frame (160 samples) per packet.  Audio is
- * pulled from a Stream and pushed to a Print, both 16 bit mono PCM at 8 kHz.
- * Call loop() regularly. There is no jitter buffer: each received packet is
- * decoded as it arrives.
+ * Audio over RTP, one 20 ms frame per packet. Audio is pulled from a Stream and
+ * pushed to a Print, both 16 bit mono PCM at sampleRate(): 8 kHz for G.711 (160
+ * samples a frame), 16 kHz for G.722 (320 samples a frame, 160 bytes a packet;
+ * its RTP clock is 8000 Hz, RFC 3551). Call loop() regularly. There is no jitter
+ * buffer: each received packet is decoded as it arrives.
  */
 class SipMedia {
  public:
-  static constexpr size_t FRAME_SAMPLES = 160;  // 20 ms @ 8 kHz
+  static constexpr size_t FRAME_SAMPLES = 160;      // 20 ms @ 8 kHz (G.711)
+  static constexpr size_t MAX_FRAME_SAMPLES = 320;  // 20 ms @ 16 kHz (G.722)
   static constexpr size_t MAX_PACKET = 512;
+
+  ~SipMedia() { end(); }
 
   /// Opens the RTP socket on localPort and sends to remote
   bool begin(UDP& udp, uint16_t localPort, IPAddress remoteIp, uint16_t remotePort,
              int payloadType) {
     end();
+#if TINYSIP_USE_G722
+    if (payloadType == SipSdp::PT_G722) {
+      g722Encoder = g722_encoder_new(64000, G722_DEFAULT);
+      g722Decoder = g722_decoder_new(64000, G722_DEFAULT);
+      if (!g722Encoder || !g722Decoder) {
+        freeCodec();
+        return false;
+      }
+    }
+#else
+    if (payloadType == SipSdp::PT_G722) return false;  // not built in
+#endif
     p_udp = &udp;
-    if (!p_udp->begin(localPort)) return false;
+    if (!p_udp->begin(localPort)) {
+      freeCodec();
+      return false;
+    }
     remoteAddress = remoteIp;
     remotePortNumber = remotePort;
     payload = (uint8_t)payloadType;
@@ -128,7 +158,13 @@ class SipMedia {
   void end() {
     if (active && p_udp) p_udp->stop();
     active = false;
+    freeCodec();
   }
+
+  /// The sample rate of the audio of the call: 16000 with G.722, else 8000
+  uint32_t sampleRate() const { return SipSdp::sampleRateOf(payload); }
+  /// The samples of one 20 ms frame
+  size_t frameSamples() const { return payload == SipSdp::PT_G722 ? MAX_FRAME_SAMPLES : FRAME_SAMPLES; }
 
   /// True while the stream runs.
   bool isActive() const { return active; }
@@ -140,26 +176,34 @@ class SipMedia {
     capture();
   }
 
-  /// Encodes samples and sends one RTP packet
+  /// Encodes samples (at most one frame) and sends one RTP packet
   bool sendSamples(const int16_t* samples, size_t count) {
-    if (!active || count == 0 || count > FRAME_SAMPLES) return false;
-    uint8_t packet[SipRtp::HEADER_SIZE + FRAME_SAMPLES];
+    if (!active || count == 0 || count > frameSamples()) return false;
+    uint8_t packet[SipRtp::HEADER_SIZE + FRAME_SAMPLES];  // a G.711 frame, or a G.722 frame (2 samples a byte)
     SipRtpHeader h;
     h.payloadType = payload;
     h.sequence = sequence;
     h.timestamp = timestamp;
     h.ssrc = ssrc;
     size_t n = SipRtp::writeHeader(packet, h);
-    for (size_t i = 0; i < count; i++) {
-      packet[n + i] = encode(samples[i]);
+    size_t bytes = count;
+    uint32_t ticks = count;  // of the 8000 Hz RTP clock
+#if TINYSIP_USE_G722
+    if (payload == SipSdp::PT_G722) {
+      bytes = (size_t)g722_encode(g722Encoder, samples, (int)count, packet + n);
+      ticks = count / 2;
+    } else
+#endif
+    {
+      for (size_t i = 0; i < count; i++) packet[n + i] = encode(samples[i]);
     }
     bool ok = p_udp->beginPacket(remoteAddress, remotePortNumber);
     if (ok) {
-      p_udp->write(packet, n + count);
+      p_udp->write(packet, n + bytes);
       ok = p_udp->endPacket();
     }
     sequence++;
-    timestamp += count;
+    timestamp += ticks;
     if (ok) sent++;
     return ok;
   }
@@ -184,14 +228,14 @@ class SipMedia {
     // amount of microphone data per invocation.
     for (int frames = 0; frames < 8; ++frames) {
       int avail = p_in->available();
-      size_t want = (FRAME_SAMPLES - frameFill) * 2;
+      size_t want = (frameSamples() - frameFill) * 2;
       size_t n = avail & ~1;  // whole samples only
       if (n > want) n = want;
       if (n == 0) break;
       size_t got = p_in->readBytes((char*)(frame + frameFill), n);
       frameFill += got / 2;
-      if (frameFill == FRAME_SAMPLES) {
-        sendSamples(frame, FRAME_SAMPLES);
+      if (frameFill == frameSamples()) {
+        sendSamples(frame, frameFill);
         frameFill = 0;
       }
       if (got < n) break;
@@ -217,9 +261,16 @@ class SipMedia {
       if (!SipRtp::parse(buf, total, h, data, len)) continue;
       if (h.payloadType != payload) continue;
       received++;
-      int16_t pcm[MAX_PACKET];
-      size_t samples = len < MAX_PACKET ? len : MAX_PACKET;
-      for (size_t i = 0; i < samples; i++) pcm[i] = decode(data[i]);
+      size_t samples = 0;
+#if TINYSIP_USE_G722
+      if (payload == SipSdp::PT_G722) {
+        samples = (size_t)g722_decode(g722Decoder, data, (int)len, pcm);  // 2 samples a byte
+      } else
+#endif
+      {
+        samples = len < MAX_PACKET ? len : MAX_PACKET;
+        for (size_t i = 0; i < samples; i++) pcm[i] = decode(data[i]);
+      }
       if (p_out && samples) p_out->write((const uint8_t*)pcm, samples * 2);
     }
   }
@@ -233,8 +284,22 @@ class SipMedia {
   uint16_t sequence = 0;
   uint32_t timestamp = 0;
   uint32_t ssrc = 0;
-  int16_t frame[FRAME_SAMPLES];
+  int16_t frame[MAX_FRAME_SAMPLES];
   size_t frameFill = 0;
+  int16_t pcm[2 * MAX_PACKET];  // a decoded packet (G.722: 2 samples a byte)
+#if TINYSIP_USE_G722
+  G722_ENC_CTX* g722Encoder = nullptr;
+  G722_DEC_CTX* g722Decoder = nullptr;
+#endif
+
+  void freeCodec() {
+#if TINYSIP_USE_G722
+    if (g722Encoder) g722_encoder_destroy(g722Encoder);
+    if (g722Decoder) g722_decoder_destroy(g722Decoder);
+    g722Encoder = nullptr;
+    g722Decoder = nullptr;
+#endif
+  }
   bool active = false;
   uint32_t sent = 0;
   uint32_t received = 0;

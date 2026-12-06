@@ -184,6 +184,22 @@ TEST_CASE(sdp_offer_answer) {
   CHECK(!none.valid);
 }
 
+// G.722 is offered first only when asked for, and taken only when it is allowed and offered
+TEST_CASE(sdp_offers_and_takes_g722_when_asked) {
+  const String wide = SipSdp::offer("192.168.1.20", 10000, true);
+  CHECK(wide.indexOf("RTP/AVP 9 0 8") >= 0);
+  CHECK(wide.indexOf("a=rtpmap:9 G722/8000") >= 0);  // the RTP clock of G.722 is 8000 (RFC 3551)
+  CHECK(SipSdp::offer("192.168.1.20", 10000).indexOf("G722") < 0);
+  CHECK(SipSdp::parse(wide, true).payloadType == SipSdp::PT_G722);
+  CHECK(SipSdp::parse(wide).payloadType == SipSdp::PT_PCMU);  // a G.711-only side (the auto reply)
+  CHECK(SipSdp::parse(SipSdp::offer("10.0.0.1", 4000), true).payloadType == SipSdp::PT_PCMU);
+  SipSdpInfo answer = SipSdp::parse(SipSdp::answer("10.0.0.2", 12000, SipSdp::PT_G722), true);
+  CHECK(answer.valid && answer.payloadType == SipSdp::PT_G722);
+  CHECK(SipSdp::answer("10.0.0.2", 12000, SipSdp::PT_G722).indexOf("a=rtpmap:9 G722/8000") >= 0);
+  CHECK(SipSdp::sampleRateOf(SipSdp::PT_G722) == 16000);
+  CHECK(SipSdp::sampleRateOf(SipSdp::PT_PCMA) == 8000);
+}
+
 TEST_CASE(rtp_header_roundtrip) {
   SipRtpHeader h;
   h.payloadType = 8;

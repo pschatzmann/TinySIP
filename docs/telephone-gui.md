@@ -124,7 +124,8 @@ time they are applied (the screen saves them through `phone.saveConfig(print)`).
 `phone.loadConfig(text, length)` shows them again, and the client starts at once when the user and
 the password are present (`phone.loadConfig` itself does not start the client). The example keeps the
 file `/config.json` on the board's SD card (SD_MMC, ESP32), or in the SD_MMC directory of the emulator
-on the desktop (the working directory unless `LITTLEFS_ROOT` is set).
+on the desktop (the working directory unless `LITTLEFS_ROOT` is set). The text messages are kept next
+to it in `/messages.json` (see [Text messages on the telephone screen](text-messages-gui.md#limits)).
 **The password is stored as plain text** in that file, so anyone with access to the board's storage
 can read it. Passwords longer than 63 bytes are not loaded (`TINYSIP_JSON_TEXT_MAX`).
 
