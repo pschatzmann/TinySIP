@@ -112,62 +112,70 @@ $(document).ready(function(){initNavTree('HosyondESP32S3__28_8h_source.html','')
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define TINYSIP_HOSYOND_CHANNEL_SELECT audio_tools::I2SChannelSelect::Default</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span>tinysip {</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"></span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * @brief The display board, with the pins of its SD card.</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> * The 2.8 inch display of TinyGPU, whose begin() also sets the SD_MMC pins of</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * the board. It runs in app.begin(), before the telephone reads its settings</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * from the card: SD_MMC.setPins() fails once the card is mounted. (The codec&#39;s</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * sdmmc_active option is not used for this: it mounts the card in the audio&#39;s</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * begin(), which comes later, and its failing setPins() then fails the audio.)</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classtinysip_1_1HosyondBoard.html">   26</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1HosyondBoard.html">HosyondBoard</a> : <span class="keyword">public</span> tinygpu::LCDBoardESP32S3_2_8Display {</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">bool</span> begin()<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">if</span> (!SD_MMC.setPins(HOSYOND_SD_MMC_SCK, HOSYOND_SD_MMC_CMD, HOSYOND_SD_MMC_D0, HOSYOND_SD_MMC_D1,</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>                            HOSYOND_SD_MMC_D2, HOSYOND_SD_MMC_D3)) {</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            SIP_LOG_WARN(<span class="stringliteral">&quot;HosyondBoard&quot;</span>, <span class="stringliteral">&quot;cannot set the SD_MMC pins: the SD card was mounted already&quot;</span>);</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        }</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">return</span> tinygpu::LCDBoardESP32S3_2_8Display::begin();</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// The I2S DMA buffers of the codec are I2S_BUFFER_COUNT buffers of I2S_BUFFER_SIZE frames for each</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// direction (the defines of arduino-audio-tools). During a call the speaker&#39;s</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// buffers are full (the jitter buffer writes at the pace of the clock), so they are the delay of the</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// audio: 6 x 512 frames are 384 ms at 8 kHz, 6 x 128 frames 96 ms. They must outlast the longest</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// loop(), else the speaker runs dry for a moment. The defaults of TinySIP are in SipConfig.h (6 x 128).</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span>tinysip {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"></span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * @brief The display board, with the pins of its SD card.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * The 2.8 inch display of TinyGPU, whose begin() also sets the SD_MMC pins of</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * the board. It runs in app.begin(), before the telephone reads its settings</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * from the card: SD_MMC.setPins() fails once the card is mounted. (The codec&#39;s</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * sdmmc_active option is not used for this: it mounts the card in the audio&#39;s</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * begin(), which comes later, and its failing setPins() then fails the audio.)</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtinysip_1_1HosyondBoard.html">   32</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1HosyondBoard.html">HosyondBoard</a> : <span class="keyword">public</span> tinygpu::LCDBoardESP32S3_2_8Display {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">bool</span> begin()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">if</span> (!SD_MMC.setPins(HOSYOND_SD_MMC_SCK, HOSYOND_SD_MMC_CMD, HOSYOND_SD_MMC_D0, HOSYOND_SD_MMC_D1,</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                            HOSYOND_SD_MMC_D2, HOSYOND_SD_MMC_D3)) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            SIP_LOG_WARN(<span class="stringliteral">&quot;HosyondBoard&quot;</span>, <span class="stringliteral">&quot;cannot set the SD_MMC pins: the SD card was mounted already&quot;</span>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        }</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> tinygpu::LCDBoardESP32S3_2_8Display::begin();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
 </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">inline</span> <a class="code hl_class" href="classtinysip_1_1HosyondBoard.html">HosyondBoard</a> board;<span class="comment"></span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment"> * @brief Audio of the Hosyond ESP32-S3 board.</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> * The board has one ES8311 codec for both directions. We force RX/TX mode so</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * microphone capture is enabled during SIP calls.</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classtinysip_1_1HosyondAudioStream.html">   44</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a> : <span class="keyword">public</span> audio_tools::AudioBoardStream {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a>() : audio_tools::AudioBoardStream(audio_driver::ESP32S3HosyondDisplay) {}</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">using </span>audio_tools::AudioBoardStream::begin;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">bool</span> begin()<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        setVolume(0.7f);  <span class="comment">// the codec&#39;s default is too loud</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">auto</span> cfg = defaultConfig(audio_tools::RXTX_MODE);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        cfg.copyFrom(audioInfo());</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="comment">// not cfg.sdmmc_active: the SD card is set up by the display board (HosyondBoard)</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="comment">// Board variants can route mono channels differently. Default keeps the</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="comment">// driver&#39;s standard route; override with -DTINYSIP_HOSYOND_CHANNEL_SELECT=</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="comment">// audio_tools::I2SChannelSelect::Left or ::Right if needed.</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        cfg.channel_format = TINYSIP_HOSYOND_CHANNEL_SELECT;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span> begin(cfg);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">inline</span> <a class="code hl_class" href="classtinysip_1_1HosyondBoard.html">HosyondBoard</a> board;<span class="comment"></span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * @brief Audio of the Hosyond ESP32-S3 board.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * The board has one ES8311 codec for both directions. We force RX/TX mode so</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> * microphone capture is enabled during SIP calls.</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classtinysip_1_1HosyondAudioStream.html">   50</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a> : <span class="keyword">public</span> audio_tools::AudioBoardStream {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a>() : audio_tools::AudioBoardStream(audio_driver::ESP32S3HosyondDisplay) {}</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">using </span>audio_tools::AudioBoardStream::begin;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">bool</span> begin()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        setVolume(0.7f);  <span class="comment">// the codec&#39;s default is too loud</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">auto</span> cfg = defaultConfig(audio_tools::RXTX_MODE);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        cfg.copyFrom(audioInfo());</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="comment">// not cfg.sdmmc_active: the SD card is set up by the display board (HosyondBoard)</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="comment">// Board variants can route mono channels differently. Default keeps the</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="comment">// driver&#39;s standard route; override with -DTINYSIP_HOSYOND_CHANNEL_SELECT=</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="comment">// audio_tools::I2SChannelSelect::Left or ::Right if needed.</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        cfg.channel_format = TINYSIP_HOSYOND_CHANNEL_SELECT;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        cfg.buffer_count = I2S_BUFFER_COUNT;  <span class="comment">// the total buffer: buffer_count x buffer_size frames (see above)</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        cfg.buffer_size = I2S_BUFFER_SIZE;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> begin(cfg);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>};</div>
 </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">// the ES8311 codec of the board (I2S, microphone and speaker): one stream for both directions</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">inline</span> <a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a> audio;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>} <span class="comment">// namespace tinysip</span></div>
-<div class="ttc" id="aclasstinysip_1_1HosyondAudioStream_html"><div class="ttname"><a href="classtinysip_1_1HosyondAudioStream.html">tinysip::HosyondAudioStream</a></div><div class="ttdoc">Audio of the Hosyond ESP32-S3 board.</div><div class="ttdef"><b>Definition</b> <a href="HosyondESP32S3__28_8h_source.html#l00044">HosyondESP32S3_28.h:44</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1HosyondBoard_html"><div class="ttname"><a href="classtinysip_1_1HosyondBoard.html">tinysip::HosyondBoard</a></div><div class="ttdoc">The display board, with the pins of its SD card.</div><div class="ttdef"><b>Definition</b> <a href="HosyondESP32S3__28_8h_source.html#l00026">HosyondESP32S3_28.h:26</a></div></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment">// the ES8311 codec of the board (I2S, microphone and speaker): one stream for both directions</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">inline</span> <a class="code hl_class" href="classtinysip_1_1HosyondAudioStream.html">HosyondAudioStream</a> audio;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <span class="comment">// namespace tinysip</span></div>
+<div class="ttc" id="aclasstinysip_1_1HosyondAudioStream_html"><div class="ttname"><a href="classtinysip_1_1HosyondAudioStream.html">tinysip::HosyondAudioStream</a></div><div class="ttdoc">Audio of the Hosyond ESP32-S3 board.</div><div class="ttdef"><b>Definition</b> <a href="HosyondESP32S3__28_8h_source.html#l00050">HosyondESP32S3_28.h:50</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1HosyondBoard_html"><div class="ttname"><a href="classtinysip_1_1HosyondBoard.html">tinysip::HosyondBoard</a></div><div class="ttdoc">The display board, with the pins of its SD card.</div><div class="ttdef"><b>Definition</b> <a href="HosyondESP32S3__28_8h_source.html#l00032">HosyondESP32S3_28.h:32</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

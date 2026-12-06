@@ -19,6 +19,7 @@ var annotated_dup =
       [ "LogPage", "classtinysip_1_1LogPage.html", "classtinysip_1_1LogPage" ],
       [ "MessagesPage", "classtinysip_1_1MessagesPage.html", "classtinysip_1_1MessagesPage" ],
       [ "NumberChooserDialog", "classtinysip_1_1NumberChooserDialog.html", "classtinysip_1_1NumberChooserDialog" ],
+      [ "PageMenu", "classtinysip_1_1PageMenu.html", "classtinysip_1_1PageMenu" ],
       [ "PhoneConfig", "structtinysip_1_1PhoneConfig.html", "structtinysip_1_1PhoneConfig" ],
       [ "PhoneContact", "structtinysip_1_1PhoneContact.html", "structtinysip_1_1PhoneContact" ],
       [ "PhoneInfo", "structtinysip_1_1PhoneInfo.html", null ],

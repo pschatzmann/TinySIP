@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['deletecontact_0',['deleteContact',['../classtinysip_1_1TelephoneContext.html#ab456c833f9d066eb75a728d567ae847a',1,'tinysip::TelephoneContext']]],
-  ['dial_1',['dial',['../classtinysip_1_1TelephoneContext.html#acf9d285451537ae586060ce6e2f88b18',1,'tinysip::TelephoneContext']]],
-  ['discover_2',['discover',['../classtinysip_1_1TelephoneContext.html#a4d22352b690669c22cfe12081bb0f812',1,'tinysip::TelephoneContext']]]
+  ['cancelsettings_0',['cancelSettings',['../classtinysip_1_1TelephoneContext.html#aca03f417f140a787c2600f6ece58b8f9',1,'tinysip::TelephoneContext']]],
+  ['config_5ffile_1',['CONFIG_FILE',['../classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3',1,'tinysip::Telephone']]],
+  ['contactsonly_2',['contactsOnly',['../structtinysip_1_1PhoneConfig.html#ae856dc95c0454dc21a3e742eefdaaa1a',1,'tinysip::PhoneConfig']]]
 ];

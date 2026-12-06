@@ -52,8 +52,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AddUserDialog_8h_source.html",
-"classtinysip_1_1SipLogBuffer.html#a2937b51305979607ad6460b65e674fc2",
-"functions_func_c.html"
+"classtinysip_1_1SipJitterBuffer.html#af2f845bd2133562f9f2fc3b0575d514f",
+"functions_c.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

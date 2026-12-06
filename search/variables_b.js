@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['screen_0',['screen',['../classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053',1,'tinysip::TelephoneContext']]],
-  ['setcontactnumbers_1',['setContactNumbers',['../classtinysip_1_1TelephoneContext.html#a0bd49ba9517a5b1e5235d0e9634075e1',1,'tinysip::TelephoneContext']]],
-  ['showpage_2',['showPage',['../classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344',1,'tinysip::TelephoneContext']]],
-  ['showsettings_3',['showSettings',['../classtinysip_1_1TelephoneContext.html#aa2b88887fcea2e43dac8966fbc2c388a',1,'tinysip::TelephoneContext']]]
+  ['rate_0',['RATE',['../classtinysip_1_1SipRecording.html#a957ad6565ed1e522e8b20e8dc9216e49',1,'tinysip::SipRecording']]],
+  ['renamecontact_1',['renameContact',['../classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863',1,'tinysip::TelephoneContext']]],
+  ['ringtone_2',['ringtone',['../structtinysip_1_1PhoneConfig.html#a2d026f0787495d07822dc5a51ad95a77',1,'tinysip::PhoneConfig']]],
+  ['ringvolume_3',['ringVolume',['../structtinysip_1_1PhoneConfig.html#a407a0618c74d93b7555fc3e124b0d24f',1,'tinysip::PhoneConfig']]]
 ];

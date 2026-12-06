@@ -8,6 +8,7 @@ var dir_56a160ff5b9fb88ee97a4d23648a15b7 =
     [ "LogPage.h", "LogPage_8h_source.html", null ],
     [ "MessagesPage.h", "MessagesPage_8h_source.html", null ],
     [ "NumberChooserDialog.h", "NumberChooserDialog_8h_source.html", null ],
+    [ "PageMenu.h", "PageMenu_8h_source.html", null ],
     [ "PhonePage.h", "PhonePage_8h_source.html", null ],
     [ "SettingsPage.h", "SettingsPage_8h_source.html", null ],
     [ "SipTheme.h", "SipTheme_8h_source.html", null ],

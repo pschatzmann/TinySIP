@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['max_5ffile_5fbytes_0',['MAX_FILE_BYTES',['../classtinysip_1_1SipRecording.html#a85ffa036aeb9e32ea19ca11e6911f14b',1,'tinysip::SipRecording']]],
-  ['max_5fsamples_1',['MAX_SAMPLES',['../classtinysip_1_1SipRecording.html#ae19e79e07f70f452c566e4f6722edeee',1,'tinysip::SipRecording']]]
+  ['listdirectory_0',['listDirectory',['../classtinysip_1_1SipServerGUI.html#a59b6bb5d1c584a6be799c1cbe19eb55f',1,'tinysip::SipServerGUI']]],
+  ['logger_1',['logger',['../classtinysip_1_1SipLogger.html#adab730cbd0142fdfedc8d57b7ccde419',1,'tinysip::SipLogger']]]
 ];

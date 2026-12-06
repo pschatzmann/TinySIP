@@ -42,6 +42,8 @@ var hierarchy =
     [ "tinysip::DirectoryReader::OnNumber", "structtinysip_1_1DirectoryReader_1_1OnNumber.html", null ],
     [ "tinysip::DirectoryReader::OnOnline", "structtinysip_1_1DirectoryReader_1_1OnOnline.html", null ],
     [ "tinysip::DirectoryReader::OnVersion", "structtinysip_1_1DirectoryReader_1_1OnVersion.html", null ],
+    [ "tinysip::PageMenu< RGB_T >", "classtinysip_1_1PageMenu.html", null ],
+    [ "tinysip::PageMenu< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1PageMenu.html", null ],
     [ "tinysip::PhoneConfig", "structtinysip_1_1PhoneConfig.html", null ],
     [ "tinysip::PhoneContact", "structtinysip_1_1PhoneContact.html", null ],
     [ "tinysip::PhoneInfo", "structtinysip_1_1PhoneInfo.html", null ],
