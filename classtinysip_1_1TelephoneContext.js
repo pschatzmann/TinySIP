@@ -12,5 +12,7 @@ var classtinysip_1_1TelephoneContext =
     [ "renameContact", "classtinysip_1_1TelephoneContext.html#a020ae3d0d1108be83bd352aae9d43863", null ],
     [ "screen", "classtinysip_1_1TelephoneContext.html#aec71a64f50b9a0c7e780fda4ce7e9053", null ],
     [ "setContactNumbers", "classtinysip_1_1TelephoneContext.html#a0bd49ba9517a5b1e5235d0e9634075e1", null ],
-    [ "showPage", "classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344", null ]
+    [ "showPage", "classtinysip_1_1TelephoneContext.html#a25476b1d0a14206352d00707c2d87344", null ],
+    [ "showSettings", "classtinysip_1_1TelephoneContext.html#aa2b88887fcea2e43dac8966fbc2c388a", null ],
+    [ "updateTabs", "classtinysip_1_1TelephoneContext.html#a2c0fb353d21844496ccfa3ead5fb26f6", null ]
 ];

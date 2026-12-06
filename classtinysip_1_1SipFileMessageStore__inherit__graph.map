@@ -1,0 +1,5 @@
+<map id="tinysip::SipFileMessageStore&lt; FS_T &gt;" name="tinysip::SipFileMessageStore&lt; FS_T &gt;">
+<area shape="rect" id="Node000001" title="The text messages in a JSON file: they survive a restart of the server." alt="" coords="5,81,214,126"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipMessageStore.html" title="The text messages the server keeps for users that are offline." alt="" coords="17,5,202,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,112,81,107,79,108,51"/>
+</map>

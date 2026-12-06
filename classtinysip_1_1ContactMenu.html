@@ -111,8 +111,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2a5e25e75db5023e6e2162d26d425764" id="r_a2a5e25e75db5023e6e2162d26d425764"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a2a5e25e75db5023e6e2162d26d425764">begin</a> (const tinymd::Bounds &amp;pages)</td></tr>
 <tr class="memdesc:a2a5e25e75db5023e6e2162d26d425764"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the menu at the top right of the pages area.  <br /></td></tr>
 <tr class="separator:a2a5e25e75db5023e6e2162d26d425764"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a973d8f59850c70f637bc5000f60496bf" id="r_a973d8f59850c70f637bc5000f60496bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a973d8f59850c70f637bc5000f60496bf">setEditing</a> (bool editing)</td></tr>
+<tr class="memdesc:a973d8f59850c70f637bc5000f60496bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The second item is Edit, or Done while the contacts are edited (it ends the edit mode)  <br /></td></tr>
+<tr class="separator:a973d8f59850c70f637bc5000f60496bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27f44d61342588e4288c7a192e5d6734" id="r_a27f44d61342588e4288c7a192e5d6734"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a27f44d61342588e4288c7a192e5d6734">layout</a> ()</td></tr>
-<tr class="memdesc:a27f44d61342588e4288c7a192e5d6734"><td class="mdescLeft">&#160;</td><td class="mdescRight">The menu always has Add, Edit and Discover (in every mode)  <br /></td></tr>
+<tr class="memdesc:a27f44d61342588e4288c7a192e5d6734"><td class="mdescLeft">&#160;</td><td class="mdescRight">The menu always has Add, Edit, Discover and Settings (in every mode)  <br /></td></tr>
 <tr class="separator:a27f44d61342588e4288c7a192e5d6734"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -121,19 +124,21 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a3c9cbfcb31aaf30ecbb5b13f392f671a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The menu (a dialog): presented by <a class="el" href="classtinysip_1_1ContactsPage.html" title="The contacts page.">ContactsPage</a>.  <br /></td></tr>
 <tr class="separator:a3c9cbfcb31aaf30ecbb5b13f392f671a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa54a0c339ea5a7aae824b380d43bce49" id="r_aa54a0c339ea5a7aae824b380d43bce49"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#aa54a0c339ea5a7aae824b380d43bce49">onAdd</a></td></tr>
-<tr class="memdesc:aa54a0c339ea5a7aae824b380d43bce49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The three items: each one closes the menu, then runs its action.  <br /></td></tr>
+<tr class="memdesc:aa54a0c339ea5a7aae824b380d43bce49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The items: each one closes the menu, then runs its action.  <br /></td></tr>
 <tr class="separator:aa54a0c339ea5a7aae824b380d43bce49"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0116dab78fb7fa28e7d6f41de32b24ad" id="r_a0116dab78fb7fa28e7d6f41de32b24ad"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a0116dab78fb7fa28e7d6f41de32b24ad">onEdit</a></td></tr>
 <tr class="separator:a0116dab78fb7fa28e7d6f41de32b24ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f7c37f76e1c71ae90dde449a64931e6" id="r_a7f7c37f76e1c71ae90dde449a64931e6"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a7f7c37f76e1c71ae90dde449a64931e6">onDiscover</a></td></tr>
 <tr class="separator:a7f7c37f76e1c71ae90dde449a64931e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e266b781c49f6f446223a58e26bbbc2" id="r_a5e266b781c49f6f446223a58e26bbbc2"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactMenu.html#a5e266b781c49f6f446223a58e26bbbc2">onSettings</a></td></tr>
+<tr class="separator:a5e266b781c49f6f446223a58e26bbbc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename RGB_T&gt;<br />
 class tinysip::ContactMenu&lt; RGB_T &gt;</div><p>Menu of a contact row. </p>
-<p>The menu of a contact row, shown as a dialog with the actions of the contact: Add, Edit and Discover. Each action closes the menu and then calls its callback. </p>
+<p>The menu of a contact row, shown as a dialog with the actions of the contact: Add, Edit, Discover and Settings. Each action closes the menu and then calls its callback. </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00021">21</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00022">22</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab0d260fb54c89bb2fd1f2ee051528971" name="ab0d260fb54c89bb2fd1f2ee051528971"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab0d260fb54c89bb2fd1f2ee051528971">&#9670;&#160;</a></span>ContactMenu()</h2>
@@ -163,7 +168,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Creates the menu on the telephone's context. </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00032">32</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00034">34</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
 </div>
 </div>
@@ -196,9 +201,9 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Builds the menu at the top right of the pages area. </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00035">35</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00037">37</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
-<p class="reference">References <a class="el" href="ContactMenu_8h_source.html#l00063">tinysip::ContactMenu&lt; RGB_T &gt;::layout()</a>, <a class="el" href="ContactMenu_8h_source.html#l00027">tinysip::ContactMenu&lt; RGB_T &gt;::onAdd</a>, and <a class="el" href="ContactMenu_8h_source.html#l00024">tinysip::ContactMenu&lt; RGB_T &gt;::view</a>.</p>
+<p class="reference">References <a class="el" href="ContactMenu_8h_source.html#l00074">tinysip::ContactMenu&lt; RGB_T &gt;::layout()</a>, <a class="el" href="ContactMenu_8h_source.html#l00028">tinysip::ContactMenu&lt; RGB_T &gt;::onAdd</a>, and <a class="el" href="ContactMenu_8h_source.html#l00025">tinysip::ContactMenu&lt; RGB_T &gt;::view</a>.</p>
 
 </div>
 </div>
@@ -227,13 +232,45 @@ template&lt;typename RGB_T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>The menu always has Add, Edit and Discover (in every mode) </p>
+<p>The menu always has Add, Edit, Discover and Settings (in every mode) </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00063">63</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00074">74</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
-<p class="reference">References <a class="el" href="ContactMenu_8h_source.html#l00024">tinysip::ContactMenu&lt; RGB_T &gt;::view</a>.</p>
+<p class="reference">References <a class="el" href="ContactMenu_8h_source.html#l00025">tinysip::ContactMenu&lt; RGB_T &gt;::view</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00035">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00037">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="a973d8f59850c70f637bc5000f60496bf" name="a973d8f59850c70f637bc5000f60496bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a973d8f59850c70f637bc5000f60496bf">&#9670;&#160;</a></span>setEditing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtinysip_1_1ContactMenu.html">tinysip::ContactMenu</a>&lt; RGB_T &gt;::setEditing </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>editing</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The second item is Edit, or Done while the contacts are edited (it ends the edit mode) </p>
+
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00071">71</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
 </div>
 </div>
@@ -252,11 +289,11 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>The three items: each one closes the menu, then runs its action. </p>
+<p>The items: each one closes the menu, then runs its action. </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00027">27</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00028">28</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00035">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00037">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -274,7 +311,7 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00029">29</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00030">30</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
 </div>
 </div>
@@ -292,7 +329,25 @@ template&lt;typename RGB_T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00028">28</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00029">29</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+
+</div>
+</div>
+<a id="a5e266b781c49f6f446223a58e26bbbc2" name="a5e266b781c49f6f446223a58e26bbbc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e266b781c49f6f446223a58e26bbbc2">&#9670;&#160;</a></span>onSettings</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void()&gt; <a class="el" href="classtinysip_1_1ContactMenu.html">tinysip::ContactMenu</a>&lt; RGB_T &gt;::onSettings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00031">31</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
 </div>
 </div>
@@ -312,9 +367,9 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>The menu (a dialog): presented by <a class="el" href="classtinysip_1_1ContactsPage.html" title="The contacts page.">ContactsPage</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00024">24</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ContactMenu_8h_source.html#l00025">25</a> of file <a class="el" href="ContactMenu_8h_source.html">ContactMenu.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00035">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="ContactMenu_8h_source.html#l00063">tinysip::ContactMenu&lt; RGB_T &gt;::layout()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ContactMenu_8h_source.html#l00037">tinysip::ContactMenu&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="ContactMenu_8h_source.html#l00074">tinysip::ContactMenu&lt; RGB_T &gt;::layout()</a>.</p>
 
 </div>
 </div>

@@ -7,5 +7,6 @@ var searchData=
   ['contactmenu_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_4',['ContactMenu&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactMenu.html',1,'tinysip']]],
   ['contactnumber_5',['ContactNumber',['../structtinysip_1_1ContactNumber.html',1,'tinysip']]],
   ['contactspage_6',['ContactsPage',['../classtinysip_1_1ContactsPage.html',1,'tinysip']]],
-  ['contactspage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_7',['ContactsPage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactsPage.html',1,'tinysip']]]
+  ['contactspage_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_7',['ContactsPage&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactsPage.html',1,'tinysip']]],
+  ['conversation_8',['Conversation',['../structtinysip_1_1MessagesPage_1_1Conversation.html',1,'tinysip::MessagesPage']]]
 ];

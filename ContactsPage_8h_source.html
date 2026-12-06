@@ -143,184 +143,188 @@ $(document).ready(function(){initNavTree('ContactsPage_8h_source.html',''); init
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>      <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">refresh</a>();</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    };</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    menu_.onDiscover = [<span class="keyword">this</span>]() { ctx_.discover(); };</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    edit_.onDelete = [<span class="keyword">this</span>](<span class="keyword">const</span> std::string&amp; name) { delete_.show(name); };</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    menu_.onSettings = [<span class="keyword">this</span>]() {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>      <span class="keywordflow">if</span> (ctx_.showSettings) ctx_.showSettings();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    };</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    edit_.onDelete = [<span class="keyword">this</span>](<span class="keyword">const</span> std::string&amp; name) { delete_.show(name); };</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  }</div>
 </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"></span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">  /// Builds the page in pages, with its menu and dialogs</span></div>
-<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">   48</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">begin</a>(<span class="keyword">const</span> tinymd::Bounds&amp; pages) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">const</span> int32_t x = pages.x;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">const</span> int32_t y = pages.y;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">const</span> int32_t w = pages.w;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> int32_t margin = kTelephoneMargin;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">const</span> int32_t rowY = y + 40;  <span class="comment">// below the title (y + 4, 28 high)</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">const</span> int32_t rowStep = 32;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    rowW_ = w - 2 * margin;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.bounds = pages;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    title_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, 28), <span class="stringliteral">&quot;Contacts&quot;</span>,</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                                  tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    title_.setOnBackground(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(title_);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    menuButton_ = tinymd::IconButton&lt;RGB_T&gt;(tinymd::Bounds(x + w - 44, y + 2, 36, 36), tinymd::drawMenu&lt;RGB_T&gt;);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    menuButton_.onClick = [<span class="keyword">this</span>]() { <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">showMenu</a>(); };</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    menuButton_.visible = <span class="keyword">true</span>;  <span class="comment">// in every mode: Discover is always in the menu</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(menuButton_);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    rows_.resize(kTelephoneMaxContacts);  <span class="comment">// sized before any row is added (the container keeps pointers)</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; kTelephoneMaxContacts; i++) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>      <span class="keyword">const</span> int32_t rowTop = rowY + <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(i) * rowStep;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>      tinymd::Button&lt;RGB_T&gt;&amp; b = rows_[i].button;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      b = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + margin, rowTop, rowW_, 28), <span class="stringliteral">&quot;&quot;</span>, tinymd::ButtonVariant::kTonal);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      b.onClick = [<span class="keyword">this</span>, i]() { select(i); };</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(b);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <a class="code hl_class" href="classtinysip_1_1PresenceIcon.html">PresenceIcon&lt;RGB_T&gt;</a>&amp; icon = rows_[i].icon;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      icon.bounds = tinymd::Bounds(x + margin + 12, rowTop + 6, 16, 16);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      icon.visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(icon);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      tinymd::IconButton&lt;RGB_T&gt;&amp; edit = rows_[i].edit;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      edit = tinymd::IconButton&lt;RGB_T&gt;(tinymd::Bounds(x + w - margin - kContactIconW, rowTop, kContactIconW, 28),</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                                       drawEditGlyph&lt;RGB_T&gt;);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>      edit.onClick = [<span class="keyword">this</span>, i]() { <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">showEdit</a>(i); };</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      edit.visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(edit);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    menu_.begin(pages);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    edit_.begin(pages);</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    delete_.begin(pages);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    numbers_.begin(pages);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"></span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">  /// Builds the page in pages, with its menu and dialogs</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">   51</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">begin</a>(<span class="keyword">const</span> tinymd::Bounds&amp; pages) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> int32_t x = pages.x;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">const</span> int32_t y = pages.y;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">const</span> int32_t w = pages.w;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> int32_t margin = kTelephoneMargin;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">const</span> int32_t rowY = y + 40;  <span class="comment">// below the title (y + 4, 28 high)</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">const</span> int32_t rowStep = 32;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    rowW_ = w - 2 * margin;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.bounds = pages;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    title_ = tinymd::Label&lt;RGB_T&gt;(tinymd::Bounds(x + margin, y + 4, w - 2 * margin, 28), <span class="stringliteral">&quot;Contacts&quot;</span>,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                                  tinymd::TypographyRole::kTitle, tinymd::TextAlign::kCenter);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    title_.setOnBackground(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(title_);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    menuButton_ = tinymd::IconButton&lt;RGB_T&gt;(tinymd::Bounds(x + w - 44, y + 2, 36, 36), tinymd::drawMenu&lt;RGB_T&gt;);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    menuButton_.onClick = [<span class="keyword">this</span>]() { <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">showMenu</a>(); };</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    menuButton_.visible = <span class="keyword">true</span>;  <span class="comment">// in every mode: Discover is always in the menu</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(menuButton_);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    rows_.resize(kTelephoneMaxContacts);  <span class="comment">// sized before any row is added (the container keeps pointers)</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; kTelephoneMaxContacts; i++) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      <span class="keyword">const</span> int32_t rowTop = rowY + <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(i) * rowStep;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      tinymd::Button&lt;RGB_T&gt;&amp; b = rows_[i].button;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      b = tinymd::Button&lt;RGB_T&gt;(tinymd::Bounds(x + margin, rowTop, rowW_, 28), <span class="stringliteral">&quot;&quot;</span>, tinymd::ButtonVariant::kTonal);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      b.onClick = [<span class="keyword">this</span>, i]() { select(i); };</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(b);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      <a class="code hl_class" href="classtinysip_1_1PresenceIcon.html">PresenceIcon&lt;RGB_T&gt;</a>&amp; icon = rows_[i].icon;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      icon.bounds = tinymd::Bounds(x + margin + 12, rowTop + 6, 16, 16);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      icon.visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(icon);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>      tinymd::IconButton&lt;RGB_T&gt;&amp; edit = rows_[i].edit;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      edit = tinymd::IconButton&lt;RGB_T&gt;(tinymd::Bounds(x + w - margin - kContactIconW, rowTop, kContactIconW, 28),</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                                       drawEditGlyph&lt;RGB_T&gt;);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>      edit.onClick = [<span class="keyword">this</span>, i]() { <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">showEdit</a>(i); };</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      edit.visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>      <a class="code hl_variable" href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">view</a>.addChild(edit);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    menu_.begin(pages);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    edit_.begin(pages);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    delete_.begin(pages);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    numbers_.begin(pages);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
 </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment"></span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">  /// The labels of the rows: the name and the number, and the presence icon. While the contacts are</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">  /// edited, the name is narrower and the Edit icon sits at its right.</span></div>
-<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">   91</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">refresh</a>() {</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (rows_.size() &lt; kTelephoneMaxContacts) <span class="keywordflow">return</span>;  <span class="comment">// begin() has not built the rows yet</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> editing = ctx_.state.contactsEditing;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; kTelephoneMaxContacts; i++) {</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      tinymd::Button&lt;RGB_T&gt;&amp; b = rows_[i].button;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      <a class="code hl_class" href="classtinysip_1_1PresenceIcon.html">PresenceIcon&lt;RGB_T&gt;</a>&amp; icon = rows_[i].icon;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>      <span class="keyword">const</span> <span class="keywordtype">bool</span> hasRow = i &lt; list.size();</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      b.bounds.w = editing ? rowW_ - kContactIconsSpace : rowW_;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      rows_[i].edit.visible = editing &amp;&amp; hasRow;  <span class="comment">// every row: the numbers, or the name of a manual row</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <span class="keywordflow">if</span> (list.empty()) {  <span class="comment">// one row explains how to add contacts</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        b.setLabel(ctx_.state.contactsEditable ? <span class="stringliteral">&quot;No contacts yet&quot;</span> : <span class="stringliteral">&quot;No users on the server&quot;</span>);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        b.enabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        b.visible = i == 0;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        icon.visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (hasRow) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneContact.html">PhoneContact</a>&amp; c = list[i];</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keyword">const</span> std::string number = c.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#af57adb62e71e0a71b07f795e6410445e">number</a>();</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keyword">const</span> std::string label = number.empty() ? c.name : c.name + <span class="stringliteral">&quot;  &quot;</span> + number;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        b.setLabel(label.c_str());  <span class="comment">// Button keeps its own copy of the text</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        b.enabled = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        b.visible = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        icon.online = c.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a0d667c80bab8752561c12792657935d9">isOnline</a>() || ctx_.client.isPresenceOpen(String(c.name.c_str()));</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        icon.visible = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        b.visible = <span class="keyword">false</span>;  <span class="comment">// unused row</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        icon.visible = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    ctx_.invalidate();</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment"></span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">  /// The labels of the rows: the name and the number, and the presence icon. While the contacts are</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">  /// edited, the name is narrower and the Edit icon sits at its right.</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">   94</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">refresh</a>() {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span> (rows_.size() &lt; kTelephoneMaxContacts) <span class="keywordflow">return</span>;  <span class="comment">// begin() has not built the rows yet</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> editing = ctx_.state.contactsEditing;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; kTelephoneMaxContacts; i++) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      tinymd::Button&lt;RGB_T&gt;&amp; b = rows_[i].button;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      <a class="code hl_class" href="classtinysip_1_1PresenceIcon.html">PresenceIcon&lt;RGB_T&gt;</a>&amp; icon = rows_[i].icon;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <span class="keyword">const</span> <span class="keywordtype">bool</span> hasRow = i &lt; list.size();</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      b.bounds.w = editing ? rowW_ - kContactIconsSpace : rowW_;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      rows_[i].edit.visible = editing &amp;&amp; hasRow;  <span class="comment">// every row: the numbers, or the name of a manual row</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      <span class="keywordflow">if</span> (list.empty()) {  <span class="comment">// one row explains how to add contacts</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        b.setLabel(ctx_.state.contactsEditable ? <span class="stringliteral">&quot;No contacts yet&quot;</span> : <span class="stringliteral">&quot;No users on the server&quot;</span>);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        b.enabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        b.visible = i == 0;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        icon.visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (hasRow) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneContact.html">PhoneContact</a>&amp; c = list[i];</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keyword">const</span> std::string number = c.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#af57adb62e71e0a71b07f795e6410445e">number</a>();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keyword">const</span> std::string label = number.empty() ? c.name : c.name + <span class="stringliteral">&quot;  &quot;</span> + number;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        b.setLabel(label.c_str());  <span class="comment">// Button keeps its own copy of the text</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        b.enabled = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        b.visible = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        icon.online = c.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a0d667c80bab8752561c12792657935d9">isOnline</a>() || ctx_.client.isPresenceOpen(String(c.name.c_str()));</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        icon.visible = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        b.visible = <span class="keyword">false</span>;  <span class="comment">// unused row</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        icon.visible = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>      }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    ctx_.invalidate();</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  }</div>
 </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment"></span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">  /// The menu switches its layout when the contacts are editable or not (Add and Edit are always there)</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">  124</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">layoutMenu</a>() { menu_.layout(); }</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment"></span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">  /// The menu of the page, as its button does</span></div>
-<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">  127</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">showMenu</a>() {</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (ctx_.screen) ctx_.screen-&gt;presentDialog(menu_.view);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">  /// The menu switches its layout when the contacts are editable or not (Add and Edit are always there)</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">  127</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">layoutMenu</a>() { menu_.layout(); }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment"></span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment">  /// The menu of the page, as its button does</span></div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">  130</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">showMenu</a>() {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    menu_.setEditing(ctx_.state.contactsEditing);  <span class="comment">// Edit, or Done while the Edit icons are shown</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">if</span> (ctx_.screen) ctx_.screen-&gt;presentDialog(menu_.view);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  }</div>
 </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment"></span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment">  /// The Add dialog</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">  132</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">showAdd</a>() { edit_.showAdd(); }</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment"></span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment">  /// The Edit dialog of a row of the list (as the Edit icon does)</span></div>
-<div class="foldopen" id="foldopen00135" data-start="{" data-end="}">
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">  135</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">showEdit</a>(<span class="keywordtype">size_t</span> row) {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordflow">if</span> (row &lt; list.size()) edit_.showEdit(list[row]);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>  }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment"></span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment">  /// The Add dialog</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">  136</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">showAdd</a>() { edit_.showAdd(); }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment"></span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">  /// The Edit dialog of a row of the list (as the Edit icon does)</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">  139</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">showEdit</a>(<span class="keywordtype">size_t</span> row) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">if</span> (row &lt; list.size()) edit_.showEdit(list[row]);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>  }</div>
 </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment"></span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">  /// The delete confirmation of a row of the list</span></div>
-<div class="foldopen" id="foldopen00141" data-start="{" data-end="}">
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">  141</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">showDelete</a>(<span class="keywordtype">size_t</span> row) {</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">if</span> (row &lt; list.size()) delete_.show(list[row].name);</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>  }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment"></span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">  /// The delete confirmation of a row of the list</span></div>
+<div class="foldopen" id="foldopen00145" data-start="{" data-end="}">
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">  145</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">showDelete</a>(<span class="keywordtype">size_t</span> row) {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordflow">if</span> (row &lt; list.size()) delete_.show(list[row].name);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>  }</div>
 </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment"></span> </div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">  /// The numbers of an address, to choose the one to call</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">  147</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">showNumbers</a>(<span class="keyword">const</span> std::string&amp; name) { numbers_.show(name, <span class="keyword">true</span>); }</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="comment"></span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="comment">  /// A tap on a row (as the row&#39;s button does): dials the address, or lists its numbers when it has several</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">  150</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">tap</a>(<span class="keywordtype">size_t</span> index) { select(index); }</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> <span class="keyword">private</span>:<span class="comment"></span></div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">  /// A row was tapped: one number is dialed at once, several open the list to choose from</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment"></span>  <span class="keywordtype">void</span> select(<span class="keywordtype">size_t</span> index) {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordflow">if</span> (index &gt;= list.size() || ctx_.state.contactsEditing) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneContact.html">PhoneContact</a>&amp; row = list[index];</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordflow">if</span> (row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#adb3da0e83548e89d3ce99115c8ee8d02">has</a>(kSourceOwn)) {</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>      <span class="comment">// this phone&#39;s own address is not called: only its alternative numbers (added by hand) are</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>      <span class="keyword">const</span> std::vector&lt;ContactNumber&gt;&amp; alternatives = row.manual;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>      <span class="keywordflow">if</span> (alternatives.size() &gt; 1) {</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        numbers_.show(row.name, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (alternatives.size() == 1) {</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        ctx_.dial(alternatives[0].dial);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      }</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>      <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    }</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordflow">if</span> (row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a78f93ad0fe348436d6076b0fd1f702fa">numbers</a>().size() &gt; 1) {</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      numbers_.show(row.name, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="comment"></span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment">  /// The numbers of an address, to choose the one to call</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">  151</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">showNumbers</a>(<span class="keyword">const</span> std::string&amp; name) { numbers_.show(name, <span class="keyword">true</span>); }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment"></span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">  /// A tap on a row (as the row&#39;s button does): dials the address, or lists its numbers when it has several</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">  154</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">tap</a>(<span class="keywordtype">size_t</span> index) { select(index); }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> <span class="keyword">private</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="comment">  /// A row was tapped: one number is dialed at once, several open the list to choose from</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment"></span>  <span class="keywordtype">void</span> select(<span class="keywordtype">size_t</span> index) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">const</span> <span class="keyword">auto</span> list = ctx_.contacts.rows();</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordflow">if</span> (index &gt;= list.size() || ctx_.state.contactsEditing) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtinysip_1_1PhoneContact.html">PhoneContact</a>&amp; row = list[index];</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordflow">if</span> (row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#adb3da0e83548e89d3ce99115c8ee8d02">has</a>(kSourceOwn)) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>      <span class="comment">// this phone&#39;s own address is not called: only its alternative numbers (added by hand) are</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>      <span class="keyword">const</span> std::vector&lt;ContactNumber&gt;&amp; alternatives = row.manual;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      <span class="keywordflow">if</span> (alternatives.size() &gt; 1) {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        numbers_.show(row.name, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (alternatives.size() == 1) {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        ctx_.dial(alternatives[0].dial);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      }</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>      <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    }</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    ctx_.dial(row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a23a924242cd4fe30ab25a1aff69b38dd">dialTarget</a>());</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  }</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="comment"></span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">  /**</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">   * @brief Widgets of one row of the contacts page.</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">   *</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">   * The widgets of one row of the contacts page: the button, the presence icon,</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">   * the edit icon and the source icons.</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">   */</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keyword">struct </span>Row {</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    tinymd::Button&lt;RGB_T&gt; button;</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    PresenceIcon&lt;RGB_T&gt; icon;</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    tinymd::IconButton&lt;RGB_T&gt; edit;  <span class="comment">// the Edit icon, shown while editing</span></div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  };</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  TelephoneContext&lt;RGB_T&gt;&amp; ctx_;</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  tinymd::Label&lt;RGB_T&gt; title_;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  tinymd::IconButton&lt;RGB_T&gt; menuButton_;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>  std::vector&lt;Row&gt; rows_;  <span class="comment">// sized in begin()</span></div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>  int32_t rowW_ = 0;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  ContactMenu&lt;RGB_T&gt; menu_;</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  ContactEditDialog&lt;RGB_T&gt; edit_;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  DeleteContactDialog&lt;RGB_T&gt; delete_;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  NumberChooserDialog&lt;RGB_T&gt; numbers_;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>};</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">if</span> (row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a78f93ad0fe348436d6076b0fd1f702fa">numbers</a>().size() &gt; 1) {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>      numbers_.show(row.name, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    ctx_.dial(row.<a class="code hl_function" href="structtinysip_1_1PhoneContact.html#a23a924242cd4fe30ab25a1aff69b38dd">dialTarget</a>());</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>  }</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment"></span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">  /**</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">   * @brief Widgets of one row of the contacts page.</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment">   *</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment">   * The widgets of one row of the contacts page: the button, the presence icon,</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="comment">   * the edit icon and the source icons.</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment">   */</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  <span class="keyword">struct </span>Row {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    tinymd::Button&lt;RGB_T&gt; button;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    PresenceIcon&lt;RGB_T&gt; icon;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    tinymd::IconButton&lt;RGB_T&gt; edit;  <span class="comment">// the Edit icon, shown while editing</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  };</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>  TelephoneContext&lt;RGB_T&gt;&amp; ctx_;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  tinymd::Label&lt;RGB_T&gt; title_;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  tinymd::IconButton&lt;RGB_T&gt; menuButton_;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  std::vector&lt;Row&gt; rows_;  <span class="comment">// sized in begin()</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  int32_t rowW_ = 0;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  ContactMenu&lt;RGB_T&gt; menu_;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>  ContactEditDialog&lt;RGB_T&gt; edit_;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>  DeleteContactDialog&lt;RGB_T&gt; delete_;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  NumberChooserDialog&lt;RGB_T&gt; numbers_;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>};</div>
 </div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="ttc" id="aclasstinysip_1_1ContactsPage_html"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html">tinysip::ContactsPage</a></div><div class="ttdoc">The contacts page.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00030">ContactsPage.h:30</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a3aef6ffe59d27f1328eadbd1f94ed43b"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">tinysip::ContactsPage::showMenu</a></div><div class="ttdeci">void showMenu()</div><div class="ttdoc">The menu of the page, as its button does.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00127">ContactsPage.h:127</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a41a3fc6386f13648a26cc19142cc49fd"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">tinysip::ContactsPage::tap</a></div><div class="ttdeci">void tap(size_t index)</div><div class="ttdoc">A tap on a row (as the row's button does): dials the address, or lists its numbers when it has severa...</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00150">ContactsPage.h:150</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a57556bfcafb5dc01358b5d475a5aa6e3"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">tinysip::ContactsPage::showNumbers</a></div><div class="ttdeci">void showNumbers(const std::string &amp;name)</div><div class="ttdoc">The numbers of an address, to choose the one to call.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00147">ContactsPage.h:147</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a672a5a9c8e389baf240655aeaa9ed48d"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">tinysip::ContactsPage::showAdd</a></div><div class="ttdeci">void showAdd()</div><div class="ttdoc">The Add dialog.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00132">ContactsPage.h:132</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a7ef3f255634afbefdb26ab950ca625f6"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">tinysip::ContactsPage::refresh</a></div><div class="ttdeci">void refresh()</div><div class="ttdoc">The labels of the rows: the name and the number, and the presence icon.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00091">ContactsPage.h:91</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a860891ac74fe0b11fde960df17a9f45e"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">tinysip::ContactsPage::begin</a></div><div class="ttdeci">void begin(const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the page in pages, with its menu and dialogs.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00048">ContactsPage.h:48</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_aa604dd7005b7519ce37986a52d400702"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">tinysip::ContactsPage::layoutMenu</a></div><div class="ttdeci">void layoutMenu()</div><div class="ttdoc">The menu switches its layout when the contacts are editable or not (Add and Edit are always there)</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00124">ContactsPage.h:124</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_aad06965a69c96af5abaeb669545969dc"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">tinysip::ContactsPage::showEdit</a></div><div class="ttdeci">void showEdit(size_t row)</div><div class="ttdoc">The Edit dialog of a row of the list (as the Edit icon does)</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00135">ContactsPage.h:135</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a3aef6ffe59d27f1328eadbd1f94ed43b"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a3aef6ffe59d27f1328eadbd1f94ed43b">tinysip::ContactsPage::showMenu</a></div><div class="ttdeci">void showMenu()</div><div class="ttdoc">The menu of the page, as its button does.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00130">ContactsPage.h:130</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a41a3fc6386f13648a26cc19142cc49fd"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd">tinysip::ContactsPage::tap</a></div><div class="ttdeci">void tap(size_t index)</div><div class="ttdoc">A tap on a row (as the row's button does): dials the address, or lists its numbers when it has severa...</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00154">ContactsPage.h:154</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a57556bfcafb5dc01358b5d475a5aa6e3"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a57556bfcafb5dc01358b5d475a5aa6e3">tinysip::ContactsPage::showNumbers</a></div><div class="ttdeci">void showNumbers(const std::string &amp;name)</div><div class="ttdoc">The numbers of an address, to choose the one to call.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00151">ContactsPage.h:151</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a672a5a9c8e389baf240655aeaa9ed48d"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a672a5a9c8e389baf240655aeaa9ed48d">tinysip::ContactsPage::showAdd</a></div><div class="ttdeci">void showAdd()</div><div class="ttdoc">The Add dialog.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00136">ContactsPage.h:136</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a7ef3f255634afbefdb26ab950ca625f6"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a7ef3f255634afbefdb26ab950ca625f6">tinysip::ContactsPage::refresh</a></div><div class="ttdeci">void refresh()</div><div class="ttdoc">The labels of the rows: the name and the number, and the presence icon.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00094">ContactsPage.h:94</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_a860891ac74fe0b11fde960df17a9f45e"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#a860891ac74fe0b11fde960df17a9f45e">tinysip::ContactsPage::begin</a></div><div class="ttdeci">void begin(const tinymd::Bounds &amp;pages)</div><div class="ttdoc">Builds the page in pages, with its menu and dialogs.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00051">ContactsPage.h:51</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_aa604dd7005b7519ce37986a52d400702"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#aa604dd7005b7519ce37986a52d400702">tinysip::ContactsPage::layoutMenu</a></div><div class="ttdeci">void layoutMenu()</div><div class="ttdoc">The menu switches its layout when the contacts are editable or not (Add and Edit are always there)</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00127">ContactsPage.h:127</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_aad06965a69c96af5abaeb669545969dc"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#aad06965a69c96af5abaeb669545969dc">tinysip::ContactsPage::showEdit</a></div><div class="ttdeci">void showEdit(size_t row)</div><div class="ttdoc">The Edit dialog of a row of the list (as the Edit icon does)</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00139">ContactsPage.h:139</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1ContactsPage_html_acfb79bbf2fa78f83af3bbb1863c44788"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#acfb79bbf2fa78f83af3bbb1863c44788">tinysip::ContactsPage::ContactsPage</a></div><div class="ttdeci">ContactsPage(TelephoneContext&lt; RGB_T &gt; &amp;ctx)</div><div class="ttdoc">Creates the page on the telephone's context.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00036">ContactsPage.h:36</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_adad9a9413b830b385d3526488665dd7e"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">tinysip::ContactsPage::showDelete</a></div><div class="ttdeci">void showDelete(size_t row)</div><div class="ttdoc">The delete confirmation of a row of the list.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00141">ContactsPage.h:141</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1ContactsPage_html_adad9a9413b830b385d3526488665dd7e"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#adad9a9413b830b385d3526488665dd7e">tinysip::ContactsPage::showDelete</a></div><div class="ttdeci">void showDelete(size_t row)</div><div class="ttdoc">The delete confirmation of a row of the list.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00145">ContactsPage.h:145</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1ContactsPage_html_affbd9cc9010b40ca1077b12bf0fac3ab"><div class="ttname"><a href="classtinysip_1_1ContactsPage.html#affbd9cc9010b40ca1077b12bf0fac3ab">tinysip::ContactsPage::view</a></div><div class="ttdeci">tinymd::Container&lt; RGB_T &gt; view</div><div class="ttdoc">The page: TelephoneGUI adds it to the screen.</div><div class="ttdef"><b>Definition</b> <a href="ContactsPage_8h_source.html#l00033">ContactsPage.h:33</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1PresenceIcon_html"><div class="ttname"><a href="classtinysip_1_1PresenceIcon.html">tinysip::PresenceIcon</a></div><div class="ttdoc">Presence icon of a contact.</div><div class="ttdef"><b>Definition</b> <a href="TelephoneWidgets_8h_source.html#l00075">TelephoneWidgets.h:75</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1TelephoneContext_html"><div class="ttname"><a href="classtinysip_1_1TelephoneContext.html">tinysip::TelephoneContext</a></div><div class="ttdoc">Context shared by the pages.</div><div class="ttdef"><b>Definition</b> <a href="TelephoneContext_8h_source.html#l00089">TelephoneContext.h:89</a></div></div>

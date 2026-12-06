@@ -1,6 +1,8 @@
 var classtinysip_1_1SipClient =
 [
     [ "IncomingFilter", "classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874", null ],
+    [ "MessageCallback", "classtinysip_1_1SipClient.html#af4200cfdc17ecfbbfe8f2a2a24023ee7", null ],
+    [ "MessageResultCallback", "classtinysip_1_1SipClient.html#ad075b2d6047956cd8fe6041b3760059f", null ],
     [ "UserEntry", "classtinysip_1_1SipClient.html#a5a52a26d8f39e0546738eb5a5b59a962", null ],
     [ "answer", "classtinysip_1_1SipClient.html#a0394cc4df3d020ac8bae924e2d448945", null ],
     [ "begin", "classtinysip_1_1SipClient.html#a7b434602c1d1e87ef844112816345ad8", null ],
@@ -19,6 +21,8 @@ var classtinysip_1_1SipClient =
     [ "onCallState", "classtinysip_1_1SipClient.html#a1b9cf6ccf028e23924043c5f91569161", null ],
     [ "onDirectory", "classtinysip_1_1SipClient.html#a125f1ea78fa00213844fabd2aefa4b0c", null ],
     [ "onDirectoryUnsupported", "classtinysip_1_1SipClient.html#ab4c8c7ceb7358ca8952bdfdc629c1951", null ],
+    [ "onMessage", "classtinysip_1_1SipClient.html#a55df608c176e5dc26fed48aa0876927c", null ],
+    [ "onMessageResult", "classtinysip_1_1SipClient.html#a94c7385bb65aaadfded808bc4da65520", null ],
     [ "onPresence", "classtinysip_1_1SipClient.html#ad33de10daf4d628e018e39c284ff25c0", null ],
     [ "onRegistration", "classtinysip_1_1SipClient.html#aec07cebaeaafa917dc1c882e4f6cd031", null ],
     [ "peer", "classtinysip_1_1SipClient.html#a9a94322c8d077dc603d4e4ec9022f36c", null ],
@@ -27,6 +31,7 @@ var classtinysip_1_1SipClient =
     [ "registerNow", "classtinysip_1_1SipClient.html#a17d44309c93a34ae96ed911ff575c2ea", null ],
     [ "reject", "classtinysip_1_1SipClient.html#a69854c2c8dca9e968c91d2c2b251ae66", null ],
     [ "remoteMedia", "classtinysip_1_1SipClient.html#a51c381ed752d84534e2d6f5de49ce6e9", null ],
+    [ "sendMessage", "classtinysip_1_1SipClient.html#a7001bd9e371a0fe1bc27233e863ff5a9", null ],
     [ "setIncomingFilter", "classtinysip_1_1SipClient.html#acd024777a71fdf12cef37df1e81f9d58", null ],
     [ "setLocalAddress", "classtinysip_1_1SipClient.html#a53a83811df1513db4257e8e4d9096e47", null ],
     [ "setRtpPort", "classtinysip_1_1SipClient.html#a1cbaa092375ad3f99d8cc0b9a525a1ba", null ],

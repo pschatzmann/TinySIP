@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['add_0',['add',['../classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92',1,'tinysip::ContactList']]],
+  ['add_0',['add',['../classtinysip_1_1SipMessageStore.html#a23633076467978c72d184df5df4dbea7',1,'tinysip::SipMessageStore::add()'],['../classtinysip_1_1SipRamMessageStore.html#a5fb12964af6ab302452fb3a1e88398bb',1,'tinysip::SipRamMessageStore::add()'],['../classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49',1,'tinysip::SipFileMessageStore::add()'],['../classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92',1,'tinysip::ContactList::add()']]],
   ['addaccount_1',['addAccount',['../classtinysip_1_1SipServer.html#a4e2a1fff0337b795056c57192cf4e3f1',1,'tinysip::SipServer']]],
   ['addaccountha1_2',['addAccountHa1',['../classtinysip_1_1SipServer.html#ab14694b93290fe3f6f0a5511524082d4',1,'tinysip::SipServer']]],
   ['addcontact_3',['addContact',['../classtinysip_1_1TelephoneGUI.html#a4fffe445649d3da78f2a87bfba3a4870',1,'tinysip::TelephoneGUI']]],

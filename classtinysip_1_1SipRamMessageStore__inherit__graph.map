@@ -1,0 +1,5 @@
+<map id="tinysip::SipRamMessageStore" name="tinysip::SipRamMessageStore">
+<area shape="rect" id="Node000001" title="The text messages in RAM: lost at a restart." alt="" coords="5,81,221,109"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipMessageStore.html" title="The text messages the server keeps for users that are offline." alt="" coords="20,5,206,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,47,115,82,111,79,111,51"/>
+</map>

@@ -6,6 +6,7 @@ var dir_56a160ff5b9fb88ee97a4d23648a15b7 =
     [ "DeleteContactDialog.h", "DeleteContactDialog_8h_source.html", null ],
     [ "IncomingCallDialog.h", "IncomingCallDialog_8h_source.html", null ],
     [ "LogPage.h", "LogPage_8h_source.html", null ],
+    [ "MessagesPage.h", "MessagesPage_8h_source.html", null ],
     [ "NumberChooserDialog.h", "NumberChooserDialog_8h_source.html", null ],
     [ "PhonePage.h", "PhonePage_8h_source.html", null ],
     [ "SettingsPage.h", "SettingsPage_8h_source.html", null ],
