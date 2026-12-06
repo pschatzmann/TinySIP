@@ -33,5 +33,6 @@ var classtinysip_1_1TelephoneGUI =
     [ "showNumberChooser", "classtinysip_1_1TelephoneGUI.html#a480565bc7db9784694d2642059e6bc93", null ],
     [ "showSettingsPage", "classtinysip_1_1TelephoneGUI.html#a08840bf2805a8d3f172b24c5f86a8307", null ],
     [ "tapContact", "classtinysip_1_1TelephoneGUI.html#aee3e2278a3af52a197cce388c9660f33", null ],
-    [ "update", "classtinysip_1_1TelephoneGUI.html#a55dfc2ec2be1bc169fd23c9b371236c9", null ]
+    [ "update", "classtinysip_1_1TelephoneGUI.html#a55dfc2ec2be1bc169fd23c9b371236c9", null ],
+    [ "onCallStateChanged", "classtinysip_1_1TelephoneGUI.html#a05d729e8bc522a0d0d4ad1e36af9e122", null ]
 ];

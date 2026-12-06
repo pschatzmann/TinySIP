@@ -134,113 +134,131 @@ $(document).ready(function(){initNavTree('SipTransaction_8h_source.html',''); in
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  String data;        <span class="comment">// client: request text (retransmitted); server: last response</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="keywordtype">bool</span> retransmit = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keywordtype">bool</span> completed = <span class="keyword">false</span>;  <span class="comment">// final response seen</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  uint32_t nextAt = 0;     <span class="comment">// next retransmission (client)</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  uint32_t interval = 0;   <span class="comment">// current retransmission interval (client)</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  uint32_t deadline = 0;   <span class="comment">// entry is freed after this time</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="keywordtype">bool</span> lingering = <span class="keyword">false</span>;  <span class="comment">// completed, and the deadline was shortened to the linger time</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  uint32_t nextAt = 0;     <span class="comment">// next retransmission (client)</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  uint32_t interval = 0;   <span class="comment">// current retransmission interval (client)</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  uint32_t deadline = 0;   <span class="comment">// entry is freed after this time</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"></span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * @brief The open transactions, looked up by branch.</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> * create() adds one, expire() drops the ones that timed out, and the find</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * functions return a client transaction, a server transaction, or the</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> * transaction a retransmission belongs to.</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> */</span></div>
-<div class="foldopen" id="foldopen00048" data-start="{" data-end="};">
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html">   48</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1SipTransactionTable.html">SipTransactionTable</a> {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a> entries[TINYSIP_MAX_TRANSACTIONS];</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment"></span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">  /// Allocates a free entry (expired entries are reused). nullptr when full.</span></div>
-<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">   53</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">create</a>(SipTransaction::Role role, uint32_t now) {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">expire</a>(now);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Free) {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        e = <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        e.role = role;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        e.deadline = now + TINYSIP_TRANSACTION_TIMEOUT_MS;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> &amp;e;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>      }</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    SIP_LOG_ERROR(<span class="stringliteral">&quot;SipTransaction&quot;</span>, <span class="stringliteral">&quot;transaction table full&quot;</span>);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"></span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> * @brief The open transactions, looked up by branch.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * create() adds one, expire() drops the ones that timed out, and the find</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> * functions return a client transaction, a server transaction, or the</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * transaction a retransmission belongs to.</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html">   49</a></span><span class="keyword">class </span><a class="code hl_class" href="classtinysip_1_1SipTransactionTable.html">SipTransactionTable</a> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a> entries[TINYSIP_MAX_TRANSACTIONS];</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment"></span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">  /// Allocates a free entry (expired entries are reused). When the table is full, the completed</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">  /// transaction that would be freed first is reused. nullptr when every entry is still open.</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">   55</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">create</a>(SipTransaction::Role role, uint32_t now) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">expire</a>(now);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* slot = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Free) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        slot = &amp;e;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (!slot) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {  <span class="comment">// the oldest completed one: its final response is there already</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (e.completed &amp;&amp; (!slot || (int32_t)(e.deadline - slot-&gt;deadline) &lt; 0)) slot = &amp;e;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>      }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>      <span class="keywordflow">if</span> (slot) SIP_LOG_DEBUG(<span class="stringliteral">&quot;SipTransaction&quot;</span>, <span class="stringliteral">&quot;table full: completed &quot;</span> + slot-&gt;method + <span class="stringliteral">&quot; reused&quot;</span>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">if</span> (!slot) {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      SIP_LOG_ERROR(<span class="stringliteral">&quot;SipTransaction&quot;</span>, <span class="stringliteral">&quot;transaction table full&quot;</span>);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    *slot = <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    slot-&gt;role = role;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    slot-&gt;deadline = now + TINYSIP_TRANSACTION_TIMEOUT_MS;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">return</span> slot;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  }</div>
 </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"></span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment">  /// Client transaction with this branch and method. CANCEL shares the branch</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">  /// of the INVITE it cancels, so the method is part of the key.</span></div>
-<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">   69</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">findClient</a>(<span class="keyword">const</span> String&amp; branch, <span class="keyword">const</span> String&amp; method) {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">if</span> (branch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Client &amp;&amp; e.branch == branch &amp;&amp; e.method == method) {</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">return</span> &amp;e;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment"></span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">  /// Client transaction with this branch and method. CANCEL shares the branch</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">  /// of the INVITE it cancels, so the method is part of the key.</span></div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">   82</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">findClient</a>(<span class="keyword">const</span> String&amp; branch, <span class="keyword">const</span> String&amp; method) {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (branch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Client &amp;&amp; e.branch == branch &amp;&amp; e.method == method) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> &amp;e;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>      }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment"></span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment">  /// Server transaction (forwarded request) with this branch</span></div>
-<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">   80</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">findServer</a>(<span class="keyword">const</span> String&amp; branch) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (branch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Server &amp;&amp; e.branch == branch) <span class="keywordflow">return</span> &amp;e;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  }</div>
-</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment"></span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">  /// Server: a retransmission of a request we already forwarded</span></div>
-<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">   89</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">findRetransmission</a>(<span class="keyword">const</span> String&amp; origBranch, <span class="keyword">const</span> String&amp; method,</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                                     <span class="keyword">const</span> IPAddress&amp; ip, uint16_t port) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">if</span> (origBranch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Server &amp;&amp; e.origBranch == origBranch &amp;&amp;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>          e.method == method &amp;&amp; e.ip == ip &amp;&amp; e.port == port) {</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">return</span> &amp;e;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment"></span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">  /// Server transaction (forwarded request) with this branch</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">   93</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">findServer</a>(<span class="keyword">const</span> String&amp; branch) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">if</span> (branch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Server &amp;&amp; e.branch == branch) <span class="keywordflow">return</span> &amp;e;</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  }</div>
 </div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"></span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">  /// Frees the transactions that have timed out at time now.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">  /// Server: a retransmission of a request we already forwarded</span></div>
 <div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">  102</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">expire</a>(uint32_t now) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      <span class="keywordflow">if</span> (e.role != SipTransaction::Free &amp;&amp; (int32_t)(now - e.deadline) &gt;= 0) {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        e.role = SipTransaction::Free;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">  102</a></span><span class="comment"></span>  <a class="code hl_struct" href="structtinysip_1_1SipTransaction.html">SipTransaction</a>* <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">findRetransmission</a>(<span class="keyword">const</span> String&amp; origBranch, <span class="keyword">const</span> String&amp; method,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                                     <span class="keyword">const</span> IPAddress&amp; ip, uint16_t port) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span> (origBranch.length() == 0) <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Server &amp;&amp; e.origBranch == origBranch &amp;&amp;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>          e.method == method &amp;&amp; e.ip == ip &amp;&amp; e.port == port) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">return</span> &amp;e;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>      }</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  }</div>
 </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment"></span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment">  /// The number of transactions in use.</span></div>
-<div class="foldopen" id="foldopen00111" data-start="{" data-end="}">
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">  111</a></span><span class="comment"></span>  <span class="keywordtype">size_t</span> <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">count</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">size_t</span> c = 0;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; e : entries) {</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>      <span class="keywordflow">if</span> (e.role != SipTransaction::Free) c++;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">return</span> c;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment"></span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">  /// Frees the transactions that have timed out at time now. A completed transaction is kept for</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">  /// TINYSIP_TRANSACTION_LINGER_MS from here (not the whole timeout): it only answers retransmissions.</span></div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">  116</a></span><span class="comment"></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">expire</a>(uint32_t now) {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      <span class="keywordflow">if</span> (e.role == SipTransaction::Free) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>      <span class="keywordflow">if</span> (e.completed &amp;&amp; !e.lingering) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        e.lingering = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keyword">const</span> uint32_t linger = now + TINYSIP_TRANSACTION_LINGER_MS;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">if</span> ((int32_t)(linger - e.deadline) &lt; 0) e.deadline = linger;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>      <span class="keywordflow">if</span> ((int32_t)(now - e.deadline) &gt;= 0) e.role = SipTransaction::Free;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  }</div>
 </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>};</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment"></span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment">  /// The number of transactions in use.</span></div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">  129</a></span><span class="comment"></span>  <span class="keywordtype">size_t</span> <a class="code hl_function" href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">count</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">size_t</span> c = 0;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; e : entries) {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      <span class="keywordflow">if</span> (e.role != SipTransaction::Free) c++;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">return</span> c;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  }</div>
 </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}  <span class="comment">// namespace tinysip</span></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html">tinysip::SipTransactionTable</a></div><div class="ttdoc">The open transactions, looked up by branch.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00048">SipTransaction.h:48</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a2a779cc714ac1df9e41720bdbcd59e7e"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">tinysip::SipTransactionTable::count</a></div><div class="ttdeci">size_t count() const</div><div class="ttdoc">The number of transactions in use.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00111">SipTransaction.h:111</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a32c1e4eb4eade652f43f083b67521e72"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">tinysip::SipTransactionTable::expire</a></div><div class="ttdeci">void expire(uint32_t now)</div><div class="ttdoc">Frees the transactions that have timed out at time now.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00102">SipTransaction.h:102</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a87d0475405ba4e8c02be878b55b20b88"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">tinysip::SipTransactionTable::findServer</a></div><div class="ttdeci">SipTransaction * findServer(const String &amp;branch)</div><div class="ttdoc">Server transaction (forwarded request) with this branch.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00080">SipTransaction.h:80</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a9fd3a11c660fca8c7dd63ef298d59e19"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">tinysip::SipTransactionTable::create</a></div><div class="ttdeci">SipTransaction * create(SipTransaction::Role role, uint32_t now)</div><div class="ttdoc">Allocates a free entry (expired entries are reused). nullptr when full.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00053">SipTransaction.h:53</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_ae52b96cb6201ebcebeb02297d45ba31d"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">tinysip::SipTransactionTable::findRetransmission</a></div><div class="ttdeci">SipTransaction * findRetransmission(const String &amp;origBranch, const String &amp;method, const IPAddress &amp;ip, uint16_t port)</div><div class="ttdoc">Server: a retransmission of a request we already forwarded.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00089">SipTransaction.h:89</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_ae724f3e14107497dcd2478f04712d3da"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">tinysip::SipTransactionTable::findClient</a></div><div class="ttdeci">SipTransaction * findClient(const String &amp;branch, const String &amp;method)</div><div class="ttdoc">Client transaction with this branch and method.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00069">SipTransaction.h:69</a></div></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>};</div>
+</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html">tinysip::SipTransactionTable</a></div><div class="ttdoc">The open transactions, looked up by branch.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00049">SipTransaction.h:49</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a2a779cc714ac1df9e41720bdbcd59e7e"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e">tinysip::SipTransactionTable::count</a></div><div class="ttdeci">size_t count() const</div><div class="ttdoc">The number of transactions in use.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00129">SipTransaction.h:129</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a32c1e4eb4eade652f43f083b67521e72"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72">tinysip::SipTransactionTable::expire</a></div><div class="ttdeci">void expire(uint32_t now)</div><div class="ttdoc">Frees the transactions that have timed out at time now.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00116">SipTransaction.h:116</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a87d0475405ba4e8c02be878b55b20b88"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a87d0475405ba4e8c02be878b55b20b88">tinysip::SipTransactionTable::findServer</a></div><div class="ttdeci">SipTransaction * findServer(const String &amp;branch)</div><div class="ttdoc">Server transaction (forwarded request) with this branch.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00093">SipTransaction.h:93</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_a9fd3a11c660fca8c7dd63ef298d59e19"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19">tinysip::SipTransactionTable::create</a></div><div class="ttdeci">SipTransaction * create(SipTransaction::Role role, uint32_t now)</div><div class="ttdoc">Allocates a free entry (expired entries are reused).</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00055">SipTransaction.h:55</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_ae52b96cb6201ebcebeb02297d45ba31d"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#ae52b96cb6201ebcebeb02297d45ba31d">tinysip::SipTransactionTable::findRetransmission</a></div><div class="ttdeci">SipTransaction * findRetransmission(const String &amp;origBranch, const String &amp;method, const IPAddress &amp;ip, uint16_t port)</div><div class="ttdoc">Server: a retransmission of a request we already forwarded.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00102">SipTransaction.h:102</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipTransactionTable_html_ae724f3e14107497dcd2478f04712d3da"><div class="ttname"><a href="classtinysip_1_1SipTransactionTable.html#ae724f3e14107497dcd2478f04712d3da">tinysip::SipTransactionTable::findClient</a></div><div class="ttdeci">SipTransaction * findClient(const String &amp;branch, const String &amp;method)</div><div class="ttdoc">Client transaction with this branch and method.</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00082">SipTransaction.h:82</a></div></div>
 <div class="ttc" id="astructtinysip_1_1SipTransaction_html"><div class="ttname"><a href="structtinysip_1_1SipTransaction.html">tinysip::SipTransaction</a></div><div class="ttdoc">One SIP transaction (RFC 3261).</div><div class="ttdef"><b>Definition</b> <a href="SipTransaction_8h_source.html#l00024">SipTransaction.h:24</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
