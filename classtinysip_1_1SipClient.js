@@ -1,5 +1,6 @@
 var classtinysip_1_1SipClient =
 [
+    [ "IncomingFilter", "classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874", null ],
     [ "UserEntry", "classtinysip_1_1SipClient.html#a5a52a26d8f39e0546738eb5a5b59a962", null ],
     [ "answer", "classtinysip_1_1SipClient.html#a0394cc4df3d020ac8bae924e2d448945", null ],
     [ "begin", "classtinysip_1_1SipClient.html#a7b434602c1d1e87ef844112816345ad8", null ],
@@ -26,6 +27,7 @@ var classtinysip_1_1SipClient =
     [ "registerNow", "classtinysip_1_1SipClient.html#a17d44309c93a34ae96ed911ff575c2ea", null ],
     [ "reject", "classtinysip_1_1SipClient.html#a69854c2c8dca9e968c91d2c2b251ae66", null ],
     [ "remoteMedia", "classtinysip_1_1SipClient.html#a51c381ed752d84534e2d6f5de49ce6e9", null ],
+    [ "setIncomingFilter", "classtinysip_1_1SipClient.html#acd024777a71fdf12cef37df1e81f9d58", null ],
     [ "setLocalAddress", "classtinysip_1_1SipClient.html#a53a83811df1513db4257e8e4d9096e47", null ],
     [ "setRtpPort", "classtinysip_1_1SipClient.html#a1cbaa092375ad3f99d8cc0b9a525a1ba", null ],
     [ "setSelfRegistration", "classtinysip_1_1SipClient.html#a262b7d0fa1721fca9edc6984d60243ef", null ],

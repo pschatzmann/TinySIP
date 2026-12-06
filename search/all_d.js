@@ -21,7 +21,7 @@ var searchData=
   ['onshutdown_18',['onShutdown',['../classtinysip_1_1SipServerGUI.html#a3525279e13d5ccda3a18aa847da0a7ca',1,'tinysip::SipServerGUI']]],
   ['onversion_19',['OnVersion',['../structtinysip_1_1DirectoryReader_1_1OnVersion.html',1,'tinysip::DirectoryReader']]],
   ['open_20',['open',['../classtinysip_1_1AddUserDialog.html#a21cabe3e8c29a8a8f865e505dd3fc6f0',1,'tinysip::AddUserDialog']]],
-  ['openedit_21',['openEdit',['../classtinysip_1_1AddUserDialog.html#ae5aebb0998b364250c586d6f8392d2ef',1,'tinysip::AddUserDialog']]],
+  ['openedit_21',['openEdit',['../classtinysip_1_1AddUserDialog.html#a4643b58f35d5efc1351af1a90a33afdf',1,'tinysip::AddUserDialog']]],
   ['openpage_22',['openPage',['../classtinysip_1_1TelephoneGUI.html#ae9b1984f8eb6cf1cdaa7ed91c8453263',1,'tinysip::TelephoneGUI']]],
   ['openrecordingdialog_23',['openRecordingDialog',['../classtinysip_1_1SipServerGUI.html#a5338b61301d8ea14ae6852d7961e3ce0',1,'tinysip::SipServerGUI']]],
   ['operator_21_3d_24',['operator!=',['../structtinysip_1_1ContactNumber.html#a8855a43a98e8307693921874c22e5ac3',1,'tinysip::ContactNumber::operator!=()'],['../structtinysip_1_1PhoneContact.html#a50a6438e32071a66af345ca71b303e5f',1,'tinysip::PhoneContact::operator!=()']]],

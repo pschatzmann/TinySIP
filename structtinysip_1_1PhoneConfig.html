@@ -106,7 +106,7 @@ $(document).ready(function(){initNavTree('structtinysip_1_1PhoneConfig.html','')
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:abb8b7ae941d2b24a1c6518740fc569c3" id="r_abb8b7ae941d2b24a1c6518740fc569c3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1PhoneConfig.html#abb8b7ae941d2b24a1c6518740fc569c3">sameAccount</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;o) const</td></tr>
-<tr class="memdesc:abb8b7ae941d2b24a1c6518740fc569c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the account or the server differ (the SIP client has to start again); the ringtone does not count.  <br /></td></tr>
+<tr class="memdesc:abb8b7ae941d2b24a1c6518740fc569c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the account or the server are the same (else the SIP client has to start again); the ringtone and contactsOnly do not count.  <br /></td></tr>
 <tr class="separator:abb8b7ae941d2b24a1c6518740fc569c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a22342f19129297b8d9d2b41a7f6bef5b" id="r_a22342f19129297b8d9d2b41a7f6bef5b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">isComplete</a> () const</td></tr>
 <tr class="memdesc:a22342f19129297b8d9d2b41a7f6bef5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the user and the password are set.  <br /></td></tr>
@@ -129,6 +129,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a407a0618c74d93b7555fc3e124b0d24f" id="r_a407a0618c74d93b7555fc3e124b0d24f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1PhoneConfig.html#a407a0618c74d93b7555fc3e124b0d24f">ringVolume</a> = 50</td></tr>
 <tr class="memdesc:a407a0618c74d93b7555fc3e124b0d24f"><td class="mdescLeft">&#160;</td><td class="mdescRight">the volume of the ringtone in percent (0 is silent)  <br /></td></tr>
 <tr class="separator:a407a0618c74d93b7555fc3e124b0d24f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae856dc95c0454dc21a3e742eefdaaa1a" id="r_ae856dc95c0454dc21a3e742eefdaaa1a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinysip_1_1PhoneConfig.html#ae856dc95c0454dc21a3e742eefdaaa1a">contactsOnly</a> = false</td></tr>
+<tr class="memdesc:ae856dc95c0454dc21a3e742eefdaaa1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">only callers in the contacts ring (added by hand, or the server's users)  <br /></td></tr>
+<tr class="separator:ae856dc95c0454dc21a3e742eefdaaa1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The account of the phone, as in settings. </p>
@@ -161,9 +164,9 @@ Public Attributes</h2></td></tr>
 
 <p>True when the user and the password are set. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00055">55</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00057">57</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00247">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>, <a class="el" href="SettingsPage_8h_source.html#l00127">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00481">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00154">tinysip::TelephoneGUI&lt; RGB_T &gt;::setWifiConnected()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00251">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>, <a class="el" href="SettingsPage_8h_source.html#l00136">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00486">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00154">tinysip::TelephoneGUI&lt; RGB_T &gt;::setWifiConnected()</a>.</p>
 
 </div>
 </div>
@@ -191,17 +194,37 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>True when the account or the server differ (the SIP client has to start again); the ringtone does not count. </p>
+<p>True when the account or the server are the same (else the SIP client has to start again); the ringtone and contactsOnly do not count. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00050">50</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00052">52</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 <p class="reference">References <a class="el" href="Telephone_8h_source.html#l00045">number</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00247">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00251">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae856dc95c0454dc21a3e742eefdaaa1a" name="ae856dc95c0454dc21a3e742eefdaaa1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae856dc95c0454dc21a3e742eefdaaa1a">&#9670;&#160;</a></span>contactsOnly</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::PhoneConfig::contactsOnly = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>only callers in the contacts ring (added by hand, or the server's users) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00048">48</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>, <a class="el" href="SettingsPage_8h_source.html#l00136">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00486">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00468">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>.</p>
+
+</div>
+</div>
 <a id="a40676e6732b4e848c1deca1cab204166" name="a40676e6732b4e848c1deca1cab204166"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a40676e6732b4e848c1deca1cab204166">&#9670;&#160;</a></span>number</h2>
 
@@ -218,7 +241,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00045">45</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SettingsPage_8h_source.html#l00127">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00481">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="Telephone_8h_source.html#l00050">sameAccount()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00464">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SettingsPage_8h_source.html#l00136">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00486">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="Telephone_8h_source.html#l00052">sameAccount()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00468">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>.</p>
 
 </div>
 </div>
@@ -254,7 +277,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00046">46</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00247">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="SettingsPage_8h_source.html#l00127">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00481">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00464">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00114">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00251">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="SettingsPage_8h_source.html#l00136">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00486">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00468">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00114">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
@@ -274,7 +297,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00047">47</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00247">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="SettingsPage_8h_source.html#l00127">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00481">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00464">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00114">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00251">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="SettingsPage_8h_source.html#l00136">tinysip::SettingsPage&lt; RGB_T &gt;::fill()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00486">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00468">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00114">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>

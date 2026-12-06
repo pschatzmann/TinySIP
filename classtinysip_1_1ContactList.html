@@ -149,6 +149,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa7210fc9fd322b2d8195b253def6e880" id="r_aa7210fc9fd322b2d8195b253def6e880"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactList.html#aa7210fc9fd322b2d8195b253def6e880">setManualNumbers</a> (const std::string &amp;name, const std::vector&lt; <a class="el" href="structtinysip_1_1ContactNumber.html">ContactNumber</a> &gt; &amp;list)</td></tr>
 <tr class="memdesc:aa7210fc9fd322b2d8195b253def6e880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the manual numbers of the row of name (at most kMaxContactNumbers).  <br /></td></tr>
 <tr class="separator:aa7210fc9fd322b2d8195b253def6e880"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae203e86a10d86f5fd5857066dfb576bf" id="r_ae203e86a10d86f5fd5857066dfb576bf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactList.html#ae203e86a10d86f5fd5857066dfb576bf">isKnownCaller</a> (const std::string &amp;caller) const</td></tr>
+<tr class="memdesc:ae203e86a10d86f5fd5857066dfb576bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when caller (the user of an incoming call's From) is a contact: a row added by hand or one of the server's directory, with this name or (by hand) this number.  <br /></td></tr>
+<tr class="separator:ae203e86a10d86f5fd5857066dfb576bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a872ae058028b99156e6b94fd181dafbd" id="r_a872ae058028b99156e6b94fd181dafbd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ContactList.html#a872ae058028b99156e6b94fd181dafbd">canAdd</a> (const std::string &amp;name) const</td></tr>
 <tr class="memdesc:a872ae058028b99156e6b94fd181dafbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if a manual row can be added for name: it is not empty, not this phone's own, and the row exists or the list has room.  <br /></td></tr>
 <tr class="separator:a872ae058028b99156e6b94fd181dafbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -242,7 +245,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00333">333</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00376">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00380">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
 
 </div>
 </div>
@@ -272,9 +275,9 @@ Public Member Functions</h2></td></tr>
 
 <p>True if a manual row can be added for name: it is not empty, not this phone's own, and the row exists or the list has room. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00385">385</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00403">403</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00376">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00380">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
 
 </div>
 </div>
@@ -447,7 +450,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00301">301</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00544">tinysip::TelephoneGUI&lt; RGB_T &gt;::setDirectMode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00554">tinysip::TelephoneGUI&lt; RGB_T &gt;::setDirectMode()</a>.</p>
 
 </div>
 </div>
@@ -490,6 +493,39 @@ Public Member Functions</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00209">209</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00119">tinysip::PhoneContact::has()</a>.</p>
+
+</div>
+</div>
+<a id="ae203e86a10d86f5fd5857066dfb576bf" name="ae203e86a10d86f5fd5857066dfb576bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae203e86a10d86f5fd5857066dfb576bf">&#9670;&#160;</a></span>isKnownCaller()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::ContactList::isKnownCaller </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caller</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when caller (the user of an incoming call's From) is a contact: a row added by hand or one of the server's directory, with this name or (by hand) this number. </p>
+<p>A phone only found by discovery does not count, nor does this phone's own name. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00386">386</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -590,7 +626,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00197">197</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00533">tinysip::TelephoneGUI&lt; RGB_T &gt;::contactList()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00347">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveContacts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00543">tinysip::TelephoneGUI&lt; RGB_T &gt;::contactList()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00351">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveContacts()</a>.</p>
 
 </div>
 </div>
@@ -666,7 +702,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00357">357</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00376">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00290">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactNumbers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00380">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00294">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactNumbers()</a>.</p>
 
 </div>
 </div>
@@ -766,9 +802,9 @@ Public Member Functions</h2></td></tr>
 
 <p>True once after each change made by the discovery task or the GUI; reading clears it. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00391">391</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipContacts_8h_source.html#l00409">409</a> of file <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00586">tinysip::TelephoneGUI&lt; RGB_T &gt;::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00596">tinysip::TelephoneGUI&lt; RGB_T &gt;::update()</a>.</p>
 
 </div>
 </div>

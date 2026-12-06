@@ -145,7 +145,7 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><p>The open transactions, looked up by branch. </p>
 <p><a class="el" href="classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19" title="Allocates a free entry (expired entries are reused).">create()</a> adds one, <a class="el" href="classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72" title="Frees the transactions that have timed out at time now.">expire()</a> drops the ones that timed out, and the find functions return a client transaction, a server transaction, or the transaction a retransmission belongs to. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00049">49</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00055">55</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a2a779cc714ac1df9e41720bdbcd59e7e" name="a2a779cc714ac1df9e41720bdbcd59e7e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2a779cc714ac1df9e41720bdbcd59e7e">&#9670;&#160;</a></span>count()</h2>
@@ -172,7 +172,7 @@ Public Attributes</h2></td></tr>
 
 <p>The number of transactions in use. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00129">129</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00135">135</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
 </div>
 </div>
@@ -213,9 +213,9 @@ Public Attributes</h2></td></tr>
 <p>Allocates a free entry (expired entries are reused). </p>
 <p>When the table is full, the completed transaction that would be freed first is reused. nullptr when every entry is still open. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00055">55</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00061">61</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00116">expire()</a>.</p>
+<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00122">expire()</a>.</p>
 
 </div>
 </div>
@@ -246,9 +246,9 @@ Public Attributes</h2></td></tr>
 <p>Frees the transactions that have timed out at time now. </p>
 <p>A completed transaction is kept for TINYSIP_TRANSACTION_LINGER_MS from here (not the whole timeout): it only answers retransmissions. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00116">116</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00122">122</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipTransaction_8h_source.html#l00055">create()</a>, <a class="el" href="SipClient_8h_source.html#l00363">tinysip::SipClient::loop()</a>, and <a class="el" href="SipServer_8h_source.html#l00578">tinysip::SipServer::loop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipTransaction_8h_source.html#l00061">create()</a>, <a class="el" href="SipClient_8h_source.html#l00369">tinysip::SipClient::loop()</a>, and <a class="el" href="SipServer_8h_source.html#l00673">tinysip::SipServer::loop()</a>.</p>
 
 </div>
 </div>
@@ -289,7 +289,7 @@ Public Attributes</h2></td></tr>
 <p>Client transaction with this branch and method. </p>
 <p>CANCEL shares the branch of the INVITE it cancels, so the method is part of the key. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00082">82</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00088">88</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
 </div>
 </div>
@@ -341,7 +341,7 @@ Public Attributes</h2></td></tr>
 
 <p>Server: a retransmission of a request we already forwarded. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00102">102</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00108">108</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
 </div>
 </div>
@@ -371,7 +371,7 @@ Public Attributes</h2></td></tr>
 
 <p>Server transaction (forwarded request) with this branch. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00093">93</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00099">99</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
 </div>
 </div>
@@ -388,7 +388,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00051">51</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipTransaction_8h_source.html#l00057">57</a> of file <a class="el" href="SipTransaction_8h_source.html">SipTransaction.h</a>.</p>
 
 </div>
 </div>

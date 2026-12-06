@@ -9,6 +9,7 @@ var classtinysip_1_1ContactList =
     [ "expireDiscovered", "classtinysip_1_1ContactList.html#ac38ff41c99702836c087039b64d89cff", null ],
     [ "forgetDiscovered", "classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3", null ],
     [ "has", "classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469", null ],
+    [ "isKnownCaller", "classtinysip_1_1ContactList.html#ae203e86a10d86f5fd5857066dfb576bf", null ],
     [ "isListed", "classtinysip_1_1ContactList.html#a38464c9abefc790bafafa194ff819f02", null ],
     [ "remove", "classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589", null ],
     [ "rows", "classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd", null ],

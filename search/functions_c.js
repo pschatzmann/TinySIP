@@ -8,7 +8,7 @@ var searchData=
   ['onregistration_5',['onregistration',['../classtinysip_1_1SipClient.html#aec07cebaeaafa917dc1c882e4f6cd031',1,'tinysip::SipClient::onRegistration()'],['../classtinysip_1_1SipServer.html#acd8a003c4b818de766e6944a79a97338',1,'tinysip::SipServer::onRegistration(RegistrationCallback cb)']]],
   ['onrouted_6',['onRouted',['../classtinysip_1_1SipServer.html#a327a21601270defd6671e16d28cabfa9',1,'tinysip::SipServer']]],
   ['open_7',['open',['../classtinysip_1_1AddUserDialog.html#a21cabe3e8c29a8a8f865e505dd3fc6f0',1,'tinysip::AddUserDialog']]],
-  ['openedit_8',['openEdit',['../classtinysip_1_1AddUserDialog.html#ae5aebb0998b364250c586d6f8392d2ef',1,'tinysip::AddUserDialog']]],
+  ['openedit_8',['openEdit',['../classtinysip_1_1AddUserDialog.html#a4643b58f35d5efc1351af1a90a33afdf',1,'tinysip::AddUserDialog']]],
   ['openpage_9',['openPage',['../classtinysip_1_1TelephoneGUI.html#ae9b1984f8eb6cf1cdaa7ed91c8453263',1,'tinysip::TelephoneGUI']]],
   ['openrecordingdialog_10',['openRecordingDialog',['../classtinysip_1_1SipServerGUI.html#a5338b61301d8ea14ae6852d7961e3ce0',1,'tinysip::SipServerGUI']]],
   ['operator_21_3d_11',['operator!=',['../structtinysip_1_1ContactNumber.html#a8855a43a98e8307693921874c22e5ac3',1,'tinysip::ContactNumber::operator!=()'],['../structtinysip_1_1PhoneContact.html#a50a6438e32071a66af345ca71b303e5f',1,'tinysip::PhoneContact::operator!=()']]],

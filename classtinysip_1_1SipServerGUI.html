@@ -251,7 +251,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00093">93</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipLogBuffer_8h_source.html#l00044">tinysip::SipLogBuffer::clear()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00470">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, <a class="el" href="SipServer_8h_source.html#l00509">tinysip::SipServer::extensionOf()</a>, <a class="el" href="SipLogger_8h_source.html#l00040">tinysip::SipLogger::logger</a>, <a class="el" href="SipServer_8h_source.html#l00386">tinysip::SipServer::onRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00388">tinysip::SipServer::onRouted()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00479">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>, <a class="el" href="SipServer_8h_source.html#l00517">tinysip::SipServer::passwordOf()</a>, <a class="el" href="SipServer_8h_source.html#l00188">tinysip::SipServer::setAuthRequired()</a>, <a class="el" href="SipLogger_8h_source.html#l00048">tinysip::SipLogger::setOutput()</a>, <a class="el" href="SipServer_8h_source.html#l00196">tinysip::SipServer::setSelfRegistration()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00410">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
+<p class="reference">References <a class="el" href="SipLogBuffer_8h_source.html#l00044">tinysip::SipLogBuffer::clear()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00474">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, <a class="el" href="SipServer_8h_source.html#l00609">tinysip::SipServer::extensionOf()</a>, <a class="el" href="SipLogger_8h_source.html#l00040">tinysip::SipLogger::logger</a>, <a class="el" href="SipServer_8h_source.html#l00483">tinysip::SipServer::onRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00485">tinysip::SipServer::onRouted()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00483">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>, <a class="el" href="SipServer_8h_source.html#l00249">tinysip::SipServer::setAuthRequired()</a>, <a class="el" href="SipLogger_8h_source.html#l00048">tinysip::SipLogger::setOutput()</a>, <a class="el" href="SipServer_8h_source.html#l00257">tinysip::SipServer::setSelfRegistration()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00414">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
 
 </div>
 </div>
@@ -282,9 +282,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Removes the recording: the callers are only asked for the extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00470">470</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00474">474</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00448">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00545">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -319,9 +319,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Opens the settings page with trunk field <code>index</code> in edit mode (0 trunk server . </p>
 <p>. 5 receptionist), as tapping the field does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00427">427</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00431">431</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00410">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00414">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
 
 </div>
 </div>
@@ -354,11 +354,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Loads the recording of the auto reply from a WAV, MP3 or AAC file (decoded and converted to 8 kHz mono, see <a class="el" href="classtinysip_1_1SipRecording.html" title="Decodes the auto reply recording to 8 kHz.">SipRecording</a>) and gives it to the server. </p>
 <p>Returns false, and says why on the settings page, if the file cannot be used. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00442">442</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00446">446</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipRecording_8h_source.html#l00060">tinysip::SipRecording::decode()</a>, <a class="el" href="SipRecording_8h_source.html#l00043">tinysip::SipRecording::RATE</a>, and <a class="el" href="SipServer_8h_source.html#l00448">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
+<p class="reference">References <a class="el" href="SipRecording_8h_source.html#l00060">tinysip::SipRecording::decode()</a>, <a class="el" href="SipRecording_8h_source.html#l00043">tinysip::SipRecording::RATE</a>, and <a class="el" href="SipServer_8h_source.html#l00545">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00479">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00483">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
 
 </div>
 </div>
@@ -399,11 +399,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </div><div class="memdoc">
 
 <p>Reads the settings and the accounts from the SD card at start. </p>
-<p>Without a users file, the accounts come from defaultUsers (a JSON document, see <a class="el" href="classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e" title="Adds the accounts of a document written by saveUsers(): {&quot;users&quot;:[{&quot;name&quot;, &quot;password&quot;,...">SipServer::loadUsers</a>) and that document is written. Call once, after the server began and before the GUI shows its data. </p>
+<p>Without a users file, the accounts come from defaultUsers (a JSON document, see <a class="el" href="classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e" title="Adds the accounts of a document written by saveUsers(): {&quot;realm&quot;, &quot;users&quot;:[{&quot;name&quot;,...">SipServer::loadUsers</a>) and that document is written. Call once, after the server began and before the GUI shows its data. </p>
 
 <p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00381">381</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00535">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00190">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00198">tinysip::SipServer::isSelfRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00230">tinysip::SipServer::loadUsers()</a>, <a class="el" href="SipServer_8h_source.html#l00551">tinysip::SipServer::userCount()</a>, and <a class="el" href="SipServer_8h_source.html#l00538">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00630">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00251">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00259">tinysip::SipServer::isSelfRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00294">tinysip::SipServer::loadUsers()</a>, <a class="el" href="SipServer_8h_source.html#l00646">tinysip::SipServer::userCount()</a>, and <a class="el" href="SipServer_8h_source.html#l00633">tinysip::SipServer::userVersionNumber()</a>.</p>
 
 </div>
 </div>
@@ -434,9 +434,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the Choose file dialog for the recording (WAV, MP3 or AAC files) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00479">479</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00483">483</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00436">tinysip::SipServerGUI&lt; RGB_T &gt;::listDirectory</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00442">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00440">tinysip::SipServerGUI&lt; RGB_T &gt;::listDirectory</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00446">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -469,7 +469,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Number of requests routed since the start or the last Reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00499">499</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00503">503</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -501,9 +501,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Saves what changed since the last save: the switches when they change, the accounts when their number changes (also the ones of self-registration), and the registrations when one comes, leaves or expires. </p>
 <p>The registrations are written for reference; <a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3" title="Reads the settings and the accounts from the SD card at start.">loadStorage()</a> does not restore them. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00401">401</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00405">405</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00535">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00190">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00198">tinysip::SipServer::isSelfRegistration()</a>, and <a class="el" href="SipServer_8h_source.html#l00538">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00630">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00251">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00259">tinysip::SipServer::isSelfRegistration()</a>, and <a class="el" href="SipServer_8h_source.html#l00633">tinysip::SipServer::userVersionNumber()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00373">tinysip::SipServerGUI&lt; RGB_T &gt;::update()</a>.</p>
 
@@ -568,7 +568,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the menu, as the menu button does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00421">421</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00425">425</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -600,9 +600,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Shows one page: 0 users, 1 settings, 2 info, 3 log. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00410">410</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00414">414</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00427">tinysip::SipServerGUI&lt; RGB_T &gt;::editTrunkField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00431">tinysip::SipServerGUI&lt; RGB_T &gt;::editTrunkField()</a>.</p>
 
 </div>
 </div>
@@ -633,7 +633,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the shut-down confirmation, as the menu's "Shut down" item does. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00494">494</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00498">498</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -668,7 +668,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00373">373</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00401">tinysip::SipServerGUI&lt; RGB_T &gt;::saveChanges()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00405">tinysip::SipServerGUI&lt; RGB_T &gt;::saveChanges()</a>.</p>
 
 </div>
 </div>
@@ -768,9 +768,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>The file system of the recording: the entries of a folder and the bytes of a file. </p>
 <p>The defaults use the C library (desktop, or a board with a mounted file system); a sketch can replace them. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00436">436</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00440">440</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00479">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00483">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
 
 </div>
 </div>
@@ -809,7 +809,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00437">437</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00441">441</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>

@@ -113,6 +113,9 @@ Public Types</h2></td></tr>
 <tr class="separator:ad92e34ec3108ae691b96ea0898c603b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a28c2f78db8d298f3b2057d37195f3f33" id="r_a28c2f78db8d298f3b2057d37195f3f33"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#a28c2f78db8d298f3b2057d37195f3f33">PresenceCallback</a> = std::function&lt; void(const String &amp;user, bool open)&gt;</td></tr>
 <tr class="separator:a28c2f78db8d298f3b2057d37195f3f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d10b604e574921b4e67f317b7f56874" id="r_a7d10b604e574921b4e67f317b7f56874"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874">IncomingFilter</a> = std::function&lt; bool(const String &amp;caller, IPAddress ip)&gt;</td></tr>
+<tr class="memdesc:a7d10b604e574921b4e67f317b7f56874"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides whether an incoming call may ring: caller is the user of its From header, ip the address the INVITE came from.  <br /></td></tr>
+<tr class="separator:a7d10b604e574921b4e67f317b7f56874"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a52a26d8f39e0546738eb5a5b59a962" id="r_a5a52a26d8f39e0546738eb5a5b59a962"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#a5a52a26d8f39e0546738eb5a5b59a962">UserEntry</a> = <a class="el" href="structtinysip_1_1DirectoryUser.html">DirectoryUser</a></td></tr>
 <tr class="memdesc:a5a52a26d8f39e0546738eb5a5b59a962"><td class="mdescLeft">&#160;</td><td class="mdescRight">One account of the server's user list: name, number (assigned by the server) and online.  <br /></td></tr>
 <tr class="separator:a5a52a26d8f39e0546738eb5a5b59a962"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -139,6 +142,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1b9cf6ccf028e23924043c5f91569161" id="r_a1b9cf6ccf028e23924043c5f91569161"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#a1b9cf6ccf028e23924043c5f91569161">onCallState</a> (CallStateCallback cb)</td></tr>
 <tr class="memdesc:a1b9cf6ccf028e23924043c5f91569161"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the callback called when the call state changes.  <br /></td></tr>
 <tr class="separator:a1b9cf6ccf028e23924043c5f91569161"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd024777a71fdf12cef37df1e81f9d58" id="r_acd024777a71fdf12cef37df1e81f9d58"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#acd024777a71fdf12cef37df1e81f9d58">setIncomingFilter</a> (<a class="el" href="classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874">IncomingFilter</a> filter)</td></tr>
+<tr class="memdesc:acd024777a71fdf12cef37df1e81f9d58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the check of the incoming calls (e.g.  <br /></td></tr>
+<tr class="separator:acd024777a71fdf12cef37df1e81f9d58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec07cebaeaafa917dc1c882e4f6cd031" id="r_aec07cebaeaafa917dc1c882e4f6cd031"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipClient.html#aec07cebaeaafa917dc1c882e4f6cd031">onRegistration</a> (RegistrationCallback cb)</td></tr>
 <tr class="memdesc:aec07cebaeaafa917dc1c882e4f6cd031"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the callback called with the result of a REGISTER.  <br /></td></tr>
 <tr class="separator:aec07cebaeaafa917dc1c882e4f6cd031"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -264,7 +270,26 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00051">51</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00054">54</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+
+</div>
+</div>
+<a id="a7d10b604e574921b4e67f317b7f56874" name="a7d10b604e574921b4e67f317b7f56874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d10b604e574921b4e67f317b7f56874">&#9670;&#160;</a></span>IncomingFilter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874">tinysip::SipClient::IncomingFilter</a> =  std::function&lt;bool(const String&amp; caller, IPAddress ip)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decides whether an incoming call may ring: caller is the user of its From header, ip the address the INVITE came from. </p>
+<p>false: the call is refused with 403. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00050">50</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -314,7 +339,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>One account of the server's user list: name, number (assigned by the server) and online. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00050">50</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00053">53</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -344,9 +369,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Accepts the incoming call. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00259">259</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00265">265</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessage_8h_source.html#l00130">tinysip::SipMessage::addHeader()</a>, <a class="el" href="SipMessage_8h_source.html#l00250">tinysip::SipMessage::addToTag()</a>, <a class="el" href="SipSdp_8h_source.html#l00055">tinysip::SipSdp::answer()</a>, <a class="el" href="SipMessage_8h_source.html#l00060">tinysip::SipMessage::makeResponse()</a>, <a class="el" href="SipClient_8h_source.html#l00285">reject()</a>, <a class="el" href="SipTransport_8h_source.html#l00040">tinysip::SipTransport::send()</a>, and <a class="el" href="SipMessage_8h_source.html#l00269">tinysip::SipMessage::serialize()</a>.</p>
+<p class="reference">References <a class="el" href="SipMessage_8h_source.html#l00130">tinysip::SipMessage::addHeader()</a>, <a class="el" href="SipMessage_8h_source.html#l00250">tinysip::SipMessage::addToTag()</a>, <a class="el" href="SipSdp_8h_source.html#l00055">tinysip::SipSdp::answer()</a>, <a class="el" href="SipMessage_8h_source.html#l00060">tinysip::SipMessage::makeResponse()</a>, <a class="el" href="SipClient_8h_source.html#l00291">reject()</a>, <a class="el" href="SipTransport_8h_source.html#l00040">tinysip::SipTransport::send()</a>, and <a class="el" href="SipMessage_8h_source.html#l00269">tinysip::SipMessage::serialize()</a>.</p>
 
 </div>
 </div>
@@ -416,9 +441,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Starts the client: opens the socket and sends the first REGISTER. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00085">85</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00088">88</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>, <a class="el" href="SipClient_8h_source.html#l00075">isValidUserName()</a>, and <a class="el" href="SipClient_8h_source.html#l00199">registerNow()</a>.</p>
+<p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>, <a class="el" href="SipClient_8h_source.html#l00078">isValidUserName()</a>, and <a class="el" href="SipClient_8h_source.html#l00205">registerNow()</a>.</p>
 
 </div>
 </div>
@@ -471,9 +496,9 @@ Static Public Member Functions</h2></td></tr>
 <p>Sends a REGISTER now (and keeps the registration refreshed) Starts without a server: no registration, no presence and no directory. </p>
 <p>Calls are made to "user@address" (see <a class="el" href="classtinysip_1_1SipClient.html#a1edf7948ace547c7bb5627358b05f53d" title="Starts a call.">call()</a>), and incoming calls are answered as usual. localAddress is the address of this phone, used in the Contact and SDP. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00166">166</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00172">172</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>, and <a class="el" href="SipClient_8h_source.html#l00075">isValidUserName()</a>.</p>
+<p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>, and <a class="el" href="SipClient_8h_source.html#l00078">isValidUserName()</a>.</p>
 
 </div>
 </div>
@@ -504,9 +529,9 @@ Static Public Member Functions</h2></td></tr>
 <p>Starts a call. </p>
 <p>target is a user name ("bob") or a SIP URI. Calls a user. A name ("bob") goes through the server. "bob@192.168.1.23" (or "sip:bob@192.168.1.23:5060") goes straight to that address, without a server; that is the only way to call when the phone was started with <a class="el" href="classtinysip_1_1SipClient.html#a4da1e7697477c77024c336da3334cc3a" title="Sends a REGISTER now (and keeps the registration refreshed) Starts without a server: no registration,...">beginDirect()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00218">218</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00224">224</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipDialog_8h_source.html#l00087">tinysip::SipDialog::isActive()</a>, <a class="el" href="SipTransport_8h_source.html#l00037">tinysip::SipTransport::isOpen()</a>, <a class="el" href="SipDialog_8h_source.html#l00090">tinysip::SipDialog::reset()</a>, and <a class="el" href="SipClient_8h_source.html#l00060">splitTargetHost()</a>.</p>
+<p class="reference">References <a class="el" href="SipDialog_8h_source.html#l00087">tinysip::SipDialog::isActive()</a>, <a class="el" href="SipTransport_8h_source.html#l00037">tinysip::SipTransport::isOpen()</a>, <a class="el" href="SipDialog_8h_source.html#l00090">tinysip::SipDialog::reset()</a>, and <a class="el" href="SipClient_8h_source.html#l00063">splitTargetHost()</a>.</p>
 
 </div>
 </div>
@@ -535,7 +560,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>The Call-ID of the call in progress ("" when there is none) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00354">354</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00360">360</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -564,7 +589,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>The state of the current call. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00345">345</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00351">351</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -593,7 +618,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Stops the socket (no signalling is sent) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00123">123</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00126">126</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00031">tinysip::SipTransport::end()</a>, and <a class="el" href="SipDialog_8h_source.html#l00090">tinysip::SipDialog::reset()</a>.</p>
 
@@ -624,9 +649,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Ends the call: BYE when connected, CANCEL while ringing, decline when incoming. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00317">317</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00323">323</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00285">reject()</a>.</p>
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00291">reject()</a>.</p>
 
 </div>
 </div>
@@ -655,9 +680,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>True once the server has sent any response since <a class="el" href="classtinysip_1_1SipClient.html#a7b434602c1d1e87ef844112816345ad8" title="Starts the client: opens the socket and sends the first REGISTER.">begin()</a> (also a 401 or 403): it is there, even while the registration is not complete. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00342">342</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00348">348</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00586">tinysip::TelephoneGUI&lt; RGB_T &gt;::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00596">tinysip::TelephoneGUI&lt; RGB_T &gt;::update()</a>.</p>
 
 </div>
 </div>
@@ -686,7 +711,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>True when the phone was started with <a class="el" href="classtinysip_1_1SipClient.html#a4da1e7697477c77024c336da3334cc3a" title="Sends a REGISTER now (and keeps the registration refreshed) Starts without a server: no registration,...">beginDirect()</a>: there is no server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00196">196</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00202">202</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -715,7 +740,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>True when the current call goes straight to the peer, without the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00357">357</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00363">363</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -745,7 +770,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>true when user is subscribed and the last NOTIFY reported it as open </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00460">460</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00466">466</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -774,7 +799,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>True when the server accepted the registration. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00212">212</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00218">218</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -804,9 +829,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>True when user is a valid SIP user name. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00075">75</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00078">78</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00085">begin()</a>, <a class="el" href="SipClient_8h_source.html#l00166">beginDirect()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00376">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00088">begin()</a>, <a class="el" href="SipClient_8h_source.html#l00172">beginDirect()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00380">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
 
 </div>
 </div>
@@ -835,11 +860,11 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Processes incoming packets and timers. Call it regularly from <a class="el" href="classtinysip_1_1SipClient.html#a47ac1665ef98e96a5ab3c5ea24c8173e" title="Processes incoming packets and timers. Call it regularly from loop().">loop()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00363">363</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00369">369</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00116">tinysip::SipTransactionTable::expire()</a>, <a class="el" href="SipTransport_8h_source.html#l00053">tinysip::SipTransport::receive()</a>, and <a class="el" href="SipClient_8h_source.html#l00410">refreshDirectory()</a>.</p>
+<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00122">tinysip::SipTransactionTable::expire()</a>, <a class="el" href="SipTransport_8h_source.html#l00053">tinysip::SipTransport::receive()</a>, and <a class="el" href="SipClient_8h_source.html#l00416">refreshDirectory()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00113">tinysip::Telephone::loop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00115">tinysip::Telephone::loop()</a>.</p>
 
 </div>
 </div>
@@ -869,7 +894,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Sets the callback called when the call state changes. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00158">158</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00161">161</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -901,7 +926,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Called with the list of users on each directory NOTIFY (see subscribeDirectory) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00391">391</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00397">397</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -934,7 +959,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Called when the server has no user directory: it answers the directory SUBSCRIBE with 489 (Bad Event) or 501 (Not Implemented). </p>
 <p>The subscription is not retried. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00395">395</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00401">401</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -966,7 +991,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Called with the presence of a subscribed user (open / closed) on each NOTIFY. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00418">418</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00424">424</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -998,7 +1023,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Sets the callback called with the result of a REGISTER. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00160">160</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00166">166</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -1029,7 +1054,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>The other party of the current call (empty when idle) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00348">348</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00354">354</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1059,7 +1084,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Where the other party of the current call is reached: its Contact address with the port, e.g. </p>
 <p>"sip:alice@10.0.0.5:5062" (else its URI). Empty when idle. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00352">352</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00358">358</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1089,9 +1114,9 @@ Static Public Member Functions</h2></td></tr>
 <p>Asks the server for the directory now; it answers with the whole list in a NOTIFY. </p>
 <p>Returns false in direct mode or without TinyJSON. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00410">410</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00416">416</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00363">loop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00369">loop()</a>.</p>
 
 </div>
 </div>
@@ -1120,9 +1145,9 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Sends a REGISTER now; false when the client is not started. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00199">199</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00205">205</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00085">begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00088">begin()</a>.</p>
 
 </div>
 </div>
@@ -1152,11 +1177,11 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Rejects the incoming call. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00285">285</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00291">291</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipMessage_8h_source.html#l00250">tinysip::SipMessage::addToTag()</a>, <a class="el" href="SipMessage_8h_source.html#l00060">tinysip::SipMessage::makeResponse()</a>, <a class="el" href="SipTransport_8h_source.html#l00040">tinysip::SipTransport::send()</a>, and <a class="el" href="SipMessage_8h_source.html#l00269">tinysip::SipMessage::serialize()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00259">answer()</a>, and <a class="el" href="SipClient_8h_source.html#l00317">hangup()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00265">answer()</a>, and <a class="el" href="SipClient_8h_source.html#l00323">hangup()</a>.</p>
 
 </div>
 </div>
@@ -1185,7 +1210,40 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Remote media description of the current call (valid after the SDP exchange) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00360">360</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00366">366</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+
+</div>
+</div>
+<a id="acd024777a71fdf12cef37df1e81f9d58" name="acd024777a71fdf12cef37df1e81f9d58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd024777a71fdf12cef37df1e81f9d58">&#9670;&#160;</a></span>setIncomingFilter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::SipClient::setIncomingFilter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipClient.html#a7d10b604e574921b4e67f317b7f56874">IncomingFilter</a>&#160;</td>
+          <td class="paramname"><em>filter</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the check of the incoming calls (e.g. </p>
+<p>callers in the contacts only); none: every call rings. The caller's name is what its INVITE says: it is not authenticated. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00164">164</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -1215,7 +1273,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Address advertised in Contact and SDP (default 127.0.0.1, set it on a device) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00134">134</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00137">137</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1245,7 +1303,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Local RTP port advertised in the SDP. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00137">137</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00140">140</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1276,7 +1334,7 @@ Static Public Member Functions</h2></td></tr>
 <p>true: when the server does not know this account and offers self-registration (a 403 with "X-TinySIP-Self-Registration: on"), REGISTER is sent once more with the password given to <a class="el" href="classtinysip_1_1SipClient.html#a7b434602c1d1e87ef844112816345ad8" title="Starts the client: opens the socket and sends the first REGISTER.">begin()</a> in the header "X-TinySIP-Password", and the server creates the account. </p>
 <p>The password is sent in plain text, but only then: not with the REGISTER of an account the server knows. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00143">143</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00146">146</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1323,9 +1381,9 @@ Static Public Member Functions</h2></td></tr>
 <p>Opens the local SIP socket on localPort and sends the first REGISTER. </p>
 <p>domain is the SIP domain (default: the server address); user / password are the credentials used for the registration and digest authentication. A user name the server can read in a SIP URI: not empty, and without ; ? &lt; &gt; (they end the user part, and the server answers 400 Bad Request to the REGISTER) The host and port of a "user@host[:port]" or "sip:user@host[:port]" target. False if there is no "@". The port is 5060 when none is given. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00060">60</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00063">63</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00218">call()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipClient_8h_source.html#l00224">call()</a>.</p>
 
 </div>
 </div>
@@ -1356,7 +1414,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Subscribes to the presence of user (RFC 3856 over RFC 6665). </p>
 <p>The server answers with the current state and sends a NOTIFY on each change; the subscription is renewed automatically. Returns false when the table is full. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00423">423</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00429">429</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1386,9 +1444,9 @@ Static Public Member Functions</h2></td></tr>
 <p>Subscribes to the user directory: SUBSCRIBE sip:directory&lt;domain&gt; with Event: directory and Accept: application/json. </p>
 <p>The server sends the list now and on each change, and the subscription is renewed automatically. Returns false without TinyJSON (the directory is not offered then). Calling it again while subscribed changes nothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00401">401</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00407">407</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00333">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00337">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>.</p>
 
 </div>
 </div>
@@ -1419,7 +1477,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Transfers the connected call to another number (blind transfer, RFC 3515): the peer leaves this call and calls target instead, and this call ends when the peer sends its BYE. </p>
 <p>Returns false unless the call is connected. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00298">298</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00304">304</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipMessage_8h_source.html#l00130">tinysip::SipMessage::addHeader()</a>, and <a class="el" href="SipMessage_8h_source.html#l00050">tinysip::SipMessage::makeRequest()</a>.</p>
 
@@ -1450,7 +1508,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Removes the registration. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00205">205</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00211">211</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
@@ -1480,7 +1538,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Ends the subscription to user (the server sends no more NOTIFY for it) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00451">451</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00457">457</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
 </div>
 </div>
