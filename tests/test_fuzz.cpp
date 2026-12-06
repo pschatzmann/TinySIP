@@ -213,6 +213,17 @@ const char* const kSipSamples[] = {
     "Call-ID: c1@127.0.0.1\r\n"
     "CSeq: 4 BYE\r\n\r\n",
 
+    "MESSAGE sip:bob@127.0.0.1 SIP/2.0\r\n"
+    "Via: SIP/2.0/UDP 127.0.0.1:5061;branch=z9hG4bKm1\r\n"
+    "From: <sip:alice@127.0.0.1>;tag=a9\r\n"
+    "To: <sip:bob@127.0.0.1>\r\n"
+    "Call-ID: m1@127.0.0.1\r\n"
+    "CSeq: 1 MESSAGE\r\n"
+    "Max-Forwards: 70\r\n"
+    "Content-Type: text/plain;charset=UTF-8\r\n"
+    "Content-Length: 11\r\n\r\n"
+    "Hello there",
+
     "CANCEL sip:bob@127.0.0.1 SIP/2.0\nVia: SIP/2.0/UDP 127.0.0.1:5061;branch=z9hG4bKabc\n"
     "From: <sip:alice@127.0.0.1>;tag=a1\nTo: <sip:bob@127.0.0.1>\nCall-ID: c1@127.0.0.1\nCSeq: 1 CANCEL\n\n",
 };

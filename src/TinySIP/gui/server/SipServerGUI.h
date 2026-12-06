@@ -397,11 +397,14 @@ class SipServerGUI {
     savedUserCount_ = server_.userCount();
     savedUserVersion_ = server_.userVersionNumber();
     savedRegistrationVersion_ = server_.directoryVersionNumber();
+    // the text messages for users that are offline are kept in their file only (they survive a restart)
+    if (storageOpen_ && messages_.begin()) server_.setMessageStore(messages_);
   }
 
   /// Saves what changed since the last save: the switches when they change, the accounts when their
   /// number changes (also the ones of self-registration), and the registrations when one comes, leaves
   /// or expires. The registrations are written for reference; loadStorage() does not restore them.
+  /// The stored text messages are written by their store (SipFileMessageStore) each time they change.
   void saveChanges() {
     if (server_.isAuthRequired() != savedAuthRequired_ || server_.isSelfRegistration() != savedSelfRegistration_) {
       saveSettings();
@@ -775,11 +778,12 @@ class SipServerGUI {
     if (p_screen_) p_screen_->invalidate();
   }
 
-  // ---- storage: the three JSON files of the server's data (see the server example)
+  // ---- storage: the four JSON files of the server's data (see the server example)
 
   static constexpr const char* SETTINGS_FILE = "/server-settings.json";
   static constexpr const char* USERS_FILE = "/server-users.json";
   static constexpr const char* REGISTRATIONS_FILE = "/server-registrations.json";
+  static constexpr const char* MESSAGES_FILE = "/server-messages.json";
 
   void openStorage() {
     if (storageOpen_) return;
@@ -839,6 +843,7 @@ class SipServerGUI {
   bool savedSelfRegistration_ = false;
   size_t savedUserCount_ = 0;
   uint32_t savedUserVersion_ = 0;
+  SipFileMessageStore<decltype(SD_MMC)> messages_{SD_MMC, MESSAGES_FILE};  // the stored text messages
   uint32_t savedRegistrationVersion_ = 0;
 
   SipServer& server_;

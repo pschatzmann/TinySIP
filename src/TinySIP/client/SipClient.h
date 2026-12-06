@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include <Arduino.h>
 #include <functional>
+#include <utility>
 #include <vector>
 
 #include "TinySIP/SipConfig.h"
@@ -48,6 +49,12 @@ class SipClient {
   /// Decides whether an incoming call may ring: caller is the user of its From header, ip the
   /// address the INVITE came from. false: the call is refused with 403.
   using IncomingFilter = std::function<bool(const String& caller, IPAddress ip)>;
+  /// A text message has arrived (MESSAGE, RFC 3428). from is where an answer goes: pass it to
+  /// sendMessage() as it is (the user's name with a server, "user@address:port" without one).
+  using MessageCallback = std::function<void(const String& from, const String& text)>;
+  /// The result of sendMessage(): code 200 or 202 when the message was delivered, else the error
+  /// (404 unknown user, 480 not registered, 415, 408 when nobody answered, ...).
+  using MessageResultCallback = std::function<void(const String& target, int code)>;
 
   /// One account of the server's user list: name, number (assigned by the server) and online
   using UserEntry = DirectoryUser;
@@ -159,6 +166,48 @@ class SipClient {
 
   /// Sets the callback called when the call state changes.
   void onCallState(CallStateCallback cb) { callCb = cb; }
+  /// Sets the callback called with each text message that arrives. Without one, a MESSAGE gets 405.
+  void onMessage(MessageCallback cb) { messageCb = cb; }
+  /// Sets the callback called with the result of each sendMessage().
+  void onMessageResult(MessageResultCallback cb) { messageResultCb = cb; }
+
+  /// Sends a text message (MESSAGE, RFC 3428, text/plain). target is what call() takes: a user name
+  /// or number (through the server), or "user@address[:port]" (straight to that phone; the only
+  /// form without a server). Works during a call too. false when the client is not started, the
+  /// target cannot be used, or the text is empty or longer than TINYSIP_MAX_TEXT_BYTES. The result
+  /// comes later through onMessageResult().
+  bool sendMessage(const String& target, const String& text) {
+    if (!transport.isOpen()) {
+      SIP_LOG_WARN("SipClient", "message refused: not started");
+      return false;
+    }
+    if (text.length() == 0 || text.length() > TINYSIP_MAX_TEXT_BYTES) {
+      SIP_LOG_WARN("SipClient", "message refused: the text is empty or longer than " +
+                                    String(TINYSIP_MAX_TEXT_BYTES) + " bytes");
+      return false;
+    }
+    String uri;
+    bool direct = false;
+    IPAddress ip;
+    uint16_t port = 0;
+    if (!resolveTarget(target, uri, direct, ip, port)) return false;
+    SipMessage req = SipMessage::makeRequest("MESSAGE", uri);
+    req.addHeader("From", "<" + myUri() + ">;tag=" + sipRandomTag());
+    req.addHeader("To", "<" + uri + ">");
+    req.addHeader("Call-ID", sipRandomCallId());
+    req.addHeader("CSeq", "1 MESSAGE");
+    req.addHeader("Max-Forwards", "70");
+    req.addHeader("Content-Type", "text/plain;charset=UTF-8");  // no Contact: MESSAGE makes no dialog
+    req.body = text;
+    const String branch = sipRandomBranch();
+    SipTransaction* tx = direct ? sendTxTo(req, branch, ip, port) : sendTx(req, branch);
+    if (!tx) return false;
+    if (pendingMessages.size() >= TINYSIP_MAX_TRANSACTIONS) pendingMessages.erase(pendingMessages.begin());
+    pendingMessages.push_back({branch, target});
+    SIP_LOG_INFO("SipClient", "message to " + target);
+    return true;
+  }
+
   /// Sets the check of the incoming calls (e.g. callers in the contacts only); none: every call rings.
   /// The caller's name is what its INVITE says: it is not authenticated.
   void setIncomingFilter(IncomingFilter filter) { incomingFilter = filter; }
@@ -226,21 +275,11 @@ class SipClient {
       SIP_LOG_WARN("SipClient", "call refused: " + String(dialog.isActive() ? "busy" : "not started"));
       return false;
     }
-    String t = target;
-    t.trim();
-    String host;
-    uint16_t hostPort = 5060;
-    const bool hasHost = splitTargetHost(t, host, hostPort);
+    String uri;
+    bool direct = false;
     IPAddress hostIp;
-    const bool ipHost = hasHost && hostIp.fromString(host.c_str());
-    const bool direct = directMode || (ipHost && host != serverIp.toString());
-    if (direct && !ipHost) {
-      SIP_LOG_WARN("SipClient", "a call without a server needs an address: bob@192.168.1.23");
-      return false;
-    }
-    String uri = (t.startsWith("sip:") || t.startsWith("sips:")) ? t
-                 : hasHost ? "sip:" + t
-                           : "sip:" + t + "@" + domain;
+    uint16_t hostPort = 0;
+    if (!resolveTarget(target, uri, direct, hostIp, hostPort)) return false;
 
     dialog.reset();
     dialog.outgoing = true;
@@ -479,6 +518,25 @@ class SipClient {
     return "sip:" + user + "@" + localIp.toString() + ":" + String(localPort);
   }
 
+  /// The request URI of a call or message target, and whether it goes straight to ip:port (no server,
+  /// or an address that is not the server's) instead of to the server. false when it cannot be sent:
+  /// without a server, a plain name has no address.
+  bool resolveTarget(const String& target, String& uri, bool& direct, IPAddress& ip, uint16_t& port) const {
+    String t = target;
+    t.trim();
+    String host;
+    port = 5060;
+    const bool hasHost = splitTargetHost(t, host, port);
+    const bool ipHost = hasHost && ip.fromString(host.c_str());
+    direct = directMode || (ipHost && host != serverIp.toString());
+    if (direct && !ipHost) {
+      SIP_LOG_WARN("SipClient", "without a server the target needs an address: bob@192.168.1.23");
+      return false;
+    }
+    uri = (t.startsWith("sip:") || t.startsWith("sips:")) ? t : hasHost ? "sip:" + t : "sip:" + t + "@" + domain;
+    return true;
+  }
+
   String viaValue(const String& branch) const {
     return "SIP/2.0/UDP " + localIp.toString() + ":" + String(localPort) + ";branch=" + branch +
            ";rport";
@@ -689,9 +747,65 @@ class SipClient {
       onNotify(req, ip, port);
     } else if (req.method == "REFER") {
       onRefer(req, ip, port);
+    } else if (req.method == "MESSAGE") {
+      onTextMessage(req, ip, port);
     } else {
       SIP_LOG_WARN("SipClient", "unsupported request " + req.method);
       reply(req, 501, ip, port);
+    }
+  }
+
+  /// A text message (RFC 3428): text/plain is delivered once (a retransmission is answered, not delivered
+  /// again), other content gets 415
+  void onTextMessage(SipMessage& req, IPAddress ip, uint16_t port) {
+    if (!messageCb) {  // nobody takes messages here: the sender learns it at once (405), not later
+      SipMessage r = SipMessage::makeResponse(req, 405);
+      r.addHeader("Allow", "INVITE, ACK, BYE, CANCEL, OPTIONS, NOTIFY, REFER");
+      transport.send(ip, port, r);
+      return;
+    }
+    String type = req.header("Content-Type");
+    type.trim();
+    type.toLowerCase();
+    if (type.length() && !type.startsWith("text/plain")) {
+      SIP_LOG_WARN("SipClient", "MESSAGE with " + type + ": 415");
+      SipMessage r = SipMessage::makeResponse(req, 415);
+      r.addHeader("Accept", "text/plain");
+      transport.send(ip, port, r);
+      return;
+    }
+    SipMessage ok = SipMessage::makeResponse(req, 200);
+    if (ok.header("To").indexOf("tag=") < 0) ok.addToTag(sipRandomTag());
+    transport.send(ip, port, ok);
+    const String key = req.callId() + " " + req.header("CSeq");
+    for (const auto& k : receivedMessages) {
+      if (k == key) return;  // the same message again: our 200 OK was lost
+    }
+    if (receivedMessages.size() >= 8) receivedMessages.erase(receivedMessages.begin());
+    receivedMessages.push_back(key);
+    SipUri from;
+    const String user = from.parse(req.fromUri()) ? from.user : String();
+    // the answer goes where the message came from: through the server, or to the phone's address (the
+    // MESSAGE has no Contact, and the From host has no port)
+    const bool viaServer = !directMode && ip == serverIp && port == serverPort;
+    const String replyTo = viaServer ? user : user + "@" + ip.toString() + ":" + String(port);
+    SIP_LOG_INFO("SipClient", "message from " + replyTo);
+    if (messageCb) messageCb(replyTo, req.body);
+  }
+
+  /// The final answer (or the timeout, code 408) to a message we sent
+  void messageDone(const String& branch, int code) {
+    for (auto it = pendingMessages.begin(); it != pendingMessages.end(); ++it) {
+      if (it->first != branch) continue;
+      const String target = it->second;
+      pendingMessages.erase(it);
+      if (code < 300) {
+        SIP_LOG_INFO("SipClient", "message to " + target + " delivered");
+      } else {
+        SIP_LOG_WARN("SipClient", "message to " + target + " not delivered: " + String(code));
+      }
+      if (messageResultCb) messageResultCb(target, code);
+      return;
     }
   }
 
@@ -824,8 +938,9 @@ class SipClient {
         onSubscribeResponse(msg, tx);
       }
     } else if (msg.statusCode >= 200) {
-      tx->completed = true;  // BYE, CANCEL
+      tx->completed = true;  // BYE, CANCEL, MESSAGE
       tx->retransmit = false;
+      if (method == "MESSAGE") messageDone(tx->branch, msg.statusCode);
     }
   }
 
@@ -1171,13 +1286,15 @@ class SipClient {
   void retransmitRequests(uint32_t now) {
     for (auto& tx : txs.entries) {
       if (tx.role != SipTransaction::Client || !tx.retransmit || tx.completed) continue;
-      if (!sipDue(now, tx.nextAt)) continue;
+      // the timeout first: the table frees the entry at its deadline (txs.expire() after this), and the
+      // next retransmission may be due only after it (T2 = 4 s steps)
       if (sipDue(now, tx.deadline)) {
         tx.retransmit = false;
         tx.completed = true;
         onTimeout(tx, now);
         continue;
       }
+      if (!sipDue(now, tx.nextAt)) continue;
       transport.send(tx.ip, tx.port, tx.data);
       tx.interval = backoff(tx.interval);
       tx.nextAt = now + tx.interval;
@@ -1193,6 +1310,8 @@ class SipClient {
       if (regCb) regCb(false, 408);
     } else if (tx.method == "INVITE" && tx.branch == dialog.inviteBranch) {
       endCall();
+    } else if (tx.method == "MESSAGE") {
+      messageDone(tx.branch, 408);
     }
   }
 
@@ -1242,6 +1361,10 @@ class SipClient {
 
   CallStateCallback callCb;
   IncomingFilter incomingFilter;
+  MessageCallback messageCb;
+  MessageResultCallback messageResultCb;
+  std::vector<std::pair<String, String>> pendingMessages;  // the messages sent: branch and target
+  std::vector<String> receivedMessages;  // Call-ID and CSeq of the last messages received (duplicates)
   String endedIncomingCallId;  // the last incoming call that ended: a retransmitted INVITE of it is not a new call
   String endedFinalResponse;   // the final response it got (603, 487), sent again for such a retransmission
   String cancelledCallId;     // the last call ended with CANCEL: its late final response is acknowledged

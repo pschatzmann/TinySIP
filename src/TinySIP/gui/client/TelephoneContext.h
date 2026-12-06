@@ -100,7 +100,7 @@ class TelephoneContext {
   /// The screen the pages are shown on (set by begin())
   tinymd::Screen<RGB_T>* screen = nullptr;
 
-  /// Shows a page: 0 phone, 1 contacts, 2 settings, 3 log
+  /// Shows a page: 0 phone, 1 contacts, 2 settings, 3 log, 4 messages
   std::function<void(int)> showPage;
   /// The number goes to the dial display, and the phone page is shown
   std::function<void(const std::string&)> dial;
@@ -120,6 +120,10 @@ class TelephoneContext {
   std::function<bool(const std::string&, const std::vector<ContactNumber>&)> setContactNumbers;
   /// Takes the manual part of an address away
   std::function<void(const std::string&)> deleteContact;
+  /// Shows the tab titles again (e.g. the unread mark of Messages)
+  std::function<void()> updateTabs;
+  /// Opens the settings page (it is not a tab: the Contacts menu opens it)
+  std::function<void()> showSettings;
 
   /// Asks the screen to redraw
   void invalidate() {

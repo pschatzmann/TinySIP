@@ -90,6 +90,7 @@
 #include "TinySIP/gui/client/ContactsPage.h"
 #include "TinySIP/gui/client/SettingsPage.h"
 #include "TinySIP/gui/client/LogPage.h"
+#include "TinySIP/gui/client/MessagesPage.h"
 #include "TinySIP/gui/client/IncomingCallDialog.h"
 
 namespace tinysip {
@@ -121,9 +122,12 @@ class TelephoneGUI {
         contactsPage_(ctx_),
         settings_(ctx_),
         log_(ctx_),
+        messages_(ctx_),
         incoming_(ctx_) {
     ctx_.showPage = [this](int index) { showPage(index); };
     ctx_.dial = [this](const std::string& number) { dial(number); };
+    ctx_.updateTabs = [this]() { updateTabs(); };
+    ctx_.showSettings = [this]() { showSettings(); };
     ctx_.discover = [this]() { discoverContacts(); };
     ctx_.applyConfig = [this](const PhoneConfig& cfg) { applyConfig(cfg); };
     ctx_.previewRingtone = [this](int index, int volume) {
@@ -136,7 +140,7 @@ class TelephoneGUI {
       if (state_.waitingServer) {
         finishServerWait();  // Cancel ends the search: the phones call each other directly
       } else {
-        showPage(0);
+        showPage(settingsFrom_);  // back to the page the settings were opened from
       }
     };
     ctx_.addContact = [this](const std::string& name) { return addContactName(name); };
@@ -170,6 +174,37 @@ class TelephoneGUI {
     return true;
   }
 
+  /// The telephone: the Phone tab and the calls (default on). Off, the phone has no Phone tab and
+  /// refuses the calls that come in (403); a tap on a contact writes a message instead. Call before begin().
+  void setTelephoneActive(bool active) {
+    if (begun_) {
+      SIP_LOG_WARN("TelephoneGUI", "setTelephoneActive() after begin(): ignored");
+      return;
+    }
+    telephoneActive_ = active;
+  }
+  /// True when the telephone (calls) is active.
+  bool isTelephoneActive() const { return telephoneActive_; }
+
+  /// Text messages: the Messages tab (default off). Off, a message that comes in gets 405. Call before
+  /// begin(). See docs/text-messages.md.
+  void setMessagesActive(bool active) {
+    if (begun_) {
+      SIP_LOG_WARN("TelephoneGUI", "setMessagesActive() after begin(): ignored");
+      return;
+    }
+    messagesActive_ = active;
+  }
+  /// True when text messages are active.
+  bool isMessagesActive() const { return messagesActive_; }
+
+  /// The page ids of showPage() / openPage()
+  static constexpr int kPagePhone = 0;
+  static constexpr int kPageContacts = 1;
+  static constexpr int kPageSettings = 2;
+  static constexpr int kPageLog = 3;
+  static constexpr int kPageMessages = 4;
+
   /// Lays the pages out in area and adds them to the screen. Call once in setup().
   /// The settings page is shown when the configuration is not complete.
   void begin(tinymd::Screen<RGB_T>& screen, tinymd::Bounds area) {
@@ -191,13 +226,20 @@ class TelephoneGUI {
     statusBar_.addLeft(addressItem_);
     screen.addFixedWidget(statusBar_);
 
+    if (!telephoneActive_ && !messagesActive_) {
+      SIP_LOG_ERROR("TelephoneGUI", "neither the telephone nor the messages are active: the telephone is used");
+      telephoneActive_ = true;
+    }
+    begun_ = true;
     // ---- the pages and the dialogs (each lays itself out in pages)
     phone_.begin(pages);
+    messages_.begin(pages);
     contactsPage_.begin(pages);
     settings_.begin(pages);
     log_.begin(pages);
     incoming_.begin(pages);
     screen.addWidget(phone_.view);
+    screen.addWidget(messages_.view);
     screen.addWidget(contactsPage_.view);
     screen.addWidget(settings_.view);
     screen.addWidget(log_.view);
@@ -210,22 +252,38 @@ class TelephoneGUI {
     client_.onDirectoryUnsupported([this]() { setContactsEditable(true); });
     // "Calls from contacts only": a caller that is not in the contacts gets 403 and does not ring
     client_.setIncomingFilter([this](const String& caller, IPAddress) {
+      if (!telephoneActive_) return false;  // no telephone: calls are refused
       return !state_.config.contactsOnly || contacts_.isKnownCaller(std::string(caller.c_str()));
     });
 
-    // ---- tab bar: selects the page
+    // text messages: listed on the Messages page; without it the client answers 405
+    if (messagesActive_) {
+      client_.onMessage([this](const String& from, const String& text) {
+        messages_.received(std::string(from.c_str()), std::string(text.c_str()));
+        updateTabs();  // the unread mark
+      });
+      client_.onMessageResult([this](const String& target, int code) {
+        messages_.result(std::string(target.c_str()), code);
+      });
+    }
+
+    // ---- tab bar: selects the page. Phone and Messages only when they are active; Settings is opened
+    // from the Contacts menu, which leaves room for both
     tabs_ = tinymd::TabBar<RGB_T>(tinymd::Bounds(x, y + h, w, tabH));
-    tabs_.addTab("Phone");
-    tabs_.addTab("Contacts");
-    tabs_.addTab("Settings");
-    tabs_.addTab("Log");
+    tabPages_.clear();
+    if (telephoneActive_) tabPages_.push_back(kPagePhone);
+    if (messagesActive_) tabPages_.push_back(kPageMessages);
+    tabPages_.push_back(kPageContacts);
+    tabPages_.push_back(kPageLog);
+    updateTabs();
     tabs_.onChange = [this](int index) {
-      if (index == 0) {
+      const int page = index >= 0 && index < static_cast<int>(tabPages_.size()) ? tabPages_[index] : kPagePhone;
+      if (page == kPagePhone) {
         showPhone();
-      } else if (index == 1) {
+      } else if (page == kPageContacts) {
         showContacts();
       } else {
-        showPage(index);  // 2 keeps what was typed in the settings, 3 is the log
+        showPage(page);  // Settings keeps what was typed, Log and Messages are read again
       }
     };
     screen.addWidget(tabs_);
@@ -309,8 +367,12 @@ class TelephoneGUI {
   /// Shows the incoming-call popup for peer, as an incoming call does (also used by the screenshot driver)
   void showIncomingCall(const char* peer) { onCallState(SipCallState::Incoming, String(peer)); }
 
-  /// Shows a page: 0 phone, 1 contacts, 2 settings, 3 log (also used by the screenshot driver)
+  /// Shows a page: kPagePhone, kPageContacts, kPageSettings, kPageLog or kPageMessages (also used by the
+  /// screenshot driver)
   void openPage(int index) { showPage(index); }
+
+  /// The messages page (also used by the screenshot driver and the tests)
+  MessagesPage<RGB_T>& messagesPage() { return messages_; }
 
   /// Opens the menu of the contacts page, as its button does (also used by the screenshot driver)
   void showContactMenu() { contactsPage_.showMenu(); }
@@ -596,6 +658,7 @@ class TelephoneGUI {
   void update(uint32_t nowMs) {
     log_.tick(nowMs);
     settings_.tick(nowMs);
+    if (messagesActive_) messages_.tick(nowMs);
     if (state_.waitingServer && state_.wifi) tryStartFromDiscovery();  // reads the answers, does not wait
     // any answer of the server (a 401 too) shows that it is there: the registration may take a while
     if (serverConnectUntilMs_ != 0 && client_.hasServerAnswered()) serverConnectUntilMs_ = 0;
@@ -632,15 +695,46 @@ class TelephoneGUI {
  private:
   // ---- pages
 
-  /// Shows one page (0 phone, 1 contacts, 2 settings, 3 log) and selects its tab
+  /// Shows one page (kPagePhone, kPageContacts, kPageSettings, kPageLog, kPageMessages) and selects its
+  /// tab (none for Settings)
   void showPage(int index) {
-    phone_.view.visible = index == 0;
-    contactsPage_.view.visible = index == 1;
-    settings_.view.visible = index == 2;
-    log_.view.visible = index == 3;
-    if (index == 3) log_.refresh();
+    if (index == kPagePhone && !telephoneActive_) index = kPageMessages;
+    if (index == kPageMessages && !messagesActive_) index = kPagePhone;
+    if (index != kPageSettings) settingsFrom_ = index;
+    phone_.view.visible = index == kPagePhone;
+    contactsPage_.view.visible = index == kPageContacts;
+    settings_.view.visible = index == kPageSettings;
+    log_.view.visible = index == kPageLog;
+    messages_.view.visible = index == kPageMessages;
+    if (index == kPageLog) log_.refresh();
+    if (index == kPageMessages) messages_.shown();
     settings_.hideKeyboard();
-    tabs_.setSelectedIndex(index);
+    if (index != kPageMessages) messages_.hideKeyboard();
+    tabs_.setSelectedIndex(-1);  // Settings is not a tab
+    for (size_t t = 0; t < tabPages_.size(); t++) {
+      if (tabPages_[t] == index) tabs_.setSelectedIndex(static_cast<int>(t));
+    }
+    updateTabs();
+    invalidate();
+  }
+
+  /// The tab labels: Messages is marked while messages are unread
+  void updateTabs() {
+    const bool mark = messages_.unread() > 0;
+    if (!tabPages_.empty() && mark == tabsMarked_ && tabsBuilt_) return;
+    const int selected = tabs_.selectedIndex();
+    tabs_.clearTabs();
+    for (int page : tabPages_) {
+      switch (page) {
+        case kPagePhone: tabs_.addTab("Phone"); break;
+        case kPageMessages: tabs_.addTab(mark ? "Messages*" : "Messages"); break;
+        case kPageContacts: tabs_.addTab("Contacts"); break;
+        default: tabs_.addTab("Log"); break;
+      }
+    }
+    tabs_.setSelectedIndex(selected);
+    tabsMarked_ = mark;
+    tabsBuilt_ = true;
     invalidate();
   }
 
@@ -656,8 +750,14 @@ class TelephoneGUI {
     contactsChanged();  // the own name is listed even before the server's directory knows it
   }
 
-  /// A dial display change: the number goes to the display and the phone page is shown
+  /// A dial display change: the number goes to the display and the phone page is shown. Without the
+  /// telephone, the number becomes the address of a message.
   void dial(const std::string& number) {
+    if (!telephoneActive_) {
+      showPage(kPageMessages);
+      messages_.writeTo(number);
+      return;
+    }
     state_.number = number;
     showPhone();
     refresh();
@@ -980,7 +1080,15 @@ class TelephoneGUI {
   ContactsPage<RGB_T> contactsPage_;
   SettingsPage<RGB_T> settings_;
   LogPage<RGB_T> log_;
+  MessagesPage<RGB_T> messages_;
   IncomingCallDialog<RGB_T> incoming_;
+  bool telephoneActive_ = true;   // setTelephoneActive()
+  bool messagesActive_ = false;   // setMessagesActive()
+  bool begun_ = false;
+  std::vector<int> tabPages_;     // the page of each tab
+  int settingsFrom_ = kPagePhone;  // the page shown before the settings: Cancel goes back to it
+  bool tabsMarked_ = false;       // the Messages tab shows the unread mark
+  bool tabsBuilt_ = false;
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
   PhoneDiscovery* discovery_ = nullptr;  // attachDiscovery()
 #endif

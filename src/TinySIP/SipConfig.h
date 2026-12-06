@@ -88,6 +88,25 @@
 #define TINYSIP_DEFAULT_EXPIRES 3600
 #endif
 
+// Text messages (MESSAGE, RFC 3428): the longest text in bytes. The request, headers included, must fit
+// one datagram of TINYSIP_MAX_MESSAGE_SIZE; RFC 3428 asks for less than 1300 bytes over UDP.
+#ifndef TINYSIP_MAX_TEXT_BYTES
+#define TINYSIP_MAX_TEXT_BYTES 800
+#endif
+
+// Server: text messages kept for users that are not registered (delivered when they register). A full
+// store answers 480 to the next message. They are kept in the server's SipMessageStore: in RAM by default,
+// or in a JSON file (SipFileMessageStore).
+#ifndef TINYSIP_MAX_STORED_MESSAGES
+#define TINYSIP_MAX_STORED_MESSAGES 16
+#endif
+
+// Stored text messages on their way to their users at the same time (one per user): each holds the
+// request until the phone answers it.
+#ifndef TINYSIP_MAX_MESSAGE_DELIVERIES
+#define TINYSIP_MAX_MESSAGE_DELIVERIES 4
+#endif
+
 // Server: how long a digest nonce stays valid (ms)
 #ifndef TINYSIP_NONCE_LIFETIME_MS
 #define TINYSIP_NONCE_LIFETIME_MS 300000UL

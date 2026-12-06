@@ -41,6 +41,9 @@ class ContactsPage {
       refresh();
     };
     menu_.onDiscover = [this]() { ctx_.discover(); };
+    menu_.onSettings = [this]() {
+      if (ctx_.showSettings) ctx_.showSettings();
+    };
     edit_.onDelete = [this](const std::string& name) { delete_.show(name); };
   }
 
@@ -125,6 +128,7 @@ class ContactsPage {
 
   /// The menu of the page, as its button does
   void showMenu() {
+    menu_.setEditing(ctx_.state.contactsEditing);  // Edit, or Done while the Edit icons are shown
     if (ctx_.screen) ctx_.screen->presentDialog(menu_.view);
   }
 

@@ -53,10 +53,11 @@ and the contacts' logic, and it keeps the public API (the sketch and the tests u
 | --- | --- |
 | `PhonePage.h` | the keypad, the dial display and the Call, End and DEL actions |
 | `ContactsPage.h` | the list of the addresses, the menu button and the rows' Edit icons |
-| `ContactMenu.h` | the menu of the Contacts page: Add, Edit and Discover |
+| `ContactMenu.h` | the menu of the Contacts page: Add, Edit, Discover and Settings |
 | `ContactEditDialog.h` | the Add and Edit panel: the fields, Delete and OK |
 | `DeleteContactDialog.h` | the delete confirmation |
 | `NumberChooserDialog.h` | the numbers of an address: a tap calls one of them |
+| `MessagesPage.h` | the conversations and one conversation as bubbles (text messages) |
 | `SettingsPage.h` | the user, the password and the server |
 | `LogPage.h` | the last lines of the SIP log |
 | `IncomingCallDialog.h` | Reject and Answer over any page |
@@ -67,10 +68,21 @@ parts they have in common (the presence icon, the source icons and the sizes).
 
 ## Tabs and settings
 
-Four tabs at the bottom of the screen select the page: **Phone**, **Contacts**, **Settings** and
-**Log**.
+Tabs at the bottom of the screen select the page: **Phone**, **Messages**, **Contacts** and **Log**.
+**Settings** is not a tab: the menu of the Contacts page opens it (and the phone shows it by itself
+while the configuration is not complete). While it is open no tab is selected; Cancel goes back to the
+page it was opened from. Calls and text messages can be turned off separately before `begin()`:
 
-- **Settings** holds the fields, edited with the on-screen keyboard:
+```cpp
+gui.setTelephoneActive(true);   // false: no Phone tab, incoming calls are refused
+gui.setMessagesActive(true);    // false: no Messages tab, incoming messages get 405
+gui.begin(...);
+```
+
+With both false the telephone is turned on. Without the Phone tab, a tap on a contact opens a
+conversation with it instead of dialing.
+
+- **Settings** (Contacts menu) holds the fields, edited with the on-screen keyboard:
   - **User** and **Password**: the account the phone registers with;
   - **Number**: the phone number the other phones show in direct mode (digits only; with a server,
     the server's number is used);
@@ -150,7 +162,7 @@ bool editable = phone.isContactEditable();
 While the contacts are editable:
 
 - The Contacts page shows the phone's own list. A menu button at its top right opens **Add**,
-  **Edit** and **Discover**, in every mode. Add, Edit and Delete work on the manual addresses in every
+  **Edit**, **Discover** and **Settings**, in every mode. Add, Edit and Delete work on the manual addresses in every
   mode, so the ones loaded from the file can be added, changed and removed.
 - **Discover** deletes the addresses that come from the server and from discovery (the manual ones
   stay), then asks the server for its users again and the phones on the network for their names.
@@ -164,7 +176,7 @@ While the contacts are editable:
   it is written (spaces and brackets are kept); the dialed form drops the spaces, brackets and hyphens of a
   telephone number. A contact keeps at most three numbers; a number with another label (from an older
   file) is kept with them, and saving then asks to clear one when the total is over three. **Delete** in the dialog (manual addresses only) asks for confirmation first. Choose
-  **Edit** again to hide the icons. In edit mode, tapping an address does not dial it.
+  **Done** (the Edit item while the icons are shown) to hide them. In edit mode, tapping an address does not dial it.
 - A tap on a contact with one number dials it. A contact with several numbers opens a selection dialog that
   lists them (**Call bob**): the tap on a number dials that one, **Cancel** closes the dialog. A number that
   is a user name or `user@address:port` is dialed as typed.
@@ -201,7 +213,7 @@ While the contacts are editable:
 
 ![The Contacts menu](images/telephone-contacts-menu.png)
 
-*The menu: Add and Edit.*
+*The menu: Add, Edit, Discover and Settings.*
 
 ![The Add dialog](images/telephone-contacts-add.png)
 
@@ -253,6 +265,13 @@ the phones are asked once per discovery interval (2 s by default; the example se
 `DISCOVERY_INTERVAL_MS`), and **Discover** asks at once.
 
 Calling by name needs a server; in direct mode a plain name is refused.
+
+## Messages
+
+The **Messages** tab reads and writes text messages, as conversations with bubbles. See
+[Text messages on the telephone screen](text-messages-gui.md).
+
+![The list of conversations](images/telephone-messages.png)
 
 ## Incoming calls
 
@@ -320,6 +339,8 @@ phone to a BMP file:
 | `tinysip_telephone_contacts_rename_screenshot` | the Edit dialog with the sources | `images/telephone-contacts-rename.png` |
 | `tinysip_telephone_incoming_screenshot` | the incoming-call popup | `images/telephone-incoming.png` |
 | `tinysip_telephone_choose_screenshot` | the selection dialog for a contact with several numbers | `images/telephone-contacts-choose.png` |
+| `tinysip_telephone_screen_test` with `TEL_HOOK=messages` | the list of conversations | `images/telephone-messages.png` |
+| `tinysip_telephone_screen_test` with `TEL_HOOK=conversation` | one conversation | `images/telephone-conversation.png` |
 
 The targets write BMP files to the build folder (`tests/telephone*.bmp`). The pictures above are
 PNG copies of them, kept in `docs/images/`.

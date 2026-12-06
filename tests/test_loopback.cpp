@@ -3,6 +3,8 @@
 
 #include <stdlib.h>
 #include <WiFiUdp.h>
+#include <SD_MMC.h>
+#include <unistd.h>
 
 #include <functional>
 #include <string>
@@ -1372,6 +1374,371 @@ TEST_CASE(a_call_answered_after_long_ringing_reaches_the_caller) {
   CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200; }) == 1);
   CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 408; }) == 0);
   server.end();
+}
+
+// Text messages (MESSAGE, RFC 3428) through the server, by name and by number, and the answer to "from"
+TEST_CASE(text_message_through_the_server) {
+  Rig rig;
+  rig.server.setAuthRequired(true);
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+  std::vector<std::pair<String, String>> atBob, atAlice;
+  std::vector<int> results;
+  rig.bob.onMessage([&](const String& from, const String& text) { atBob.push_back({from, text}); });
+  rig.alice.onMessage([&](const String& from, const String& text) { atAlice.push_back({from, text}); });
+  rig.alice.onMessageResult([&](const String&, int code) { results.push_back(code); });
+
+  CHECK(rig.alice.sendMessage("bob", "Hello Bob, äöü"));
+  CHECK(pumpUntil(rig, [&] { return atBob.size() == 1 && results.size() == 1; }));
+  if (atBob.size() == 1) {
+    CHECK_STR(atBob[0].first, String("alice"));
+    CHECK_STR(atBob[0].second, String("Hello Bob, äöü"));
+    CHECK(rig.bob.sendMessage(atBob[0].first, "Hi Alice"));  // the answer goes to "from"
+  }
+  CHECK(pumpUntil(rig, [&] { return atAlice.size() == 1; }));
+  if (atAlice.size() == 1) CHECK_STR(atAlice[0].second, String("Hi Alice"));
+  CHECK(results.size() == 1 && results[0] == 200);
+
+  CHECK(rig.alice.sendMessage("102", "by number"));  // bob's extension
+  CHECK(pumpUntil(rig, [&] { return atBob.size() == 2 && results.size() == 2; }));
+  if (atBob.size() == 2) CHECK_STR(atBob[1].second, String("by number"));
+  CHECK(rig.aliceState == SipCallState::Idle);  // no call, no dialog
+}
+
+// A message for a user of the server that is not registered is stored (202), an unknown user gets 404
+TEST_CASE(text_message_to_an_offline_or_unknown_user) {
+  Rig rig;
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+  CHECK(rig.server.addUser("carol", "carol-pass"));  // never registers
+  std::vector<std::pair<String, int>> results;
+  rig.alice.onMessageResult([&](const String& target, int code) { results.push_back({target, code}); });
+  CHECK(rig.alice.sendMessage("carol", "are you there?"));
+  CHECK(rig.alice.sendMessage("nobody", "hello?"));
+  CHECK(pumpUntil(rig, [&] { return results.size() == 2; }));
+  for (const auto& r : results) {
+    if (r.first == "carol") CHECK(r.second == 202);  // stored: delivered when carol registers
+    if (r.first == "nobody") CHECK(r.second == 404);
+  }
+  CHECK(!rig.alice.sendMessage("bob", ""));                                         // no text
+  CHECK(!rig.alice.sendMessage("bob", String(std::string(TINYSIP_MAX_TEXT_BYTES + 1, 'x').c_str())));  // too long
+  rig.bob.onMessage([](const String&, const String&) {});  // without a handler bob answers 405
+  CHECK(rig.alice.sendMessage("bob", String(std::string(TINYSIP_MAX_TEXT_BYTES, 'x').c_str())));
+  bool delivered = false;
+  rig.alice.onMessageResult([&](const String&, int code) { delivered = code == 200; });
+  CHECK(pumpUntil(rig, [&] { return delivered; }));  // the longest text fits one datagram
+}
+
+// Messages for a user that is offline are kept by the server and delivered, with the sender's name,
+// when the user registers; then the store is empty
+TEST_CASE(stored_messages_are_delivered_when_the_user_registers) {
+  Rig rig;
+  CHECK(rig.start());
+  CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+  CHECK(rig.server.addUser("carol", "carol-pass"));
+  int stored = 0;
+  rig.alice.onMessageResult([&](const String&, int code) { stored += code == 202 ? 1 : 0; });
+  CHECK(rig.alice.sendMessage("carol", "first"));
+  CHECK(rig.alice.sendMessage("carol", "second"));
+  CHECK(pumpUntil(rig, [&] { return stored == 2; }));
+  CHECK(rig.server.storedMessageCount() == 2);
+
+  std::vector<std::pair<String, String>> atCarol;
+  rig.eve.onMessage([&](const String& from, const String& text) { atCarol.push_back({from, text}); });
+  CHECK(rig.eve.begin(rig.udpEve, 15063, IPAddress(127, 0, 0, 1), 15060, "127.0.0.1", "carol", "carol-pass"));
+  CHECK(pumpUntil(rig, [&] { return atCarol.size() == 2 && rig.server.storedMessageCount() == 0; }));
+  CHECK(atCarol.size() == 2);
+  bool first = false, second = false;
+  for (const auto& m : atCarol) {
+    CHECK_STR(m.first, String("alice"));  // the answer goes to alice, through the server
+    first = first || m.second == "first";
+    second = second || m.second == "second";
+  }
+  CHECK(first && second);
+  CHECK(rig.server.storedMessageCount() == 0);
+  pumpUntil(rig, [] { return false; }, 300);  // no second delivery
+  CHECK(atCarol.size() == 2);
+}
+
+// The stored messages are kept in a JSON file (SipFileMessageStore): a second store on the same file
+// (the server restarted) has them, and they are delivered when the user registers
+TEST_CASE(stored_messages_survive_a_restart_of_the_server) {
+  char dir[] = "/tmp/tinysip-messagesXXXXXX";
+  CHECK(mkdtemp(dir) != nullptr);
+  SDMMCFS fs;
+  fs.setRoot(dir);
+  {
+    SipFileMessageStore<SDMMCFS> before(fs, "/messages.json");
+    CHECK(before.begin());  // no file yet: empty
+    Rig rig;
+    rig.server.setMessageStore(before);
+    CHECK(rig.start());
+    CHECK(pumpUntil(rig, [&] { return rig.aliceRegistered && rig.bobRegistered; }));
+    CHECK(rig.server.addUser("carol", "carol-pass"));
+    int stored = 0;
+    rig.alice.onMessageResult([&](const String&, int code) { stored += code == 202 ? 1 : 0; });
+    CHECK(rig.alice.sendMessage("carol", "first \"quoted\"\nline"));
+    CHECK(pumpUntil(rig, [&] { return stored == 1; }));
+    CHECK(rig.alice.sendMessage("carol", String(std::string(TINYSIP_MAX_TEXT_BYTES, 'x').c_str())));
+    CHECK(pumpUntil(rig, [&] { return stored == 2; }));
+    CHECK(rig.server.storedMessageCount() == 2);
+  }
+  // the restart: a new server and a new store on the same file
+  SipFileMessageStore<SDMMCFS> after(fs, "/messages.json");
+  CHECK(after.begin());
+  CHECK(after.count() == 2);
+  SipStoredMessage m;
+  CHECK(after.next("Carol", 0, m));  // case is ignored
+  CHECK_STR(m.text, String("first \"quoted\"\nline"));
+  CHECK(!after.next("bob", 0, m));
+  Rig rig;
+  rig.server.setMessageStore(after);
+  CHECK(rig.start());
+  CHECK(rig.server.addUser("carol", "carol-pass"));
+  CHECK(rig.server.storedMessageCount() == 2);
+  std::vector<std::pair<String, String>> atCarol;
+  rig.eve.onMessage([&](const String& from, const String& text) { atCarol.push_back({from, text}); });
+  CHECK(rig.eve.begin(rig.udpEve, 15063, IPAddress(127, 0, 0, 1), 15060, "127.0.0.1", "carol", "carol-pass"));
+  CHECK(pumpUntil(rig, [&] { return atCarol.size() == 2 && rig.server.storedMessageCount() == 0; }));
+  if (atCarol.size() == 2) {  // in the order they came
+    CHECK_STR(atCarol[0].first, String("alice"));
+    CHECK_STR(atCarol[0].second, String("first \"quoted\"\nline"));
+    CHECK(atCarol[1].second.length() == TINYSIP_MAX_TEXT_BYTES);
+  }
+  SipFileMessageStore<SDMMCFS> empty(fs, "/messages.json");
+  CHECK(empty.begin() && empty.count() == 0);
+
+  // a file that is not a messages file is kept as it is, and nothing is added to it
+  File bad = fs.open("/bad.json", "w");
+  bad.print("{\"messages\":[{\"user\":");
+  bad.close();
+  SipFileMessageStore<SDMMCFS> broken(fs, "/bad.json");
+  CHECK(!broken.begin());
+  CHECK(!broken.add("carol", "<sip:alice@x>", "hi"));
+  fs.remove("/messages.json");
+  fs.remove("/bad.json");
+  rmdir(dir);
+}
+
+// The file store: ids, removal of one message and of a user's messages, and its limit
+TEST_CASE(file_message_store_adds_and_removes) {
+  char dir[] = "/tmp/tinysip-messagesXXXXXX";
+  CHECK(mkdtemp(dir) != nullptr);
+  SDMMCFS fs;
+  fs.setRoot(dir);
+  SipFileMessageStore<SDMMCFS> store(fs, "/m.json", 3);
+  CHECK(store.begin());
+  CHECK(store.add("carol", "<sip:alice@x>", "one"));
+  CHECK(store.add("dave", "<sip:alice@x>", "two"));
+  CHECK(store.add("carol", "<sip:bob@x>", "three"));
+  CHECK(!store.add("carol", "<sip:bob@x>", "four"));  // full
+  SipStoredMessage m;
+  CHECK(store.next("carol", 0, m) && m.text == "one");
+  const uint32_t first = m.id;
+  CHECK(store.next("carol", first, m) && m.text == "three");
+  CHECK(!store.next("carol", m.id, m));
+  CHECK(store.remove(first));
+  CHECK(!store.remove(first));
+  CHECK(store.count() == 2);
+  CHECK(store.removeUser("CAROL") == 1);
+  CHECK(store.count() == 1);
+  CHECK(store.add("erin", "<sip:alice@x>", "five"));
+  CHECK(store.next("erin", 0, m) && m.id > first);  // ids are not used again
+  fs.remove("/m.json");
+  rmdir(dir);
+}
+
+// The store: a retransmitted MESSAGE (its 202 was lost) is stored once and gets the same 202; a full
+// store answers 480; deleting the account drops its messages
+TEST_CASE(message_store_keeps_each_message_once_and_has_a_limit) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15400, "127.0.0.1"));
+  CHECK(server.addUser("carol", "carol-pass"));
+  RawEndpoint sender, other;
+  CHECK(sender.begin(15401));
+  CHECK(other.begin(15402));
+  auto message = [&](int n) {
+    SipMessage m = sender.request("MESSAGE", "sip:carol@127.0.0.1", "z9hG4bKstore" + String(n), "store" + String(n) + "@raw");
+    m.removeHeader("Contact");
+    m.addHeader("Content-Type", "text/plain");
+    m.body = "text " + String(n);
+    return m;
+  };
+  auto codes = [&](int code) { return sender.count([code](const SipMessage& m) { return m.statusCode == code; }); };
+  const SipMessage first = message(0);
+  sender.send(first, 15400);
+  runFor(server, sender, other, 100);
+  sender.send(first, 15400);  // the retransmission
+  runFor(server, sender, other, 100);
+  CHECK(server.storedMessageCount() == 1);
+  CHECK(codes(202) == 2);
+
+  for (int n = 1; n < TINYSIP_MAX_STORED_MESSAGES; n++) sender.send(message(n), 15400);
+  runFor(server, sender, other, 200);
+  CHECK(server.storedMessageCount() == TINYSIP_MAX_STORED_MESSAGES);
+  sender.send(message(TINYSIP_MAX_STORED_MESSAGES), 15400);  // one more: the store is full
+  runFor(server, sender, other, 100);
+  CHECK(codes(480) == 1);
+
+  CHECK(server.removeAccount("carol"));
+  CHECK(server.storedMessageCount() == 0);
+  server.end();
+}
+
+// A phone that answers a delivery with a temporary error (480) gets the message again at its next
+// registration; a final answer ends it
+TEST_CASE(stored_message_refused_for_now_is_delivered_again) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15405, "127.0.0.1"));
+  CHECK(server.addUser("carol", "carol-pass"));
+  RawEndpoint sender, carol;
+  CHECK(sender.begin(15406));
+  CHECK(carol.begin(15407));
+  SipMessage m = sender.request("MESSAGE", "sip:carol@127.0.0.1", "z9hG4bKagain", "again@raw");
+  m.removeHeader("Contact");
+  m.addHeader("Content-Type", "text/plain");
+  m.body = "later";
+  sender.send(m, 15405);
+  runFor(server, sender, carol, 100);
+  CHECK(server.storedMessageCount() == 1);
+
+  auto registerCarol = [&](int n) {
+    SipMessage reg = carol.request("REGISTER", "sip:127.0.0.1", "z9hG4bKcreg" + String(n), "creg@raw");
+    reg.setHeader("From", "<sip:carol@127.0.0.1>;tag=c1");
+    reg.setHeader("CSeq", String(n) + " REGISTER");
+    carol.send(reg, 15405);
+    runFor(server, sender, carol, 150);
+  };
+  auto deliveries = [&]() { return carol.count([](const SipMessage& x) { return x.isRequest && x.method == "MESSAGE"; }); };
+  registerCarol(1);
+  CHECK(deliveries() == 1);
+  for (const auto& x : carol.inbox) {
+    if (x.isRequest && x.method == "MESSAGE") {
+      CHECK_STR(x.body, String("later"));
+      CHECK(x.fromUri().indexOf("raw15406") >= 0);  // the sender, as it wrote itself
+      carol.t.send(IPAddress(127, 0, 0, 1), 15405, SipMessage::makeResponse(x, 480));  // not now
+    }
+  }
+  runFor(server, sender, carol, 100);
+  CHECK(server.storedMessageCount() == 1);  // kept
+  carol.inbox.clear();
+  registerCarol(2);  // the next registration: delivered again
+  CHECK(deliveries() == 1);
+  for (const auto& x : carol.inbox) {
+    if (x.isRequest && x.method == "MESSAGE") carol.t.send(IPAddress(127, 0, 0, 1), 15405, SipMessage::makeResponse(x, 200));
+  }
+  runFor(server, sender, carol, 100);
+  CHECK(server.storedMessageCount() == 0);
+  server.end();
+}
+
+// Without a server: "user@address:port", and the answer goes back to the sender's address
+TEST_CASE(text_message_between_phones_without_a_server) {
+  WiFiUDP udpA, udpB;
+  SipClient alice, bob;
+  IPAddress lo(127, 0, 0, 1);
+  CHECK(alice.beginDirect(udpA, 15086, lo, "alice"));
+  CHECK(bob.beginDirect(udpB, 15087, lo, "bob"));
+  String bobFrom, bobText, aliceText;
+  int result = 0;
+  bob.onMessage([&](const String& from, const String& text) {
+    bobFrom = from;
+    bobText = text;
+  });
+  alice.onMessage([&](const String&, const String& text) { aliceText = text; });
+  alice.onMessageResult([&](const String&, int code) { result = code; });
+  CHECK(!alice.sendMessage("bob", "needs an address"));
+  CHECK(alice.sendMessage("bob@127.0.0.1:15087", "direct"));
+  auto pump = [&](const std::function<bool()>& cond) {
+    for (uint32_t start = millis(); millis() - start < 3000;) {
+      if (cond()) return true;
+      alice.loop();
+      bob.loop();
+      delay(1);
+    }
+    return cond();
+  };
+  CHECK(pump([&] { return bobText.length() > 0 && result != 0; }));
+  CHECK_STR(bobText, String("direct"));
+  CHECK_STR(bobFrom, String("alice@127.0.0.1:15086"));
+  CHECK(result == 200);
+  CHECK(bob.sendMessage(bobFrom, "answer"));
+  CHECK(pump([&] { return aliceText.length() > 0; }));
+  CHECK_STR(aliceText, String("answer"));
+}
+
+// A retransmitted MESSAGE (its 200 OK was lost) is answered again but delivered once; a body that is
+// not text/plain gets 415
+TEST_CASE(repeated_text_message_is_delivered_once) {
+  WiFiUDP udpB;
+  SipClient bob;
+  CHECK(bob.beginDirect(udpB, 15088, IPAddress(127, 0, 0, 1), "bob"));
+  int delivered = 0;
+  bob.onMessage([&](const String&, const String&) { delivered++; });
+  RawEndpoint sender;
+  CHECK(sender.begin(15089));
+  SipMessage msg = sender.request("MESSAGE", "sip:bob@127.0.0.1:15088", "z9hG4bKmsg1", "msg1@raw");
+  msg.removeHeader("Contact");
+  msg.addHeader("Content-Type", "text/plain");
+  msg.body = "once";
+  auto pump = [&](uint32_t ms) {
+    for (uint32_t start = millis(); millis() - start < ms;) {
+      bob.loop();
+      sender.poll();
+      delay(1);
+    }
+  };
+  sender.send(msg, 15088);
+  pump(100);
+  sender.send(msg, 15088);
+  pump(100);
+  CHECK(delivered == 1);
+  CHECK(sender.count([](const SipMessage& m) { return m.statusCode == 200; }) == 2);
+
+  SipMessage html = sender.request("MESSAGE", "sip:bob@127.0.0.1:15088", "z9hG4bKmsg2", "msg2@raw");
+  html.addHeader("Content-Type", "text/html");
+  html.body = "<b>no</b>";
+  sender.send(html, 15088);
+  pump(100);
+  CHECK(delivered == 1);
+  CHECK(sender.count([](const SipMessage& m) { return m.statusCode == 415; }) == 1);
+  bob.end();
+}
+
+// Slow (TINYSIP_LONG_TESTS=1): nobody answers: the result is 408 after 64*T1
+TEST_CASE(text_message_without_an_answer_times_out) {
+  if (!isLongRun()) return;
+  WiFiUDP udpA;
+  SipClient alice;
+  CHECK(alice.beginDirect(udpA, 15076, IPAddress(127, 0, 0, 1), "alice"));
+  int result = 0;
+  alice.onMessageResult([&](const String&, int code) { result = code; });
+  CHECK(alice.sendMessage("bob@127.0.0.1:15077", "anyone?"));  // nobody listens there
+  for (uint32_t start = millis(); millis() - start < TINYSIP_TRANSACTION_TIMEOUT_MS + 2000 && result == 0;) {
+    alice.loop();
+    delay(5);
+  }
+  CHECK(result == 408);
+}
+
+// Slow (TINYSIP_LONG_TESTS=1): a server that never answers the REGISTER: the registration fails with 408
+// (the timeout was checked only with the next retransmission, after the entry was freed: never reported)
+TEST_CASE(register_without_an_answer_is_reported) {
+  if (!isLongRun()) return;
+  WiFiUDP udpA;
+  SipClient alice;
+  int code = 0;
+  alice.onRegistration([&](bool ok, int c) {
+    if (!ok) code = c;
+  });
+  CHECK(alice.begin(udpA, 15078, IPAddress(127, 0, 0, 1), 15079, "127.0.0.1", "alice", "secret"));  // no server there
+  for (uint32_t start = millis(); millis() - start < TINYSIP_TRANSACTION_TIMEOUT_MS + 2000 && code == 0;) {
+    alice.loop();
+    delay(5);
+  }
+  CHECK(code == 408);
 }
 
 // A REFER moves a call: the server takes it only from a phone registered at the sender's address,

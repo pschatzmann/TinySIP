@@ -6,9 +6,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 ## Protocol
 
-- **MESSAGE (RFC 3428).** Instant messages are not implemented. Routing would work like calls:
-  a name goes through the server, `user@address` goes straight to the phone (see
-  [Scope and limits](scope-and-limits.md)). **Open.**
 - **Caller ID for outside calls.** The number shown to the outside is not the user's own number.
   **Open.**
 - **Attended transfer (Replaces, RFC 3891).** Only blind transfer (REFER) exists. **Open.**
@@ -16,6 +13,15 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   any use outside a trusted network. **Open.**
 - **Media.** No RTCP, no jitter buffer, no RFC 2833 / RFC 4733 DTMF (the auto reply decodes
   in-band tones only). No re-INVITE and no session timers. **Open.**
+- **More codecs.** Only G.711 (PCMU, PCMA) is offered and accepted. Wideband or compressed codecs
+  (G.722, Opus, GSM, iLBC, ...) would need their encoders and decoders and an SDP offer with several
+  payload types in order of preference; the server would have to accept codecs it does not decode or
+  transcode between the legs. **Open.**
+- **Echo cancellation.** A phone with a loudspeaker and a microphone close to it sends the far end's
+  voice back. arduino-audio-tools provides automatic echo cancellation (`AudioTools/AEC.h`:
+  `MDFEchoCancellationStream`, `LMSEchoCancellationStream`); it could be put between the received
+  audio (the reference) and the microphone stream before the encoder, with a setting to turn it on.
+  **Open.**
 - **Presence** is open / closed only (PIDF basic status). **Open.**
 - **Transactions** are simplified (fixed T1 retransmission, one call at a time). A forwarded INVITE
   that rings longer than Timer C (`TINYSIP_INVITE_TIMEOUT_MS`) is dropped without a CANCEL to the
@@ -39,6 +45,16 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   (`docs/telephone-gui.md`). Keeping only a digest is not possible while digest authentication needs
   the password. **Open.**
 - **Registrations are not stored.** Phones register again after a restart. **Open.**
+- **The phone's messages are in RAM.** The Messages page keeps up to 30 messages of 10 conversations
+  (up to 800 bytes each, so up to about 240 KB) in RAM and loses them at a restart. They could be kept
+  in a JSON file like the server's (`SipFileMessageStore`), with only the list and the open
+  conversation in RAM (`src/TinySIP/gui/client/MessagesPage.h`). **Open.**
+- **Stored messages never expire.** The server keeps the messages for offline users until they
+  register or the account is deleted. An age limit needs a clock (NTP) for the time a message came.
+  **Open.**
+- **The message file is written again for each change.** `SipFileMessageStore` copies the whole file
+  to add or remove one message: simple and safe against a power cut, but it writes the SD card
+  `TINYSIP_MAX_STORED_MESSAGES` times more than needed when the store is full. **Known limit.**
 
 ## Limits that a user can hit
 
@@ -60,17 +76,18 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 ## Telephone GUI
 
-- **Edit mode has one menu item.** The Contacts menu has a single **Edit** item that toggles edit
-  mode; `ListItem` cannot change its title, so it cannot show **Done**. **Open.**
-- **Settings page does not scroll in the screenshot harness.** The trunk and recording sections of
-  the server GUI are not visible in the picture. **Open.**
 - **Ringtones are generated tones.** Three patterns (Classic, Double, Beeps) are built in; a
   ringtone from a file (as the server's recording) is not supported. **Open.**
+- **No notification for a new message.** A message that comes in marks the Messages tab (**Messages\***)
+  and shows a badge in the list, but plays no sound and shows no popup on the other pages. **Open.**
+- **Settings are only in the Contacts menu.** Without the Contacts page there is no way to the
+  settings; a menu in the status bar, on every page, would be easier to find. **Open.**
 
 ## Server GUI
 
-- **Recording line not in the picture.** See the Telephone GUI item above; the Auto reply section
-  of the server GUI needs a scroll hook for its screenshot. **Open.**
+- **Settings page does not scroll in the screenshot harness.** The trunk, recording and Auto reply
+  sections of the server's Settings page are not visible in the pictures; the harness needs a scroll
+  hook. **Open.**
 - **Many users.** The Users page lists every account in one scrolling list. Large numbers have
   been tested only on the desktop (`USERS=n` in the screenshot harness). **Open.**
 - **Web GUI for the server.** The server status screen is only on the device's display. A web page

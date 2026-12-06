@@ -37,6 +37,7 @@
 // Optional: the accounts, the registrations and the user directory as JSON (TinyJSON, SipDirectory.h).
 // Without TinyJSON the library has no JSON functions and no directory.
 #include "TinySIP/SipDirectory.h"
+#include "TinySIP/server/SipMessageStore.h"
 
 namespace tinysip {
 
@@ -217,6 +218,7 @@ class SipServer {
       u.ha1 = String();
       u.extension = String();
       removeBinding(userName);
+      dropStored(userName);
       usersVersion++;
       directoryChanged(millis());
       SIP_LOG_INFO("SipServer", "account removed: " + userName);
@@ -688,6 +690,7 @@ class SipServer {
     expireBindings(now);
     expireSubscriptions(now);
     retransmitForwardedRequests(now);
+    retransmitStored(now);
     txs.expire(now);
     if (mdns_) mdns_->update();
   }
@@ -864,6 +867,28 @@ class SipServer {
     bool isAck = req.method == "ACK";
     const String local = localTarget(toUser, ip, p, now);
     const Binding* b = local.length() ? findBinding(local, now) : nullptr;
+    if (!b && req.method == "MESSAGE" && (findUser(toUser) || findUserByExtension(toUser))) {
+      // a user of this server that is not registered now: kept, and delivered when the user registers
+      const User* u = findUser(toUser) ? findUser(toUser) : findUserByExtension(toUser);
+      // the answer is kept: a retransmission of this MESSAGE gets it again and is not stored twice
+      answering_ = txs.create(SipTransaction::Server, now);
+      if (answering_) {
+        answering_->origBranch = req.topViaBranch();
+        answering_->method = req.method;
+        answering_->ip = ip;
+        answering_->port = p;
+      }
+      if (storeMessage(u->name, req, now)) {
+        SIP_LOG_INFO("SipServer", "MESSAGE " + fromUserOf(req) + " -> " + u->name + ": not registered, stored (202)");
+        reply(req, 202, ip, p);
+      } else {
+        SIP_LOG_WARN("SipServer", "MESSAGE for '" + u->name + "': not registered and the store is full, 480");
+        reply(req, 480, ip, p);
+      }
+      if (answering_) answering_->completed = true;
+      answering_ = nullptr;
+      return;
+    }
     if (!b && trunk.enabled && !isFromTrunk(ip, p)) {
       forwardToTrunk(req, ip, p, now);
       return;
@@ -936,6 +961,7 @@ class SipServer {
     if (ivrCalleeCallId.length() && msg.callId() == ivrCalleeCallId) return;  // e.g. the 200 OK to our BYE
 #endif
     const String branch = msg.topViaBranch();
+    if (msg.cseqMethod() == "MESSAGE" && onStoredMessageResponse(msg)) return;  // a stored message delivered
     if (msg.cseqMethod() == "INVITE" && answerTrunkChallenge(msg)) return;  // the caller does not see it
     if (msg.cseqMethod() == "INVITE" && msg.statusCode >= 200) freeTrunkCall(branch);
     SipTransaction* tx = txs.findServer(branch);
@@ -1678,6 +1704,7 @@ class SipServer {
       b->port = p;
       b->expiresAt = now + (uint32_t)expires * 1000UL;
       if (fresh) notifyRegistration(user, true, ip, p);
+      deliverStored(user, now);  // the messages that came while the user was away
       r.addHeader("Contact", "<" + contactUri + ">;expires=" + String(expires));
       r.addHeader("Expires", String(expires));
     }
@@ -1713,6 +1740,129 @@ class SipServer {
       issued = (issued << 4) | v;
     }
     return (uint32_t)(now - issued) < (uint32_t)TINYSIP_NONCE_LIFETIME_MS;
+  }
+
+  // ------------------------------------------------------ stored messages
+
+  /**
+   * @brief The delivery of a stored message in progress.
+   *
+   * One per user at a time: the user's messages go out one after the other, in the order they came.
+   * The text is only in the request; the message stays in the store until the phone takes it.
+   */
+  struct Delivery {
+    bool used = false;
+    uint32_t id = 0;  // of the message in the store
+    String user;
+    String branch;
+    String request;   // the delivery as sent (retransmitted)
+    IPAddress ip;     // where the delivery goes
+    uint16_t port = 0;
+    uint32_t nextAt = 0;
+    uint32_t interval = 0;
+    uint32_t giveUpAt = 0;
+  };
+
+  public:
+  /// Where the text messages for users that are offline are kept: in RAM by default; a
+  /// SipFileMessageStore keeps them in a JSON file, so they survive a restart and use almost no RAM.
+  /// Set it before begin(); the store must live as long as the server.
+  void setMessageStore(SipMessageStore& store) { messageStore = &store; }
+
+  /// The number of text messages waiting for users that are not registered.
+  size_t storedMessageCount() const { return messageStore->count(); }
+
+  private:
+  bool storeMessage(const String& user, const SipMessage& req, uint32_t now) {
+    (void)now;
+    return messageStore->add(user, req.header("From"), req.body);
+  }
+
+  void dropStored(const String& user) {
+    for (auto& d : deliveries) {
+      if (d.used && sameUser(d.user, user)) d = Delivery();
+    }
+    messageStore->removeUser(user);
+  }
+
+  // Sends user the first of its messages after id `after` (the next one goes when the phone took this
+  // one). Nothing when a delivery to user is in progress, the user is not registered, or all the
+  // delivery slots are busy (the message waits for the next registration).
+  void deliverStored(const String& user, uint32_t now, uint32_t after = 0) {
+    const Binding* b = findBinding(user, now);
+    if (!b) return;
+    Delivery* slot = nullptr;
+    for (auto& d : deliveries) {
+      if (d.used && sameUser(d.user, user)) return;  // one at a time
+      if (!d.used && !slot) slot = &d;
+    }
+    if (!slot) return;
+    SipStoredMessage m;
+    if (!messageStore->next(user, after, m)) return;
+    Delivery& d = *slot;
+    d = Delivery();
+    d.used = true;
+    d.id = m.id;
+    d.user = m.user;
+    d.branch = sipRandomBranch();
+    SipMessage req = SipMessage::makeRequest("MESSAGE", b->contact);
+    req.addHeader("Via", "SIP/2.0/UDP " + domain + ":" + String(port) + ";branch=" + d.branch);
+    req.addHeader("From", m.from);
+    req.addHeader("To", "<sip:" + m.user + "@" + domain + ">");
+    req.addHeader("Call-ID", sipRandomCallId());
+    req.addHeader("CSeq", "1 MESSAGE");
+    req.addHeader("Max-Forwards", "70");
+    req.addHeader("Content-Type", "text/plain;charset=UTF-8");
+    req.body = m.text;
+    d.request = req.serialize();
+    d.ip = b->ip;
+    d.port = b->port;
+    d.interval = TINYSIP_T1_MS;
+    d.nextAt = now + TINYSIP_T1_MS;
+    d.giveUpAt = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+    transport.send(d.ip, d.port, d.request);
+    SIP_LOG_INFO("SipServer", "stored MESSAGE delivered to " + d.user);
+  }
+
+  // The answer of a phone to a stored message: delivered, or refused for good, is the end of it (and
+  // the next message of the user goes); a temporary failure keeps it for the next registration. False
+  // when it is not for a stored message.
+  bool onStoredMessageResponse(const SipMessage& msg) {
+    const String branch = msg.topViaBranch();
+    for (auto& d : deliveries) {
+      if (!d.used || d.branch != branch) continue;
+      if (msg.statusCode < 200) return true;
+      const int code = msg.statusCode;
+      const String user = d.user;
+      const uint32_t id = d.id;
+      d = Delivery();
+      if (code == 408 || code == 480 || code == 486 || code == 503) {
+        SIP_LOG_WARN("SipServer", "stored MESSAGE for " + user + ": " + String(code) + ", kept");
+        return true;
+      }
+      if (code >= 300) SIP_LOG_WARN("SipServer", "stored MESSAGE for " + user + " refused: " + String(code));
+      messageStore->remove(id);
+      deliverStored(user, millis(), id);  // the next one
+      return true;
+    }
+    return false;
+  }
+
+  // Sends the deliveries without an answer again (T1 doubling up to T2); after 64*T1 the message waits
+  // for the next registration
+  void retransmitStored(uint32_t now) {
+    for (auto& d : deliveries) {
+      if (!d.used) continue;
+      if ((int32_t)(now - d.giveUpAt) >= 0) {
+        SIP_LOG_WARN("SipServer", "stored MESSAGE for " + d.user + ": no answer, kept");
+        d = Delivery();
+        continue;
+      }
+      if ((int32_t)(now - d.nextAt) < 0) continue;
+      transport.send(d.ip, d.port, d.request);
+      d.interval = d.interval * 2 > (uint32_t)TINYSIP_T2_MS ? (uint32_t)TINYSIP_T2_MS : d.interval * 2;
+      d.nextAt = now + d.interval;
+    }
   }
 
   // ------------------------------------------------------ tables
@@ -1813,6 +1963,9 @@ class SipServer {
   uint16_t port = TINYSIP_DEFAULT_PORT;
   String domain;
   String realm = TINYSIP_REALM;  // the digest realm: the accounts' HA1 depend on it
+  SipRamMessageStore ramMessages;                       // the default message store
+  SipMessageStore* messageStore = &ramMessages;         // text messages for users that are not registered
+  Delivery deliveries[TINYSIP_MAX_MESSAGE_DELIVERIES];  // the stored messages on their way
   String secret;
   bool authRequired = false;
   bool selfRegistration = true;

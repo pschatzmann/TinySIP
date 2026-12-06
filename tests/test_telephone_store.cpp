@@ -344,3 +344,82 @@ TEST_CASE(tapping_own_number_dials_only_alternatives) {
   phone.tapContact(0);  // one alternative number: dialed at once
   CHECK(phone.number() == "+4917099");
 }
+
+// ---- the Messages page (MessagesPage): the conversations, without a screen
+
+// A conversation is the other side's name: the address with and without the server's part are one
+// conversation, and the answer goes to the address of the last message
+TEST_CASE(messages_are_grouped_by_the_name_of_the_other_side) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  page.received("bob@192.168.1.23:5062", "hi");
+  page.received("Bob", "through the server");
+  page.received("carol@192.168.1.31:5062", "hello");
+  const auto& list = page.conversations();
+  CHECK(list.size() == 2);
+  if (list.size() != 2) return;
+  CHECK(list[0].name == "bob");
+  CHECK(list[0].address == "Bob");  // the answer goes where the last one came from
+  CHECK(list[0].messages.size() == 2);
+  CHECK(!list[0].messages[0].outgoing);
+  CHECK(list[1].name == "carol");
+  CHECK(page.unread() == 3);
+}
+
+// Opening a conversation reads it; the list has the latest conversation on top
+TEST_CASE(opening_a_conversation_marks_it_read) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  page.received("bob@192.168.1.23:5062", "one");
+  page.received("carol@192.168.1.31:5062", "two");
+  page.received("carol@192.168.1.31:5062", "three");
+  CHECK(!page.isConversationOpen());
+  page.open(0);  // the top row: carol, who wrote last
+  CHECK(page.isConversationOpen());
+  CHECK(page.unread() == 1);  // bob's is still unread
+  page.showList();
+  CHECK(!page.isConversationOpen());
+  page.open(1);
+  CHECK(page.unread() == 0);
+  page.open(5);  // no such row: nothing changes
+  CHECK(page.isConversationOpen());
+}
+
+// A message the client does not take (here: it is not started) is kept as Not sent; an empty text is
+// not sent at all
+TEST_CASE(a_message_that_cannot_be_sent_is_listed_as_not_sent) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  page.writeTo("bob@192.168.1.23:5062");
+  page.setText("   ");
+  CHECK(!page.send());
+  CHECK(page.conversations().size() == 1 && page.conversations()[0].messages.empty());
+  page.setText("are you there?");
+  CHECK(!page.send());
+  const auto& list = page.conversations();
+  CHECK(list.size() == 1 && list[0].messages.size() == 1);
+  if (list.size() != 1 || list[0].messages.size() != 1) return;
+  CHECK(list[0].messages[0].outgoing);
+  CHECK(list[0].messages[0].code == -1);
+  CHECK(page.unread() == 0);
+}
+
+// The page keeps the last kMaxMessages of each conversation and the last kMaxConversations conversations
+TEST_CASE(messages_page_keeps_the_latest_messages_and_conversations) {
+  using Page = MessagesPage<RGB565>;
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  for (size_t i = 0; i < Page::kMaxMessages + 5; i++) page.received("bob", "text " + std::to_string(i));
+  CHECK(page.conversations().size() == 1);
+  CHECK(page.conversations()[0].messages.size() == Page::kMaxMessages);
+  CHECK(page.conversations()[0].messages[0].text == "text 5");  // the oldest went
+  for (size_t i = 0; i < Page::kMaxConversations; i++) page.received("user" + std::to_string(i), "hi");
+  CHECK(page.conversations().size() == Page::kMaxConversations);
+  bool bob = false;
+  for (const auto& c : page.conversations()) bob = bob || c.name == "bob";
+  CHECK(!bob);  // bob's was the oldest conversation
+}

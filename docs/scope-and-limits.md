@@ -4,7 +4,9 @@
 
 - UDP transport only. No TCP, no TLS, no SIP over WebSocket.
 - One call at a time per `SipClient`; a second INVITE gets 486 Busy Here.
-- No session timers, no re-INVITE, no MESSAGE (SIP MESSAGE, RFC 3428, is not implemented).
+- No session timers, no re-INVITE. Text messages (MESSAGE, RFC 3428) are sent and received by
+  `SipClient`; the server keeps the messages for users that are offline (in RAM), see
+  [Text messages](text-messages.md).
 - Without a server the phones call each other directly (`user@address`); there is no server-side
   routing, and a direct phone has no directory. Phones on the LAN are found by mDNS
   (`_sipphone._udp.local`), see [mDNS discovery](mdns-discovery.md).

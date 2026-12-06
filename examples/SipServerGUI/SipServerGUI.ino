@@ -2,7 +2,8 @@
 // The same code runs on the ESP32 touch display and on the desktop (SDL window).
 // The server is advertised by mDNS as "tinysip", so the telephone GUIs find it.
 // The data is kept by the GUI on the SD card (SD_MMC; a directory of the computer on the desktop), as
-// three JSON documents: the settings, the accounts and the registrations (see SipServerGUI::saveChanges()).
+// four JSON documents: the settings, the accounts, the registrations and the text messages kept for
+// users that are offline (see SipServerGUI::saveChanges()).
 // The accounts are read by the server (see examples/SipServer for the documents).
 
 #include <TinySIP.h>

@@ -1,6 +1,7 @@
 # JSON storage (TinyJSON)
 
-`SipServer` keeps its accounts and its registrations as JSON documents. The JSON
+`SipServer` keeps its accounts, its registrations and the text messages for offline users as JSON
+documents. The JSON
 functions use [TinyJSON](https://github.com/pschatzmann/TinyJSON), a header-only
 reader and writer. They are compiled only when `<TinyJSON.h>` can be found, so the
 library works without it.
@@ -35,6 +36,31 @@ Registrations, written by `saveBindings()`. `expiresIn` is the remaining lifetim
 {"bindings":[{"user":"bob","address":"10.0.0.5:5062","contact":"sip:bob@10.0.0.5:5062","expiresIn":3599}]}
 ```
 
+Text messages kept for users that are offline (see [Text messages](text-messages.md)), in the file of
+a `SipFileMessageStore`. The messages are only in this file, not in RAM; `id` is given by the store and
+gives the order of delivery, `from` is the sender's From header as it is sent with the delivery:
+
+```json
+{"messages":[{"id":1,"user":"carol","from":"<sip:alice@tinysip>;tag=8f2c","text":"Lunch at 12?"}]}
+```
+
+```cpp
+SipFileMessageStore<decltype(SD_MMC)> messages(SD_MMC, "/server-messages.json");
+
+void setup() {
+  SD_MMC.begin();
+  if (messages.begin()) server.setMessageStore(messages);  // otherwise the messages are kept in RAM
+}
+```
+
+The store reads the file as a stream, one message at a time, so the RAM it needs does not grow with the
+number of messages: the count, the last id, and the one message being read or delivered. Each change
+(a message kept, delivered or dropped) writes the file again: to `path.tmp`, which then replaces the
+file, so a power cut leaves the old or the new file, never half of one. `begin()` refuses a file that is
+not a messages file; it is then left as it is and new messages get 480. `FS_T` is any file system with
+`open`, `exists`, `remove` and `rename` (SD_MMC, SD or LittleFS on the ESP32, the directory of the
+emulator on the desktop).
+
 ## Usage
 
 ```cpp
@@ -59,6 +85,8 @@ void setup() {
 - `loadUsers(const char*, size_t)` adds the accounts of a document. It returns `false`
   for malformed JSON or a user that does not fit. Users read before the error are kept.
 - `saveBindings(Print&)` writes the registrations that have not expired.
+- `setMessageStore(store)` sets where the text messages for offline users are kept: a
+  `SipFileMessageStore` (a JSON file) or the default `SipRamMessageStore` (lost at a restart).
 
 The fields of a user may come in any order. A name is at most 63 bytes; a user with a longer name is refused.
 

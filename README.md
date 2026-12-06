@@ -43,6 +43,8 @@ Include `TinySIP.h` and nothing else.
 - [Server status GUI](docs/server-gui.md)
 - [JSON storage (TinyJSON)](docs/json-storage.md)
 - [Presence (SUBSCRIBE and NOTIFY)](docs/presence.md)
+- [Text messages (MESSAGE)](docs/text-messages.md)
+- [Text messages on the telephone screen](docs/text-messages-gui.md)
 - [User directory](docs/user-directory.md)
 - [Audio](docs/audio.md)
 - [Interoperability tests (Docker)](docs/interop-tests.md)

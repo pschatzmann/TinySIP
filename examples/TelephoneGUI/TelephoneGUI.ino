@@ -1,8 +1,8 @@
 // A telephone screen for a TinySIP client, drawn with TinyMaterialDesign.
 // The same code runs on the ESP32 touch display and on the desktop (SDL window).
-// The tabs at the bottom select the phone, the contacts (presence) and the settings:
-// user, password and server. The configuration starts empty, so the settings page is
-// shown first. Contacts are added on the Contacts page. Without a server address in the settings, the
+// The tabs at the bottom select the phone, the text messages, the contacts (presence) and the log; the
+// settings (user, password and server) are in the menu of the Contacts page. The configuration starts
+// empty, so the settings page is shown first. Contacts are added on the Contacts page. Without a server address in the settings, the
 // server is found by mDNS ("tinysip"). Without a server (no mDNS answer and no SIP_SERVER) the phones
 // call each other directly, and the phones found on the network are listed as contacts.
 // Tap the keypad to dial a user name (e.g. "bob"), Call to dial, End to hang up.
@@ -20,6 +20,9 @@ const char* WIFI_SSID = "your-ssid";
 const char* WIFI_PASSWORD = "your-password";
 // used when no server answers the mDNS query; empty = no server (direct calls between the phones)
 const char* SIP_SERVER = "";
+// what the phone does: calls (the Phone tab) and text messages (the Messages tab); at least one
+bool TELEPHONE_ACTIVE = true;
+bool MESSAGES_ACTIVE = true;
 
 tinygpu::LCDBoardRotated portraitBoard(board);  // the board of the include (boards/)
 App<RGB565> app(portraitBoard, guiTheme<RGB565>());
@@ -30,6 +33,8 @@ TelephoneGUI<RGB565> gui(telephone);     // the phone screen
 void setup() {
   Serial.begin(115200);
   app.begin();
+  gui.setTelephoneActive(TELEPHONE_ACTIVE);
+  gui.setMessagesActive(MESSAGES_ACTIVE);
   gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 }

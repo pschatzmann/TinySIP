@@ -23,6 +23,44 @@ SipClient& client = telephone.client();
 #ifndef CALL_TARGET
 #define CALL_TARGET ""
 #endif
+
+#if defined(GUI_TELEPHONE)
+// The page and the dialog of the picture (chosen by the target's defines). Opened in setup(), and again
+// when the search for a server has ended (it ends with the phone page).
+void showTargetPage() {
+#if defined(SHOW_LOG)
+  phone.showLog();
+#endif
+#if defined(SHOW_SETTINGS)
+  phone.showSettingsPage();  // the applied configuration is in the fields
+#endif
+#if defined(SHOW_CONTACTS) || defined(CONTACTS_EDITABLE)
+  phone.showContacts();  // with a server: its users (the list arrives after registration)
+#endif
+#if defined(CONTACTS_EDIT)
+  phone.setContactsEditing(true);  // Edit icons next to each address
+#endif
+#if defined(CONTACTS_MENU)
+  phone.showContactMenu();
+#endif
+#if defined(CONTACTS_ADD)
+  phone.showAddContact();
+#endif
+#if defined(CONTACTS_RENAME)
+  phone.showEditContact(1);  // the Edit dialog of carol: its sources are shown under the field
+#endif
+#if defined(CONTACTS_DELETE)
+  phone.setContactsEditing(true);
+  phone.showDeleteContact(1);
+#endif
+#if defined(CONTACTS_NUMBERS)
+  phone.showNumberChooser("bob");  // a tap on bob lists the numbers to call
+#endif
+#if defined(CALL_INCOMING)
+  phone.showIncomingCall("bob");  // the incoming-call popup, over the phone page
+#endif
+}
+#endif
 // The account the telephone screenshot registers with (entered on the settings page
 // in a real device). Define SHOW_CONFIG to keep the settings page on the screen.
 #ifndef USER
@@ -83,6 +121,11 @@ void registerUsers(int n) {
 int main() {
   // the SDL window goes to the upper left corner of the screen (SDL_VIDEO_WINDOW_POS, unless set already)
   setenv("SDL_VIDEO_WINDOW_POS", "0,0", 0);
+#if defined(GUI_TELEPHONE)
+  // TEL_NO_PHONE=1: messages only; TEL_NO_MESSAGES=1: calls only (the sketch's switches, read by setup())
+  if (getenv("TEL_NO_PHONE")) TELEPHONE_ACTIVE = false;
+  if (getenv("TEL_NO_MESSAGES")) MESSAGES_ACTIVE = false;
+#endif
   setup();
 #if defined(GUI_SERVER)
   // USERS=n registers n users first; SERVER_PAGE=0..3 selects the page
@@ -117,38 +160,11 @@ int main() {
   cfg.password = PASSWORD;
   phone.applyConfig(cfg);  // the same path as Save on the settings page
 #endif
-#if defined(GUI_TELEPHONE) && defined(SHOW_LOG)
-  phone.showLog();
-#endif
-#if defined(GUI_TELEPHONE) && defined(SHOW_SETTINGS)
-  phone.showSettingsPage();  // the applied configuration is in the fields
-#endif
-#if defined(GUI_TELEPHONE) && defined(SHOW_CONTACTS)
-  // the contacts are the users of the server (the list arrives after registration)
-  phone.showContacts();
-#endif
 #if defined(GUI_TELEPHONE) && defined(CONTACTS_EDITABLE)
   // the server has no user directory: the phone keeps its own contacts
   phone.setContactsEditable(true);
   phone.addContact("bob");
   phone.addContact("carol");
-  phone.showContacts();
-#if defined(CONTACTS_EDIT)
-  phone.setContactsEditing(true);  // Edit icons next to each address
-#endif
-#if defined(CONTACTS_MENU)
-  phone.showContactMenu();
-#endif
-#if defined(CONTACTS_ADD)
-  phone.showAddContact();
-#endif
-#if defined(CONTACTS_RENAME)
-  phone.showEditContact(1);  // the Edit dialog of carol: its sources are shown under the field
-#endif
-#if defined(CONTACTS_DELETE)
-  phone.setContactsEditing(true);
-  phone.showDeleteContact(1);
-#endif
 #endif
 #if defined(GUI_TELEPHONE) && defined(CONTACTS_NUMBERS)
   {
@@ -159,15 +175,14 @@ int main() {
     numbers[1].label = "work";
     numbers[1].number = "bob-work";
     phone.setContactNumbers("bob", numbers);
-    phone.showNumberChooser("bob");  // a tap on bob lists the numbers to call
   }
 #endif
-#if defined(GUI_TELEPHONE) && defined(CALL_INCOMING)
-  phone.showIncomingCall("bob");  // the incoming-call popup, over the phone page
+#if defined(GUI_TELEPHONE)
+  showTargetPage();
 #endif
 #if defined(GUI_TELEPHONE) && defined(TINYSIP_SCREEN_TEST)
   // the pages and the dialogs, chosen in the environment: TEL_PAGE (0 phone, 1 contacts, 2 settings,
-  // 3 log), TEL_HOOK (incoming, choose, edit, editing, menu, add, delete)
+  // 3 log, 4 messages), TEL_HOOK (incoming, choose, edit, editing, menu, add, delete, messages, conversation)
   if (const char* page = getenv("TEL_PAGE")) phone.openPage(atoi(page));
   if (const char* hook = getenv("TEL_HOOK")) {
     std::vector<ContactNumber> numbers(2);  // bob's numbers, for the numbers and choose hooks
@@ -188,6 +203,7 @@ int main() {
     }
     if (!strcmp(hook, "add")) phone.showAddContact();
     if (!strcmp(hook, "delete")) phone.showDeleteContact(1);
+    // "messages", "conversation": filled in the loop below, once the SIP client runs
   }
 #endif
   // SCREENSHOT_MS in the environment overrides the compiled value (a long run keeps the GUI open)
@@ -205,12 +221,39 @@ int main() {
       client.call(CALL_TARGET);
     }
 #endif
-#if defined(GUI_TELEPHONE) && defined(SHOW_SETTINGS)
-    // the search for a server ends with the phone page: the settings are opened again for the picture
+#if defined(GUI_TELEPHONE) && !defined(TINYSIP_SCREEN_TEST)
+    // the search for a server ends with the phone page: the page of the picture is opened again
     static bool reopened = false;
     if (!reopened && !phone.isWaitingForServer() && millis() - start > duration / 2) {
       reopened = true;
-      phone.showSettingsPage();
+      showTargetPage();
+    }
+#endif
+#if defined(GUI_TELEPHONE) && defined(TINYSIP_SCREEN_TEST)
+    // the search for a server ends with the phone page: the page of TEL_PAGE / TEL_HOOK is opened again
+    static bool shownAgain = false;
+    if (!shownAgain && !phone.isWaitingForServer() && millis() - start > duration / 2) {
+      shownAgain = true;
+      const char* hook = getenv("TEL_HOOK");
+      if (hook && (!strcmp(hook, "messages") || !strcmp(hook, "conversation"))) {
+        // "messages": the list of conversations; "conversation": the one with bob. The phones of the
+        // picture are not on the network: the answers to the sent messages are given here
+        auto& messages = phone.messagesPage();
+        messages.received("carol@192.168.1.31:5062", "Call me when you are back");
+        messages.received("bob@192.168.1.23:5062", "Lunch at 12? The new place next to the station.");
+        phone.openPage(4);
+        messages.writeTo("bob@192.168.1.23:5062");
+        messages.setText("Yes, see you there");
+        messages.send();
+        messages.result("bob@192.168.1.23:5062", 200);
+        messages.received("bob@192.168.1.23:5062", "Great, I will book a table");
+        messages.setText("Thanks!");
+        messages.send();
+        messages.received("dave@192.168.1.40:5062", "The parcel is here");
+        if (!strcmp(hook, "messages")) messages.showList();
+      } else if (const char* page = getenv("TEL_PAGE")) {
+        phone.openPage(atoi(page));
+      }
     }
 #endif
     delay(1);

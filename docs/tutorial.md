@@ -36,6 +36,54 @@ The desktop examples have their accounts built in (`alice`, `bob`, see `examples
 On a board, the server starts with no accounts: create them with self-registration or in the
 account list (see [JSON storage](json-storage.md)).
 
+## The GUI sketches
+
+Two sketches put the server and a telephone on a touch display, drawn with
+[TinyMaterialDesign](https://github.com/pschatzmann/TinyMaterialDesign). The same code runs on an
+ESP32 with a display and, on the desktop, in an SDL window.
+
+| Sketch | What it is | Documentation |
+| --- | --- | --- |
+| `examples/SipServerGUI` | the server with a status screen: registered users, settings, info and log | [Server status GUI](server-gui.md) |
+| `examples/TelephoneGUI` | a phone: keypad, text messages, contacts and settings | [Telephone GUI](telephone-gui.md), [Text messages on the telephone screen](text-messages-gui.md) |
+
+**On the desktop.** The CMake build makes both when TinyMaterialDesign, TinyGPU and SDL2 are found
+(TinyMaterialDesign and TinyGPU next to TinySIP, in the Arduino libraries folder, or given with
+`TINYMATERIALDESIGN_DIR` and `TINYGPU_DIR`):
+
+```sh
+cmake -S . -B build && cmake --build build
+mkdir -p run/server && cd run/server && ../../build/examples/SipServerGUI
+mkdir -p run/phone && cd run/phone && ../../build/examples/TelephoneGUI
+```
+
+Start each in its own folder: the sketches write their JSON files (accounts, settings, contacts,
+stored messages) in the folder they run in.
+
+**On a board.** Each sketch includes the file of its board from `src/TinySIP/boards/` (the
+Hosyond ESP32-S3 2.8" display by default): change that include for another board. Set
+`WIFI_SSID` and `WIFI_PASSWORD` at the top of the sketch, then build and upload with the Arduino IDE
+or `arduino-cli compile --upload`. The data is kept on the SD card.
+
+**A first call and a first message.**
+
+1. Start the server. Its account list is empty: turn on **Self registration** on its Settings page,
+   so a phone can create its own account with its first registration.
+2. Start a phone. Its configuration is empty, so it shows **Settings**: enter a user name and a
+   password and press **Save**. Without a server address the phone finds the server by mDNS. Later,
+   the settings are in the menu of the **Contacts** page.
+3. Start a second phone (another board, or the desktop and a board) with another user name.
+4. On the **Phone** tab, type the other user's name or number and press **Call**. On the
+   **Messages** tab, press **New**, enter the name in **To**, type a text and press **Send**.
+   A message for a user that is offline is kept by the server and delivered when that phone
+   registers again.
+
+Without any server the phones call and write to each other directly: they find each other by
+mDNS and list each other on the **Contacts** page (see [mDNS discovery](mdns-discovery.md)).
+
+At the top of `TelephoneGUI.ino`, `TELEPHONE_ACTIVE` and `MESSAGES_ACTIVE` choose what the phone
+does: calls, text messages or both.
+
 ## How a call flows
 
 Alice calls bob through the server. Each row is one message:
