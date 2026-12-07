@@ -1,0 +1,5 @@
+<map id="tinysip::TelephoneListener" name="tinysip::TelephoneListener">
+<area shape="rect" id="Node000001" title="What a view of the telephone is told (TelephoneGUI)." alt="" coords="5,5,197,33"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1TelephoneGUI.html" title="The telephone screen." alt="" coords="19,81,183,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,47,103,81,99,79,99,51"/>
+</map>

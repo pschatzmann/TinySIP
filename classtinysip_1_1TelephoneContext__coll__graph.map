@@ -1,7 +1,7 @@
 <map id="tinysip::TelephoneContext&lt; RGB_T &gt;" name="tinysip::TelephoneContext&lt; RGB_T &gt;">
 <area shape="rect" id="Node000001" title="Context shared by the pages." alt="" coords="221,191,412,235"/>
-<area shape="rect" id="Node000002" href="$classtinysip_1_1Telephone.html" title="The telephone logic, without a screen." alt="" coords="5,98,145,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,129,265,188,261,192,121,135"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1Telephone.html" title="The telephone, without a screen." alt="" coords="5,98,145,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,130,192,164,256,190,250,190,190,169,115,135"/>
 <area shape="rect" id="Node000003" href="$classtinysip_1_1SipClient.html" title="The SIP user agent (RFC 3261) of a phone." alt="" coords="169,98,301,126"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="256,135,301,190,296,190,254,140"/>
 <area shape="rect" id="Node000004" href="$classtinysip_1_1ContactList.html" title="The one address list of the phone, the rows the contacts page shows." alt="" coords="324,98,471,126"/>

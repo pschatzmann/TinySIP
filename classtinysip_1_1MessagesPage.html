@@ -156,6 +156,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a362b58ee5d2a62e348a17eb0c469a77a" id="r_a362b58ee5d2a62e348a17eb0c469a77a"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a">unread</a> () const</td></tr>
 <tr class="memdesc:a362b58ee5d2a62e348a17eb0c469a77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Messages not read yet, in all conversations.  <br /></td></tr>
 <tr class="separator:a362b58ee5d2a62e348a17eb0c469a77a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1394182fbd92e5cc23b7b56406bd40a6" id="r_a1394182fbd92e5cc23b7b56406bd40a6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a1394182fbd92e5cc23b7b56406bd40a6">unreadByConversation</a> () const</td></tr>
+<tr class="memdesc:a1394182fbd92e5cc23b7b56406bd40a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread counts of each conversation (by name): given to the telephone when the screen goes.  <br /></td></tr>
+<tr class="separator:a1394182fbd92e5cc23b7b56406bd40a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05871e17024a16330173a570967bee5f" id="r_a05871e17024a16330173a570967bee5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a05871e17024a16330173a570967bee5f">addUnread</a> (const std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; &amp;<a class="el" href="classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a">unread</a>)</td></tr>
+<tr class="memdesc:a05871e17024a16330173a570967bee5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the messages that came in while no screen counted them (see <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a>)  <br /></td></tr>
+<tr class="separator:a05871e17024a16330173a570967bee5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41d80ebaf789aa2b94d4c48db1b62575" id="r_a41d80ebaf789aa2b94d4c48db1b62575"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a41d80ebaf789aa2b94d4c48db1b62575">shown</a> ()</td></tr>
 <tr class="memdesc:a41d80ebaf789aa2b94d4c48db1b62575"><td class="mdescLeft">&#160;</td><td class="mdescRight">The page is shown: the open conversation is read.  <br /></td></tr>
 <tr class="separator:a41d80ebaf789aa2b94d4c48db1b62575"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,9 +189,9 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:adfb36028afec785322f8c80a97ab8852" id="r_adfb36028afec785322f8c80a97ab8852"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#adfb36028afec785322f8c80a97ab8852">kMaxConversations</a> = 10</td></tr>
+<tr class="memitem:adfb36028afec785322f8c80a97ab8852" id="r_adfb36028afec785322f8c80a97ab8852"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#adfb36028afec785322f8c80a97ab8852">kMaxConversations</a> = Telephone::kMaxConversations</td></tr>
 <tr class="separator:adfb36028afec785322f8c80a97ab8852"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5c628bcafaf6fbb05866292175899bc4" id="r_a5c628bcafaf6fbb05866292175899bc4"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a5c628bcafaf6fbb05866292175899bc4">kMaxMessages</a> = 30</td></tr>
+<tr class="memitem:a5c628bcafaf6fbb05866292175899bc4" id="r_a5c628bcafaf6fbb05866292175899bc4"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a5c628bcafaf6fbb05866292175899bc4">kMaxMessages</a> = Telephone::kMaxMessages</td></tr>
 <tr class="separator:a5c628bcafaf6fbb05866292175899bc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -248,6 +254,40 @@ template&lt;typename RGB_T &gt; </div>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a05871e17024a16330173a570967bee5f" name="a05871e17024a16330173a570967bee5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05871e17024a16330173a570967bee5f">&#9670;&#160;</a></span>addUnread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::addUnread </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>unread</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds the messages that came in while no screen counted them (see <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00260">260</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00118">tinysip::SipMessageHistory::samePeer()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00244">tinysip::MessagesPage&lt; RGB_T &gt;::unread()</a>.</p>
+
+</div>
+</div>
 <a id="aca39fab81e9533b493b9d9f0ee4ae540" name="aca39fab81e9533b493b9d9f0ee4ae540"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aca39fab81e9533b493b9d9f0ee4ae540">&#9670;&#160;</a></span>begin()</h2>
 
@@ -278,7 +318,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00075">75</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="MessagesPage_8h_source.html#l00184">tinysip::MessagesPage&lt; RGB_T &gt;::compose()</a>, <a class="el" href="MessagesPage_8h_source.html#l00176">tinysip::MessagesPage&lt; RGB_T &gt;::open()</a>, <a class="el" href="MessagesPage_8h_source.html#l00205">tinysip::MessagesPage&lt; RGB_T &gt;::send()</a>, <a class="el" href="MessagesPage_8h_source.html#l00194">tinysip::MessagesPage&lt; RGB_T &gt;::showList()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
+<p class="reference">References <a class="el" href="MessagesPage_8h_source.html#l00185">tinysip::MessagesPage&lt; RGB_T &gt;::compose()</a>, <a class="el" href="MessagesPage_8h_source.html#l00177">tinysip::MessagesPage&lt; RGB_T &gt;::open()</a>, <a class="el" href="MessagesPage_8h_source.html#l00206">tinysip::MessagesPage&lt; RGB_T &gt;::send()</a>, <a class="el" href="MessagesPage_8h_source.html#l00195">tinysip::MessagesPage&lt; RGB_T &gt;::showList()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
 
 </div>
 </div>
@@ -309,7 +349,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Starts a new conversation: the To field instead of the name. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00184">184</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00185">185</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -342,7 +382,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>The rows of the list, in the order the conversations were started. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00259">259</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00279">279</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -373,7 +413,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Hides the on-screen keyboard (when another page is shown) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00265">265</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00285">285</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -404,7 +444,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>True while one conversation (or a new one) is shown instead of the list. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00256">256</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00276">276</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -436,7 +476,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Opens the conversation of row i of the list. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00176">176</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00177">177</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -469,7 +509,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>The messages of the open conversation (empty with the list); the others are in the history. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00262">262</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00282">282</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -588,7 +628,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Sends the text to the open conversation (or to the address of To); false when there is no address or no text, or the client refused it (the message is then listed as Not sent) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00205">205</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00206">206</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -655,7 +695,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Sets the text of the message being written (used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00238">238</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00239">239</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -686,7 +726,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Back to the list of conversations. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00194">194</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00195">195</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -719,7 +759,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>The page is shown: the open conversation is read. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00250">250</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00270">270</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -751,7 +791,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Call from update(): the text field follows the keyboard, the times in the list are updated. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00271">271</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00291">291</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
 
@@ -784,7 +824,40 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Messages not read yet, in all conversations. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00243">243</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00244">244</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00260">tinysip::MessagesPage&lt; RGB_T &gt;::addUnread()</a>.</p>
+
+</div>
+</div>
+<a id="a1394182fbd92e5cc23b7b56406bd40a6" name="a1394182fbd92e5cc23b7b56406bd40a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1394182fbd92e5cc23b7b56406bd40a6">&#9670;&#160;</a></span>unreadByConversation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RGB_T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::unreadByConversation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The unread counts of each conversation (by name): given to the telephone when the screen goes. </p>
+
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00251">251</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -816,7 +889,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p>Opens the conversation with target (e.g. a contact), a new one when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00166">166</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00167">167</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -833,7 +906,7 @@ template&lt;typename RGB_T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::kMaxConversations = 10</td>
+          <td class="memname">constexpr size_t <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::kMaxConversations = Telephone::kMaxConversations</td>
         </tr>
       </table>
   </td>
@@ -859,7 +932,7 @@ template&lt;typename RGB_T &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::kMaxMessages = 30</td>
+          <td class="memname">constexpr size_t <a class="el" href="classtinysip_1_1MessagesPage.html">tinysip::MessagesPage</a>&lt; RGB_T &gt;::kMaxMessages = Telephone::kMaxMessages</td>
         </tr>
       </table>
   </td>
@@ -891,7 +964,7 @@ template&lt;typename RGB_T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00044">44</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00138">tinysip::MessagesPage&lt; RGB_T &gt;::received()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00271">tinysip::MessagesPage&lt; RGB_T &gt;::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00138">tinysip::MessagesPage&lt; RGB_T &gt;::received()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00291">tinysip::MessagesPage&lt; RGB_T &gt;::tick()</a>.</p>
 
 </div>
 </div>

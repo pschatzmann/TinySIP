@@ -71,7 +71,6 @@ var hierarchy =
     [ "tinysip::SipMD5", "classtinysip_1_1SipMD5.html", null ],
     [ "tinysip::SipMessage", "classtinysip_1_1SipMessage.html", null ],
     [ "tinysip::SipMessageHistory", "classtinysip_1_1SipMessageHistory.html", [
-      [ "tinysip::SipFileMessageHistory< decltype(SD_MMC)>", "classtinysip_1_1SipFileMessageHistory.html", null ],
       [ "tinysip::SipFileMessageHistory< FS_T >", "classtinysip_1_1SipFileMessageHistory.html", null ],
       [ "tinysip::SipRamMessageHistory", "classtinysip_1_1SipRamMessageHistory.html", null ]
     ] ],
@@ -95,7 +94,9 @@ var hierarchy =
     [ "tinysip::Telephone", "classtinysip_1_1Telephone.html", null ],
     [ "tinysip::TelephoneContext< RGB_T >", "classtinysip_1_1TelephoneContext.html", null ],
     [ "tinysip::TelephoneContext< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1TelephoneContext.html", null ],
-    [ "tinysip::TelephoneGUI< RGB_T >", "classtinysip_1_1TelephoneGUI.html", null ],
+    [ "tinysip::TelephoneListener", "classtinysip_1_1TelephoneListener.html", [
+      [ "tinysip::TelephoneGUI< RGB_T >", "classtinysip_1_1TelephoneGUI.html", null ]
+    ] ],
     [ "tinysip::TelephoneState", "structtinysip_1_1TelephoneState.html", null ],
     [ "tinymd::Widget", null, [
       [ "tinysip::PresenceIcon< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1PresenceIcon.html", null ],

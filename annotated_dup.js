@@ -63,6 +63,7 @@ var annotated_dup =
       [ "Telephone", "classtinysip_1_1Telephone.html", "classtinysip_1_1Telephone" ],
       [ "TelephoneContext", "classtinysip_1_1TelephoneContext.html", "classtinysip_1_1TelephoneContext" ],
       [ "TelephoneGUI", "classtinysip_1_1TelephoneGUI.html", "classtinysip_1_1TelephoneGUI" ],
+      [ "TelephoneListener", "classtinysip_1_1TelephoneListener.html", "classtinysip_1_1TelephoneListener" ],
       [ "TelephoneState", "structtinysip_1_1TelephoneState.html", null ]
     ] ]
 ];

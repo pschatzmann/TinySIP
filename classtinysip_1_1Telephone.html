@@ -94,13 +94,14 @@ $(document).ready(function(){initNavTree('classtinysip_1_1Telephone.html',''); i
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="classtinysip_1_1Telephone-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">tinysip::Telephone Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>The telephone logic, without a screen.  
+<p>The telephone, without a screen.  
  <a href="classtinysip_1_1Telephone.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Telephone_8h_source.html">Telephone.h</a>&gt;</code></p>
@@ -110,24 +111,151 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a43e156461697a8f8b7427927a72b129c" id="r_a43e156461697a8f8b7427927a72b129c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a43e156461697a8f8b7427927a72b129c">Telephone</a> (audio_tools::AudioStream &amp;in, audio_tools::AudioStream &amp;out, const char *fallbackServer=&quot;&quot;)</td></tr>
 <tr class="memdesc:a43e156461697a8f8b7427927a72b129c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The telephone's audio: in is the microphone and out the speaker (e.g.  <br /></td></tr>
 <tr class="separator:a43e156461697a8f8b7427927a72b129c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1c05b8a792db37adac444b4c90db5b06" id="r_a1c05b8a792db37adac444b4c90db5b06"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06">begin</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;cfg, bool searchServer=true)</td></tr>
-<tr class="memdesc:a1c05b8a792db37adac444b4c90db5b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones.  <br /></td></tr>
-<tr class="separator:a1c05b8a792db37adac444b4c90db5b06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90df04524127fde878fc3e56b73381a7" id="r_a90df04524127fde878fc3e56b73381a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a90df04524127fde878fc3e56b73381a7">beginDirect</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;cfg)</td></tr>
-<tr class="memdesc:a90df04524127fde878fc3e56b73381a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the SIP client with direct calls between the phones, without a server (also not the server of cfg or the fallback server): used when the server cannot be reached.  <br /></td></tr>
-<tr class="separator:a90df04524127fde878fc3e56b73381a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a157ab864b4c63c4a682d8cf92bb49e36" id="r_a157ab864b4c63c4a682d8cf92bb49e36"><td class="memItemLeft" align="right" valign="top"><a id="a157ab864b4c63c4a682d8cf92bb49e36" name="a157ab864b4c63c4a682d8cf92bb49e36"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>Telephone</b> (const <a class="el" href="classtinysip_1_1Telephone.html">Telephone</a> &amp;)=delete</td></tr>
+<tr class="separator:a157ab864b4c63c4a682d8cf92bb49e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01cfa72943a13a655e64291698377b83" id="r_a01cfa72943a13a655e64291698377b83"><td class="memItemLeft" align="right" valign="top"><a id="a01cfa72943a13a655e64291698377b83" name="a01cfa72943a13a655e64291698377b83"></a>
+<a class="el" href="classtinysip_1_1Telephone.html">Telephone</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classtinysip_1_1Telephone.html">Telephone</a> &amp;)=delete</td></tr>
+<tr class="separator:a01cfa72943a13a655e64291698377b83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83deb456d13e93408bd682e0565ef212" id="r_a83deb456d13e93408bd682e0565ef212"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a83deb456d13e93408bd682e0565ef212">setTelephoneActive</a> (bool active)</td></tr>
+<tr class="memdesc:a83deb456d13e93408bd682e0565ef212"><td class="mdescLeft">&#160;</td><td class="mdescRight">The telephone: the Phone tab and the calls (default on).  <br /></td></tr>
+<tr class="separator:a83deb456d13e93408bd682e0565ef212"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90e17dc600642226ac5ad798ed4e486c" id="r_a90e17dc600642226ac5ad798ed4e486c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a90e17dc600642226ac5ad798ed4e486c">isTelephoneActive</a> () const</td></tr>
+<tr class="separator:a90e17dc600642226ac5ad798ed4e486c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19f81850d1f7841b108481bbf576acd5" id="r_a19f81850d1f7841b108481bbf576acd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a19f81850d1f7841b108481bbf576acd5">setMessagesActive</a> (bool active)</td></tr>
+<tr class="memdesc:a19f81850d1f7841b108481bbf576acd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text messages (default off). Off, a message that comes in gets 405. Call before <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>.  <br /></td></tr>
+<tr class="separator:a19f81850d1f7841b108481bbf576acd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a728e289955c1952ac65975422a3caae6" id="r_a728e289955c1952ac65975422a3caae6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a728e289955c1952ac65975422a3caae6">isMessagesActive</a> () const</td></tr>
+<tr class="separator:a728e289955c1952ac65975422a3caae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9c1fe5d3d1bf81787581d9e67150161" id="r_aa9c1fe5d3d1bf81787581d9e67150161"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161">begin</a> ()</td></tr>
+<tr class="memdesc:aa9c1fe5d3d1bf81787581d9e67150161"><td class="mdescLeft">&#160;</td><td class="mdescRight">Installs the callbacks of the client and reads the settings, the contacts and the messages of the last run.  <br /></td></tr>
+<tr class="separator:aa9c1fe5d3d1bf81787581d9e67150161"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe11486eca46e85aae1bd81e55161ed9" id="r_afe11486eca46e85aae1bd81e55161ed9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#afe11486eca46e85aae1bd81e55161ed9">isBegun</a> () const</td></tr>
+<tr class="separator:afe11486eca46e85aae1bd81e55161ed9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabd5392696cbcc527bb64983383b6520" id="r_aabd5392696cbcc527bb64983383b6520"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aabd5392696cbcc527bb64983383b6520">setListener</a> (<a class="el" href="classtinysip_1_1TelephoneListener.html">TelephoneListener</a> *listener)</td></tr>
+<tr class="memdesc:aabd5392696cbcc527bb64983383b6520"><td class="mdescLeft">&#160;</td><td class="mdescRight">The view that is told about the changes (nullptr: none). The view reads the state when it is set.  <br /></td></tr>
+<tr class="separator:aabd5392696cbcc527bb64983383b6520"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb26371fe9fc2857a825928801289ea0" id="r_afb26371fe9fc2857a825928801289ea0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1TelephoneListener.html">TelephoneListener</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#afb26371fe9fc2857a825928801289ea0">listener</a> () const</td></tr>
+<tr class="separator:afb26371fe9fc2857a825928801289ea0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4ce974c0d2da96741a9e63007607be4" id="r_ab4ce974c0d2da96741a9e63007607be4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ab4ce974c0d2da96741a9e63007607be4">setWifiConnected</a> (bool connected)</td></tr>
+<tr class="memdesc:ab4ce974c0d2da96741a9e63007607be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Wi-Fi state.  <br /></td></tr>
+<tr class="separator:ab4ce974c0d2da96741a9e63007607be4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7321c966af1837401cbe1cae39962dd3" id="r_a7321c966af1837401cbe1cae39962dd3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3">loop</a> ()</td></tr>
-<tr class="memdesc:a7321c966af1837401cbe1cae39962dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a>: the SIP client and the ringtone run from here.  <br /></td></tr>
+<tr class="memdesc:a7321c966af1837401cbe1cae39962dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): runs the SIP client, the ringtone, the server search, the server&#39;s deadline,...">loop()</a>: runs the SIP client, the ringtone, the server search, the server's deadline, the contacts found on the network and the audio of the phone.  <br /></td></tr>
 <tr class="separator:a7321c966af1837401cbe1cae39962dd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5378eefb1faee1078bbd7759ef4255f2" id="r_a5378eefb1faee1078bbd7759ef4255f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a5378eefb1faee1078bbd7759ef4255f2">ringing</a> (bool on, bool incoming=true)</td></tr>
-<tr class="memdesc:a5378eefb1faee1078bbd7759ef4255f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ringtone plays while a call is incoming (the callee's tone, the one chosen by <a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a>) or ringing (the caller's ringback: always the classic tone).  <br /></td></tr>
-<tr class="separator:a5378eefb1faee1078bbd7759ef4255f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a016cf863fc3aecd0fcb169c8e5c3615c" id="r_a016cf863fc3aecd0fcb169c8e5c3615c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c">setRingtone</a> (int index, int volumePercent)</td></tr>
-<tr class="memdesc:a016cf863fc3aecd0fcb169c8e5c3615c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)  <br /></td></tr>
-<tr class="separator:a016cf863fc3aecd0fcb169c8e5c3615c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0838983d108556ba96d5eb36e6d166e5" id="r_a0838983d108556ba96d5eb36e6d166e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5">previewRingtone</a> (uint32_t ms=3000)</td></tr>
-<tr class="memdesc:a0838983d108556ba96d5eb36e6d166e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays the chosen ringtone for ms (on the settings page), unless a call is ringing.  <br /></td></tr>
-<tr class="separator:a0838983d108556ba96d5eb36e6d166e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b789bf613e5e03a3d34cb674461ce21" id="r_a8b789bf613e5e03a3d34cb674461ce21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipClient.html">SipClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21">client</a> ()</td></tr>
+<tr class="memdesc:a8b789bf613e5e03a3d34cb674461ce21"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIP client.  <br /></td></tr>
+<tr class="separator:a8b789bf613e5e03a3d34cb674461ce21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98a129721e3c774eadea6e33c79743cf" id="r_a98a129721e3c774eadea6e33c79743cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtinysip_1_1TelephoneState.html">TelephoneState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a98a129721e3c774eadea6e33c79743cf">state</a> ()</td></tr>
+<tr class="separator:a98a129721e3c774eadea6e33c79743cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cacf5e3fc86404c0a354b3ea9a87491" id="r_a6cacf5e3fc86404c0a354b3ea9a87491"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structtinysip_1_1TelephoneState.html">TelephoneState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a6cacf5e3fc86404c0a354b3ea9a87491">state</a> () const</td></tr>
+<tr class="separator:a6cacf5e3fc86404c0a354b3ea9a87491"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d803c592837a86318fe064942d7336b" id="r_a1d803c592837a86318fe064942d7336b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1ContactList.html">ContactList</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a1d803c592837a86318fe064942d7336b">contacts</a> ()</td></tr>
+<tr class="separator:a1d803c592837a86318fe064942d7336b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a1b57b8465372f0128d15f25d0f7a67" id="r_a0a1b57b8465372f0128d15f25d0f7a67"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classtinysip_1_1ContactList.html">ContactList</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a0a1b57b8465372f0128d15f25d0f7a67">contacts</a> () const</td></tr>
+<tr class="separator:a0a1b57b8465372f0128d15f25d0f7a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5cecf77df945a92b076caf949408b98" id="r_aa5cecf77df945a92b076caf949408b98"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa5cecf77df945a92b076caf949408b98">config</a> () const</td></tr>
+<tr class="memdesc:aa5cecf77df945a92b076caf949408b98"><td class="mdescLeft">&#160;</td><td class="mdescRight">The configuration in use (empty until one is applied)  <br /></td></tr>
+<tr class="separator:aa5cecf77df945a92b076caf949408b98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51d203db1c0ddcb885c0c2191db2f3fd" id="r_a51d203db1c0ddcb885c0c2191db2f3fd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a51d203db1c0ddcb885c0c2191db2f3fd">isInCall</a> () const</td></tr>
+<tr class="memdesc:a51d203db1c0ddcb885c0c2191db2f3fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while a call rings, is being set up or is connected.  <br /></td></tr>
+<tr class="separator:a51d203db1c0ddcb885c0c2191db2f3fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af058c57766afaa3a3fcd710fd523cb64" id="r_af058c57766afaa3a3fcd710fd523cb64"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af058c57766afaa3a3fcd710fd523cb64">isAudioActive</a> () const</td></tr>
+<tr class="memdesc:af058c57766afaa3a3fcd710fd523cb64"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the phone uses the audio (a call, the ringtone or its preview)  <br /></td></tr>
+<tr class="separator:af058c57766afaa3a3fcd710fd523cb64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7f68a691dd0c64d0f9a8e2d6ccba220" id="r_ab7f68a691dd0c64d0f9a8e2d6ccba220"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ab7f68a691dd0c64d0f9a8e2d6ccba220">isReachable</a> () const</td></tr>
+<tr class="memdesc:ab7f68a691dd0c64d0f9a8e2d6ccba220"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the SIP client runs (registered with a server, or direct calls): the phone can be called.  <br /></td></tr>
+<tr class="separator:ab7f68a691dd0c64d0f9a8e2d6ccba220"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7774e7e2c968ef34967cae131dba5b0" id="r_ad7774e7e2c968ef34967cae131dba5b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad7774e7e2c968ef34967cae131dba5b0">isDirectMode</a> () const</td></tr>
+<tr class="memdesc:ad7774e7e2c968ef34967cae131dba5b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the calls go directly between the phones (no server).  <br /></td></tr>
+<tr class="separator:ad7774e7e2c968ef34967cae131dba5b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26ad08659baa5cb32369aec5c8550ad1" id="r_a26ad08659baa5cb32369aec5c8550ad1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a26ad08659baa5cb32369aec5c8550ad1">isWaitingForServer</a> () const</td></tr>
+<tr class="memdesc:a26ad08659baa5cb32369aec5c8550ad1"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the phone looks for the SIP server by mDNS.  <br /></td></tr>
+<tr class="separator:a26ad08659baa5cb32369aec5c8550ad1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa473c5d7879a1200ca29d85b60157705" id="r_aa473c5d7879a1200ca29d85b60157705"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa473c5d7879a1200ca29d85b60157705">applyConfig</a> (const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;cfg)</td></tr>
+<tr class="memdesc:aa473c5d7879a1200ca29d85b60157705"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a configuration: saves it and starts the client.  <br /></td></tr>
+<tr class="separator:aa473c5d7879a1200ca29d85b60157705"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a07e62fb406b02576584d79a90eafac" id="r_a6a07e62fb406b02576584d79a90eafac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a6a07e62fb406b02576584d79a90eafac">cancelSettings</a> ()</td></tr>
+<tr class="memdesc:a6a07e62fb406b02576584d79a90eafac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel on the settings page: ends the search for the server (the phones call each other directly), else the view goes back to the page before.  <br /></td></tr>
+<tr class="separator:a6a07e62fb406b02576584d79a90eafac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2557be731b965e3217ce2fd298dafc2" id="r_af2557be731b965e3217ce2fd298dafc2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af2557be731b965e3217ce2fd298dafc2">previewRingtone</a> (int index, int volume)</td></tr>
+<tr class="memdesc:af2557be731b965e3217ce2fd298dafc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page.  <br /></td></tr>
+<tr class="separator:af2557be731b965e3217ce2fd298dafc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad98faf8bb795c6fa4f7498726864a07c" id="r_ad98faf8bb795c6fa4f7498726864a07c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad98faf8bb795c6fa4f7498726864a07c">discoverServer</a> (uint32_t timeoutMs=5000)</td></tr>
+<tr class="memdesc:ad98faf8bb795c6fa4f7498726864a07c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server by mDNS.  <br /></td></tr>
+<tr class="separator:ad98faf8bb795c6fa4f7498726864a07c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5691f6a2da1684502d9ab5287969eacf" id="r_a5691f6a2da1684502d9ab5287969eacf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a5691f6a2da1684502d9ab5287969eacf">saveConfig</a> (Print &amp;out) const</td></tr>
+<tr class="memdesc:a5691f6a2da1684502d9ab5287969eacf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the configuration as {"user":"...","password":"...","server":"...","number":"..."}.  <br /></td></tr>
+<tr class="separator:a5691f6a2da1684502d9ab5287969eacf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c3b0b0e27fcbd239f6f68a1439a8aec" id="r_a3c3b0b0e27fcbd239f6f68a1439a8aec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a3c3b0b0e27fcbd239f6f68a1439a8aec">loadConfig</a> (const char *json, size_t length)</td></tr>
+<tr class="memdesc:a3c3b0b0e27fcbd239f6f68a1439a8aec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a document written by <a class="el" href="classtinysip_1_1Telephone.html#a5691f6a2da1684502d9ab5287969eacf" title="Writes the configuration as {&quot;user&quot;:&quot;...&quot;,&quot;password&quot;:&quot;...&quot;,&quot;server&quot;:&quot;...&quot;,&quot;number&quot;:&quot;....">saveConfig()</a> and uses it as the configuration.  <br /></td></tr>
+<tr class="separator:a3c3b0b0e27fcbd239f6f68a1439a8aec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3abb588fe8fca086ed7710e3ba3e11eb" id="r_a3abb588fe8fca086ed7710e3ba3e11eb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structtinysip_1_1PhoneContact.html">PhoneContact</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a3abb588fe8fca086ed7710e3ba3e11eb">contactList</a> () const</td></tr>
+<tr class="memdesc:a3abb588fe8fca086ed7710e3ba3e11eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The one address list shown on the Contacts page (see <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>)  <br /></td></tr>
+<tr class="separator:a3abb588fe8fca086ed7710e3ba3e11eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9158a2f89a87bd70851e5fea5a219b77" id="r_a9158a2f89a87bd70851e5fea5a219b77"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a9158a2f89a87bd70851e5fea5a219b77">addContact</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a9158a2f89a87bd70851e5fea5a219b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a manual address (the Add dialog and the file); false when it is not valid, own or listed already.  <br /></td></tr>
+<tr class="separator:a9158a2f89a87bd70851e5fea5a219b77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cc30d09eff3bafcd4f2f500169c5067" id="r_a1cc30d09eff3bafcd4f2f500169c5067"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a1cc30d09eff3bafcd4f2f500169c5067">renameContact</a> (const std::string &amp;oldName, const std::string &amp;name)</td></tr>
+<tr class="memdesc:a1cc30d09eff3bafcd4f2f500169c5067"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames a manual row: the manual source moves to the new name.  <br /></td></tr>
+<tr class="separator:a1cc30d09eff3bafcd4f2f500169c5067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0dfde2fa10517d760801d12cb085097" id="r_aa0dfde2fa10517d760801d12cb085097"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa0dfde2fa10517d760801d12cb085097">setContactNumbers</a> (const std::string &amp;name, const std::vector&lt; <a class="el" href="structtinysip_1_1ContactNumber.html">ContactNumber</a> &gt; &amp;numbers)</td></tr>
+<tr class="memdesc:aa0dfde2fa10517d760801d12cb085097"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the manual numbers of a contact (at most kMaxContactNumbers, each with a label).  <br /></td></tr>
+<tr class="separator:aa0dfde2fa10517d760801d12cb085097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa856550c0d2dfb6963782807eb02ab9b" id="r_aa856550c0d2dfb6963782807eb02ab9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa856550c0d2dfb6963782807eb02ab9b">deleteContact</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:aa856550c0d2dfb6963782807eb02ab9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes the manual source from a row; the row stays if the server or discovery still has it.  <br /></td></tr>
+<tr class="separator:aa856550c0d2dfb6963782807eb02ab9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c4d17107972740aa99afc7ba4091498" id="r_a4c4d17107972740aa99afc7ba4091498"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a4c4d17107972740aa99afc7ba4091498">discoverContacts</a> ()</td></tr>
+<tr class="memdesc:a4c4d17107972740aa99afc7ba4091498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discover: the server's and the discovered addresses are deleted, the manual ones stay.  <br /></td></tr>
+<tr class="separator:a4c4d17107972740aa99afc7ba4091498"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7061d19cc2c4c8e1c92997e986bb2739" id="r_a7061d19cc2c4c8e1c92997e986bb2739"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a7061d19cc2c4c8e1c92997e986bb2739">setContactsEditing</a> (bool editing)</td></tr>
+<tr class="memdesc:a7061d19cc2c4c8e1c92997e986bb2739"><td class="mdescLeft">&#160;</td><td class="mdescRight">Edit mode of the contacts: an Edit icon next to each address and a Delete icon next to each manual one.  <br /></td></tr>
+<tr class="separator:a7061d19cc2c4c8e1c92997e986bb2739"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a743eae3210a6b43846ece5177d0ac08a" id="r_a743eae3210a6b43846ece5177d0ac08a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a743eae3210a6b43846ece5177d0ac08a">setContactsEditable</a> (bool editable)</td></tr>
+<tr class="memdesc:a743eae3210a6b43846ece5177d0ac08a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone keeps the contacts itself (Add, Edit); turned on when the server has no user directory.  <br /></td></tr>
+<tr class="separator:a743eae3210a6b43846ece5177d0ac08a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3f4b786cd5c298baa081badaa9d009b" id="r_ac3f4b786cd5c298baa081badaa9d009b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ac3f4b786cd5c298baa081badaa9d009b">isContactEditable</a> () const</td></tr>
+<tr class="memdesc:ac3f4b786cd5c298baa081badaa9d009b"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the contacts are kept in the phone (see <a class="el" href="classtinysip_1_1Telephone.html#a743eae3210a6b43846ece5177d0ac08a" title="The phone keeps the contacts itself (Add, Edit); turned on when the server has no user directory.">setContactsEditable()</a>)  <br /></td></tr>
+<tr class="separator:ac3f4b786cd5c298baa081badaa9d009b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a028457e3cbf990d2cae60e5d62a9a971" id="r_a028457e3cbf990d2cae60e5d62a9a971"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a028457e3cbf990d2cae60e5d62a9a971">setDirectMode</a> (bool direct)</td></tr>
+<tr class="memdesc:a028457e3cbf990d2cae60e5d62a9a971"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct calls: there is no server.  <br /></td></tr>
+<tr class="separator:a028457e3cbf990d2cae60e5d62a9a971"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4777ebdf5931f83145093e61a69ea89" id="r_af4777ebdf5931f83145093e61a69ea89"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af4777ebdf5931f83145093e61a69ea89">saveContacts</a> (Print &amp;out) const</td></tr>
+<tr class="memdesc:af4777ebdf5931f83145093e61a69ea89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the addresses added by hand as {"contacts":[{"name":"bob","numbers":[{"label":"mobile", "number":"bob-mobile"}, ...]}, ...]}; "numbers" is left out when the name is dialed.  <br /></td></tr>
+<tr class="separator:af4777ebdf5931f83145093e61a69ea89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e3e150292c67f87e10d074814c9fb83" id="r_a4e3e150292c67f87e10d074814c9fb83"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a4e3e150292c67f87e10d074814c9fb83">loadContacts</a> (const char *json, size_t length)</td></tr>
+<tr class="memdesc:a4e3e150292c67f87e10d074814c9fb83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the addresses of a document written by <a class="el" href="classtinysip_1_1Telephone.html#af4777ebdf5931f83145093e61a69ea89" title="Writes the addresses added by hand as {&quot;contacts&quot;:[{&quot;name&quot;:&quot;bob&quot;,&quot;numbers&quot;:[{&quot;label&quot;:&quot;mobile&quot;,...">saveContacts()</a> (the older form, names only, too).  <br /></td></tr>
+<tr class="separator:a4e3e150292c67f87e10d074814c9fb83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6b3cc80aa80867cbec98ee7d81070fe" id="r_ab6b3cc80aa80867cbec98ee7d81070fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipMessageHistory.html">SipMessageHistory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ab6b3cc80aa80867cbec98ee7d81070fe">history</a> ()</td></tr>
+<tr class="memdesc:ab6b3cc80aa80867cbec98ee7d81070fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the text messages are kept: the file of the storage, else in RAM.  <br /></td></tr>
+<tr class="separator:ab6b3cc80aa80867cbec98ee7d81070fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac105bd25b8e5657703a6096290dc91c8" id="r_ac105bd25b8e5657703a6096290dc91c8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; uint32_t, std::string &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ac105bd25b8e5657703a6096290dc91c8">pendingMessages</a> ()</td></tr>
+<tr class="memdesc:ac105bd25b8e5657703a6096290dc91c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The messages sent that have no answer yet: the id in the history and the address.  <br /></td></tr>
+<tr class="separator:ac105bd25b8e5657703a6096290dc91c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4435f9f2aba2e33db9e55cf4d65072f4" id="r_a4435f9f2aba2e33db9e55cf4d65072f4"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a4435f9f2aba2e33db9e55cf4d65072f4">unreadMessages</a> () const</td></tr>
+<tr class="memdesc:a4435f9f2aba2e33db9e55cf4d65072f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>)  <br /></td></tr>
+<tr class="separator:a4435f9f2aba2e33db9e55cf4d65072f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58470e651548743d990a25147e1e5414" id="r_a58470e651548743d990a25147e1e5414"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a58470e651548743d990a25147e1e5414">unreadCount</a> () const</td></tr>
+<tr class="memdesc:a58470e651548743d990a25147e1e5414"><td class="mdescLeft">&#160;</td><td class="mdescRight">All the unread messages (also the ones a view counts while it is attached: see <a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>)  <br /></td></tr>
+<tr class="separator:a58470e651548743d990a25147e1e5414"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d9d9da9c8c5399fc448117b95aad65e" id="r_a3d9d9da9c8c5399fc448117b95aad65e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e">takeUnread</a> ()</td></tr>
+<tr class="memdesc:a3d9d9da9c8c5399fc448117b95aad65e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The counts of unread messages, which the view counts from now on.  <br /></td></tr>
+<tr class="separator:a3d9d9da9c8c5399fc448117b95aad65e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a821dcd2977dd6fc4fa260d38bd40cf77" id="r_a821dcd2977dd6fc4fa260d38bd40cf77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77">setUnread</a> (std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; unread)</td></tr>
+<tr class="memdesc:a821dcd2977dd6fc4fa260d38bd40cf77"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread counts of a view that is detached: the telephone counts on.  <br /></td></tr>
+<tr class="separator:a821dcd2977dd6fc4fa260d38bd40cf77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01bffeb98161a4a35573c3189db43d10" id="r_a01bffeb98161a4a35573c3189db43d10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a01bffeb98161a4a35573c3189db43d10">setAudioStarted</a> (bool started)</td></tr>
+<tr class="memdesc:a01bffeb98161a4a35573c3189db43d10"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone and the speaker were started by the host (e.g.  <br /></td></tr>
+<tr class="separator:a01bffeb98161a4a35573c3189db43d10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a304a0ce29aff8a490c39dd362f4a50f6" id="r_a304a0ce29aff8a490c39dd362f4a50f6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a304a0ce29aff8a490c39dd362f4a50f6">isRinging</a> () const</td></tr>
+<tr class="memdesc:a304a0ce29aff8a490c39dd362f4a50f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the ringtone (or its preview) plays.  <br /></td></tr>
+<tr class="separator:a304a0ce29aff8a490c39dd362f4a50f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adba8e335dba4a19a906f63a59f2b733f" id="r_adba8e335dba4a19a906f63a59f2b733f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#adba8e335dba4a19a906f63a59f2b733f">setStorageFolder</a> (const char *folder)</td></tr>
+<tr class="memdesc:adba8e335dba4a19a906f63a59f2b733f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The folder of the files of the telephone (settings, contacts, messages) in the storage; default the root ("/config.json", ...).  <br /></td></tr>
+<tr class="separator:adba8e335dba4a19a906f63a59f2b733f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabd0ada60b8f17ea8d4a0dddae5dba7e" id="r_aabd0ada60b8f17ea8d4a0dddae5dba7e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aabd0ada60b8f17ea8d4a0dddae5dba7e">filePath</a> (const char *name) const</td></tr>
+<tr class="memdesc:aabd0ada60b8f17ea8d4a0dddae5dba7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The path of a file of the telephone (CONFIG_FILE, CONTACTS_FILE, MESSAGES_FILE) in its folder.  <br /></td></tr>
+<tr class="separator:aabd0ada60b8f17ea8d4a0dddae5dba7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a638350bb42f79d45c7d0c55e5914b190" id="r_a638350bb42f79d45c7d0c55e5914b190"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a638350bb42f79d45c7d0c55e5914b190">ringtone</a> () const</td></tr>
 <tr class="separator:a638350bb42f79d45c7d0c55e5914b190"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac97e5d7c4ee85be7c252e560a6a93809" id="r_ac97e5d7c4ee85be7c252e560a6a93809"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ac97e5d7c4ee85be7c252e560a6a93809">ringVolume</a> () const</td></tr>
@@ -135,12 +263,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3fde8017a6b825be85f2906c97758b8d" id="r_a3fde8017a6b825be85f2906c97758b8d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a3fde8017a6b825be85f2906c97758b8d">setEchoCancellation</a> (bool on)</td></tr>
 <tr class="memdesc:a3fde8017a6b825be85f2906c97758b8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Echo cancellation of the microphone's audio, from the next call on: for a speaker close to the microphone.  <br /></td></tr>
 <tr class="separator:a3fde8017a6b825be85f2906c97758b8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3b08da26190661ea3c96f65c908d186" id="r_ad3b08da26190661ea3c96f65c908d186"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">discoverServer</a> (String &amp;address, uint32_t timeoutMs=5000)</td></tr>
-<tr class="memdesc:ad3b08da26190661ea3c96f65c908d186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the SIP server on the network by mDNS (up to 5 s).  <br /></td></tr>
-<tr class="separator:ad3b08da26190661ea3c96f65c908d186"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b789bf613e5e03a3d34cb674461ce21" id="r_a8b789bf613e5e03a3d34cb674461ce21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipClient.html">SipClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21">client</a> ()</td></tr>
-<tr class="memdesc:a8b789bf613e5e03a3d34cb674461ce21"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SIP client.  <br /></td></tr>
-<tr class="separator:a8b789bf613e5e03a3d34cb674461ce21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b5c9092809a3b9fc409c0b9fba1d165" id="r_a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memItemLeft" align="right" valign="top">PhoneDiscovery &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">discovery</a> ()</td></tr>
 <tr class="memdesc:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone discovery.  <br /></td></tr>
 <tr class="separator:a8b5c9092809a3b9fc409c0b9fba1d165"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -153,27 +275,35 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a330eafbc24cd12b1ead3b1a9af3e3c6e" id="r_a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a> (const char *path, const std::function&lt; void(Print &amp;)&gt; &amp;save)</td></tr>
 <tr class="memdesc:a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes what save() prints to the file of the storage at path.  <br /></td></tr>
 <tr class="separator:a330eafbc24cd12b1ead3b1a9af3e3c6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a521c087788f1725b62825cf5d849e6c4" id="r_a521c087788f1725b62825cf5d849e6c4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4">startServerSearch</a> ()</td></tr>
-<tr class="memdesc:a521c087788f1725b62825cf5d849e6c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each call), the answers are read by <a class="el" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07" title="Reads the answers that have arrived for startServerSearch() (does not wait).">pollServerSearch()</a>.  <br /></td></tr>
-<tr class="separator:a521c087788f1725b62825cf5d849e6c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeafbb2b652ca467f18e9463d429fbd07" id="r_aeafbb2b652ca467f18e9463d429fbd07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07">pollServerSearch</a> (String &amp;address)</td></tr>
-<tr class="memdesc:aeafbb2b652ca467f18e9463d429fbd07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the answers that have arrived for <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a> (does not wait).  <br /></td></tr>
-<tr class="separator:aeafbb2b652ca467f18e9463d429fbd07"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9af32892c4d521a2a0a0b3864a4ecca7" id="r_a9af32892c4d521a2a0a0b3864a4ecca7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a> ()</td></tr>
-<tr class="memdesc:a9af32892c4d521a2a0a0b3864a4ecca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends the search of <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a>  <br /></td></tr>
-<tr class="separator:a9af32892c4d521a2a0a0b3864a4ecca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aa8345ae62b0480391fa1ce98f5d62158" id="r_aa8345ae62b0480391fa1ce98f5d62158"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158">ringtoneCount</a> ()</td></tr>
-<tr class="memdesc:aa8345ae62b0480391fa1ce98f5d62158"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of ringtones (<a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a> takes 0 .. <a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158" title="The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)">ringtoneCount()</a> - 1)  <br /></td></tr>
+<tr class="memdesc:aa8345ae62b0480391fa1ce98f5d62158"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of ringtones (setRingtone() takes 0 .. <a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158" title="The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)">ringtoneCount()</a> - 1)  <br /></td></tr>
 <tr class="separator:aa8345ae62b0480391fa1ce98f5d62158"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab83a7efc2c161cb6b3faf85a72d219e6" id="r_ab83a7efc2c161cb6b3faf85a72d219e6"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ab83a7efc2c161cb6b3faf85a72d219e6">ringtoneName</a> (int index)</td></tr>
 <tr class="memdesc:ab83a7efc2c161cb6b3faf85a72d219e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name of ringtone index ("Classic", "Double", "Beeps"), "" when there is none.  <br /></td></tr>
 <tr class="separator:ab83a7efc2c161cb6b3faf85a72d219e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af840c2229878cbb1a67a123ed5ba1f70" id="r_af840c2229878cbb1a67a123ed5ba1f70"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(SipCallState, const String &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#af840c2229878cbb1a67a123ed5ba1f70">onCallStateChanged</a></td></tr>
+<tr class="memdesc:af840c2229878cbb1a67a123ed5ba1f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called after each change of the call state (after the attached view): e.g.  <br /></td></tr>
+<tr class="separator:af840c2229878cbb1a67a123ed5ba1f70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66c14e3a2f19bb3658630247823b9277" id="r_a66c14e3a2f19bb3658630247823b9277"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(bool)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a66c14e3a2f19bb3658630247823b9277">onAudioActive</a></td></tr>
+<tr class="memdesc:a66c14e3a2f19bb3658630247823b9277"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when the phone starts or stops using the audio (ringtone, preview, call): e.g.  <br /></td></tr>
+<tr class="separator:a66c14e3a2f19bb3658630247823b9277"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19e96b5ac39f8e477627bdd353df4d44" id="r_a19e96b5ac39f8e477627bdd353df4d44"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const std::string &amp;from, const std::string &amp;text)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a19e96b5ac39f8e477627bdd353df4d44">onMessageReceived</a></td></tr>
+<tr class="memdesc:a19e96b5ac39f8e477627bdd353df4d44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when a text message came in (after the view or the telephone kept it)  <br /></td></tr>
+<tr class="separator:a19e96b5ac39f8e477627bdd353df4d44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
+<tr class="memitem:ac29135202568442b5b9e5442493fea9d" id="r_ac29135202568442b5b9e5442493fea9d"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#ac29135202568442b5b9e5442493fea9d">kMaxMessages</a> = 30</td></tr>
+<tr class="memdesc:ac29135202568442b5b9e5442493fea9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text messages kept: per conversation, and conversations.  <br /></td></tr>
+<tr class="separator:ac29135202568442b5b9e5442493fea9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c5a6539cf682c672907a97b6aaca41f" id="r_a4c5a6539cf682c672907a97b6aaca41f"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a4c5a6539cf682c672907a97b6aaca41f">kMaxConversations</a> = 10</td></tr>
+<tr class="separator:a4c5a6539cf682c672907a97b6aaca41f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6040aa14cc8439521dfd384891523fd3" id="r_a6040aa14cc8439521dfd384891523fd3"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">CONFIG_FILE</a> = &quot;/config.json&quot;</td></tr>
 <tr class="memdesc:a6040aa14cc8439521dfd384891523fd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The files of the settings and of the addresses added by hand (in the storage of the board)  <br /></td></tr>
 <tr class="separator:a6040aa14cc8439521dfd384891523fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,10 +313,10 @@ Static Public Attributes</h2></td></tr>
 <tr class="separator:a259ea0f3a7ddfb799ecf847c023e1bd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The telephone logic, without a screen. </p>
-<p>The telephone logic, without a screen: the SIP client, the phone discovery, the files of the phone on the SD card (settings and contacts), and the ringtone. begin(cfg) opens the audio and starts the client once the WiFi is up; <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a> runs them. </p>
+<div class="textblock"><p>The telephone, without a screen. </p>
+<p>The telephone without a screen: the SIP client, the state of the phone, its contacts and its text messages, the phone discovery, the files of the phone (settings, contacts, messages) and the ringtone. <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a> reads the files of the last run, the client starts once the Wi-Fi is connected (<a class="el" href="classtinysip_1_1Telephone.html#ab4ce974c0d2da96741a9e63007607be4" title="The Wi-Fi state.">setWifiConnected()</a>) and the settings are complete; <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): runs the SIP client, the ringtone, the server search, the server&#39;s deadline,...">loop()</a> runs it. One view (<a class="el" href="classtinysip_1_1TelephoneGUI.html" title="The telephone screen.">TelephoneGUI</a>) can be attached at a time. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00069">69</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00197">197</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a43e156461697a8f8b7427927a72b129c" name="a43e156461697a8f8b7427927a72b129c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a43e156461697a8f8b7427927a72b129c">&#9670;&#160;</a></span>Telephone()</h2>
@@ -231,13 +361,13 @@ Static Public Attributes</h2></td></tr>
 <p>The telephone's audio: in is the microphone and out the speaker (e.g. </p>
 <p>AnalogAudioStream objects of the board). The ringtone and the G.711 calls use 16 bit mono 8 kHz PCM, so both are opened at that format; a G.722 call switches them to 16 kHz while it lasts (<a class="el" href="classtinysip_1_1SipClient.html#aebfea9dc89215580a301d70ad9eb1dd8" title="Called with the sample rate of the audio when a call starts its audio (16000 for G....">SipClient::onAudioFormat</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00079">79</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00220">220</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a1c05b8a792db37adac444b4c90db5b06" name="a1c05b8a792db37adac444b4c90db5b06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c05b8a792db37adac444b4c90db5b06">&#9670;&#160;</a></span>begin()</h2>
+<a id="a9158a2f89a87bd70851e5fea5a219b77" name="a9158a2f89a87bd70851e5fea5a219b77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9158a2f89a87bd70851e5fea5a219b77">&#9670;&#160;</a></span>addContact()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -246,21 +376,11 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::Telephone::begin </td>
+          <td class="memname">bool tinysip::Telephone::addContact </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td>
-          <td class="paramname"><em>cfg</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>searchServer</em> = <code>true</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -270,17 +390,18 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started with cfg, through the server of the settings, else the server found by mDNS, else the fallback server, else direct calls between the phones. </p>
-<p>Needs the WiFi: call it once the WiFi is connected. Calling it again restarts the SIP client with the new configuration. Returns true when a server is used. With searchServer false, an empty server in cfg is not looked for by mDNS (the caller has looked already): the fallback server is used, else direct calls. </p>
+<p>Adds a manual address (the Add dialog and the file); false when it is not valid, own or listed already. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00088">88</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00504">504</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00169">tinysip::SipClient::onAudioFormat()</a>.</p>
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00333">tinysip::ContactList::add()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00387">tinysip::TelephoneGUI&lt; RGB_T &gt;::addContact()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
-<a id="a90df04524127fde878fc3e56b73381a7" name="a90df04524127fde878fc3e56b73381a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90df04524127fde878fc3e56b73381a7">&#9670;&#160;</a></span>beginDirect()</h2>
+<a id="aa473c5d7879a1200ca29d85b60157705" name="aa473c5d7879a1200ca29d85b60157705"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa473c5d7879a1200ca29d85b60157705">&#9670;&#160;</a></span>applyConfig()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -289,7 +410,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::Telephone::beginDirect </td>
+          <td class="memname">void tinysip::Telephone::applyConfig </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp;&#160;</td>
           <td class="paramname"><em>cfg</em></td><td>)</td>
@@ -303,10 +424,81 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Starts the SIP client with direct calls between the phones, without a server (also not the server of cfg or the fallback server): used when the server cannot be reached. </p>
-<p>Call <a class="el" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06" title="Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started ...">begin()</a> first. </p>
+<p>Applies a configuration: saves it and starts the client. </p>
+<p>An incomplete configuration (no user or no password) asks for the settings page. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00121">121</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00361">361</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00067">tinysip::PhoneConfig::echoCancel</a>, <a class="el" href="Telephone_8h_source.html#l00076">tinysip::PhoneConfig::isComplete()</a>, <a class="el" href="Telephone_8h_source.html#l00064">tinysip::PhoneConfig::ringtone</a>, <a class="el" href="Telephone_8h_source.html#l00065">tinysip::PhoneConfig::ringVolume</a>, <a class="el" href="Telephone_8h_source.html#l00071">tinysip::PhoneConfig::sameAccount()</a>, and <a class="el" href="Telephone_8h_source.html#l00798">setEchoCancellation()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00294">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+
+</div>
+</div>
+<a id="aa9c1fe5d3d1bf81787581d9e67150161" name="aa9c1fe5d3d1bf81787581d9e67150161"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9c1fe5d3d1bf81787581d9e67150161">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::begin </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Installs the callbacks of the client and reads the settings, the contacts and the messages of the last run. </p>
+<p>The client starts when the Wi-Fi is connected (<a class="el" href="classtinysip_1_1Telephone.html#ab4ce974c0d2da96741a9e63007607be4" title="The Wi-Fi state.">setWifiConnected()</a>) and the settings are complete. Call once. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00249">249</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00066">tinysip::PhoneConfig::contactsOnly</a>, <a class="el" href="Telephone_8h_source.html#l00784">filePath()</a>, <a class="el" href="Telephone_8h_source.html#l00816">hasStorage()</a>, <a class="el" href="Telephone_8h_source.html#l00076">tinysip::PhoneConfig::isComplete()</a>, <a class="el" href="SipContacts_8h_source.html#l00386">tinysip::ContactList::isKnownCaller()</a>, <a class="el" href="Telephone_8h_source.html#l00200">kMaxMessages</a>, <a class="el" href="SipClient_8h_source.html#l00181">tinysip::SipClient::onCallState()</a>, <a class="el" href="SipClient_8h_source.html#l00449">tinysip::SipClient::onDirectory()</a>, <a class="el" href="SipClient_8h_source.html#l00453">tinysip::SipClient::onDirectoryUnsupported()</a>, <a class="el" href="SipClient_8h_source.html#l00183">tinysip::SipClient::onMessage()</a>, <a class="el" href="SipClient_8h_source.html#l00185">tinysip::SipClient::onMessageResult()</a>, <a class="el" href="SipClient_8h_source.html#l00476">tinysip::SipClient::onPresence()</a>, <a class="el" href="SipClient_8h_source.html#l00228">tinysip::SipClient::onRegistration()</a>, <a class="el" href="Telephone_8h_source.html#l00576">setContactsEditable()</a>, and <a class="el" href="SipClient_8h_source.html#l00226">tinysip::SipClient::setIncomingFilter()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00215">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="a6a07e62fb406b02576584d79a90eafac" name="a6a07e62fb406b02576584d79a90eafac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a07e62fb406b02576584d79a90eafac">&#9670;&#160;</a></span>cancelSettings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::cancelSettings </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel on the settings page: ends the search for the server (the phones call each other directly), else the view goes back to the page before. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00391">391</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00167">tinysip::TelephoneListener::settingsCancelled()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
@@ -335,12 +527,198 @@ Static Public Attributes</h2></td></tr>
 
 <p>The SIP client. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00192">192</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00338">338</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
-<a id="ad3b08da26190661ea3c96f65c908d186" name="ad3b08da26190661ea3c96f65c908d186"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3b08da26190661ea3c96f65c908d186">&#9670;&#160;</a></span>discoverServer()</h2>
+<a id="aa5cecf77df945a92b076caf949408b98" name="aa5cecf77df945a92b076caf949408b98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5cecf77df945a92b076caf949408b98">&#9670;&#160;</a></span>config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structtinysip_1_1PhoneConfig.html">PhoneConfig</a> &amp; tinysip::Telephone::config </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The configuration in use (empty until one is applied) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00345">345</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00390">tinysip::TelephoneGUI&lt; RGB_T &gt;::config()</a>.</p>
+
+</div>
+</div>
+<a id="a3abb588fe8fca086ed7710e3ba3e11eb" name="a3abb588fe8fca086ed7710e3ba3e11eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3abb588fe8fca086ed7710e3ba3e11eb">&#9670;&#160;</a></span>contactList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structtinysip_1_1PhoneContact.html">PhoneContact</a> &gt; tinysip::Telephone::contactList </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The one address list shown on the Contacts page (see <a class="el" href="SipContacts_8h_source.html">SipContacts.h</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00501">501</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00197">tinysip::ContactList::rows()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00383">tinysip::TelephoneGUI&lt; RGB_T &gt;::contactList()</a>.</p>
+
+</div>
+</div>
+<a id="a1d803c592837a86318fe064942d7336b" name="a1d803c592837a86318fe064942d7336b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d803c592837a86318fe064942d7336b">&#9670;&#160;</a></span>contacts() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1ContactList.html">ContactList</a> &amp; tinysip::Telephone::contacts </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00341">341</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a0a1b57b8465372f0128d15f25d0f7a67" name="a0a1b57b8465372f0128d15f25d0f7a67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a1b57b8465372f0128d15f25d0f7a67">&#9670;&#160;</a></span>contacts() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classtinysip_1_1ContactList.html">ContactList</a> &amp; tinysip::Telephone::contacts </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00342">342</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="aa856550c0d2dfb6963782807eb02ab9b" name="aa856550c0d2dfb6963782807eb02ab9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa856550c0d2dfb6963782807eb02ab9b">&#9670;&#160;</a></span>deleteContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::deleteContact </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Takes the manual source from a row; the row stays if the server or discovery still has it. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00542">542</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00209">tinysip::ContactList::has()</a>, and <a class="el" href="SipContacts_8h_source.html#l00344">tinysip::ContactList::remove()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+
+</div>
+</div>
+<a id="a4c4d17107972740aa99afc7ba4091498" name="a4c4d17107972740aa99afc7ba4091498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c4d17107972740aa99afc7ba4091498">&#9670;&#160;</a></span>discoverContacts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::discoverContacts </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Discover: the server's and the discovered addresses are deleted, the manual ones stay. </p>
+<p>Then the server sends its directory again and discovery asks the phones, so both come back in the list. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00552">552</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00315">tinysip::ContactList::dropNonManual()</a>, and <a class="el" href="SipClient_8h_source.html#l00468">tinysip::SipClient::refreshDirectory()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+
+</div>
+</div>
+<a id="ad98faf8bb795c6fa4f7498726864a07c" name="ad98faf8bb795c6fa4f7498726864a07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad98faf8bb795c6fa4f7498726864a07c">&#9670;&#160;</a></span>discoverServer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -351,19 +729,9 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool tinysip::Telephone::discoverServer </td>
           <td>(</td>
-          <td class="paramtype">String &amp;&#160;</td>
-          <td class="paramname"><em>address</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>timeoutMs</em> = <code>5000</code>&#160;</td>
-        </tr>
-        <tr>
+          <td class="paramname"><em>timeoutMs</em> = <code>5000</code></td><td>)</td>
           <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -373,12 +741,12 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Finds the SIP server on the network by mDNS (up to 5 s). </p>
-<p>Returns its address as "ip:port" in address, or false when none answers. Needs the WiFi. </p>
+<p>Finds the SIP server by mDNS. </p>
+<p>The discovered address is kept for runtime use but does not overwrite the user's server field. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00183">183</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00410">410</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00170">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00175">tinysip::TelephoneGUI&lt; RGB_T &gt;::discoverServer()</a>.</p>
 
 </div>
 </div>
@@ -407,9 +775,39 @@ Static Public Attributes</h2></td></tr>
 
 <p>The phone discovery. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00194">194</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00814">814</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00211">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+</div>
+</div>
+<a id="aabd0ada60b8f17ea8d4a0dddae5dba7e" name="aabd0ada60b8f17ea8d4a0dddae5dba7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd0ada60b8f17ea8d4a0dddae5dba7e">&#9670;&#160;</a></span>filePath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tinysip::Telephone::filePath </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The path of a file of the telephone (CONFIG_FILE, CONTACTS_FILE, MESSAGES_FILE) in its folder. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00784">784</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00249">begin()</a>.</p>
 
 </div>
 </div>
@@ -438,9 +836,449 @@ Static Public Attributes</h2></td></tr>
 
 <p>True when the storage (the SD card) can be used; it is opened on the first call. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00196">196</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00816">816</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00211">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00249">begin()</a>.</p>
+
+</div>
+</div>
+<a id="ab6b3cc80aa80867cbec98ee7d81070fe" name="ab6b3cc80aa80867cbec98ee7d81070fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b3cc80aa80867cbec98ee7d81070fe">&#9670;&#160;</a></span>history()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipMessageHistory.html">SipMessageHistory</a> &amp; tinysip::Telephone::history </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the text messages are kept: the file of the storage, else in RAM. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00742">742</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00215">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="af058c57766afaa3a3fcd710fd523cb64" name="af058c57766afaa3a3fcd710fd523cb64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af058c57766afaa3a3fcd710fd523cb64">&#9670;&#160;</a></span>isAudioActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isAudioActive </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while the phone uses the audio (a call, the ringtone or its preview) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00349">349</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="afe11486eca46e85aae1bd81e55161ed9" name="afe11486eca46e85aae1bd81e55161ed9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe11486eca46e85aae1bd81e55161ed9">&#9670;&#160;</a></span>isBegun()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isBegun </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00294">294</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="ac3f4b786cd5c298baa081badaa9d009b" name="ac3f4b786cd5c298baa081badaa9d009b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3f4b786cd5c298baa081badaa9d009b">&#9670;&#160;</a></span>isContactEditable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isContactEditable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while the contacts are kept in the phone (see <a class="el" href="classtinysip_1_1Telephone.html#a743eae3210a6b43846ece5177d0ac08a" title="The phone keeps the contacts itself (Add, Edit); turned on when the server has no user directory.">setContactsEditable()</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00585">585</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00359">tinysip::TelephoneGUI&lt; RGB_T &gt;::isContactEditable()</a>.</p>
+
+</div>
+</div>
+<a id="ad7774e7e2c968ef34967cae131dba5b0" name="ad7774e7e2c968ef34967cae131dba5b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7774e7e2c968ef34967cae131dba5b0">&#9670;&#160;</a></span>isDirectMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isDirectMode </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the calls go directly between the phones (no server). </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00353">353</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00397">tinysip::TelephoneGUI&lt; RGB_T &gt;::isDirectMode()</a>.</p>
+
+</div>
+</div>
+<a id="a51d203db1c0ddcb885c0c2191db2f3fd" name="a51d203db1c0ddcb885c0c2191db2f3fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51d203db1c0ddcb885c0c2191db2f3fd">&#9670;&#160;</a></span>isInCall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isInCall </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while a call rings, is being set up or is connected. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00347">347</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a728e289955c1952ac65975422a3caae6" name="a728e289955c1952ac65975422a3caae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a728e289955c1952ac65975422a3caae6">&#9670;&#160;</a></span>isMessagesActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isMessagesActive </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00244">244</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="ab7f68a691dd0c64d0f9a8e2d6ccba220" name="ab7f68a691dd0c64d0f9a8e2d6ccba220"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f68a691dd0c64d0f9a8e2d6ccba220">&#9670;&#160;</a></span>isReachable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isReachable </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the SIP client runs (registered with a server, or direct calls): the phone can be called. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00351">351</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a304a0ce29aff8a490c39dd362f4a50f6" name="a304a0ce29aff8a490c39dd362f4a50f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a304a0ce29aff8a490c39dd362f4a50f6">&#9670;&#160;</a></span>isRinging()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isRinging </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while the ringtone (or its preview) plays. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00774">774</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a90e17dc600642226ac5ad798ed4e486c" name="a90e17dc600642226ac5ad798ed4e486c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90e17dc600642226ac5ad798ed4e486c">&#9670;&#160;</a></span>isTelephoneActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isTelephoneActive </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00234">234</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a26ad08659baa5cb32369aec5c8550ad1" name="a26ad08659baa5cb32369aec5c8550ad1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26ad08659baa5cb32369aec5c8550ad1">&#9670;&#160;</a></span>isWaitingForServer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::isWaitingForServer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while the phone looks for the SIP server by mDNS. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00355">355</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00399">tinysip::TelephoneGUI&lt; RGB_T &gt;::isWaitingForServer()</a>.</p>
+
+</div>
+</div>
+<a id="afb26371fe9fc2857a825928801289ea0" name="afb26371fe9fc2857a825928801289ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb26371fe9fc2857a825928801289ea0">&#9670;&#160;</a></span>listener()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1TelephoneListener.html">TelephoneListener</a> * tinysip::Telephone::listener </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00298">298</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a3c3b0b0e27fcbd239f6f68a1439a8aec" name="a3c3b0b0e27fcbd239f6f68a1439a8aec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c3b0b0e27fcbd239f6f68a1439a8aec">&#9670;&#160;</a></span>loadConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::loadConfig </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads a document written by <a class="el" href="classtinysip_1_1Telephone.html#a5691f6a2da1684502d9ab5287969eacf" title="Writes the configuration as {&quot;user&quot;:&quot;...&quot;,&quot;password&quot;:&quot;...&quot;,&quot;server&quot;:&quot;...&quot;,&quot;number&quot;:&quot;....">saveConfig()</a> and uses it as the configuration. </p>
+<p>The client is not started: it starts when the Wi-Fi is connected and <a class="el" href="classtinysip_1_1Telephone.html#aa5cecf77df945a92b076caf949408b98" title="The configuration in use (empty until one is applied)">config()</a>.isComplete(). Returns false, and keeps the current configuration, if the document is malformed. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00439">439</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00066">tinysip::PhoneConfig::contactsOnly</a>, <a class="el" href="Telephone_8h_source.html#l00067">tinysip::PhoneConfig::echoCancel</a>, <a class="el" href="Telephone_8h_source.html#l00076">tinysip::PhoneConfig::isComplete()</a>, <a class="el" href="Telephone_8h_source.html#l00063">tinysip::PhoneConfig::number</a>, <a class="el" href="Telephone_8h_source.html#l00064">tinysip::PhoneConfig::ringtone</a>, <a class="el" href="Telephone_8h_source.html#l00065">tinysip::PhoneConfig::ringVolume</a>, and <a class="el" href="Telephone_8h_source.html#l00798">setEchoCancellation()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00377">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>.</p>
+
+</div>
+</div>
+<a id="a4e3e150292c67f87e10d074814c9fb83" name="a4e3e150292c67f87e10d074814c9fb83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e3e150292c67f87e10d074814c9fb83">&#9670;&#160;</a></span>loadContacts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::loadContacts </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds the addresses of a document written by <a class="el" href="classtinysip_1_1Telephone.html#af4777ebdf5931f83145093e61a69ea89" title="Writes the addresses added by hand as {&quot;contacts&quot;:[{&quot;name&quot;:&quot;bob&quot;,&quot;numbers&quot;:[{&quot;label&quot;:&quot;mobile&quot;,...">saveContacts()</a> (the older form, names only, too). </p>
+<p>Names that are not valid, are this phone's own, or do not fit are skipped and logged. Returns false if the document is malformed. The rows keep the manual source. </p>
+<p>A contact read from the contacts document.</p>
+<p>A contact read from the contacts document, before it is added to the list. A malformed entry is dropped without touching the list.</p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00634">634</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00333">tinysip::ContactList::add()</a>, <a class="el" href="SipContacts_8h_source.html#l00403">tinysip::ContactList::canAdd()</a>, <a class="el" href="SipClient_8h_source.html#l00085">tinysip::SipClient::isValidUserName()</a>, and <a class="el" href="SipContacts_8h_source.html#l00357">tinysip::ContactList::setManualNumbers()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00365">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadContacts()</a>.</p>
 
 </div>
 </div>
@@ -467,16 +1305,16 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): the SIP client and the ringtone run from here.">loop()</a>: the SIP client and the ringtone run from here. </p>
+<p>Call in <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): runs the SIP client, the ringtone, the server search, the server&#39;s deadline,...">loop()</a>: runs the SIP client, the ringtone, the server search, the server's deadline, the contacts found on the network and the audio of the phone. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00124">124</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00310">310</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00421">tinysip::SipClient::loop()</a>.</p>
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00400">tinysip::SipClient::hasServerAnswered()</a>, <a class="el" href="SipClient_8h_source.html#l00421">tinysip::SipClient::loop()</a>, and <a class="el" href="SipContacts_8h_source.html#l00409">tinysip::ContactList::takeChanged()</a>.</p>
 
 </div>
 </div>
-<a id="aeafbb2b652ca467f18e9463d429fbd07" name="aeafbb2b652ca467f18e9463d429fbd07"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeafbb2b652ca467f18e9463d429fbd07">&#9670;&#160;</a></span>pollServerSearch()</h2>
+<a id="ac105bd25b8e5657703a6096290dc91c8" name="ac105bd25b8e5657703a6096290dc91c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac105bd25b8e5657703a6096290dc91c8">&#9670;&#160;</a></span>pendingMessages()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -485,10 +1323,9 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::Telephone::pollServerSearch </td>
+          <td class="memname">std::vector&lt; std::pair&lt; uint32_t, std::string &gt; &gt; &amp; tinysip::Telephone::pendingMessages </td>
           <td>(</td>
-          <td class="paramtype">String &amp;&#160;</td>
-          <td class="paramname"><em>address</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -499,15 +1336,15 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reads the answers that have arrived for <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a> (does not wait). </p>
-<p>true and the address as "ip:port" when the SIP server has answered. </p>
+<p>The messages sent that have no answer yet: the id in the history and the address. </p>
+<p>A view that sends messages adds to it, and the telephone sets the answer when no view is attached. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00302">302</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00746">746</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
-<a id="a0838983d108556ba96d5eb36e6d166e5" name="a0838983d108556ba96d5eb36e6d166e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0838983d108556ba96d5eb36e6d166e5">&#9670;&#160;</a></span>previewRingtone()</h2>
+<a id="af2557be731b965e3217ce2fd298dafc2" name="af2557be731b965e3217ce2fd298dafc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2557be731b965e3217ce2fd298dafc2">&#9670;&#160;</a></span>previewRingtone()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -518,9 +1355,19 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">void tinysip::Telephone::previewRingtone </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>ms</em> = <code>3000</code></td><td>)</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>volume</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -530,13 +1377,13 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Plays the chosen ringtone for ms (on the settings page), unless a call is ringing. </p>
+<p>Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00155">155</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00400">400</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00132">ringing()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00064">tinysip::PhoneConfig::ringtone</a>, and <a class="el" href="Telephone_8h_source.html#l00065">tinysip::PhoneConfig::ringVolume</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00116">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
@@ -576,12 +1423,12 @@ Static Public Attributes</h2></td></tr>
 
 <p>Reads a whole file of the storage into text; false when the file does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00202">202</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00822">822</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
-<a id="a5378eefb1faee1078bbd7759ef4255f2" name="a5378eefb1faee1078bbd7759ef4255f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5378eefb1faee1078bbd7759ef4255f2">&#9670;&#160;</a></span>ringing()</h2>
+<a id="a1cc30d09eff3bafcd4f2f500169c5067" name="a1cc30d09eff3bafcd4f2f500169c5067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cc30d09eff3bafcd4f2f500169c5067">&#9670;&#160;</a></span>renameContact()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -590,16 +1437,16 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::Telephone::ringing </td>
+          <td class="memname">bool tinysip::Telephone::renameContact </td>
           <td>(</td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>on</em>, </td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>oldName</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>incoming</em> = <code>true</code>&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -614,12 +1461,13 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The ringtone plays while a call is incoming (the callee's tone, the one chosen by <a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a>) or ringing (the caller's ringback: always the classic tone). </p>
-<p>The GUI reports the call state: ringing(true) starts the pattern again, ringing(false) is silence. </p>
+<p>Renames a manual row: the manual source moves to the new name. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00132">132</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00516">516</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00155">previewRingtone()</a>.</p>
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00333">tinysip::ContactList::add()</a>, <a class="el" href="SipContacts_8h_source.html#l00209">tinysip::ContactList::has()</a>, and <a class="el" href="SipContacts_8h_source.html#l00344">tinysip::ContactList::remove()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
 </div>
 </div>
@@ -646,7 +1494,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00161">161</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00793">793</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -673,9 +1521,9 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The number of ringtones (<a class="el" href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c" title="Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)">setRingtone()</a> takes 0 .. <a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158" title="The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)">ringtoneCount()</a> - 1) </p>
+<p>The number of ringtones (setRingtone() takes 0 .. <a class="el" href="classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158" title="The number of ringtones (setRingtone() takes 0 .. ringtoneCount() - 1)">ringtoneCount()</a> - 1) </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00142">142</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00787">787</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SettingsPage_8h_source.html#l00034">tinysip::SettingsPage&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -707,7 +1555,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The name of ringtone index ("Classic", "Double", "Beeps"), "" when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00144">144</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00789">789</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -734,7 +1582,255 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00162">162</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00794">794</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a5691f6a2da1684502d9ab5287969eacf" name="a5691f6a2da1684502d9ab5287969eacf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5691f6a2da1684502d9ab5287969eacf">&#9670;&#160;</a></span>saveConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::saveConfig </td>
+          <td>(</td>
+          <td class="paramtype">Print &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the configuration as {"user":"...","password":"...","server":"...","number":"..."}. </p>
+<p>The password is plain text in this document: store it on the device only. Returns false when the output failed. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00420">420</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00066">tinysip::PhoneConfig::contactsOnly</a>, <a class="el" href="Telephone_8h_source.html#l00067">tinysip::PhoneConfig::echoCancel</a>, <a class="el" href="SipDirectory_8h_source.html#l00061">tinysip::PrintJsonSink::isOk()</a>, <a class="el" href="Telephone_8h_source.html#l00063">tinysip::PhoneConfig::number</a>, <a class="el" href="Telephone_8h_source.html#l00064">tinysip::PhoneConfig::ringtone</a>, and <a class="el" href="Telephone_8h_source.html#l00065">tinysip::PhoneConfig::ringVolume</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00372">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveConfig()</a>.</p>
+
+</div>
+</div>
+<a id="af4777ebdf5931f83145093e61a69ea89" name="af4777ebdf5931f83145093e61a69ea89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4777ebdf5931f83145093e61a69ea89">&#9670;&#160;</a></span>saveContacts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::saveContacts </td>
+          <td>(</td>
+          <td class="paramtype">Print &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the addresses added by hand as {"contacts":[{"name":"bob","numbers":[{"label":"mobile", "number":"bob-mobile"}, ...]}, ...]}; "numbers" is left out when the name is dialed. </p>
+<p>Keep this document: it is the only copy of these addresses. Returns false when the output failed. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00605">605</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipDirectory_8h_source.html#l00061">tinysip::PrintJsonSink::isOk()</a>, and <a class="el" href="SipContacts_8h_source.html#l00197">tinysip::ContactList::rows()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00362">tinysip::TelephoneGUI&lt; RGB_T &gt;::saveContacts()</a>.</p>
+
+</div>
+</div>
+<a id="a01bffeb98161a4a35573c3189db43d10" name="a01bffeb98161a4a35573c3189db43d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01bffeb98161a4a35573c3189db43d10">&#9670;&#160;</a></span>setAudioStarted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setAudioStarted </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>started</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The microphone and the speaker were started by the host (e.g. </p>
+<p>TinyOS, whose media player uses the same codec): <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a> only sets their format and does not call their <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>. Call before <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00771">771</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="aa0dfde2fa10517d760801d12cb085097" name="aa0dfde2fa10517d760801d12cb085097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0dfde2fa10517d760801d12cb085097">&#9670;&#160;</a></span>setContactNumbers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinysip::Telephone::setContactNumbers </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structtinysip_1_1ContactNumber.html">ContactNumber</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>numbers</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the manual numbers of a contact (at most kMaxContactNumbers, each with a label). </p>
+<p>Returns false if the contact has no manual source or the list is too long. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00532">532</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00357">tinysip::ContactList::setManualNumbers()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00309">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactNumbers()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+
+</div>
+</div>
+<a id="a743eae3210a6b43846ece5177d0ac08a" name="a743eae3210a6b43846ece5177d0ac08a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a743eae3210a6b43846ece5177d0ac08a">&#9670;&#160;</a></span>setContactsEditable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setContactsEditable </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>editable</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The phone keeps the contacts itself (Add, Edit); turned on when the server has no user directory. </p>
+<p>While it is on, the directory of the server is not used. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00576">576</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00157">tinysip::TelephoneListener::contactsModeChanged()</a>, and <a class="el" href="SipClient_8h_source.html#l00459">tinysip::SipClient::subscribeDirectory()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00249">begin()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00356">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>, and <a class="el" href="Telephone_8h_source.html#l00589">setDirectMode()</a>.</p>
+
+</div>
+</div>
+<a id="a7061d19cc2c4c8e1c92997e986bb2739" name="a7061d19cc2c4c8e1c92997e986bb2739"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7061d19cc2c4c8e1c92997e986bb2739">&#9670;&#160;</a></span>setContactsEditing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setContactsEditing </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>editing</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Edit mode of the contacts: an Edit icon next to each address and a Delete icon next to each manual one. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00569">569</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00304">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditing()</a>.</p>
+
+</div>
+</div>
+<a id="a028457e3cbf990d2cae60e5d62a9a971" name="a028457e3cbf990d2cae60e5d62a9a971"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a028457e3cbf990d2cae60e5d62a9a971">&#9670;&#160;</a></span>setDirectMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setDirectMode </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>direct</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Direct calls: there is no server. </p>
+<p>The contacts are then the phone's own list (editable) and the phones found on the network are listed as well. Set to false when a server answers. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00589">589</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00301">tinysip::ContactList::forgetDiscovered()</a>, and <a class="el" href="Telephone_8h_source.html#l00576">setContactsEditable()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00394">tinysip::TelephoneGUI&lt; RGB_T &gt;::setDirectMode()</a>.</p>
 
 </div>
 </div>
@@ -765,14 +1861,14 @@ Static Public Attributes</h2></td></tr>
 <p>Echo cancellation of the microphone's audio, from the next call on: for a speaker close to the microphone. </p>
 <p>False when the library is built without it (see TINYSIP_USE_ECHO_CANCELLATION). </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00166">166</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00798">798</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00312">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00553">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00361">applyConfig()</a>, and <a class="el" href="Telephone_8h_source.html#l00439">loadConfig()</a>.</p>
 
 </div>
 </div>
-<a id="a016cf863fc3aecd0fcb169c8e5c3615c" name="a016cf863fc3aecd0fcb169c8e5c3615c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a016cf863fc3aecd0fcb169c8e5c3615c">&#9670;&#160;</a></span>setRingtone()</h2>
+<a id="aabd5392696cbcc527bb64983383b6520" name="aabd5392696cbcc527bb64983383b6520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd5392696cbcc527bb64983383b6520">&#9670;&#160;</a></span>setListener()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -781,21 +1877,11 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::Telephone::setRingtone </td>
+          <td class="memname">void tinysip::Telephone::setListener </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>index</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1TelephoneListener.html">TelephoneListener</a> *&#160;</td>
+          <td class="paramname"><em>listener</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>volumePercent</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -805,16 +1891,16 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest) </p>
+<p>The view that is told about the changes (nullptr: none). The view reads the state when it is set. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00149">149</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00297">297</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00312">tinysip::TelephoneGUI&lt; RGB_T &gt;::applyConfig()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00553">tinysip::TelephoneGUI&lt; RGB_T &gt;::loadConfig()</a>, and <a class="el" href="TelephoneGUI_8h_source.html#l00116">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00215">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
-<a id="a521c087788f1725b62825cf5d849e6c4" name="a521c087788f1725b62825cf5d849e6c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a521c087788f1725b62825cf5d849e6c4">&#9670;&#160;</a></span>startServerSearch()</h2>
+<a id="a19f81850d1f7841b108481bbf576acd5" name="a19f81850d1f7841b108481bbf576acd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19f81850d1f7841b108481bbf576acd5">&#9670;&#160;</a></span>setMessagesActive()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -823,7 +1909,168 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::Telephone::startServerSearch </td>
+          <td class="memname">void tinysip::Telephone::setMessagesActive </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>active</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Text messages (default off). Off, a message that comes in gets 405. Call before <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00237">237</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00192">tinysip::TelephoneGUI&lt; RGB_T &gt;::setMessagesActive()</a>.</p>
+
+</div>
+</div>
+<a id="adba8e335dba4a19a906f63a59f2b733f" name="adba8e335dba4a19a906f63a59f2b733f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adba8e335dba4a19a906f63a59f2b733f">&#9670;&#160;</a></span>setStorageFolder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setStorageFolder </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>folder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The folder of the files of the telephone (settings, contacts, messages) in the storage; default the root ("/config.json", ...). </p>
+<p>It is created when a file is written. Call before <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00778">778</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a83deb456d13e93408bd682e0565ef212" name="a83deb456d13e93408bd682e0565ef212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83deb456d13e93408bd682e0565ef212">&#9670;&#160;</a></span>setTelephoneActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setTelephoneActive </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>active</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The telephone: the Phone tab and the calls (default on). </p>
+<p>Off, the calls that come in are refused (403). Call before <a class="el" href="classtinysip_1_1Telephone.html#aa9c1fe5d3d1bf81787581d9e67150161" title="Installs the callbacks of the client and reads the settings, the contacts and the messages of the las...">begin()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00227">227</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00180">tinysip::TelephoneGUI&lt; RGB_T &gt;::setTelephoneActive()</a>.</p>
+
+</div>
+</div>
+<a id="a821dcd2977dd6fc4fa260d38bd40cf77" name="a821dcd2977dd6fc4fa260d38bd40cf77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a821dcd2977dd6fc4fa260d38bd40cf77">&#9670;&#160;</a></span>setUnread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setUnread </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt;&#160;</td>
+          <td class="paramname"><em>unread</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The unread counts of a view that is detached: the telephone counts on. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00765">765</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="ab4ce974c0d2da96741a9e63007607be4" name="ab4ce974c0d2da96741a9e63007607be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ce974c0d2da96741a9e63007607be4">&#9670;&#160;</a></span>setWifiConnected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tinysip::Telephone::setWifiConnected </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>connected</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Wi-Fi state. </p>
+<p>Call from <a class="el" href="classtinysip_1_1Telephone.html#a7321c966af1837401cbe1cae39962dd3" title="Call in loop(): runs the SIP client, the ringtone, the server search, the server&#39;s deadline,...">loop()</a>. The SIP client starts when the Wi-Fi is connected and the settings are complete. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00302">302</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00076">tinysip::PhoneConfig::isComplete()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00168">tinysip::TelephoneGUI&lt; RGB_T &gt;::setWifiConnected()</a>.</p>
+
+</div>
+</div>
+<a id="a98a129721e3c774eadea6e33c79743cf" name="a98a129721e3c774eadea6e33c79743cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98a129721e3c774eadea6e33c79743cf">&#9670;&#160;</a></span>state() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtinysip_1_1TelephoneState.html">TelephoneState</a> &amp; tinysip::Telephone::state </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -836,15 +2083,12 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each call), the answers are read by <a class="el" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07" title="Reads the answers that have arrived for startServerSearch() (does not wait).">pollServerSearch()</a>. </p>
-<p>false when the search cannot start (no WiFi). </p>
-
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00288">288</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00339">339</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
-<a id="a9af32892c4d521a2a0a0b3864a4ecca7" name="a9af32892c4d521a2a0a0b3864a4ecca7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9af32892c4d521a2a0a0b3864a4ecca7">&#9670;&#160;</a></span>stopServerSearch()</h2>
+<a id="a6cacf5e3fc86404c0a354b3ea9a87491" name="a6cacf5e3fc86404c0a354b3ea9a87491"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cacf5e3fc86404c0a354b3ea9a87491">&#9670;&#160;</a></span>state() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -853,7 +2097,34 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::Telephone::stopServerSearch </td>
+          <td class="memname">const <a class="el" href="structtinysip_1_1TelephoneState.html">TelephoneState</a> &amp; tinysip::Telephone::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00340">340</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a3d9d9da9c8c5399fc448117b95aad65e" name="a3d9d9da9c8c5399fc448117b95aad65e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d9d9da9c8c5399fc448117b95aad65e">&#9670;&#160;</a></span>takeUnread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; tinysip::Telephone::takeUnread </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -866,9 +2137,69 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Ends the search of <a class="el" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4" title="Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...">startServerSearch()</a> </p>
+<p>The counts of unread messages, which the view counts from now on. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00313">313</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00759">759</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00215">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="a58470e651548743d990a25147e1e5414" name="a58470e651548743d990a25147e1e5414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58470e651548743d990a25147e1e5414">&#9670;&#160;</a></span>unreadCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tinysip::Telephone::unreadCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>All the unread messages (also the ones a view counts while it is attached: see <a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00753">753</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a4435f9f2aba2e33db9e55cf4d65072f4" name="a4435f9f2aba2e33db9e55cf4d65072f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4435f9f2aba2e33db9e55cf4d65072f4">&#9670;&#160;</a></span>unreadMessages()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; std::pair&lt; std::string, size_t &gt; &gt; &amp; tinysip::Telephone::unreadMessages </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00751">751</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -908,7 +2239,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Writes what save() prints to the file of the storage at path. </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00214">214</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00834">834</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -935,7 +2266,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The files of the settings and of the addresses added by hand (in the storage of the board) </p>
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00072">72</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00204">204</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>
@@ -959,7 +2290,59 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00073">73</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00205">205</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a4c5a6539cf682c672907a97b6aaca41f" name="a4c5a6539cf682c672907a97b6aaca41f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c5a6539cf682c672907a97b6aaca41f">&#9670;&#160;</a></span>kMaxConversations</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr size_t tinysip::Telephone::kMaxConversations = 10</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00201">201</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="ac29135202568442b5b9e5442493fea9d" name="ac29135202568442b5b9e5442493fea9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac29135202568442b5b9e5442493fea9d">&#9670;&#160;</a></span>kMaxMessages</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr size_t tinysip::Telephone::kMaxMessages = 30</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The text messages kept: per conversation, and conversations. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00200">200</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00249">begin()</a>.</p>
 
 </div>
 </div>
@@ -983,7 +2366,63 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00074">74</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00206">206</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a66c14e3a2f19bb3658630247823b9277" name="a66c14e3a2f19bb3658630247823b9277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c14e3a2f19bb3658630247823b9277">&#9670;&#160;</a></span>onAudioActive</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void(bool)&gt; tinysip::Telephone::onAudioActive</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Called when the phone starts or stops using the audio (ringtone, preview, call): e.g. </p>
+<p>to stop a music player that shares the speaker. The format of the phone is set right after <a class="el" href="classtinysip_1_1Telephone.html#a66c14e3a2f19bb3658630247823b9277" title="Called when the phone starts or stops using the audio (ringtone, preview, call): e....">onAudioActive(true)</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00213">213</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="af840c2229878cbb1a67a123ed5ba1f70" name="af840c2229878cbb1a67a123ed5ba1f70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af840c2229878cbb1a67a123ed5ba1f70">&#9670;&#160;</a></span>onCallStateChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void(SipCallState, const String&amp;)&gt; tinysip::Telephone::onCallStateChanged</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Called after each change of the call state (after the attached view): e.g. </p>
+<p>to show the phone when a call comes in while no screen shows it </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00210">210</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
+
+</div>
+</div>
+<a id="a19e96b5ac39f8e477627bdd353df4d44" name="a19e96b5ac39f8e477627bdd353df4d44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19e96b5ac39f8e477627bdd353df4d44">&#9670;&#160;</a></span>onMessageReceived</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void(const std::string&amp; from, const std::string&amp; text)&gt; tinysip::Telephone::onMessageReceived</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Called when a text message came in (after the view or the telephone kept it) </p>
+
+<p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00215">215</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
 </div>
 </div>

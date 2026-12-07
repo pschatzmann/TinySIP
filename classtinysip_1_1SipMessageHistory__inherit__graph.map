@@ -1,9 +1,7 @@
 <map id="tinysip::SipMessageHistory" name="tinysip::SipMessageHistory">
-<area shape="rect" id="Node000001" title="The text messages of a phone, by conversation." alt="" coords="5,83,204,111"/>
-<area shape="rect" id="Node000002" href="$classtinysip_1_1SipFileMessageHistory.html" title=" " alt="" coords="255,5,476,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,76,281,49,277,52,175,81"/>
-<area shape="rect" id="Node000003" href="$classtinysip_1_1SipFileMessageHistory.html" title="The messages of the phone in a JSON file: they survive a restart." alt="" coords="255,75,476,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,94,257,96,252,98,220,100"/>
-<area shape="rect" id="Node000004" href="$classtinysip_1_1SipRamMessageHistory.html" title="The messages of the phone in RAM: lost at a restart." alt="" coords="252,143,480,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,112,252,129,302,143,297,143,251,134,180,118"/>
+<area shape="rect" id="Node000001" title="The text messages of a phone, by conversation." alt="" coords="141,5,339,33"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipFileMessageHistory.html" title="The messages of the phone in a JSON file: they survive a restart." alt="" coords="5,81,227,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,41,150,83,148,78,205,43"/>
+<area shape="rect" id="Node000003" href="$classtinysip_1_1SipRamMessageHistory.html" title="The messages of the phone in RAM: lost at a restart." alt="" coords="251,90,480,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="274,39,348,89,343,89,272,44"/>
 </map>

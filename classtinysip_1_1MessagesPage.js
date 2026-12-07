@@ -3,6 +3,7 @@ var classtinysip_1_1MessagesPage =
     [ "Conversation", "structtinysip_1_1MessagesPage_1_1Conversation.html", null ],
     [ "Message", "classtinysip_1_1MessagesPage.html#a683993f3135c9a5c024c86ba412b7666", null ],
     [ "MessagesPage", "classtinysip_1_1MessagesPage.html#aefefe0611a69a2c7896ab6533eb7e9d7", null ],
+    [ "addUnread", "classtinysip_1_1MessagesPage.html#a05871e17024a16330173a570967bee5f", null ],
     [ "begin", "classtinysip_1_1MessagesPage.html#aca39fab81e9533b493b9d9f0ee4ae540", null ],
     [ "compose", "classtinysip_1_1MessagesPage.html#a649d594afa3b702390ca00f17e26164c", null ],
     [ "conversations", "classtinysip_1_1MessagesPage.html#a60ea881880a88ebdaf669993f90a8d3a", null ],
@@ -19,6 +20,7 @@ var classtinysip_1_1MessagesPage =
     [ "shown", "classtinysip_1_1MessagesPage.html#a41d80ebaf789aa2b94d4c48db1b62575", null ],
     [ "tick", "classtinysip_1_1MessagesPage.html#a3a0d110649b19872192bd4fcd5ec15ab", null ],
     [ "unread", "classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a", null ],
+    [ "unreadByConversation", "classtinysip_1_1MessagesPage.html#a1394182fbd92e5cc23b7b56406bd40a6", null ],
     [ "writeTo", "classtinysip_1_1MessagesPage.html#a617dd72a6eed7eb4c554d4008c19c8d7", null ],
     [ "view", "classtinysip_1_1MessagesPage.html#a58d3f5121a1eca0f9751450682305675", null ]
 ];
