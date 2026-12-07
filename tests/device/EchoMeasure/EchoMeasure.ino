@@ -1,12 +1,13 @@
-// Measures the echo of a board, to choose the settings of the echo canceller (see docs/audio.md,
-// "Measuring the echo of a board"). Nothing is sent over the network.
+// Measures the echo of a board, to choose the settings of the echo canceller (see
+// docs/echo-cancellation.md, "Measuring the echo of a board"). Nothing is sent over the network.
 //
 // For 8 kHz (G.711) and 16 kHz (G.722):
 //   1. Clicks: plays a 4 ms tone every 500 ms on the speaker and records the microphone, paced like a
 //      call (the speaker by the clock after a 40 ms prefill, the microphone one frame behind). The delay
 //      of the echo is where the microphone is loudest after each click.
-//   2. Noise: plays noise for 8 s and runs SipEchoCanceller on the recording, in 20 ms frames as in a
-//      call: the delay it found, the echo it removed and the CPU time it took.
+//   2. Noise: plays noise for 8 s and runs SipEchoCanceller (MDF) on the recording, in 20 ms frames as
+//      in a call: the delay it found, the echo it removed and the CPU time it took. Then the same with
+//      SipLMSEchoCanceller (the LMS filter of arduino-audio-tools) for the settings in kLms.
 // Then it prints the settings it suggests. All lines of the result start with RESULT.
 //
 // Put the board where it is used (in its case, on the table) and keep the room quiet. The speaker is loud.
@@ -19,11 +20,24 @@
 #include <algorithm>
 
 #include <TinySIP.h>
+#include <AudioTools/FFT/AudioESP32FFT.h>  // esp32-fft: the FFT of the echo canceller
+#include <TinySIP/SipLMSEchoCanceller.h>
 #include <TinySIP/boards/HosyondESP32S3_28.h>
+
+// the FFT of the MDF canceller, as in the TelephoneGUI example: esp32-fft, the fastest on an ESP32
+audio_tools::AudioESP32FFT echoFFT;
 using namespace tinysip;
 
 static const uint32_t kClickSeconds = 4;  // 1 s of silence (the room), then the clicks
 static const uint32_t kNoiseSeconds = 8;  // 1 s of silence, then the noise
+
+// The LMS filters that are tried after the MDF canceller: the echo they cover after the delay, and
+// their step size
+struct LmsSetting {
+  uint32_t tailMs;
+  float mu;
+};
+static const LmsSetting kLms[] = {{16, 1e-10f}, {16, 3e-10f}, {32, 1e-10f}};
 
 /// The result of one sample rate
 struct Echo {
@@ -153,8 +167,11 @@ static bool measureCanceller(Echo& r) {
   }
   playAndRecord(rate, ref, mic, total);
   r.echoRms = rms(mic, total - 2 * rate, total);
+  // the recording, for the LMS filter after it
+  int16_t* recorded = alloc(total);
+  if (recorded) memcpy(recorded, mic, total * sizeof(int16_t));
 
-  auto* aec = new SipEchoCanceller();  // large: not on the stack
+  auto* aec = new SipEchoCanceller(echoFFT);  // large: not on the stack
   if (!aec->begin(rate)) {
     Serial.println("RESULT the echo canceller did not start (memory)");
     delete aec;
@@ -179,6 +196,29 @@ static bool measureCanceller(Echo& r) {
       rate, r.echoRms, left, r.removedDb, 20 * log10f((left + 1) / (r.roomRms + 1)), r.foundMs >= 0 ? "" : "none ",
       r.foundMs >= 0 ? r.foundMs : 0, r.cpuPercent);
   delete aec;
+
+  // the LMS filter of arduino-audio-tools (SipLMSEchoCanceller), on the same recording
+  for (size_t k = 0; recorded && k < sizeof(kLms) / sizeof(kLms[0]); k++) {
+    memcpy(mic, recorded, total * sizeof(int16_t));
+    audio_tools::LMSEchoCancellationStream<int16_t> lms(Serial);  // the stream is not read
+    lms.setMu(kLms[k].mu);
+    SipLMSEchoCanceller<> canceller(lms, kLms[k].tailMs);
+    if (!canceller.begin(rate)) break;
+    uint32_t lmsUs = 0;
+    for (size_t f = 0; f + frame <= total; f += frame) {
+      const uint32_t t = micros();
+      canceller.played(&ref[f], frame);
+      canceller.process(&mic[f], frame);
+      lmsUs += micros() - t;
+    }
+    const float lmsLeft = rms(mic, total - 2 * rate, total);
+    Serial.printf("RESULT %u Hz LMS %u ms, mu %g: %.0f rms left: %.1f dB removed; delay found: %s%.0f ms; CPU %.0f %% of a core\n",
+                  rate, kLms[k].tailMs, kLms[k].mu, lmsLeft, 20 * log10f(r.echoRms / (lmsLeft + 1)),
+                  canceller.hasDelay() ? "" : "none ", canceller.delaySamples() * 1000.0f / rate,
+                  lmsUs / (total * 1000.0f / rate) / 10.0f);
+    canceller.end();
+  }
+  free(recorded);
   free(ref);
   free(mic);
   return true;

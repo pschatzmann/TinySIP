@@ -833,13 +833,8 @@ class TelephoneGUI {
     state_.registered = ok;
     state_.registrationCode = code;
     if (ok) {
-      // The server should push the directory after SUBSCRIBE. If the client was
-      // built without TinyJSON support, subscribeDirectory() returns false.
-      // In that case keep the phone in editable/manual contacts mode.
-      if (!client_.subscribeDirectory() && !state_.directMode) {
-        SIP_LOG_WARN("TelephoneGUI", "directory subscription unavailable: keeping local contacts");
-        setContactsEditable(true);
-      }
+      // The server pushes the directory after SUBSCRIBE (a server without it: onDirectoryUnsupported)
+      client_.subscribeDirectory();
       subscribeManualPresence();  // the addresses added by hand (the ones subscribed already are kept)
     }
     refresh();

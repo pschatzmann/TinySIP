@@ -67,7 +67,7 @@ void setup() {
 ```
 
 - `subscribeDirectory()` sends the SUBSCRIBE. Calling it again while subscribed changes nothing.
-  It returns `false` when the library is built without TinyJSON.
+  It returns `false` in direct mode (no server).
 - `onDirectory(cb)` is called with the whole list on every NOTIFY.
 - `SipClient::UserEntry` has `name`, `number` and `online`.
 
@@ -80,8 +80,9 @@ subscription is not retried. The telephone GUI then keeps its own contacts (see
 
 ## Server (SipServer)
 
-Nothing to configure for the directory itself. It needs TinyJSON (see [JSON storage](json-storage.md)),
-and without it a SUBSCRIBE to the directory gets `489 Bad Event`.
+Nothing to configure for the directory itself. The document is written with TinyJSON (see
+[JSON storage](json-storage.md)). A server that has no directory (another SIP server) answers a
+SUBSCRIBE to it with `489 Bad Event`.
 
 - `setExtension(user, digits)` and `extensionOf(user)` set and read the numbers.
 - `setExtensionLength(digits)` sets how many digits new numbers have.

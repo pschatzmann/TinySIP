@@ -89,12 +89,13 @@ The agents and the device can also check the audio of a call (not part of `call_
   `--build-property "compiler.cpp.extra_flags=-DTINYSIP_USE_G722=1"`.
 
 A call of 10 s between an agent and the ESP32-S3 through the server should show about 500 packets
-each way, with `lost` and `dropped` in the single digits and `skipped=0`. G.722 with echo
-cancellation is too slow on the ESP32-S3 (see [Audio](audio.md#the-audio-task)): the board then sends
-only about 300 packets.
+each way, with `lost` and `dropped` in the single digits and `skipped=0`; G.711 with echo cancellation
+as well. G.722 with echo cancellation is too slow on the ESP32-S3 (see
+[Echo cancellation](echo-cancellation.md#in-a-call)): the board then sends only about 350 packets. The
+sketch sets up the echo canceller as the TelephoneGUI example does (MDF with esp32-fft).
 
 `tests/device/EchoMeasure` measures the echo of the board without a call: see
-[Measuring the echo of a board](audio.md#measuring-the-echo-of-a-board).
+[Measuring the echo of a board](echo-cancellation.md#measuring-the-echo-of-a-board).
 
 ## Notes
 

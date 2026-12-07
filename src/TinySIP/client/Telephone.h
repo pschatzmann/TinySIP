@@ -171,6 +171,13 @@ class Telephone {
 #endif
   }
 
+#if TINYSIP_HAS_AUDIOTOOLS && TINYSIP_USE_ECHO_CANCELLATION
+  /// The echo canceller of the calls, from the next call on, defined in the sketch: SipEchoCanceller
+  /// (MDF, with the sketch's FFT) or a SipLMSEchoCanceller (SipLMSEchoCanceller.h). There is no default:
+  /// without one, setEchoCancellation(true) does nothing.
+  void setEchoCanceller(SipEchoCancellerBase& canceller) { client_.media().setEchoCanceller(canceller); }
+#endif
+
   /// Finds the SIP server on the network by mDNS (up to 5 s). Returns its address as "ip:port" in
   /// address, or false when none answers. Needs the WiFi.
   bool discoverServer(String& address, uint32_t timeoutMs = 5000) {

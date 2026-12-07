@@ -454,8 +454,8 @@ class SipClient {
 
   /// Subscribes to the user directory: SUBSCRIBE sip:directory@<domain> with Event: directory and
   /// Accept: application/json. The server sends the list now and on each change, and the
-  /// subscription is renewed automatically. Returns false without TinyJSON (the directory is not
-  /// offered then). Calling it again while subscribed changes nothing.
+  /// subscription is renewed automatically. Returns false in direct mode (no server). Calling it again
+  /// while subscribed changes nothing.
   bool subscribeDirectory() {
     if (directMode) return false;  // the directory needs a server
     dirWanted = true;
@@ -464,7 +464,7 @@ class SipClient {
   }
 
   /// Asks the server for the directory now; it answers with the whole list in a NOTIFY. Returns false
-  /// in direct mode or without TinyJSON.
+  /// in direct mode.
   bool refreshDirectory() {
     if (directMode) return false;
     dirWanted = true;

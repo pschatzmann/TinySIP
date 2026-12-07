@@ -12,7 +12,7 @@ src/tinysip/
   SipDigest.h            RFC 2617 digest
   SipSdp.h               SDP offer / answer (G.711)
   SipRtp.h               RTP header, SipMedia (AudioTools, optional)
-  SipDirectory.h         the user directory document: read and write with TinyJSON (optional)
+  SipDirectory.h         the user directory document: read and write with TinyJSON
   SipTransport.h         UDP send / receive
   SipTransaction.h       client and server transaction table
   SipDialog.h            call state

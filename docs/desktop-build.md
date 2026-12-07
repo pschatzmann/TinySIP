@@ -10,6 +10,9 @@ ctest --test-dir build --output-on-failure
 
 When TinySIP and its Arduino-library dependencies are installed as sibling
 folders in the Arduino libraries directory, CMake finds them automatically.
+TinyJSON is required (`TINYJSON_DIR`), and with arduino-audio-tools also esp32-fft
+(`ESP32_FFT_DIR`: the FFT of the echo canceller in the sketches): without them the
+configure stops with an error.
 `Arduino-Emulator` is separate: set `ARDUINO_EMULATOR_DIR` if you keep a local
 clone, otherwise it is fetched automatically.
 

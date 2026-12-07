@@ -32,6 +32,9 @@ tinysip_arduino_lib_default(TINYSIP_CODEC_HELIX_DIR codec-helix)
 set(TINYSIP_CODEC_G722_DIR "$ENV{CODEC_G722_DIR}" CACHE PATH
     "Local clone of pschatzmann/codec-g722 (G.722 wideband audio, optional)")
 tinysip_arduino_lib_default(TINYSIP_CODEC_G722_DIR codec-g722)
+set(TINYSIP_ESP32_FFT_DIR "$ENV{ESP32_FFT_DIR}" CACHE PATH
+    "Local clone of pschatzmann/esp32-fft (the FFT of the echo canceller in the sketches)")
+tinysip_arduino_lib_default(TINYSIP_ESP32_FFT_DIR esp32-fft)
 
 # A dependency that is empty (not in the environment, or empty in the cache of an earlier configure)
 # is taken from the sibling folder of this library, as TinyJSON and TinyFonts are.
@@ -46,6 +49,9 @@ tinysip_sibling(TINYSIP_CODEC_HELIX_DIR codec-helix)
 if(NOT TINYSIP_CODEC_G722_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../codec-g722/g722_codec.h)
   set(TINYSIP_CODEC_G722_DIR ${CMAKE_SOURCE_DIR}/../codec-g722)
 endif()
+if(NOT TINYSIP_ESP32_FFT_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../esp32-fft/src/fft.h)
+  set(TINYSIP_ESP32_FFT_DIR ${CMAKE_SOURCE_DIR}/../esp32-fft)
+endif()
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
@@ -57,19 +63,17 @@ add_library(tinysip::tinysip ALIAS tinysip)
 target_include_directories(tinysip INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_features(tinysip INTERFACE cxx_std_17)
 
-# TinyJSON (header-only): SipServer saves and loads its data as JSON documents.
-# Found from TINYJSON_DIR, else from the sibling folder ../TinyJSON.
+# TinyJSON (header-only, required): the JSON documents of the server (accounts, settings, messages), the
+# user directory and the phone's settings. Found from TINYJSON_DIR, else from the sibling folder ../TinyJSON.
 set(TINYJSON_DIR "$ENV{TINYJSON_DIR}" CACHE PATH "Local clone of pschatzmann/TinyJSON")
 tinysip_arduino_lib_default(TINYJSON_DIR TinyJSON)
 if(NOT TINYJSON_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinyJSON/src/TinyJSON.h)
   set(TINYJSON_DIR ${CMAKE_SOURCE_DIR}/../TinyJSON)
 endif()
-if(TINYJSON_DIR AND EXISTS ${TINYJSON_DIR}/src/TinyJSON.h)
-  target_include_directories(tinysip INTERFACE ${TINYJSON_DIR}/src)
-  message(STATUS "TinySIP: JSON storage with TinyJSON enabled")
-else()
-  message(STATUS "TinySIP: TinyJSON not found, JSON storage left out")
+if(NOT TINYJSON_DIR OR NOT EXISTS ${TINYJSON_DIR}/src/TinyJSON.h)
+  message(FATAL_ERROR "TinySIP: TinyJSON not found: clone pschatzmann/TinyJSON next to TinySIP or set TINYJSON_DIR")
 endif()
+target_include_directories(tinysip INTERFACE ${TINYJSON_DIR}/src)
 
 # TinyMDNS (header-only): the SIP server advertises itself and the phones and the telephone find
 # each other with it, on the boards and on the desktop. Found from TINYMDNS_DIR, else ../TinyMDNS.
@@ -152,6 +156,13 @@ if(TINYSIP_USE_AUDIOTOOLS AND TINYSIP_ARDUINO_EMULATOR AND EXISTS ${TINYSIP_AUDI
   else()
     message(STATUS "TinySIP: codec-g722 not found (set CODEC_G722_DIR): G.711 only")
   endif()
+  # esp32-fft: the FFT of the echo canceller in the sketches (AudioESP32FFT, as on an ESP32)
+  if(NOT EXISTS ${TINYSIP_ESP32_FFT_DIR}/src/fft.h)
+    message(FATAL_ERROR "TinySIP: esp32-fft not found: clone pschatzmann/esp32-fft next to TinySIP or set ESP32_FFT_DIR")
+  endif()
+  add_library(tinysip_esp32_fft STATIC ${TINYSIP_ESP32_FFT_DIR}/src/fft.c)
+  target_include_directories(tinysip_esp32_fft PUBLIC ${TINYSIP_ESP32_FFT_DIR}/src)
+  target_link_libraries(tinysip_arduino INTERFACE tinysip_esp32_fft)
   # codec-helix: the Helix MP3/AAC/WAV decoder (SipRecording.h decodes the auto reply recording)
   if(EXISTS ${TINYSIP_CODEC_HELIX_DIR}/CMakeLists.txt)
     set(HELIX_BUILD_TESTS OFF CACHE BOOL "" FORCE)

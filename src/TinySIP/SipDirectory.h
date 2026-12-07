@@ -7,7 +7,7 @@
 //                          {"name":"bob","number":"","online":false}]}
 //
 // number is the extension of the user (empty when it has none); online means registered now.
-// The document is read and written with TinyJSON. Without TinyJSON the directory is not offered.
+// The document is read and written with TinyJSON.
 
 #include <stddef.h>
 #include <Arduino.h>

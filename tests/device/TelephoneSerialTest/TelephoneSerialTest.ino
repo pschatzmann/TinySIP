@@ -20,6 +20,7 @@
 // it in flash, e.g. from the TelephoneGUI example), so the sketch needs no password.
 
 #include <TinySIP.h>
+#include <AudioTools/FFT/AudioESP32FFT.h>  // esp32-fft: the FFT of the echo canceller
 #include <TinySIP/gui/GUI.h>
 #ifdef IS_DESKTOP
 #include <TinySIP/boards/Desktop.h>
@@ -35,6 +36,9 @@ tinygpu::LCDBoardRotated portraitBoard(board);
 App<RGB565> app(portraitBoard, guiTheme<RGB565>());
 Telephone telephone(audio, audio, SIP_SERVER);
 TelephoneGUI<RGB565> gui(telephone);
+// the echo canceller of the calls: MDF with the FFT of esp32-fft (the fastest on an ESP32)
+audio_tools::AudioESP32FFT echoFFT;
+SipEchoCanceller echoCanceller(echoFFT);
 
 String line;
 bool lastRegistered = false;
@@ -98,6 +102,7 @@ void command(const String& text) {
 void setup() {
   Serial.begin(115200);
   app.begin();
+  telephone.setEchoCanceller(echoCanceller);
   gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));
   // every change of the call state, after the screen has been updated
   gui.onCallStateChanged = [](SipCallState s, const String& peer) {

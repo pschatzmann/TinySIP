@@ -100,7 +100,8 @@ conversation with it instead of dialing.
     the network does not count. The caller's name is what its INVITE says: this keeps strangers from
     ringing the phone, it does not authenticate them. Changing it does not restart the SIP client;
   - **Echo cancel**: *on* removes the far end's voice that the speaker sends back into the
-    microphone (for a board whose speaker is close to its microphone, see [Audio](audio.md#echo-cancellation)).
+    microphone (for a board whose speaker is close to its microphone), with the canceller the sketch set
+    (`telephone.setEchoCanceller()`, as the TelephoneGUI example does; see [Echo cancellation](echo-cancellation.md)).
     It applies from the next call on. Off by default.
   Switching tabs keeps what was typed on the settings page.
 

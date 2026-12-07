@@ -36,7 +36,7 @@
 - The user directory shows every account name and number to any client that can reach the server,
   and SUBSCRIBE is not authenticated. Meant for a trusted network. See [User directory](user-directory.md)
   for the limits of the document (field length, field order).
-- The directory needs TinyJSON. A server without it answers 489; the telephone GUI then keeps its
+- A server without the directory (another SIP server) answers 489; the telephone GUI then keeps its
   own contacts, which live in RAM only (see [Telephone GUI](telephone-gui.md#contacts-kept-in-the-phone)).
 
 ## Accounts and registration

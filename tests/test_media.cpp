@@ -4,6 +4,11 @@
 #include "TestHarness.h"
 #include "TinySIP.h"
 #include "TinySIP/server/SipRecording.h"
+#include "TinySIP/SipLMSEchoCanceller.h"
+#include "AudioTools/FFT/AudioRealFFT.h"
+// the FFT of the MDF canceller, as the sketches have it: esp32-fft
+#include "AudioTools/FFT/AudioESP32FFT.h"
+using TestFFT = audio_tools::AudioESP32FFT;
 
 #if defined(TINYSIP_HAS_AUDIOTOOLS)
 
@@ -282,11 +287,10 @@ void makeEcho(uint32_t rate, int delayMs, int seconds, std::vector<int16_t>& far
   }
 }
 
-// The echo that is left in the last two seconds, in dB below the echo in the microphone
-double echoReduction(uint32_t rate, int delayMs, int seconds = 6) {
+// The echo that aec leaves in the last two seconds, in dB below the echo in the microphone
+double echoReduction(SipEchoCancellerBase& aec, uint32_t rate, int delayMs, int seconds = 6) {
   std::vector<int16_t> far, mic;
   makeEcho(rate, delayMs, seconds, far, mic);
-  SipEchoCanceller aec;
   if (!aec.begin(rate)) return 0;
   std::vector<int16_t> out = mic;
   const size_t frame = rate / 50;  // 20 ms, as in a call
@@ -297,8 +301,34 @@ double echoReduction(uint32_t rate, int delayMs, int seconds = 6) {
   double in = 0, left = 0;
   for (size_t i = far.size() - 2 * rate; i < far.size(); i++) in += (double)mic[i] * mic[i];
   for (size_t i = far.size() - 2 * rate; i < far.size(); i++) left += (double)out[i] * out[i];
+  aec.end();
   return 10 * log10((in + 1) / (left + 1));
 }
+
+double echoReduction(uint32_t rate, int delayMs, int seconds = 6) {
+  TestFFT fft;
+  SipEchoCanceller aec(fft);
+  return echoReduction(aec, rate, delayMs, seconds);
+}
+
+// A canceller that counts what it is given (and removes nothing)
+struct CountingCanceller : SipEchoCancellerBase {
+  bool active = false;
+  int begins = 0;
+  uint32_t rate = 0;
+  size_t playedSamples = 0;
+  size_t processedSamples = 0;
+  bool begin(uint32_t sampleRate) override {
+    begins++;
+    rate = sampleRate;
+    active = true;
+    return true;
+  }
+  void end() override { active = false; }
+  bool isActive() const override { return active; }
+  void played(const int16_t*, size_t n) override { playedSamples += n; }
+  void process(int16_t*, size_t n) override { processedSamples += n; }
+};
 }  // namespace
 
 TEST_CASE(echo_canceller_removes_the_echo_at_8_and_16_khz) {
@@ -322,7 +352,8 @@ TEST_CASE(echo_canceller_removes_the_echo_at_8_and_16_khz) {
 TEST_CASE(echo_canceller_finds_the_delay_of_the_echo) {
   std::vector<int16_t> far, mic;
   makeEcho(8000, 300, 4, far, mic);
-  SipEchoCanceller aec;
+  TestFFT fft;
+  SipEchoCanceller aec(fft);
   CHECK(aec.begin(8000));
   for (size_t f = 0; f + 160 <= far.size(); f += 160) {
     aec.played(&far[f], 160);
@@ -334,8 +365,35 @@ TEST_CASE(echo_canceller_finds_the_delay_of_the_echo) {
   CHECK(aec.delaySamples() + 64 >= 2400 - 32 && aec.delaySamples() + 64 <= 2400 + 32);
 }
 
+TEST_CASE(echo_canceller_uses_the_fft_of_the_sketch_and_reuses_it) {
+  // the sketch's FFT (FFTReal here), for a call at 8 kHz, one at 16 kHz and one at 8 kHz again
+  audio_tools::AudioRealFFT fft;
+  SipEchoCanceller aec(fft);
+  const double first = echoReduction(aec, 8000, 5);
+  const double wide = echoReduction(aec, 16000, 5);
+  const double again = echoReduction(aec, 8000, 5);
+  printf("    the sketch's FFTReal: %.1f dB, 16 kHz %.1f dB, again %.1f dB\n", first, wide, again);
+  CHECK(first > 20);
+  CHECK(wide > 20);
+  CHECK(again > 20);
+  CHECK(&aec.fft() == &fft);
+}
+
+TEST_CASE(media_without_an_echo_canceller_runs_the_call_without_it) {
+  // there is no default canceller: turned on without one, the call runs without echo cancellation
+  WiFiUDP udpA;
+  SipMedia a;
+  IPAddress lo(127, 0, 0, 1);
+  CHECK(a.echoCanceller() == nullptr);
+  CHECK(a.setEchoCancellation(true));
+  CHECK(a.begin(udpA, 16030, lo, 16032, SipSdp::PT_PCMU));
+  CHECK(!a.isEchoCancelling());
+  a.end();
+}
+
 TEST_CASE(echo_canceller_passes_the_voice_when_nothing_is_played) {
-  SipEchoCanceller aec;
+  TestFFT fft;
+  SipEchoCanceller aec(fft);
   CHECK(aec.begin(8000));
   std::vector<int16_t> voice(8000);
   for (size_t i = 0; i < voice.size(); i++) voice[i] = (int16_t)(8000 * sin(2 * M_PI * 300 * i / 8000.0));
@@ -354,6 +412,9 @@ TEST_CASE(media_runs_the_echo_cancellation_when_it_is_turned_on) {
   WiFiUDP udpA, udpB;
   SipMedia a, b;
   IPAddress lo(127, 0, 0, 1);
+  TestFFT fft;
+  SipEchoCanceller aec(fft);  // MDF, set up as in the sketches
+  a.setEchoCanceller(aec);
   CHECK(a.setEchoCancellation(true));
   CHECK(a.begin(udpA, 16020, lo, 16022, SipSdp::PT_PCMU));
   CHECK(b.begin(udpB, 16022, lo, 16020, SipSdp::PT_PCMU));
@@ -378,6 +439,77 @@ TEST_CASE(media_runs_the_echo_cancellation_when_it_is_turned_on) {
   CHECK(speaker.bytes.size() == pcm.size());
   a.end();
   CHECK(!a.isEchoCancelling());
+  b.end();
+}
+
+// The LMS filter of arduino-audio-tools, defined by the sketch: the delay of the echo is found by
+// SipAlignedEchoCanceller, the filter covers 16 ms after it
+TEST_CASE(lms_echo_canceller_removes_the_echo) {
+  audio_tools::LMSEchoCancellationStream<int16_t> lms8(Serial), lms16(Serial);  // the stream is not read
+  lms8.setMu(1e-10f);
+  lms16.setMu(1e-10f);
+  SipLMSEchoCanceller<> aec8(lms8, 16), aec16(lms16, 16);
+  const double near = echoReduction(aec8, 8000, 5, 8);
+  const double late = echoReduction(aec8, 8000, 137, 8);  // the Hosyond board's delay (6 x 128 I2S frames)
+  const double at16 = echoReduction(aec16, 16000, 85, 8);
+  printf("    LMS echo reduced: 5 ms %.1f dB, 137 ms %.1f dB, 85 ms (16 kHz) %.1f dB\n", near, late, at16);
+  CHECK(near > 10);
+  CHECK(late > 10);
+  CHECK(at16 > 10);
+}
+
+TEST_CASE(lms_echo_canceller_finds_the_delay_and_sets_the_filter) {
+  std::vector<int16_t> far, mic;
+  makeEcho(8000, 300, 4, far, mic);
+  audio_tools::LMSEchoCancellationStream<int16_t> lms(Serial, 100);  // its own lag is set to 0
+  lms.setMu(1e-10f);
+  SipLMSEchoCanceller<> aec(lms, 8);
+  CHECK(aec.begin(8000));
+  for (size_t f = 0; f + 160 <= far.size(); f += 160) {
+    aec.played(&far[f], 160);
+    aec.process(&mic[f], 160);
+  }
+  CHECK(aec.hasDelay());
+  CHECK(aec.delaySamples() + 64 >= 2400 - 32 && aec.delaySamples() + 64 <= 2400 + 32);
+  aec.end();
+  CHECK(!aec.isActive());
+}
+
+// The canceller the sketch gives to the media is the one a call uses (from the next call on)
+TEST_CASE(media_uses_the_echo_canceller_that_was_set) {
+  WiFiUDP udpA, udpB;
+  SipMedia a, b;
+  IPAddress lo(127, 0, 0, 1);
+  CountingCanceller counting;
+  a.setEchoCanceller(counting);
+  CHECK(a.echoCanceller() == &counting);
+  // off: not used
+  CHECK(a.begin(udpA, 16040, lo, 16042, SipSdp::PT_PCMU));
+  CHECK(!a.isEchoCancelling());
+  CHECK(counting.begins == 0);
+  a.end();
+  CHECK(a.setEchoCancellation(true));
+  CHECK(a.begin(udpA, 16040, lo, 16042, SipSdp::PT_PCMU));
+  CHECK(b.begin(udpB, 16042, lo, 16040, SipSdp::PT_PCMU));
+  CHECK(a.isEchoCancelling());
+  CHECK(counting.begins == 1 && counting.rate == 8000);
+  std::vector<uint8_t> pcm(3200, 0);
+  TestMemoryInput micA(pcm), micB(pcm);
+  TestMemoryOutput speakerA, speakerB;
+  a.setInput(micA);
+  a.setOutput(speakerA);
+  b.setInput(micB);
+  b.setOutput(speakerB);
+  uint32_t start = millis();
+  while ((counting.processedSamples < 1600 || counting.playedSamples < 800) && millis() - start < 3000) {
+    a.loop();
+    b.loop();
+    delay(1);
+  }
+  CHECK(counting.processedSamples >= 1600);  // the microphone's audio went through it
+  CHECK(counting.playedSamples >= 800);      // and what was played
+  a.end();
+  CHECK(!counting.active);
   b.end();
 }
 

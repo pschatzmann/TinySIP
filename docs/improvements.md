@@ -20,10 +20,12 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **Echo cancellation removes about 17 dB of the board's real echo, and is slow.** The MDF canceller
   of arduino-audio-tools finds the delay of the echo (136 ms at 8 kHz on the Hosyond board; `tests/device/EchoMeasure` measures it) and removes
   about 40 dB of a simulated echo, but only about 17 dB of the real one: the rest needs a residual echo
-  suppressor (as speexdsp's preprocessor), which is missing. It takes 28 % of a core in a G.711 call and
-  64 % in a G.722 call on an ESP32-S3 with the generic FFT (`AudioRealFFT`); the FFT of esp-dsp
-  (`AudioEspressifFFT`, not verified with MDF) or speexdsp's fixed-point build would be faster. Off by
-  default (the **Echo cancel** setting). **Open.**
+  suppressor (as speexdsp's preprocessor), which is missing. With the FFT of esp32-fft and the FFT
+  code compiled with -O2 it takes 19 % of a core in a G.711 call and 43 % in a G.722 call on an
+  ESP32-S3 (before: 28 % and 64 % with FFTReal at -Os; see
+  [Echo cancellation](echo-cancellation.md#the-fft-of-the-mdf-canceller)). The sketch sets the canceller
+  up (there is no default); it is off until turned on (the **Echo cancel** setting). **Open** (the
+  residual echo).
 - **The board's audio adds about 100 ms of delay.** The I2S buffers are 6 x 128 frames
   (`I2S_BUFFER_COUNT`, `I2S_BUFFER_SIZE` in `SipConfig.h`; the defaults of arduino-audio-tools, 6 x 512,
   gave 426 ms of echo delay at 8 kHz). A click played on the Hosyond board's speaker comes back after
@@ -31,9 +33,18 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   (up to 225 ms) do not let these small buffers run dry; elsewhere the audio still runs in `loop()`.
   **Done on the ESP32.**
 - **G.722 with echo cancellation is too slow on an ESP32-S3.** The audio task of a G.722 call takes
-  41 % of a core, the canceller another 64 %: the task falls behind and skips 40 % of the microphone's
-  audio. G.711 with echo cancellation works (57 %). A faster FFT (esp-dsp), a fixed-point canceller, or
-  offering only G.711 when echo cancellation is on would fix it. **Open.**
+  45 % of a core, the canceller (MDF with esp32-fft) another 43 %: the task is busy 98 % of the time,
+  falls behind and skips 30 % of the microphone's audio (with FFTReal at -Os it was 64 % and 40 %).
+  G.711 with echo cancellation works (46 %). Possible fixes:
+  - offer and take only G.711 while echo cancellation is on (`SipClient`: where it offers G.722 in the
+    INVITE and takes it from an offer or an answer);
+  - a faster canceller: esp32-fft is already the fastest FFT driver (esp-dsp, `AudioEspressifFFT`, is
+    slower; see [Echo cancellation](echo-cancellation.md#the-drivers-compared)); `TINYSIP_ECHO_TAIL_MS`
+    64 halves MDF's time; speexdsp's fixed-point build;
+  - the LMS filter (`SipLMSEchoCanceller`, with a 16 ms filter) removes as much but takes 52 % at
+    16 kHz, more than MDF now;
+  - the canceller in a task of its own on the other core (it would share it with the screen).
+  Until then: turn G.722 off (`setG722(false)`) when echo cancellation is on. **Open.**
 - **Packets lost on the board's WiFi.** In the device tests the ESP32-S3 sometimes cannot send
   (`endPacket(): could not send data: 12`, no buffer): RTP packets and even an INVITE are lost. 40 ms
   packets would halve the packet rate. **Open.**

@@ -34,8 +34,7 @@
 #include "TinySIP/SipUri.h"
 #include "TinySIP/SipUtil.h"
 
-// Optional: the accounts, the registrations and the user directory as JSON (TinyJSON, SipDirectory.h).
-// Without TinyJSON the library has no JSON functions and no directory.
+// The accounts, the registrations and the user directory as JSON (TinyJSON, SipDirectory.h).
 #include "TinySIP/SipDirectory.h"
 #include "TinySIP/server/SipMessageStore.h"
 
@@ -1460,11 +1459,6 @@ class SipServer {
       reply(req, 489, ip, p);
       return;
     }
-    if (directory && !isDirectoryAvailable()) {
-      SIP_LOG_WARN("SipServer", "directory needs TinyJSON, 489");
-      reply(req, 489, ip, p);
-      return;
-    }
     long expires = sipToLong(req.header("Expires"), TINYSIP_DEFAULT_EXPIRES);
     if (expires < 0) expires = TINYSIP_DEFAULT_EXPIRES;
     if (expires > 7200) expires = 7200;
@@ -1575,10 +1569,6 @@ class SipServer {
   }
 
   /// The user directory (see SipDirectory.h): the document of the current state
-  bool isDirectoryAvailable() const {
-    return true;
-  }
-
   String directoryBody(uint32_t now) const {
     StringPrint out;
     PrintJsonSink sink(out);
@@ -1602,7 +1592,6 @@ class SipServer {
   /// The directory changed (an account, a number or a registration): its version goes up, and
   /// every directory subscriber gets the new document
   void directoryChanged(uint32_t now) {
-    if (!isDirectoryAvailable()) return;
     directoryVersion++;
     for (auto& s : subscriptions) {
       if (s.used && s.directory && !sipDue(now, s.expiresAt)) sendNotify(s, now);

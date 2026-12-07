@@ -3,8 +3,7 @@
 `SipServer` keeps its accounts, its registrations and the text messages for offline users as JSON
 documents. The JSON
 functions use [TinyJSON](https://github.com/pschatzmann/TinyJSON), a header-only
-reader and writer. They are compiled only when `<TinyJSON.h>` can be found, so the
-library works without it.
+reader and writer. TinySIP needs it.
 
 ## Documents
 
@@ -64,7 +63,7 @@ emulator on the desktop).
 ## Usage
 
 ```cpp
-#include <TinySIP.h>   // with TinyJSON installed
+#include <TinySIP.h>
 
 const char USERS_JSON[] = "{\"users\":[{\"name\":\"alice\",\"password\":\"alice-secret\"}]}";
 
@@ -107,6 +106,5 @@ The fields of a user may come in any order. A name is at most 63 bytes; a user w
 ## Build
 
 - Desktop CMake: TinyJSON is found at `TINYJSON_DIR`, or at `../TinyJSON` next to
-  this folder. The configure output says whether JSON storage is enabled.
-- Arduino: install TinyJSON as a library. The `SipServer` example needs it and stops
-  with an `#error` without it.
+  this folder; without it the configure stops with an error.
+- Arduino: install TinyJSON as a library, as the other required ones (see the README).

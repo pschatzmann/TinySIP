@@ -168,17 +168,20 @@
 #define TINYSIP_USE_G722 0
 #endif
 
-// Echo cancellation of the calls (SipEchoCanceller: the MDF canceller of arduino-audio-tools), for a
-// phone whose speaker is close to its microphone. Built in with TINYSIP_USE_AUDIOTOOLS; it runs only
-// when turned on (SipMedia::setEchoCancellation, the Echo cancellation setting of the telephone).
-// It needs about 70 KB (G.711) or 115 KB (G.722) during a call (PSRAM on an ESP32). 0 leaves it out.
+// Echo cancellation of the calls, for a phone whose speaker is close to its microphone. Built in with
+// TINYSIP_USE_AUDIOTOOLS. There is no default canceller: the sketch defines one (SipEchoCanceller, the
+// MDF canceller of arduino-audio-tools with the sketch's FFT, or SipLMSEchoCanceller.h) and sets it with
+// SipMedia::setEchoCanceller; it runs when turned on (SipMedia::setEchoCancellation, the Echo cancel
+// setting of the telephone). MDF needs about 70 KB (G.711) or 115 KB (G.722) during a call (PSRAM on an
+// ESP32). 0 leaves it out.
+// See docs/echo-cancellation.md.
 #ifndef TINYSIP_USE_ECHO_CANCELLATION
 #define TINYSIP_USE_ECHO_CANCELLATION 1
 #endif
 
 // The echo the canceller covers, in ms: the delay of the speaker's and the microphone's buffers and the
-// room. Its CPU time and memory grow with it: on an ESP32-S3 at 240 MHz 128 ms take about 26 % of a core
-// in a G.711 call and 63 % in a G.722 call; 64 ms about half of that.
+// room (SipEchoCanceller, MDF). Its CPU time and memory grow with it: on an ESP32-S3 at 240 MHz 128 ms take
+// about 19 % of a core in a G.711 call and 43 % in a G.722 call (with esp32-fft); 64 ms about half of that.
 #ifndef TINYSIP_ECHO_TAIL_MS
 #define TINYSIP_ECHO_TAIL_MS 128
 #endif

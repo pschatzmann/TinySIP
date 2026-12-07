@@ -5,7 +5,8 @@
 // SipMedia    : G.711 (PCMU/PCMA) audio over RTP, using the G.711 codec of
 //               arduino-audio-tools, and G.722 (TINYSIP_USE_G722, codec-g722). The packets that
 //               come in go through a jitter buffer (SipJitterBuffer); the microphone's audio can go
-//               through an echo canceller (SipEchoCanceller) before it is sent.
+//               through the echo canceller that the sketch set (setEchoCanceller())
+//               before it is sent.
 
 #include <stddef.h>
 #include <Arduino.h>
@@ -183,8 +184,9 @@ class SipMedia {
     return -1;
   }
 
-  /// Echo cancellation of the microphone's audio, from the next call on (off by default). False when
-  /// the library is built without it (TINYSIP_USE_ECHO_CANCELLATION 0).
+  /// Echo cancellation of the microphone's audio, from the next call on (off by default), with the
+  /// canceller of setEchoCanceller(): without one the calls run without it. False when the library is
+  /// built without it (TINYSIP_USE_ECHO_CANCELLATION 0).
   bool setEchoCancellation(bool on) {
 #if TINYSIP_USE_ECHO_CANCELLATION
     echoWanted = on;
@@ -193,12 +195,26 @@ class SipMedia {
     return !on;
 #endif
   }
+#if TINYSIP_USE_ECHO_CANCELLATION
+  /// The echo canceller of the calls, from the next call on: a SipEchoCanceller (MDF) or a
+  /// SipLMSEchoCanceller defined in the sketch (it must live as long as this). There is no default.
+  /// Turn the echo cancellation on with setEchoCancellation().
+  void setEchoCanceller(SipEchoCancellerBase& canceller) {
+    audio_tools::LockGuard guard(p_lock);
+    if (p_echo == &canceller) return;
+    if (p_echo) p_echo->end();
+    p_echo = &canceller;
+  }
+  /// The echo canceller of the calls (nullptr: none was set)
+  SipEchoCancellerBase* echoCanceller() { return p_echo; }
+#endif
+
   /// True when the echo cancellation is turned on
   bool isEchoCancellation() const { return echoWanted; }
   /// True while the echo cancellation runs (in a call, when it was turned on and had the memory)
   bool isEchoCancelling() const {
 #if TINYSIP_USE_ECHO_CANCELLATION
-    return echo.isActive();
+    return p_echo != nullptr && p_echo->isActive();
 #else
     return false;
 #endif
@@ -319,9 +335,11 @@ class SipMedia {
     received = 0;
     skipped = 0;
 #if TINYSIP_USE_ECHO_CANCELLATION
-    if (echoWanted && !echo.begin(sampleRate())) {
+    if (echoWanted && p_echo == nullptr) {
+      SIP_LOG_WARN("SipMedia", "echo cancellation is on, but no echo canceller was set (setEchoCanceller)");
+    } else if (echoWanted && !p_echo->begin(sampleRate())) {
       SIP_LOG_WARN("SipMedia", "no memory for the echo cancellation: the call runs without it");
-      echo.end();
+      p_echo->end();
     }
 #endif
     active = true;
@@ -334,7 +352,7 @@ class SipMedia {
     active = false;
     freeCodec();
 #if TINYSIP_USE_ECHO_CANCELLATION
-    echo.end();
+    if (p_echo) p_echo->end();
 #endif
   }
 
@@ -410,7 +428,7 @@ class SipMedia {
       size_t got = p_in->readBytes((char*)(frame + frameFill), n);
       micRead += got / 2;
 #if TINYSIP_USE_ECHO_CANCELLATION
-      if (echo.isActive()) echo.process(frame + frameFill, got / 2);
+      if (p_echo && p_echo->isActive()) p_echo->process(frame + frameFill, got / 2);
 #endif
       frameFill += got / 2;
       if (frameFill == frameLen) {
@@ -474,7 +492,7 @@ class SipMedia {
       lastSamples = samples;
       if (p_out) p_out->write((const uint8_t*)pcm, samples * 2);
 #if TINYSIP_USE_ECHO_CANCELLATION
-      if (echo.isActive()) echo.played(pcm, samples);
+      if (p_echo && p_echo->isActive()) p_echo->played(pcm, samples);
 #endif
     });
   }
@@ -503,7 +521,7 @@ class SipMedia {
   uint32_t lastFromSource = 0;
   bool echoWanted = false;
 #if TINYSIP_USE_ECHO_CANCELLATION
-  SipEchoCanceller echo;
+  SipEchoCancellerBase* p_echo = nullptr;  // the one of the calls (setEchoCanceller)
 #endif
 #if TINYSIP_USE_G722
   G722_ENC_CTX* g722Encoder = nullptr;

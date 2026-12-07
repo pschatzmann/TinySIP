@@ -14,6 +14,7 @@
 #define TINYSIP_USE_G722 1
 #endif
 #include <TinySIP.h>
+#include <AudioTools/FFT/AudioESP32FFT.h>  // esp32-fft: the FFT of the echo canceller
 #include <TinySIP/gui/GUI.h>  // the screen; it uses Telephone (the logic)
 #ifdef IS_DESKTOP
 #include <TinySIP/boards/Desktop.h>
@@ -34,10 +35,14 @@ App<RGB565> app(portraitBoard, guiTheme<RGB565>());
 // the board's audio (audio in the board file): one device is the microphone and the speaker
 Telephone telephone(audio, audio, SIP_SERVER);  // the logic: SIP client, discovery, files, audio
 TelephoneGUI<RGB565> gui(telephone);     // the phone screen
+// the echo canceller of the calls: MDF with the FFT of esp32-fft (the fastest on an ESP32)
+audio_tools::AudioESP32FFT echoFFT;
+SipEchoCanceller echoCanceller(echoFFT);
 
 void setup() {
   Serial.begin(115200);
   app.begin();
+  telephone.setEchoCanceller(echoCanceller);  // used when the Echo cancel setting is on
   gui.setTelephoneActive(TELEPHONE_ACTIVE);
   gui.setMessagesActive(MESSAGES_ACTIVE);
   gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));
