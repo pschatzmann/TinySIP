@@ -970,292 +970,287 @@ $(document).ready(function(){initNavTree('TelephoneGUI_8h_source.html',''); init
 <div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span>    state_.registered = ok;</div>
 <div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span>    state_.registrationCode = code;</div>
 <div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>    <span class="keywordflow">if</span> (ok) {</div>
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>      <span class="comment">// The server should push the directory after SUBSCRIBE. If the client was</span></div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>      <span class="comment">// built without TinyJSON support, subscribeDirectory() returns false.</span></div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>      <span class="comment">// In that case keep the phone in editable/manual contacts mode.</span></div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>      <span class="keywordflow">if</span> (!client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a29504e9c73d8a237aaff4f848f3053dc">subscribeDirectory</a>() &amp;&amp; !state_.directMode) {</div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>        SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;directory subscription unavailable: keeping local contacts&quot;</span>);</div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>        <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#a8fc9b03aea7fe581ae20f7d116ad45e2">setContactsEditable</a>(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>      }</div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>      subscribeManualPresence();  <span class="comment">// the addresses added by hand (the ones subscribed already are kept)</span></div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    }</div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    refresh();</div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>  }</div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span><span class="comment"></span> </div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span><span class="comment">  /// Starts the SIP client with the configuration in use, once the Wi-Fi is connected: through a</span></div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span><span class="comment">  /// server (from the settings, else found by mDNS) or with direct calls. The contacts are subscribed again.</span></div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span><span class="comment"></span>  <span class="keywordtype">void</span> startClient() {</div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>    <span class="keywordflow">if</span> (!state_.wifi) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>    PhoneConfig cfg = state_.config;</div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>    <span class="keywordflow">if</span> (cfg.server.empty()) {</div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>      <span class="keywordflow">if</span> (!discoveredServerAddress_.empty()) {</div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>        cfg.server = discoveredServerAddress_;</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!state_.serverSearchDone) {</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>        <span class="keywordflow">if</span> (!state_.waitingServer) {</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>          startServerWait();</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>          showSettings();</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>        }</div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>      }</div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>      <span class="comment">// else the search is over without a server: direct calls (or the fallback server)</span></div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    }</div>
-<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>    <span class="comment">// the GUI has looked for the server already: Telephone does not search again</span></div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> server = app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06">begin</a>(cfg, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>    <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#aa4202909e9fcc81a86919e514fc84052">setDirectMode</a>(!server);</div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>    <span class="comment">// the server must answer the REGISTER in time, else the phones call each other directly</span></div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>    serverConnectUntilMs_ = server ? (millis() + TINYSIP_SERVER_CONNECT_MS) | 1 : 0;</div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>    clientStarted();</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>  }</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span><span class="comment"></span> </div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span><span class="comment">  /// The server of the client does not answer: the client starts again with direct calls, and the</span></div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span><span class="comment">  /// phones on the network are found by the phone discovery</span></div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span><span class="comment"></span>  <span class="keywordtype">void</span> startDirectFallback() {</div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    serverConnectUntilMs_ = 0;</div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;the SIP server does not answer: direct calls between the phones&quot;</span>);</div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>    state_.registered = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>    state_.registrationCode = 0;</div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a90df04524127fde878fc3e56b73381a7">beginDirect</a>(state_.config);</div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>    <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#aa4202909e9fcc81a86919e514fc84052">setDirectMode</a>(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    clientStarted();</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>  }</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span><span class="comment"></span> </div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span><span class="comment">  /// The state after the client was started (through a server or direct)</span></div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span><span class="comment"></span>  <span class="keywordtype">void</span> clientStarted() {</div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    state_.clientStarted = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ae8c370ec480e159c6b7dd626ce1bf550">clearSubscribed</a>();  <span class="comment">// a new client has no subscriptions</span></div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>    <span class="comment">// through a server the presence is subscribed once registered (onRegistration): at the start</span></div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>    <span class="comment">// only the REGISTER goes out, a burst of packets is dropped by the ESP32 while it resolves the</span></div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>    <span class="comment">// server&#39;s address (and is then sent twice, with the retransmission)</span></div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>    <span class="keywordflow">if</span> (state_.directMode) subscribeManualPresence();</div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>    contactsChanged();</div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>  }</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span><span class="comment"></span> </div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span><span class="comment">  /// Starts looking for the SIP server by mDNS (the settings have no server address). The search</span></div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span><span class="comment">  /// runs from update() and lasts at most TINYSIP_SERVER_DISCOVERY_MS from when the Wi-Fi is up.</span></div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span><span class="comment"></span>  <span class="keywordtype">void</span> startServerWait() {</div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>    state_.waitingServer = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>    state_.serverFound = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    state_.serverSearchDone = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>    discoveredServerAddress_.clear();</div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    state_.clientStarted = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>    nextServerDiscoverAtMs_ = millis();</div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    serverWaitUntilMs_ = 0;  <span class="comment">// set at the first query: the time without Wi-Fi does not count</span></div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>    settings_.setWaiting(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>  }</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span><span class="comment"></span> </div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span><span class="comment">  /// Stops the search without starting the client (a new configuration is applied)</span></div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span><span class="comment"></span>  <span class="keywordtype">void</span> resetServerWait() {</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    serverConnectUntilMs_ = 0;  <span class="comment">// the client starts again with the new configuration</span></div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    state_.serverSearchDone = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>    nextServerDiscoverAtMs_ = 0;</div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    serverWaitUntilMs_ = 0;</div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>    discoveredServerAddress_.clear();</div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>  }</div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span><span class="comment"></span> </div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span><span class="comment">  /// Ends the search without a server (timed out or cancelled): the client starts in direct mode,</span></div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span><span class="comment">  /// and the phones on the network are found by the phone discovery</span></div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span><span class="comment"></span>  <span class="keywordtype">void</span> finishServerWait() {</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>    state_.serverSearchDone = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>    discoveredServerAddress_.clear();</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    SIP_LOG_INFO(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;no SIP server found: direct calls between the phones&quot;</span>);</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>    showPhone();</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>    startClient();  <span class="comment">// waits for the Wi-Fi when it is not connected (setWifiConnected)</span></div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>  }</div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span><span class="comment"></span> </div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span><span class="comment">  /// One mDNS query for the server: starts the client when it answers, else goes on until the deadline</span></div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span><span class="comment">  /// One step of the server search (from update(), does not wait): the mDNS query is sent every</span></div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="comment">  /// kServerQueryMs, the answers are read as they arrive. The client starts with the server found,</span></div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span><span class="comment">  /// or without a server once TINYSIP_SERVER_DISCOVERY_MS have passed.</span></div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span><span class="comment"></span>  <span class="keywordtype">void</span> tryStartFromDiscovery() {</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>    <span class="keywordflow">if</span> (!state_.waitingServer || !state_.wifi) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>    <span class="keyword">const</span> uint32_t now = millis();</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>    <span class="keywordflow">if</span> (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (now + TINYSIP_SERVER_DISCOVERY_MS) | 1;</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>    <span class="keywordflow">if</span> (sipDue(now, nextServerDiscoverAtMs_)) {</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>      app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4">startServerSearch</a>();  <span class="comment">// again: a query or its answer may have been lost</span></div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>      nextServerDiscoverAtMs_ = now + kServerQueryMs;</div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>    }</div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>    String address;</div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07">pollServerSearch</a>(address)) {</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>      app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>      state_.serverFound = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>      discoveredServerAddress_ = std::string(address.c_str());</div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>      SIP_LOG_INFO(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;server discovered: starting SIP client&quot;</span>);</div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>      state_.waitingServer = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>      settings_.setWaiting(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>      showPhone();</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>      startClient();</div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>      <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>    }</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>    <span class="keywordflow">if</span> (sipDue(now, serverWaitUntilMs_)) finishServerWait();</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>  }</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span> </div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span> </div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>  <span class="comment">// ---- contacts</span></div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span><span class="comment"></span> </div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span><span class="comment">  /// The users of the server go into the one list as the server source. This phone&#39;s own number from</span></div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span><span class="comment">  /// the server is what discovery sends.</span></div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span><span class="comment"></span>  <span class="keywordtype">void</span> updateDirectory(<span class="keyword">const</span> std::vector&lt;SipClient::UserEntry&gt;&amp; users) {</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>    <span class="keywordflow">if</span> (state_.directMode) {</div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>      <span class="keyword">const</span> std::string own(state_.config.user.c_str());</div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; u : users) {</div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>        <span class="keywordflow">if</span> (discovery_ &amp;&amp; std::string(u.name.c_str()) == own) discovery_-&gt;setNumber(u.number);</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>      }</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>    }</div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>    <span class="keywordflow">if</span> (contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a5b0275f762f308b9d041f97815f44c81">setDirectory</a>(users)) contactsChanged();</div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>  }</div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span> </div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>  <span class="keywordtype">bool</span> isSubscribed(<span class="keyword">const</span> std::string&amp; name)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : contacts_.rows()) {</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>      <span class="keywordflow">if</span> (r.name == name) <span class="keywordflow">return</span> r.subscribed;</div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    }</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>  }</div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span><span class="comment"></span> </div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span><span class="comment">  /// Presence is subscribed for a manual address once (the row remembers it)</span></div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span><span class="comment"></span>  <span class="keywordtype">void</span> subscribePresence(<span class="keyword">const</span> std::string&amp; name) {</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>    <span class="keywordflow">if</span> (!state_.clientStarted || !contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(name, kSourceManual) || isSubscribed(name)) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a71f445f263cd9a51b527ce9bb21adead">subscribe</a>(String(name.c_str()));</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#acfc772aca6d056fba65f155526d944cb">setSubscribed</a>(name, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>  }</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span> </div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>  <span class="keywordtype">void</span> unsubscribePresence(<span class="keyword">const</span> std::string&amp; name) {</div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>    <span class="keywordflow">if</span> (!state_.clientStarted || !isSubscribed(name)) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a8648bd89b9b199f9c10ff1e71c6e4bbb">unsubscribe</a>(String(name.c_str()));</div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#acfc772aca6d056fba65f155526d944cb">setSubscribed</a>(name, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>  }</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span> </div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>  <span class="keywordtype">void</span> subscribeManualPresence() {</div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <span class="comment">// subscribePresence() only sets a flag on a row, so the copy stays right</span></div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    <span class="keyword">const</span> std::vector&lt;PhoneContact&gt; rows = contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd">rows</a>();</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : rows) {</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>      <span class="keywordflow">if</span> (r.has(kSourceManual)) subscribePresence(r.name);</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>    }</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>  }</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span><span class="comment"></span> </div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span><span class="comment">  /// Adds a manual address (the Add dialog and the file); false when it is not valid, own or listed already</span></div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span><span class="comment"></span>  <span class="keywordtype">bool</span> addContactName(<span class="keyword">const</span> std::string&amp; name) {</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    <span class="keywordflow">if</span> (contactProblem(name, <span class="stringliteral">&quot;&quot;</span>, state_.config.user, contacts_) != <span class="keyword">nullptr</span> || !contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92">add</a>(name, kSourceManual)) {</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>      SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;contact &#39;&quot;</span> + String(name.c_str()) + <span class="stringliteral">&quot;&#39; not added&quot;</span>);</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>    }</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>    subscribePresence(name);</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>    contactsChanged();</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>    manualChanged();</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>  }</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span><span class="comment"></span> </div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span><span class="comment">  /// Renames a manual row: the manual source moves to the new name</span></div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span><span class="comment"></span>  <span class="keywordtype">bool</span> renameContact(<span class="keyword">const</span> std::string&amp; oldName, <span class="keyword">const</span> std::string&amp; name) {</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>    <span class="keywordflow">if</span> (!contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(oldName, kSourceManual) ||</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>        contactProblem(name, oldName, state_.config.user, contacts_) != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>    }</div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>    unsubscribePresence(oldName);</div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589">remove</a>(oldName, kSourceManual);</div>
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92">add</a>(name, kSourceManual);</div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>    subscribePresence(name);</div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>    contactsChanged();</div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>    manualChanged();</div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>  }</div>
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="comment"></span> </div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="comment">  /// Takes the manual source from a row; the row stays if the server or discovery still has it</span></div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="comment"></span>  <span class="keywordtype">void</span> deleteContact(<span class="keyword">const</span> std::string&amp; name) {</div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> wasManual = contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(name, kSourceManual);</div>
-<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>    unsubscribePresence(name);</div>
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589">remove</a>(name, kSourceManual);</div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>    contactsChanged();</div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>    <span class="keywordflow">if</span> (wasManual) manualChanged();</div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>  }</div>
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="comment"></span> </div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span><span class="comment">  /// Discover: the server&#39;s and the discovered addresses are deleted, the manual ones stay. Then the</span></div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span><span class="comment">  /// server sends its directory again and discovery asks the phones, so both come back in the list.</span></div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span><span class="comment"></span>  <span class="keywordtype">void</span> discoverContacts() {</div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>    <span class="keywordtype">bool</span> requested = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>    <span class="keywordflow">if</span> (state_.directMode &amp;&amp; discovery_) {</div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>      discovery_-&gt;browseNow();</div>
-<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>      requested = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>    }</div>
-<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>    <span class="keywordflow">if</span> (state_.clientStarted &amp;&amp; state_.registered &amp;&amp; client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a7fbd7d14f4f42bb4a7bfaa9343ae9814">refreshDirectory</a>()) requested = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>    <span class="keywordflow">if</span> (!requested) {</div>
-<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>      SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;Discover skipped: no directory/discovery source available&quot;</span>);</div>
-<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>      <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>    }</div>
-<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>    <span class="keywordflow">if</span> (contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a4459aad45176c996c1310fef8b2e2b46">dropNonManual</a>()) contactsChanged();</div>
-<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>  }</div>
-<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span> </div>
-<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>  <span class="comment">// ---- files: the settings and the addresses added by hand are kept in the files of the application&#39;s storage</span></div>
+<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>      <span class="comment">// The server pushes the directory after SUBSCRIBE (a server without it: onDirectoryUnsupported)</span></div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>      client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a29504e9c73d8a237aaff4f848f3053dc">subscribeDirectory</a>();</div>
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>      subscribeManualPresence();  <span class="comment">// the addresses added by hand (the ones subscribed already are kept)</span></div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>    }</div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    refresh();</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>  }</div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span><span class="comment"></span> </div>
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span><span class="comment">  /// Starts the SIP client with the configuration in use, once the Wi-Fi is connected: through a</span></div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span><span class="comment">  /// server (from the settings, else found by mDNS) or with direct calls. The contacts are subscribed again.</span></div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span><span class="comment"></span>  <span class="keywordtype">void</span> startClient() {</div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    <span class="keywordflow">if</span> (!state_.wifi) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    PhoneConfig cfg = state_.config;</div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    <span class="keywordflow">if</span> (cfg.server.empty()) {</div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>      <span class="keywordflow">if</span> (!discoveredServerAddress_.empty()) {</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>        cfg.server = discoveredServerAddress_;</div>
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!state_.serverSearchDone) {</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>        <span class="keywordflow">if</span> (!state_.waitingServer) {</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>          startServerWait();</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>          showSettings();</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>        }</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>      }</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>      <span class="comment">// else the search is over without a server: direct calls (or the fallback server)</span></div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    }</div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>    <span class="comment">// the GUI has looked for the server already: Telephone does not search again</span></div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> server = app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06">begin</a>(cfg, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>    <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#aa4202909e9fcc81a86919e514fc84052">setDirectMode</a>(!server);</div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>    <span class="comment">// the server must answer the REGISTER in time, else the phones call each other directly</span></div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    serverConnectUntilMs_ = server ? (millis() + TINYSIP_SERVER_CONNECT_MS) | 1 : 0;</div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>    clientStarted();</div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>  }</div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span><span class="comment"></span> </div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span><span class="comment">  /// The server of the client does not answer: the client starts again with direct calls, and the</span></div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span><span class="comment">  /// phones on the network are found by the phone discovery</span></div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span><span class="comment"></span>  <span class="keywordtype">void</span> startDirectFallback() {</div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>    serverConnectUntilMs_ = 0;</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;the SIP server does not answer: direct calls between the phones&quot;</span>);</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>    state_.registered = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>    state_.registrationCode = 0;</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a90df04524127fde878fc3e56b73381a7">beginDirect</a>(state_.config);</div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#aa4202909e9fcc81a86919e514fc84052">setDirectMode</a>(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    clientStarted();</div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>  }</div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span><span class="comment"></span> </div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span><span class="comment">  /// The state after the client was started (through a server or direct)</span></div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span><span class="comment"></span>  <span class="keywordtype">void</span> clientStarted() {</div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    state_.clientStarted = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ae8c370ec480e159c6b7dd626ce1bf550">clearSubscribed</a>();  <span class="comment">// a new client has no subscriptions</span></div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>    <span class="comment">// through a server the presence is subscribed once registered (onRegistration): at the start</span></div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    <span class="comment">// only the REGISTER goes out, a burst of packets is dropped by the ESP32 while it resolves the</span></div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>    <span class="comment">// server&#39;s address (and is then sent twice, with the retransmission)</span></div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    <span class="keywordflow">if</span> (state_.directMode) subscribeManualPresence();</div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    contactsChanged();</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>  }</div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span><span class="comment"></span> </div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span><span class="comment">  /// Starts looking for the SIP server by mDNS (the settings have no server address). The search</span></div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span><span class="comment">  /// runs from update() and lasts at most TINYSIP_SERVER_DISCOVERY_MS from when the Wi-Fi is up.</span></div>
+<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span><span class="comment"></span>  <span class="keywordtype">void</span> startServerWait() {</div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>    state_.waitingServer = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>    state_.serverFound = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    state_.serverSearchDone = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>    discoveredServerAddress_.clear();</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>    state_.clientStarted = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>    nextServerDiscoverAtMs_ = millis();</div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>    serverWaitUntilMs_ = 0;  <span class="comment">// set at the first query: the time without Wi-Fi does not count</span></div>
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    settings_.setWaiting(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>  }</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span><span class="comment"></span> </div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span><span class="comment">  /// Stops the search without starting the client (a new configuration is applied)</span></div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span><span class="comment"></span>  <span class="keywordtype">void</span> resetServerWait() {</div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>    serverConnectUntilMs_ = 0;  <span class="comment">// the client starts again with the new configuration</span></div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>    state_.serverSearchDone = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>    nextServerDiscoverAtMs_ = 0;</div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    serverWaitUntilMs_ = 0;</div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    discoveredServerAddress_.clear();</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>  }</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span><span class="comment"></span> </div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span><span class="comment">  /// Ends the search without a server (timed out or cancelled): the client starts in direct mode,</span></div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span><span class="comment">  /// and the phones on the network are found by the phone discovery</span></div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span><span class="comment"></span>  <span class="keywordtype">void</span> finishServerWait() {</div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>    state_.waitingServer = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>    state_.serverSearchDone = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>    settings_.setWaiting(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>    discoveredServerAddress_.clear();</div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>    SIP_LOG_INFO(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;no SIP server found: direct calls between the phones&quot;</span>);</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    showPhone();</div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>    startClient();  <span class="comment">// waits for the Wi-Fi when it is not connected (setWifiConnected)</span></div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>  }</div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span><span class="comment"></span> </div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span><span class="comment">  /// One mDNS query for the server: starts the client when it answers, else goes on until the deadline</span></div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span><span class="comment">  /// One step of the server search (from update(), does not wait): the mDNS query is sent every</span></div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span><span class="comment">  /// kServerQueryMs, the answers are read as they arrive. The client starts with the server found,</span></div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span><span class="comment">  /// or without a server once TINYSIP_SERVER_DISCOVERY_MS have passed.</span></div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span><span class="comment"></span>  <span class="keywordtype">void</span> tryStartFromDiscovery() {</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>    <span class="keywordflow">if</span> (!state_.waitingServer || !state_.wifi) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>    <span class="keyword">const</span> uint32_t now = millis();</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>    <span class="keywordflow">if</span> (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (now + TINYSIP_SERVER_DISCOVERY_MS) | 1;</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>    <span class="keywordflow">if</span> (sipDue(now, nextServerDiscoverAtMs_)) {</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>      app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4">startServerSearch</a>();  <span class="comment">// again: a query or its answer may have been lost</span></div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>      nextServerDiscoverAtMs_ = now + kServerQueryMs;</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>    }</div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>    String address;</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07">pollServerSearch</a>(address)) {</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>      app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">stopServerSearch</a>();</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>      state_.serverFound = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>      discoveredServerAddress_ = std::string(address.c_str());</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>      SIP_LOG_INFO(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;server discovered: starting SIP client&quot;</span>);</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>      state_.waitingServer = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>      settings_.setWaiting(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>      showPhone();</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>      startClient();</div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>    }</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>    <span class="keywordflow">if</span> (sipDue(now, serverWaitUntilMs_)) finishServerWait();</div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>  }</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span> </div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span> </div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>  <span class="comment">// ---- contacts</span></div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span><span class="comment"></span> </div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span><span class="comment">  /// The users of the server go into the one list as the server source. This phone&#39;s own number from</span></div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span><span class="comment">  /// the server is what discovery sends.</span></div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span><span class="comment"></span>  <span class="keywordtype">void</span> updateDirectory(<span class="keyword">const</span> std::vector&lt;SipClient::UserEntry&gt;&amp; users) {</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>    <span class="keywordflow">if</span> (state_.directMode) {</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>      <span class="keyword">const</span> std::string own(state_.config.user.c_str());</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; u : users) {</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>        <span class="keywordflow">if</span> (discovery_ &amp;&amp; std::string(u.name.c_str()) == own) discovery_-&gt;setNumber(u.number);</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>      }</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>    }</div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>    <span class="keywordflow">if</span> (contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a5b0275f762f308b9d041f97815f44c81">setDirectory</a>(users)) contactsChanged();</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>  }</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span> </div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>  <span class="keywordtype">bool</span> isSubscribed(<span class="keyword">const</span> std::string&amp; name)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : contacts_.rows()) {</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>      <span class="keywordflow">if</span> (r.name == name) <span class="keywordflow">return</span> r.subscribed;</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>    }</div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>  }</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span><span class="comment"></span> </div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span><span class="comment">  /// Presence is subscribed for a manual address once (the row remembers it)</span></div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span><span class="comment"></span>  <span class="keywordtype">void</span> subscribePresence(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    <span class="keywordflow">if</span> (!state_.clientStarted || !contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(name, kSourceManual) || isSubscribed(name)) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>    client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a71f445f263cd9a51b527ce9bb21adead">subscribe</a>(String(name.c_str()));</div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#acfc772aca6d056fba65f155526d944cb">setSubscribed</a>(name, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>  }</div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span> </div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>  <span class="keywordtype">void</span> unsubscribePresence(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    <span class="keywordflow">if</span> (!state_.clientStarted || !isSubscribed(name)) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>    client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a8648bd89b9b199f9c10ff1e71c6e4bbb">unsubscribe</a>(String(name.c_str()));</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#acfc772aca6d056fba65f155526d944cb">setSubscribed</a>(name, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>  }</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span> </div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>  <span class="keywordtype">void</span> subscribeManualPresence() {</div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    <span class="comment">// subscribePresence() only sets a flag on a row, so the copy stays right</span></div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>    <span class="keyword">const</span> std::vector&lt;PhoneContact&gt; rows = contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd">rows</a>();</div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : rows) {</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>      <span class="keywordflow">if</span> (r.has(kSourceManual)) subscribePresence(r.name);</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>    }</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>  }</div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span><span class="comment"></span> </div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span><span class="comment">  /// Adds a manual address (the Add dialog and the file); false when it is not valid, own or listed already</span></div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span><span class="comment"></span>  <span class="keywordtype">bool</span> addContactName(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>    <span class="keywordflow">if</span> (contactProblem(name, <span class="stringliteral">&quot;&quot;</span>, state_.config.user, contacts_) != <span class="keyword">nullptr</span> || !contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92">add</a>(name, kSourceManual)) {</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>      SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;contact &#39;&quot;</span> + String(name.c_str()) + <span class="stringliteral">&quot;&#39; not added&quot;</span>);</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>    }</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>    subscribePresence(name);</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    contactsChanged();</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    manualChanged();</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>  }</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span><span class="comment"></span> </div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span><span class="comment">  /// Renames a manual row: the manual source moves to the new name</span></div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span><span class="comment"></span>  <span class="keywordtype">bool</span> renameContact(<span class="keyword">const</span> std::string&amp; oldName, <span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>    <span class="keywordflow">if</span> (!contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(oldName, kSourceManual) ||</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        contactProblem(name, oldName, state_.config.user, contacts_) != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>    }</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>    unsubscribePresence(oldName);</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589">remove</a>(oldName, kSourceManual);</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a7ede925a9330711f0ae8f9b9101b5d92">add</a>(name, kSourceManual);</div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>    subscribePresence(name);</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>    contactsChanged();</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>    manualChanged();</div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>  }</div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span><span class="comment"></span> </div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span><span class="comment">  /// Takes the manual source from a row; the row stays if the server or discovery still has it</span></div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span><span class="comment"></span>  <span class="keywordtype">void</span> deleteContact(<span class="keyword">const</span> std::string&amp; name) {</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> wasManual = contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">has</a>(name, kSourceManual);</div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>    unsubscribePresence(name);</div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>    contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#ab5cd38506a783841399bca2555f03589">remove</a>(name, kSourceManual);</div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span>    contactsChanged();</div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span>    <span class="keywordflow">if</span> (wasManual) manualChanged();</div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span>  }</div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="comment"></span> </div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span><span class="comment">  /// Discover: the server&#39;s and the discovered addresses are deleted, the manual ones stay. Then the</span></div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span><span class="comment">  /// server sends its directory again and discovery asks the phones, so both come back in the list.</span></div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span><span class="comment"></span>  <span class="keywordtype">void</span> discoverContacts() {</div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>    <span class="keywordtype">bool</span> requested = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>    <span class="keywordflow">if</span> (state_.directMode &amp;&amp; discovery_) {</div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>      discovery_-&gt;browseNow();</div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>      requested = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>    }</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>    <span class="keywordflow">if</span> (state_.clientStarted &amp;&amp; state_.registered &amp;&amp; client_.<a class="code hl_function" href="classtinysip_1_1SipClient.html#a7fbd7d14f4f42bb4a7bfaa9343ae9814">refreshDirectory</a>()) requested = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>    <span class="keywordflow">if</span> (!requested) {</div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>      SIP_LOG_WARN(<span class="stringliteral">&quot;TelephoneGUI&quot;</span>, <span class="stringliteral">&quot;Discover skipped: no directory/discovery source available&quot;</span>);</div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>    }</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>    <span class="keywordflow">if</span> (contacts_.<a class="code hl_function" href="classtinysip_1_1ContactList.html#a4459aad45176c996c1310fef8b2e2b46">dropNonManual</a>()) contactsChanged();</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>  }</div>
+<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span> </div>
+<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>  <span class="comment">// ---- files: the settings and the addresses added by hand are kept in the files of the application&#39;s storage</span></div>
+<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span> </div>
+<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>  <span class="keywordtype">void</span> loadSettings() {</div>
+<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>    std::string text;</div>
+<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a>(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, text)) <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#a9a4a73958a2b56d489a9ca3a39268187">loadConfig</a>(text.c_str(), text.size());</div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>  }</div>
 <div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span> </div>
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>  <span class="keywordtype">void</span> loadSettings() {</div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>    std::string text;</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a>(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, text)) <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#a9a4a73958a2b56d489a9ca3a39268187">loadConfig</a>(text.c_str(), text.size());</div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>  }</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span> </div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>  <span class="keywordtype">void</span> saveSettings() {</div>
-<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a>(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, [<span class="keyword">this</span>](Print&amp; out) { <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#ad5744d89687ba18a3eda369633ac7590">saveConfig</a>(out); });</div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>  <span class="keywordtype">void</span> saveSettings() {</div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a>(<a class="code hl_variable" href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">Telephone::CONFIG_FILE</a>, [<span class="keyword">this</span>](Print&amp; out) { <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#ad5744d89687ba18a3eda369633ac7590">saveConfig</a>(out); });</div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>  }</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span> </div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>  <span class="keywordtype">void</span> loadContactsFile() {</div>
+<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>    std::string text;</div>
+<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a>(Telephone::CONTACTS_FILE, text)) <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#a99ddfb55cec5fde74f2ac2d311c83ead">loadContacts</a>(text.c_str(), text.size());</div>
 <div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>  }</div>
 <div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span> </div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>  <span class="keywordtype">void</span> loadContactsFile() {</div>
-<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>    std::string text;</div>
-<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>    <span class="keywordflow">if</span> (app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">readFile</a>(Telephone::CONTACTS_FILE, text)) <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#a99ddfb55cec5fde74f2ac2d311c83ead">loadContacts</a>(text.c_str(), text.size());</div>
-<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>  }</div>
-<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span> </div>
-<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>  <span class="keywordtype">void</span> saveContactsFile() {</div>
-<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a>(Telephone::CONTACTS_FILE, [<span class="keyword">this</span>](Print&amp; out) { <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#ae112fc1ee1312691377b88754d08e7d1">saveContacts</a>(out); });</div>
-<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>  }</div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span> </div>
-<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>  Telephone&amp; app_;</div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>  SipClient&amp; client_;</div>
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>  TelephoneState state_;     <span class="comment">// the phone&#39;s state, shared with the pages</span></div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>  ContactList contacts_;     <span class="comment">// the one address list</span></div>
-<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>  TelephoneContext&lt;RGB_T&gt; ctx_;</div>
-<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>  tinymd::StatusBar&lt;RGB_T&gt; statusBar_;</div>
-<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>  tinymd::StatusIconItem&lt;RGB_T&gt; addressItem_;  <span class="comment">// the SIP user name</span></div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>  tinymd::TabBar&lt;RGB_T&gt; tabs_;</div>
-<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>  PhonePage&lt;RGB_T&gt; phone_;</div>
-<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>  ContactsPage&lt;RGB_T&gt; contactsPage_;</div>
-<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>  SettingsPage&lt;RGB_T&gt; settings_;</div>
-<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>  LogPage&lt;RGB_T&gt; log_;</div>
-<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>  MessagesPage&lt;RGB_T&gt; messages_;</div>
-<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>  <span class="comment">// the text messages of the Messages page, in the file of the storage</span></div>
-<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>  SipFileMessageHistory&lt;<span class="keyword">decltype</span>(SD_MMC)&gt; messageFile_{SD_MMC, Telephone::MESSAGES_FILE,</div>
-<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>                                                       MessagesPage&lt;RGB_T&gt;::kMaxMessages,</div>
-<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>                                                       MessagesPage&lt;RGB_T&gt;::kMaxConversations};</div>
-<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>  IncomingCallDialog&lt;RGB_T&gt; incoming_;</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>  <span class="keywordtype">bool</span> telephoneActive_ = <span class="keyword">true</span>;   <span class="comment">// setTelephoneActive()</span></div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>  <span class="keywordtype">bool</span> messagesActive_ = <span class="keyword">false</span>;   <span class="comment">// setMessagesActive()</span></div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>  <span class="keywordtype">bool</span> begun_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>  std::vector&lt;int&gt; tabPages_;     <span class="comment">// the page of each tab</span></div>
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>  <span class="keywordtype">int</span> settingsFrom_ = <a class="code hl_variable" href="classtinysip_1_1TelephoneGUI.html#ae15e731afb96578cf3917f7fa08ff3e5">kPagePhone</a>;  <span class="comment">// the page shown before the settings: Cancel goes back to it</span></div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>  <span class="keywordtype">bool</span> tabsMarked_ = <span class="keyword">false</span>;       <span class="comment">// the Messages tab shows the unread mark</span></div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>  <span class="keywordtype">bool</span> tabsBuilt_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>  PhoneDiscovery* discovery_ = <span class="keyword">nullptr</span>;  <span class="comment">// attachDiscovery()</span></div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>  uint32_t lastTickMs_ = 0;  <span class="comment">// the last refresh of the call timer</span></div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>  uint32_t nextServerDiscoverAtMs_ = 0;</div>
-<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>  std::string callbackNumber_;  <span class="comment">// the caller of the incoming call, dialed by Call afterwards</span></div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>  uint32_t serverWaitUntilMs_ = 0;  <span class="comment">// the end of the server search (0: not started)</span></div>
-<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>  uint32_t serverConnectUntilMs_ = 0;  <span class="comment">// the server must answer the REGISTER by then (0: answered or direct)</span></div>
-<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kServerQueryMs = 1000;  <span class="comment">// the mDNS query is repeated this often while searching</span></div>
-<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>  std::string discoveredServerAddress_;</div>
-<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>};</div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>  <span class="keywordtype">void</span> saveContactsFile() {</div>
+<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>    app_.<a class="code hl_function" href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">writeFile</a>(Telephone::CONTACTS_FILE, [<span class="keyword">this</span>](Print&amp; out) { <a class="code hl_function" href="classtinysip_1_1TelephoneGUI.html#ae112fc1ee1312691377b88754d08e7d1">saveContacts</a>(out); });</div>
+<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>  }</div>
+<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span> </div>
+<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>  Telephone&amp; app_;</div>
+<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>  SipClient&amp; client_;</div>
+<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>  TelephoneState state_;     <span class="comment">// the phone&#39;s state, shared with the pages</span></div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>  ContactList contacts_;     <span class="comment">// the one address list</span></div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>  TelephoneContext&lt;RGB_T&gt; ctx_;</div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>  tinymd::StatusBar&lt;RGB_T&gt; statusBar_;</div>
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>  tinymd::StatusIconItem&lt;RGB_T&gt; addressItem_;  <span class="comment">// the SIP user name</span></div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>  tinymd::TabBar&lt;RGB_T&gt; tabs_;</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span>  PhonePage&lt;RGB_T&gt; phone_;</div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span>  ContactsPage&lt;RGB_T&gt; contactsPage_;</div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>  SettingsPage&lt;RGB_T&gt; settings_;</div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>  LogPage&lt;RGB_T&gt; log_;</div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>  MessagesPage&lt;RGB_T&gt; messages_;</div>
+<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>  <span class="comment">// the text messages of the Messages page, in the file of the storage</span></div>
+<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>  SipFileMessageHistory&lt;<span class="keyword">decltype</span>(SD_MMC)&gt; messageFile_{SD_MMC, Telephone::MESSAGES_FILE,</div>
+<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>                                                       MessagesPage&lt;RGB_T&gt;::kMaxMessages,</div>
+<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>                                                       MessagesPage&lt;RGB_T&gt;::kMaxConversations};</div>
+<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>  IncomingCallDialog&lt;RGB_T&gt; incoming_;</div>
+<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>  <span class="keywordtype">bool</span> telephoneActive_ = <span class="keyword">true</span>;   <span class="comment">// setTelephoneActive()</span></div>
+<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>  <span class="keywordtype">bool</span> messagesActive_ = <span class="keyword">false</span>;   <span class="comment">// setMessagesActive()</span></div>
+<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>  <span class="keywordtype">bool</span> begun_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>  std::vector&lt;int&gt; tabPages_;     <span class="comment">// the page of each tab</span></div>
+<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>  <span class="keywordtype">int</span> settingsFrom_ = <a class="code hl_variable" href="classtinysip_1_1TelephoneGUI.html#ae15e731afb96578cf3917f7fa08ff3e5">kPagePhone</a>;  <span class="comment">// the page shown before the settings: Cancel goes back to it</span></div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>  <span class="keywordtype">bool</span> tabsMarked_ = <span class="keyword">false</span>;       <span class="comment">// the Messages tab shows the unread mark</span></div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>  <span class="keywordtype">bool</span> tabsBuilt_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span><span class="preprocessor">#if defined(TINYSIP_HAS_PHONE_DISCOVERY)</span></div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>  PhoneDiscovery* discovery_ = <span class="keyword">nullptr</span>;  <span class="comment">// attachDiscovery()</span></div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>  uint32_t lastTickMs_ = 0;  <span class="comment">// the last refresh of the call timer</span></div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>  uint32_t nextServerDiscoverAtMs_ = 0;</div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>  std::string callbackNumber_;  <span class="comment">// the caller of the incoming call, dialed by Call afterwards</span></div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>  uint32_t serverWaitUntilMs_ = 0;  <span class="comment">// the end of the server search (0: not started)</span></div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>  uint32_t serverConnectUntilMs_ = 0;  <span class="comment">// the server must answer the REGISTER by then (0: answered or direct)</span></div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kServerQueryMs = 1000;  <span class="comment">// the mDNS query is repeated this often while searching</span></div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span>  std::string discoveredServerAddress_;</div>
+<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>};</div>
 </div>
-<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span> </div>
-<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>}  <span class="comment">// namespace tinysip</span></div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span> </div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span> </div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span> </div>
 <div class="ttc" id="aclasstinysip_1_1ContactList_html_a114a2e61c687e180508d341c2d8d7469"><div class="ttname"><a href="classtinysip_1_1ContactList.html#a114a2e61c687e180508d341c2d8d7469">tinysip::ContactList::has</a></div><div class="ttdeci">bool has(const std::string &amp;name, uint8_t source) const</div><div class="ttdoc">True if the row of name has the source bit.</div><div class="ttdef"><b>Definition</b> <a href="SipContacts_8h_source.html#l00209">SipContacts.h:209</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1ContactList_html_a4459aad45176c996c1310fef8b2e2b46"><div class="ttname"><a href="classtinysip_1_1ContactList.html#a4459aad45176c996c1310fef8b2e2b46">tinysip::ContactList::dropNonManual</a></div><div class="ttdeci">bool dropNonManual()</div><div class="ttdoc">Discover: the server's and the discovered sources are taken from every row; the rows left without a s...</div><div class="ttdef"><b>Definition</b> <a href="SipContacts_8h_source.html#l00315">SipContacts.h:315</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1ContactList_html_a5a0915e2d838a9338b71d160485a8ac3"><div class="ttname"><a href="classtinysip_1_1ContactList.html#a5a0915e2d838a9338b71d160485a8ac3">tinysip::ContactList::forgetDiscovered</a></div><div class="ttdeci">bool forgetDiscovered()</div><div class="ttdoc">Takes the discovery source from every row (discovery stopped). Returns true if the list changed.</div><div class="ttdef"><b>Definition</b> <a href="SipContacts_8h_source.html#l00301">SipContacts.h:301</a></div></div>
@@ -1339,18 +1334,18 @@ $(document).ready(function(){initNavTree('TelephoneGUI_8h_source.html',''); init
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a016cf863fc3aecd0fcb169c8e5c3615c"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a016cf863fc3aecd0fcb169c8e5c3615c">tinysip::Telephone::setRingtone</a></div><div class="ttdeci">void setRingtone(int index, int volumePercent)</div><div class="ttdoc">Chooses the tone of the incoming calls and its volume in percent (0 is silent, 100 the loudest)</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00149">Telephone.h:149</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a0838983d108556ba96d5eb36e6d166e5"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a0838983d108556ba96d5eb36e6d166e5">tinysip::Telephone::previewRingtone</a></div><div class="ttdeci">void previewRingtone(uint32_t ms=3000)</div><div class="ttdoc">Plays the chosen ringtone for ms (on the settings page), unless a call is ringing.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00155">Telephone.h:155</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a1c05b8a792db37adac444b4c90db5b06"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a1c05b8a792db37adac444b4c90db5b06">tinysip::Telephone::begin</a></div><div class="ttdeci">bool begin(const PhoneConfig &amp;cfg, bool searchServer=true)</div><div class="ttdoc">Starts the telephone with a configuration: the audio is opened (once), and the SIP client is started ...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00088">Telephone.h:88</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a1c92c4044b60efad93d3ce91c16592ef"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a1c92c4044b60efad93d3ce91c16592ef">tinysip::Telephone::hasStorage</a></div><div class="ttdeci">bool hasStorage()</div><div class="ttdoc">True when the storage (the SD card) can be used; it is opened on the first call.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00189">Telephone.h:189</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a24e82b31b9013fddd9b70137dfcff902"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">tinysip::Telephone::readFile</a></div><div class="ttdeci">bool readFile(const char *path, std::string &amp;text)</div><div class="ttdoc">Reads a whole file of the storage into text; false when the file does not exist.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00195">Telephone.h:195</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a330eafbc24cd12b1ead3b1a9af3e3c6e"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">tinysip::Telephone::writeFile</a></div><div class="ttdeci">void writeFile(const char *path, const std::function&lt; void(Print &amp;)&gt; &amp;save)</div><div class="ttdoc">Writes what save() prints to the file of the storage at path.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00207">Telephone.h:207</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a1c92c4044b60efad93d3ce91c16592ef"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a1c92c4044b60efad93d3ce91c16592ef">tinysip::Telephone::hasStorage</a></div><div class="ttdeci">bool hasStorage()</div><div class="ttdoc">True when the storage (the SD card) can be used; it is opened on the first call.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00196">Telephone.h:196</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a24e82b31b9013fddd9b70137dfcff902"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902">tinysip::Telephone::readFile</a></div><div class="ttdeci">bool readFile(const char *path, std::string &amp;text)</div><div class="ttdoc">Reads a whole file of the storage into text; false when the file does not exist.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00202">Telephone.h:202</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a330eafbc24cd12b1ead3b1a9af3e3c6e"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e">tinysip::Telephone::writeFile</a></div><div class="ttdeci">void writeFile(const char *path, const std::function&lt; void(Print &amp;)&gt; &amp;save)</div><div class="ttdoc">Writes what save() prints to the file of the storage at path.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00214">Telephone.h:214</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a3fde8017a6b825be85f2906c97758b8d"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a3fde8017a6b825be85f2906c97758b8d">tinysip::Telephone::setEchoCancellation</a></div><div class="ttdeci">bool setEchoCancellation(bool on)</div><div class="ttdoc">Echo cancellation of the microphone's audio, from the next call on: for a speaker close to the microp...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00166">Telephone.h:166</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a521c087788f1725b62825cf5d849e6c4"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4">tinysip::Telephone::startServerSearch</a></div><div class="ttdeci">bool startServerSearch()</div><div class="ttdoc">Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00281">Telephone.h:281</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a521c087788f1725b62825cf5d849e6c4"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a521c087788f1725b62825cf5d849e6c4">tinysip::Telephone::startServerSearch</a></div><div class="ttdeci">bool startServerSearch()</div><div class="ttdoc">Starts looking for the SIP server by mDNS without waiting: the query is sent now (and again on each c...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00288">Telephone.h:288</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a5378eefb1faee1078bbd7759ef4255f2"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a5378eefb1faee1078bbd7759ef4255f2">tinysip::Telephone::ringing</a></div><div class="ttdeci">void ringing(bool on, bool incoming=true)</div><div class="ttdoc">The ringtone plays while a call is incoming (the callee's tone, the one chosen by setRingtone()) or r...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00132">Telephone.h:132</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a6040aa14cc8439521dfd384891523fd3"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a6040aa14cc8439521dfd384891523fd3">tinysip::Telephone::CONFIG_FILE</a></div><div class="ttdeci">static constexpr const char * CONFIG_FILE</div><div class="ttdoc">The files of the settings and of the addresses added by hand (in the storage of the board)</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00072">Telephone.h:72</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a8b5c9092809a3b9fc409c0b9fba1d165"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">tinysip::Telephone::discovery</a></div><div class="ttdeci">PhoneDiscovery &amp; discovery()</div><div class="ttdoc">The phone discovery.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00187">Telephone.h:187</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a8b5c9092809a3b9fc409c0b9fba1d165"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a8b5c9092809a3b9fc409c0b9fba1d165">tinysip::Telephone::discovery</a></div><div class="ttdeci">PhoneDiscovery &amp; discovery()</div><div class="ttdoc">The phone discovery.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00194">Telephone.h:194</a></div></div>
 <div class="ttc" id="aclasstinysip_1_1Telephone_html_a90df04524127fde878fc3e56b73381a7"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a90df04524127fde878fc3e56b73381a7">tinysip::Telephone::beginDirect</a></div><div class="ttdeci">void beginDirect(const PhoneConfig &amp;cfg)</div><div class="ttdoc">Starts the SIP client with direct calls between the phones, without a server (also not the server of ...</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00121">Telephone.h:121</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_a9af32892c4d521a2a0a0b3864a4ecca7"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">tinysip::Telephone::stopServerSearch</a></div><div class="ttdeci">void stopServerSearch()</div><div class="ttdoc">Ends the search of startServerSearch()</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00306">Telephone.h:306</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_ad3b08da26190661ea3c96f65c908d186"><div class="ttname"><a href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">tinysip::Telephone::discoverServer</a></div><div class="ttdeci">bool discoverServer(String &amp;address, uint32_t timeoutMs=5000)</div><div class="ttdoc">Finds the SIP server on the network by mDNS (up to 5 s).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00176">Telephone.h:176</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1Telephone_html_aeafbb2b652ca467f18e9463d429fbd07"><div class="ttname"><a href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07">tinysip::Telephone::pollServerSearch</a></div><div class="ttdeci">bool pollServerSearch(String &amp;address)</div><div class="ttdoc">Reads the answers that have arrived for startServerSearch() (does not wait).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00295">Telephone.h:295</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_a9af32892c4d521a2a0a0b3864a4ecca7"><div class="ttname"><a href="classtinysip_1_1Telephone.html#a9af32892c4d521a2a0a0b3864a4ecca7">tinysip::Telephone::stopServerSearch</a></div><div class="ttdeci">void stopServerSearch()</div><div class="ttdoc">Ends the search of startServerSearch()</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00313">Telephone.h:313</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_ad3b08da26190661ea3c96f65c908d186"><div class="ttname"><a href="classtinysip_1_1Telephone.html#ad3b08da26190661ea3c96f65c908d186">tinysip::Telephone::discoverServer</a></div><div class="ttdeci">bool discoverServer(String &amp;address, uint32_t timeoutMs=5000)</div><div class="ttdoc">Finds the SIP server on the network by mDNS (up to 5 s).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00183">Telephone.h:183</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1Telephone_html_aeafbb2b652ca467f18e9463d429fbd07"><div class="ttname"><a href="classtinysip_1_1Telephone.html#aeafbb2b652ca467f18e9463d429fbd07">tinysip::Telephone::pollServerSearch</a></div><div class="ttdeci">bool pollServerSearch(String &amp;address)</div><div class="ttdoc">Reads the answers that have arrived for startServerSearch() (does not wait).</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00302">Telephone.h:302</a></div></div>
 <div class="ttc" id="astructtinysip_1_1ContactNumber_html"><div class="ttname"><a href="structtinysip_1_1ContactNumber.html">tinysip::ContactNumber</a></div><div class="ttdoc">One number of a contact.</div><div class="ttdef"><b>Definition</b> <a href="SipContacts_8h_source.html#l00086">SipContacts.h:86</a></div></div>
 <div class="ttc" id="astructtinysip_1_1PhoneConfig_html"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html">tinysip::PhoneConfig</a></div><div class="ttdoc">The account of the phone, as in settings.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00041">Telephone.h:41</a></div></div>
 <div class="ttc" id="astructtinysip_1_1PhoneConfig_html_a22342f19129297b8d9d2b41a7f6bef5b"><div class="ttname"><a href="structtinysip_1_1PhoneConfig.html#a22342f19129297b8d9d2b41a7f6bef5b">tinysip::PhoneConfig::isComplete</a></div><div class="ttdeci">bool isComplete() const</div><div class="ttdoc">True when the user and the password are set.</div><div class="ttdef"><b>Definition</b> <a href="Telephone_8h_source.html#l00058">Telephone.h:58</a></div></div>

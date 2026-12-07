@@ -10,6 +10,7 @@ var dir_09b443e77ecfe1a134f5bce3ba4b6dcb =
     [ "SipDirectory.h", "SipDirectory_8h_source.html", null ],
     [ "SipEchoCanceller.h", "SipEchoCanceller_8h_source.html", null ],
     [ "SipJitterBuffer.h", "SipJitterBuffer_8h_source.html", null ],
+    [ "SipLMSEchoCanceller.h", "SipLMSEchoCanceller_8h_source.html", null ],
     [ "SipLogBuffer.h", "SipLogBuffer_8h_source.html", null ],
     [ "SipLogger.h", "SipLogger_8h_source.html", null ],
     [ "SipMD5.h", "SipMD5_8h_source.html", null ],

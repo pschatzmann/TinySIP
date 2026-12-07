@@ -585,8 +585,8 @@ $(document).ready(function(){initNavTree('SipClient_8h_source.html',''); initRes
 <div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span><span class="comment"></span> </div>
 <div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span><span class="comment">  /// Subscribes to the user directory: SUBSCRIBE sip:directory@&lt;domain&gt; with Event: directory and</span></div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span><span class="comment">  /// Accept: application/json. The server sends the list now and on each change, and the</span></div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span><span class="comment">  /// subscription is renewed automatically. Returns false without TinyJSON (the directory is not</span></div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span><span class="comment">  /// offered then). Calling it again while subscribed changes nothing.</span></div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span><span class="comment">  /// subscription is renewed automatically. Returns false in direct mode (no server). Calling it again</span></div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span><span class="comment">  /// while subscribed changes nothing.</span></div>
 <div class="foldopen" id="foldopen00459" data-start="{" data-end="}">
 <div class="line"><a id="l00459" name="l00459"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipClient.html#a29504e9c73d8a237aaff4f848f3053dc">  459</a></span><span class="comment"></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1SipClient.html#a29504e9c73d8a237aaff4f848f3053dc">subscribeDirectory</a>() {</div>
 <div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    <span class="keywordflow">if</span> (directMode) <span class="keywordflow">return</span> <span class="keyword">false</span>;  <span class="comment">// the directory needs a server</span></div>
@@ -597,7 +597,7 @@ $(document).ready(function(){initNavTree('SipClient_8h_source.html',''); initRes
 </div>
 <div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span><span class="comment"></span> </div>
 <div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span><span class="comment">  /// Asks the server for the directory now; it answers with the whole list in a NOTIFY. Returns false</span></div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span><span class="comment">  /// in direct mode or without TinyJSON.</span></div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span><span class="comment">  /// in direct mode.</span></div>
 <div class="foldopen" id="foldopen00468" data-start="{" data-end="}">
 <div class="line"><a id="l00468" name="l00468"></a><span class="lineno"><a class="line" href="classtinysip_1_1SipClient.html#a7fbd7d14f4f42bb4a7bfaa9343ae9814">  468</a></span><span class="comment"></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1SipClient.html#a7fbd7d14f4f42bb4a7bfaa9343ae9814">refreshDirectory</a>() {</div>
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>    <span class="keywordflow">if</span> (directMode) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>

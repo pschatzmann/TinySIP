@@ -1298,7 +1298,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Asks the server for the directory now; it answers with the whole list in a NOTIFY. </p>
-<p>Returns false in direct mode or without TinyJSON. </p>
+<p>Returns false in direct mode. </p>
 
 <p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00468">468</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 
@@ -1700,7 +1700,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Subscribes to the user directory: SUBSCRIBE sip:directory&lt;domain&gt; with Event: directory and Accept: application/json. </p>
-<p>The server sends the list now and on each change, and the subscription is renewed automatically. Returns false without TinyJSON (the directory is not offered then). Calling it again while subscribed changes nothing. </p>
+<p>The server sends the list now and on each change, and the subscription is renewed automatically. Returns false in direct mode (no server). Calling it again while subscribed changes nothing. </p>
 
 <p class="definition">Definition at line <a class="el" href="SipClient_8h_source.html#l00459">459</a> of file <a class="el" href="SipClient_8h_source.html">SipClient.h</a>.</p>
 

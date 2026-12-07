@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"classtinysip_1_1SipJitterBuffer.html#ab2bb28347e164d8de56dd976e39c2f77":[1,0,0,36,0],
 "classtinysip_1_1SipJitterBuffer.html#af2f845bd2133562f9f2fc3b0575d514f":[1,0,0,36,4],
 "classtinysip_1_1SipJitterBuffer.html#af5a05cc492b8cf6dfbef71ea9e210366":[1,0,0,36,1],
 "classtinysip_1_1SipJitterBuffer.html#af7de6d7969068000bb8645929e4bd7bb":[1,0,0,36,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "dir_fa5a1b3152763c6cf97752a9ef13bf92.html":[2,0,0,0,2],
 "files.html":[2,0],
 "functions.html":[1,3,0],
-"functions.html":[1,3,0,0],
-"functions_b.html":[1,3,0,1]
+"functions.html":[1,3,0,0]
 };

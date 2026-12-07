@@ -100,299 +100,396 @@ $(document).ready(function(){initNavTree('SipEchoCanceller_8h_source.html',''); 
 <div class="contents">
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Echo cancellation for a call: removes the far end&#39;s voice, as it comes back from the speaker into the</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// microphone, before the microphone&#39;s audio is sent. It uses the MDF canceller of arduino-audio-tools</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// (MDFEchoCancellation, the speexdsp algorithm), which learns the echo path while the call runs.</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">// What went to the speaker is the reference (played()); the microphone&#39;s audio is filtered with it</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">// (process()). Both are called at the pace of the audio.</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// The echo comes late: the audio waits in the speaker&#39;s and the microphone&#39;s buffers (the I2S DMA</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">// buffers, I2S_BUFFER_COUNT x I2S_BUFFER_SIZE: 136 ms at 8 kHz on the Hosyond ESP32-S3 board with</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// 6 x 128 frames; tests/device/EchoMeasure measures it), then comes the room. The filter covers</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// TINYSIP_ECHO_TAIL_MS (128 ms); longer would cost too much. So the delay is measured while the call</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// runs: the loudness of the reference and of the microphone (in steps of 4 ms) are compared at delays</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// up to TINYSIP_ECHO_MAX_DELAY_MS, once a second, and the reference is given to the filter that much</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// later. When the delay changes, the filter starts learning again.</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">//</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// The canceller works on blocks of 128 samples (8 kHz) or 256 samples (16 kHz), the size of its FFT; a</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// call has frames of 20 ms. This class collects the samples into blocks, so the microphone&#39;s audio is</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// 16 ms later than without it.</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;TinySIP/SipConfig.h&quot;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#if TINYSIP_HAS_AUDIOTOOLS &amp;&amp; TINYSIP_USE_ECHO_CANCELLATION</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// microphone, before the microphone&#39;s audio is sent.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// What went to the speaker is the reference (played()); the microphone&#39;s audio is filtered with it</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">// (process()). Both are called at the pace of the audio.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//   - SipEchoCancellerBase: what SipMedia needs of a canceller. SipMedia::setEchoCanceller() (or</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//     Telephone::setEchoCanceller()) takes any of them. There is no default: the sketch defines the</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//     canceller and sets it, and only then can echo cancellation be turned on.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//   - SipAlignedEchoCanceller: finds the delay of the echo and gives the filter the reference that</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">//     much later. A subclass supplies the filter (cancelBlock()).</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//   - SipEchoCanceller: the MDF canceller of arduino-audio-tools (MDFEchoCancellation, the speexdsp</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//     algorithm), with an FFT of arduino-audio-tools that the sketch gives it (on an ESP32 the fastest</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//     is AudioESP32FFT of esp32-fft).</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">//   - SipLMSEchoCanceller (SipLMSEchoCanceller.h): an LMSEchoCancellationStream of arduino-audio-tools</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//     that the sketch defines.</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">//</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// The echo comes late: the audio waits in the speaker&#39;s and the microphone&#39;s buffers (the I2S DMA</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// buffers, I2S_BUFFER_COUNT x I2S_BUFFER_SIZE: 136 ms at 8 kHz on the Hosyond ESP32-S3 board with</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// 6 x 128 frames; tests/device/EchoMeasure measures it), then comes the room. A filter covers only a</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// short time (TINYSIP_ECHO_TAIL_MS for MDF); longer would cost too much. So the delay is measured while</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">// the call runs: the loudness of the reference and of the microphone (in steps of 4 ms) are compared at</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// delays up to TINYSIP_ECHO_MAX_DELAY_MS, once a second, and the reference is given to the filter that</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// much later. When the delay changes, the filter starts learning again.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">//</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// The audio is collected into blocks for the filter (MDF: 128 samples at 8 kHz, 256 at 16 kHz, the size</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// of its FFT), so the microphone&#39;s audio is one block later than without it.</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;AudioTools/AEC/MDFEchoCancellation.h&quot;</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;AudioTools/FFT/AudioRealFFT.h&quot;</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">namespace </span>tinysip {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"></span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> * @brief Removes the echo of the speaker from the microphone&#39;s audio (arduino-audio-tools MDF), after</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment"> * finding how late it comes.</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">class </span>SipEchoCanceller {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kTailMs = TINYSIP_ECHO_TAIL_MS;  <span class="comment">// the echo the filter covers</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kMaxDelayMs = TINYSIP_ECHO_MAX_DELAY_MS;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kMaxBlock = 256;  <span class="comment">// 16 ms at 16 kHz</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kStepMs = 4;    <span class="comment">// the loudness is compared in steps of 4 ms</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kSteps = (TINYSIP_ECHO_MAX_DELAY_MS + 1000) / kStepMs;  <span class="comment">// 1 s and the delays</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  ~SipEchoCanceller() { end(); }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"></span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">  /// Starts for a call with the sample rate 8000 or 16000; false when the memory is missing</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment"></span>  <span class="keywordtype">bool</span> begin(uint32_t sampleRate) {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    end();</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    rate_ = sampleRate;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    block_ = sampleRate &gt;= 16000 ? 256 : 128;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    step_ = sampleRate * kStepMs / 1000;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    maxDelay_ = sampleRate * kMaxDelayMs / 1000;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    histSize_ = maxDelay_ + kRefSize + kMaxBlock;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    hist_ = <span class="keyword">new</span> int16_t[histSize_];</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    refSteps_ = <span class="keyword">new</span> <span class="keywordtype">float</span>[kSteps];</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    micSteps_ = <span class="keyword">new</span> <span class="keywordtype">float</span>[kSteps];</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    fft_ = <span class="keyword">new</span> audio_tools::AudioRealFFT();</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">if</span> (!hist_ || !refSteps_ || !micSteps_ || !fft_) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      end();</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    memset(hist_, 0, <span class="keyword">sizeof</span>(int16_t) * histSize_);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">auto</span> cfg = fft_-&gt;defaultConfig(audio_tools::RXTX_MODE);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    cfg.length = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(block_);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    cfg.channels = 1;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    cfg.bits_per_sample = 16;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    cfg.sample_rate = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">if</span> (!fft_-&gt;begin(cfg)) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      end();</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> tail = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate * kTailMs / 1000);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    mdf_ = <span class="keyword">new</span> audio_tools::MDFEchoCancellation&lt;int16_t&gt;(tail, *fft_);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">if</span> (!mdf_) {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      end();</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    mdf_-&gt;reset();  <span class="comment">// creates its state: setSamplingRate() needs it</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">if</span> (!mdf_-&gt;getState()) {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      end();</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    mdf_-&gt;setSamplingRate(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate));</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    histWrite_ = 0;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    pending_ = 0;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    inFill_ = 0;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    outCount_ = block_;  <span class="comment">// one block of silence: process() always has the samples it was given</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    memset(out_, 0, <span class="keyword">sizeof</span>(int16_t) * block_);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    outPos_ = 0;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    delay_ = 0;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    found_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    memset(refSteps_, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>) * kSteps);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    memset(micSteps_, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>) * kSteps);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    stepPos_ = 0;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    stepFill_ = 0;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    stepsSinceCheck_ = 0;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    refSum_ = micSum_ = 0;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  }</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"></span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">  /// Frees the canceller</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment"></span>  <span class="keywordtype">void</span> end() {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keyword">delete</span> mdf_;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    mdf_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">delete</span> fft_;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    fft_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">delete</span>[] hist_;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    hist_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keyword">delete</span>[] refSteps_;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    refSteps_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keyword">delete</span>[] micSteps_;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    micSteps_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  }</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"></span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">  /// True after begin() worked</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment"></span>  <span class="keywordtype">bool</span> isActive()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> mdf_ != <span class="keyword">nullptr</span>; }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment"></span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="comment">  /// The delay of the echo that was found, in samples (0 before one is found)</span></div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment"></span>  <span class="keywordtype">size_t</span> delaySamples()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> delay_; }<span class="comment"></span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">  /// True once a delay was found</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="comment"></span>  <span class="keywordtype">bool</span> hasDelay()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> found_; }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment"></span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">  /// The audio that went to the speaker</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment"></span>  <span class="keywordtype">void</span> played(<span class="keyword">const</span> int16_t* s, <span class="keywordtype">size_t</span> n) {</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (!mdf_) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; n; i++) {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>      <span class="keywordflow">if</span> (pending_ == kRefSize) pending_--;  <span class="comment">// the microphone is behind: the oldest is not waited for</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      hist_[histWrite_] = s[i];</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      histWrite_ = (histWrite_ + 1) % histSize_;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>      pending_++;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  }</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment"></span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment">  /// Filters the microphone&#39;s audio in place (the result is one block later)</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment"></span>  <span class="keywordtype">void</span> process(int16_t* s, <span class="keywordtype">size_t</span> n) {</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">if</span> (!mdf_) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; n; i++) {</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>      in_[inFill_] = s[i];</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>      <span class="comment">// the reference sample at the same time (without the delay): for the loudness</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>      play_[inFill_] = takeReference();</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>      inFill_++;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>      <span class="keywordflow">if</span> (inFill_ == block_) {</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        runBlock();</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        inFill_ = 0;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>      }</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>      s[i] = pop();</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    }</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>  }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kRefSize = 4 * kMaxBlock;  <span class="comment">// the reference that waits for the microphone</span></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kOutSize = 2 * kMaxBlock;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>  audio_tools::AudioRealFFT* fft_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>  audio_tools::MDFEchoCancellation&lt;int16_t&gt;* mdf_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>  uint32_t rate_ = 8000;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>  <span class="keywordtype">size_t</span> block_ = 128;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>  <span class="comment">// the reference: the history of what was played; pending_ samples of it are not yet matched to the</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>  <span class="comment">// microphone. The sample matched to the microphone now is at histWrite_ - pending_.</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>  int16_t* hist_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>  <span class="keywordtype">size_t</span> histSize_ = 0;</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>  <span class="keywordtype">size_t</span> histWrite_ = 0;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>  <span class="keywordtype">size_t</span> pending_ = 0;</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  <span class="keywordtype">size_t</span> maxDelay_ = 0;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  <span class="keywordtype">size_t</span> delay_ = 0;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>  <span class="keywordtype">bool</span> found_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>  int16_t in_[kMaxBlock];</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  int16_t play_[kMaxBlock];  <span class="comment">// the reference at the time of each microphone sample (no delay)</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>  <span class="keywordtype">size_t</span> inFill_ = 0;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  int16_t out_[kOutSize];</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>  <span class="keywordtype">size_t</span> outPos_ = 0;</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  <span class="keywordtype">size_t</span> outCount_ = 0;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>  <span class="comment">// the loudness in steps of 4 ms, of the reference (without the delay) and of the microphone</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>  <span class="keywordtype">size_t</span> step_ = 32;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>  <span class="keywordtype">float</span>* refSteps_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>  <span class="keywordtype">float</span>* micSteps_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  <span class="keywordtype">size_t</span> stepPos_ = 0;</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keywordtype">size_t</span> stepFill_ = 0;</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>  <span class="keywordtype">size_t</span> stepsSinceCheck_ = 0;</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>  <span class="keywordtype">float</span> refSum_ = 0;</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>  <span class="keywordtype">float</span> micSum_ = 0;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  <span class="comment">// The reference sample matched to the microphone now (silence when nothing was played)</span></div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  int16_t takeReference() {</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordflow">if</span> (pending_ == 0) {  <span class="comment">// nothing played: silence goes into the history too</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>      hist_[histWrite_] = 0;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>      histWrite_ = (histWrite_ + 1) % histSize_;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>      <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keyword">const</span> int16_t v = hist_[(histWrite_ + histSize_ - pending_) % histSize_];</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    pending_--;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">return</span> v;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  }</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>  <span class="comment">// The reference sample that is `ago` samples older than the sample now matched to the microphone</span></div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  int16_t referenceAgo(<span class="keywordtype">size_t</span> ago)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordflow">return</span> hist_[(histWrite_ + 2 * histSize_ - pending_ - 1 - ago) % histSize_];</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>  }</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  <span class="keywordtype">void</span> runBlock() {</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="comment">// the reference of this block, delay_ samples earlier: its first sample is block_ - 1 + delay_ ago</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    int16_t play[kMaxBlock];</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) play[i] = referenceAgo(delay_ + block_ - 1 - i);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    int16_t clean[kMaxBlock];</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    mdf_-&gt;cancel(in_, play, clean);</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) out_[(outPos_ + outCount_ + i) % kOutSize] = clean[i];</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    outCount_ += block_;</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    loudness();</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>  }</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>  <span class="comment">// The loudness of this block in steps of 4 ms, and once a second the delay</span></div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>  <span class="keywordtype">void</span> loudness() {</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) {</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>      refSum_ += fabsf(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(play_[i]));</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>      micSum_ += fabsf(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(in_[i]));</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>      <span class="keywordflow">if</span> (++stepFill_ == step_) {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        refSteps_[stepPos_] = refSum_ / step_;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        micSteps_[stepPos_] = micSum_ / step_;</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        stepPos_ = (stepPos_ + 1) % kSteps;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        refSum_ = micSum_ = 0;</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        stepFill_ = 0;</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keywordflow">if</span> (++stepsSinceCheck_ &gt;= 1000 / kStepMs) {</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>          stepsSinceCheck_ = 0;</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>          findDelay();</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        }</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>      }</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    }</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  }</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>  <span class="comment">// Compares the last second of the microphone&#39;s loudness with the reference&#39;s at each delay</span></div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>  <span class="keywordtype">void</span> findDelay() {</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> window = 1000 / kStepMs;</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> maxLag = kMaxDelayMs / kStepMs;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="comment">// the microphone&#39;s last second, without its mean</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">float</span> micMean = 0;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) micMean += micSteps_[idx(k)];</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    micMean /= window;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordtype">float</span> micVar = 0;</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) {</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>      <span class="keyword">const</span> <span class="keywordtype">float</span> m = micSteps_[idx(k)] - micMean;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>      micVar += m * m;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    }</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordflow">if</span> (micVar &lt;= 0) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">float</span> best = 0;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordtype">size_t</span> bestLag = 0;</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> lag = 0; lag &lt;= maxLag; lag++) {</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>      <span class="keywordtype">float</span> refMean = 0;</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>      <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) refMean += refSteps_[idx(k + lag)];</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>      refMean /= window;</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>      <span class="keywordtype">float</span> c = 0, refVar = 0;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>      <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) {</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> r = refSteps_[idx(k + lag)] - refMean;</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        c += (micSteps_[idx(k)] - micMean) * r;</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        refVar += r * r;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>      }</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>      <span class="keywordflow">if</span> (refVar &lt;= 0) <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>      <span class="keyword">const</span> <span class="keywordtype">float</span> corr = c / sqrtf(micVar * refVar);</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>      <span class="keywordflow">if</span> (corr &gt; best) {</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        best = corr;</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        bestLag = lag;</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>      }</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    }</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordflow">if</span> (best &lt; 0.5f) <span class="keywordflow">return</span>;  <span class="comment">// the far end was silent, or the echo is not clear</span></div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="comment">// the filter starts a little before the echo: 8 ms</span></div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> lagSamples = bestLag * step_;</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> margin = 2 * step_;</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordtype">size_t</span> delay = lagSamples &gt; margin ? lagSamples - margin : 0;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">if</span> (delay &gt; maxDelay_) delay = maxDelay_;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> tail = rate_ * kTailMs / 1000;</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="comment">// a change within the filter&#39;s reach is left to the filter; a larger one starts it again</span></div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">if</span> (!found_ || delay + tail / 2 &lt; delay_ || delay &gt; delay_ + tail / 2) {</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>      delay_ = delay;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      found_ = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      mdf_-&gt;reset();</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  }</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>  <span class="comment">// The step k steps before the newest one</span></div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  <span class="keywordtype">size_t</span> idx(<span class="keywordtype">size_t</span> k)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (stepPos_ + 2 * kSteps - 1 - k) % kSteps; }</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  int16_t pop() {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordflow">if</span> (outCount_ == 0) <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">const</span> int16_t v = out_[outPos_];</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    outPos_ = (outPos_ + 1) % kOutSize;</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    outCount_--;</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">return</span> v;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>  }</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>};</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>}  <span class="comment">// namespace tinysip</span></div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;TinySIP/SipConfig.h&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#if TINYSIP_HAS_AUDIOTOOLS &amp;&amp; TINYSIP_USE_ECHO_CANCELLATION</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &quot;AudioTools/AEC/MDFEchoCancellation.h&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &quot;AudioTools/FFT/AudioFFT.h&quot;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">namespace </span>tinysip {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"></span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * @brief What SipMedia needs of an echo canceller (SipMedia::setEchoCanceller()).</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * begin() when a call starts, end() when it ends; between them played() with what went to the speaker</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> * and process() with the microphone&#39;s audio, which it filters in place.</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">class </span>SipEchoCancellerBase {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keyword">virtual</span> ~SipEchoCancellerBase() = <span class="keywordflow">default</span>;<span class="comment"></span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">  /// Starts for a call with the sample rate 8000 or 16000; false when it cannot (memory)</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> begin(uint32_t sampleRate) = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">  /// Frees what the call needed</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> end() = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">  /// True after begin() worked</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> isActive() <span class="keyword">const</span> = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">  /// The audio that went to the speaker</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> played(<span class="keyword">const</span> int16_t* s, <span class="keywordtype">size_t</span> n) = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">  /// Filters the microphone&#39;s audio in place</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> process(int16_t* s, <span class="keywordtype">size_t</span> n) = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>};</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment"></span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> * @brief An echo canceller that finds how late the echo comes and gives its filter the reference that</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * much later. A subclass supplies the filter.</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> * The subclass implements blockSamples(), startFilter(), stopFilter(), resetFilter(), tailSamples()</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> * and cancelBlock(); its destructor calls end().</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">class </span>SipAlignedEchoCanceller : <span class="keyword">public</span> SipEchoCancellerBase {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kMaxDelayMs = TINYSIP_ECHO_MAX_DELAY_MS;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kMaxBlock = 256;  <span class="comment">// 16 ms at 16 kHz</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kStepMs = 4;    <span class="comment">// the loudness is compared in steps of 4 ms</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kSteps = (TINYSIP_ECHO_MAX_DELAY_MS + 1000) / kStepMs;  <span class="comment">// 1 s and the delays</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  ~SipAlignedEchoCanceller()<span class="keyword"> override </span>{ freeBuffers(); }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">bool</span> begin(uint32_t sampleRate)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    end();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    rate_ = sampleRate;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    block_ = blockSamples(sampleRate);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (block_ == 0 || block_ &gt; kMaxBlock) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    step_ = sampleRate * kStepMs / 1000;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    maxDelay_ = sampleRate * kMaxDelayMs / 1000;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    histSize_ = maxDelay_ + kRefSize + kMaxBlock;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    hist_ = <span class="keyword">new</span> int16_t[histSize_];</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    refSteps_ = <span class="keyword">new</span> <span class="keywordtype">float</span>[kSteps];</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    micSteps_ = <span class="keyword">new</span> <span class="keywordtype">float</span>[kSteps];</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (!hist_ || !refSteps_ || !micSteps_ || !startFilter(sampleRate, block_)) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      end();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    memset(hist_, 0, <span class="keyword">sizeof</span>(int16_t) * histSize_);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    histWrite_ = 0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    pending_ = 0;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    inFill_ = 0;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    outCount_ = block_;  <span class="comment">// one block of silence: process() always has the samples it was given</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    memset(out_, 0, <span class="keyword">sizeof</span>(int16_t) * block_);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    outPos_ = 0;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    delay_ = 0;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    found_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    memset(refSteps_, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>) * kSteps);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    memset(micSteps_, 0, <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>) * kSteps);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    stepPos_ = 0;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    stepFill_ = 0;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    stepsSinceCheck_ = 0;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    refSum_ = micSum_ = 0;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    active_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="keywordtype">void</span> end()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">if</span> (active_ || hist_) stopFilter();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    active_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    freeBuffers();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="keywordtype">bool</span> isActive()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> active_; }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment"></span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment">  /// The delay of the echo that was found, in samples (0 before one is found)</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="comment"></span>  <span class="keywordtype">size_t</span> delaySamples()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> delay_; }<span class="comment"></span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">  /// True once a delay was found</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment"></span>  <span class="keywordtype">bool</span> hasDelay()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> found_; }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="keywordtype">void</span> played(<span class="keyword">const</span> int16_t* s, <span class="keywordtype">size_t</span> n)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">if</span> (!active_) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; n; i++) {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      <span class="keywordflow">if</span> (pending_ == kRefSize) pending_--;  <span class="comment">// the microphone is behind: the oldest is not waited for</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      hist_[histWrite_] = s[i];</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>      histWrite_ = (histWrite_ + 1) % histSize_;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>      pending_++;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment"></span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">  /// Filters the microphone&#39;s audio in place (the result is one block later)</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment"></span>  <span class="keywordtype">void</span> process(int16_t* s, <span class="keywordtype">size_t</span> n)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">if</span> (!active_) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; n; i++) {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>      in_[inFill_] = s[i];</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>      <span class="comment">// the reference sample at the same time (without the delay): for the loudness</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>      play_[inFill_] = takeReference();</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>      inFill_++;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>      <span class="keywordflow">if</span> (inFill_ == block_) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        runBlock();</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        inFill_ = 0;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>      }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>      s[i] = pop();</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  }</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> <span class="keyword">protected</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">  /// The samples of a block of the filter at the sample rate (at most kMaxBlock)</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">size_t</span> blockSamples(uint32_t sampleRate) <span class="keyword">const</span> = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="comment">  /// Creates the filter for a call; false when it cannot</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> startFilter(uint32_t sampleRate, <span class="keywordtype">size_t</span> block) = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="comment">  /// Frees the filter (also when startFilter() failed or was not called)</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> stopFilter() = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">  /// The delay changed: the filter starts learning again</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> resetFilter() = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="comment">  /// The length of the echo the filter covers after the delay, in samples</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">size_t</span> tailSamples() <span class="keyword">const</span> = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="comment">  /// Removes the echo of ref from mic (block samples each) into out</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> cancelBlock(<span class="keyword">const</span> int16_t* mic, <span class="keyword">const</span> int16_t* ref, int16_t* out, <span class="keywordtype">size_t</span> n) = 0;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  uint32_t sampleRate()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> rate_; }</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kRefSize = 4 * kMaxBlock;  <span class="comment">// the reference that waits for the microphone</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kOutSize = 2 * kMaxBlock;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>  <span class="keywordtype">bool</span> active_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  uint32_t rate_ = 8000;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>  <span class="keywordtype">size_t</span> block_ = 128;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>  <span class="comment">// the reference: the history of what was played; pending_ samples of it are not yet matched to the</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>  <span class="comment">// microphone. The sample matched to the microphone now is at histWrite_ - pending_.</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>  int16_t* hist_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  <span class="keywordtype">size_t</span> histSize_ = 0;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keywordtype">size_t</span> histWrite_ = 0;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>  <span class="keywordtype">size_t</span> pending_ = 0;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>  <span class="keywordtype">size_t</span> maxDelay_ = 0;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>  <span class="keywordtype">size_t</span> delay_ = 0;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  <span class="keywordtype">bool</span> found_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  int16_t in_[kMaxBlock];</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  int16_t play_[kMaxBlock];  <span class="comment">// the reference at the time of each microphone sample (no delay)</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  <span class="keywordtype">size_t</span> inFill_ = 0;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  int16_t out_[kOutSize];</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>  <span class="keywordtype">size_t</span> outPos_ = 0;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>  <span class="keywordtype">size_t</span> outCount_ = 0;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  <span class="comment">// the loudness in steps of 4 ms, of the reference (without the delay) and of the microphone</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  <span class="keywordtype">size_t</span> step_ = 32;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  <span class="keywordtype">float</span>* refSteps_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  <span class="keywordtype">float</span>* micSteps_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  <span class="keywordtype">size_t</span> stepPos_ = 0;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>  <span class="keywordtype">size_t</span> stepFill_ = 0;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>  <span class="keywordtype">size_t</span> stepsSinceCheck_ = 0;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>  <span class="keywordtype">float</span> refSum_ = 0;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  <span class="keywordtype">float</span> micSum_ = 0;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  <span class="keywordtype">void</span> freeBuffers() {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keyword">delete</span>[] hist_;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    hist_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keyword">delete</span>[] refSteps_;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    refSteps_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keyword">delete</span>[] micSteps_;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    micSteps_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>  }</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>  <span class="comment">// The reference sample matched to the microphone now (silence when nothing was played)</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>  int16_t takeReference() {</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">if</span> (pending_ == 0) {  <span class="comment">// nothing played: silence goes into the history too</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>      hist_[histWrite_] = 0;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>      histWrite_ = (histWrite_ + 1) % histSize_;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>      <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    }</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keyword">const</span> int16_t v = hist_[(histWrite_ + histSize_ - pending_) % histSize_];</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    pending_--;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">return</span> v;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>  }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  <span class="comment">// The reference sample that is `ago` samples older than the sample now matched to the microphone</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>  int16_t referenceAgo(<span class="keywordtype">size_t</span> ago)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">return</span> hist_[(histWrite_ + 2 * histSize_ - pending_ - 1 - ago) % histSize_];</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>  <span class="keywordtype">void</span> runBlock() {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="comment">// the reference of this block, delay_ samples earlier: its first sample is block_ - 1 + delay_ ago</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    int16_t play[kMaxBlock];</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) play[i] = referenceAgo(delay_ + block_ - 1 - i);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    int16_t clean[kMaxBlock];</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    cancelBlock(in_, play, clean, block_);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) out_[(outPos_ + outCount_ + i) % kOutSize] = clean[i];</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    outCount_ += block_;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    loudness();</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  }</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>  <span class="comment">// The loudness of this block in steps of 4 ms, and once a second the delay</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>  <span class="keywordtype">void</span> loudness() {</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_; i++) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>      refSum_ += fabsf(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(play_[i]));</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>      micSum_ += fabsf(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(in_[i]));</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>      <span class="keywordflow">if</span> (++stepFill_ == step_) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        refSteps_[stepPos_] = refSum_ / step_;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        micSteps_[stepPos_] = micSum_ / step_;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        stepPos_ = (stepPos_ + 1) % kSteps;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        refSum_ = micSum_ = 0;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        stepFill_ = 0;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">if</span> (++stepsSinceCheck_ &gt;= 1000 / kStepMs) {</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>          stepsSinceCheck_ = 0;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>          findDelay();</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>      }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>  }</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>  <span class="comment">// Compares the last second of the microphone&#39;s loudness with the reference&#39;s at each delay</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  <span class="keywordtype">void</span> findDelay() {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> window = 1000 / kStepMs;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> maxLag = kMaxDelayMs / kStepMs;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="comment">// the microphone&#39;s last second, without its mean</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordtype">float</span> micMean = 0;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) micMean += micSteps_[idx(k)];</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    micMean /= window;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordtype">float</span> micVar = 0;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>      <span class="keyword">const</span> <span class="keywordtype">float</span> m = micSteps_[idx(k)] - micMean;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>      micVar += m * m;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">if</span> (micVar &lt;= 0) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordtype">float</span> best = 0;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordtype">size_t</span> bestLag = 0;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> lag = 0; lag &lt;= maxLag; lag++) {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>      <span class="keywordtype">float</span> refMean = 0;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) refMean += refSteps_[idx(k + lag)];</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      refMean /= window;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>      <span class="keywordtype">float</span> c = 0, refVar = 0;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>      <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> k = 0; k &lt; window; k++) {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> r = refSteps_[idx(k + lag)] - refMean;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        c += (micSteps_[idx(k)] - micMean) * r;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        refVar += r * r;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>      }</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>      <span class="keywordflow">if</span> (refVar &lt;= 0) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>      <span class="keyword">const</span> <span class="keywordtype">float</span> corr = c / sqrtf(micVar * refVar);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>      <span class="keywordflow">if</span> (corr &gt; best) {</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        best = corr;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        bestLag = lag;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>      }</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">if</span> (best &lt; 0.5f) <span class="keywordflow">return</span>;  <span class="comment">// the far end was silent, or the echo is not clear</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="comment">// the filter starts a little before the echo: 8 ms</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> lagSamples = bestLag * step_;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> margin = 2 * step_;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordtype">size_t</span> delay = lagSamples &gt; margin ? lagSamples - margin : 0;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordflow">if</span> (delay &gt; maxDelay_) delay = maxDelay_;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> tail = tailSamples();</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="comment">// a change within the filter&#39;s reach is left to the filter; a larger one starts it again</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordflow">if</span> (!found_ || delay + tail / 2 &lt; delay_ || delay &gt; delay_ + tail / 2) {</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>      delay_ = delay;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>      found_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>      resetFilter();</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    }</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>  }</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>  <span class="comment">// The step k steps before the newest one</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>  <span class="keywordtype">size_t</span> idx(<span class="keywordtype">size_t</span> k)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (stepPos_ + 2 * kSteps - 1 - k) % kSteps; }</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>  int16_t pop() {</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keywordflow">if</span> (outCount_ == 0) <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keyword">const</span> int16_t v = out_[outPos_];</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    outPos_ = (outPos_ + 1) % kOutSize;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    outCount_--;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="keywordflow">return</span> v;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>  }</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>};</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="comment"></span> </div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="comment"> * @brief Removes the echo of the speaker from the microphone&#39;s audio with the MDF canceller of</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="comment"> * arduino-audio-tools (MDFEchoCancellation), after finding how late it comes.</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="comment"> * It covers TINYSIP_ECHO_TAIL_MS after the delay; blocks of 128 samples (8 kHz) or 256 (16 kHz). The</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="comment"> * sketch gives it the FFT:</span></div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="comment"> *   #include &quot;AudioTools/FFT/AudioESP32FFT.h&quot;  // esp32-fft: the fastest on an ESP32</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="comment"> *   audio_tools::AudioESP32FFT fft;          // or AudioRealFFT, AudioEspressifFFT</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="comment"> *   tinysip::SipEchoCanceller aec(fft);</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="comment"> *   ...</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="comment"> *   telephone.setEchoCanceller(aec);</span></div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="comment"> *   telephone.setEchoCancellation(true);</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="comment"> * The FFT must be correct for MDF: on an ESP32-S3 AudioESP32FFT, AudioRealFFT and AudioEspressifFFT</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="comment"> * are (docs/echo-cancellation.md).</span></div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><span class="keyword">class </span>SipEchoCanceller : <span class="keyword">public</span> SipAlignedEchoCanceller {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t kTailMs = TINYSIP_ECHO_TAIL_MS;  <span class="comment">// the echo the filter covers</span></div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span><span class="comment"></span> </div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="comment">  /// With the sketch&#39;s FFT (it must live as long as this)</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span><span class="comment"></span>  <span class="keyword">explicit</span> SipEchoCanceller(audio_tools::AudioFFTBase&amp; fft) : p_fft_(&amp;fft) {}</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>  ~SipEchoCanceller()<span class="keyword"> override </span>{ end(); }</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="comment"></span> </div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="comment">  /// The FFT from the next call on</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="comment"></span>  <span class="keywordtype">void</span> setFFT(audio_tools::AudioFFTBase&amp; fft) { p_fft_ = &amp;fft; }<span class="comment"></span></div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="comment">  /// The FFT it uses</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span><span class="comment"></span>  audio_tools::AudioFFTBase&amp; fft()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *p_fft_; }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>  <span class="keywordtype">size_t</span> blockSamples(uint32_t sampleRate)<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> sampleRate &gt;= 16000 ? 256 : 128; }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>  <span class="keywordtype">bool</span> startFilter(uint32_t sampleRate, <span class="keywordtype">size_t</span> block)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    audio_tools::AudioFFTBase* fft = p_fft_;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keyword">auto</span> cfg = fft-&gt;defaultConfig(audio_tools::RXTX_MODE);</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    cfg.length = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(block);  <span class="comment">// MDF&#39;s frame; it begins the FFT again with 2 x block</span></div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    cfg.channels = 1;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    cfg.bits_per_sample = 16;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    cfg.sample_rate = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keywordflow">if</span> (!fft-&gt;begin(cfg)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    fft_ = fft;</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> tail = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate * kTailMs / 1000);</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    mdf_ = <span class="keyword">new</span> audio_tools::MDFEchoCancellation&lt;int16_t&gt;(tail, *fft);</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="keywordflow">if</span> (!mdf_) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    mdf_-&gt;reset();  <span class="comment">// creates its state: setSamplingRate() needs it</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keywordflow">if</span> (!mdf_-&gt;getState()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    mdf_-&gt;setSamplingRate(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(sampleRate));</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>  }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>  <span class="keywordtype">void</span> stopFilter()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keyword">delete</span> mdf_;  <span class="comment">// ends the FFT&#39;s driver</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    mdf_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="keywordflow">if</span> (fft_ != <span class="keyword">nullptr</span>) fft_-&gt;end();</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    fft_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>  }</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span> </div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>  <span class="keywordtype">void</span> resetFilter()<span class="keyword"> override </span>{ mdf_-&gt;reset(); }</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>  <span class="keywordtype">size_t</span> tailSamples()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> sampleRate() * kTailMs / 1000; }</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>  <span class="keywordtype">void</span> cancelBlock(<span class="keyword">const</span> int16_t* mic, <span class="keyword">const</span> int16_t* ref, int16_t* out, <span class="keywordtype">size_t</span>)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    mdf_-&gt;cancel(mic, ref, out);</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>  }</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>  audio_tools::AudioFFTBase* p_fft_;          <span class="comment">// the sketch&#39;s</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>  audio_tools::AudioFFTBase* fft_ = <span class="keyword">nullptr</span>;  <span class="comment">// the one of this call</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>  audio_tools::MDFEchoCancellation&lt;int16_t&gt;* mdf_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>};</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>}  <span class="comment">// namespace tinysip</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span> </div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span><span class="preprocessor">#endif</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
