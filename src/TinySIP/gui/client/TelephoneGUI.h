@@ -1,7 +1,8 @@
 #pragma once
-// TelephoneGUI: the phone screen, drawn with TinyMaterialDesign. The logic (the SipClient, the
-// discovery of the phones, the settings and contacts files, the ringtone output) is Telephone,
-// which the screen uses.
+// TelephoneGUI: the phone screen, drawn with TinyMaterialDesign. It is a view: the logic of the phone
+// (the settings and contacts, the start of the SIP client, the calls, the presence and the text
+// messages, the SipClient, the discovery of the phones, the files, the ringtone) is the Telephone. The
+// screen can be created and destroyed while the telephone goes on (e.g. an app of TinyOS).
 //
 // The screen is the coordinator of its pages, in the way of the TimeServices app: one class per
 // page or dialog, each with its own widgets and layout, and a shared context (TelephoneContext.h).
@@ -48,17 +49,19 @@
 //   tinysip::TelephoneGUI<RGB565> phone(telephone);   // the screen
 //   void setup() {
 //     app.begin();
-//     phone.begin(app.screen(), Bounds(0, 0, app.width(), app.height()));
+//     phone.begin(app.screen(), Bounds(0, 0, app.width(), app.height()));  // begins the telephone too
 //     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 //   }
 //   void loop() {
-//     telephone.loop();
-//     phone.setWifiConnected(WiFi.status() == WL_CONNECTED);
-//     phone.update(millis());
+//     telephone.loop();                                     // the phone
+//     phone.setWifiConnected(WiFi.status() == WL_CONNECTED);  // the status bar and the telephone
+//     phone.update(millis());                               // the screen
 //     app.update();
 //   }
 //
-// The GUI installs the call state and registration callbacks of the client.
+// The telephone installs the callbacks of the client; the screen is its listener while it exists. A
+// telephone that outlives the screen (e.g. TinyOS) is begun and run by the sketch: telephone.begin(),
+// telephone.setWifiConnected() and telephone.loop(); the screen is created while the phone is shown.
 // Requires TinyMaterialDesign (and TinyGPU).
 
 #include <stddef.h>
@@ -100,24 +103,27 @@ namespace tinysip {
  * @brief The telephone screen.
  *
  * The telephone screen: the coordinator of the pages, the dialogs, the status
- * bar and the tabs of the phone.  It keeps the contacts and the settings in
- * step with the Telephone logic, and it is the public API of the screen:
- * begin(), update(), setWifiConnected(), and the files of the contacts and the
- * settings.
+ * bar and the tabs of the phone. It is a view of a Telephone (the logic, which
+ * goes on without the screen): it is the telephone's listener while it exists.
+ * Its public API is the one of the screen: begin(), update(),
+ * setWifiConnected(), and the files of the contacts and the settings (passed on
+ * to the telephone).
  */
 template <typename RGB_T = TINYMD_DEFAULT_RGB_T>
-class TelephoneGUI {
+class TelephoneGUI : public TelephoneListener {
  public:
-  /// Called after each change of the call state, once the screen has been updated (the GUI keeps the
-  /// client's own callback): e.g. for a log or a test driver
+  /// Called after each change of the call state, once the screen has been updated: e.g. for a log or a
+  /// test driver
   std::function<void(SipCallState, const String&)> onCallStateChanged;
 
-  /// The screen of the telephone. The logic (SIP client, discovery, files, ringtone) is the app's.
-  explicit TelephoneGUI(Telephone& app)
-      : app_(app),
-        client_(app.client()),
-        contacts_(std::string(), kTelephoneMaxContacts),
-        ctx_(app, client_, contacts_, state_),
+  /// The screen of a telephone: it shows the telephone's state when it begins and follows it until it is
+  /// destroyed. The sketch runs the telephone (telephone.loop()).
+  explicit TelephoneGUI(Telephone& telephone)
+      : telephone_(telephone),
+        client_(telephone.client()),
+        state_(telephone.state()),
+        contacts_(telephone.contacts()),
+        ctx_(telephone),
         addressItem_(""),
         phone_(ctx_),
         contactsPage_(ctx_),
@@ -129,63 +135,57 @@ class TelephoneGUI {
     ctx_.dial = [this](const std::string& number) { dial(number); };
     ctx_.updateTabs = [this]() { updateTabs(); };
     ctx_.showSettings = [this]() { showSettings(); };
-    ctx_.discover = [this]() { discoverContacts(); };
-    ctx_.applyConfig = [this](const PhoneConfig& cfg) { applyConfig(cfg); };
-    ctx_.previewRingtone = [this](int index, int volume) {
-      if (state_.callState != SipCallState::Idle) return;  // not over a call
-      app_.setRingtone(index, volume);
-      app_.previewRingtone();
-      app_.setRingtone(state_.config.ringtone, state_.config.ringVolume);  // the saved one rings the calls
-    };
-    ctx_.cancelSettings = [this]() {
-      if (state_.waitingServer) {
-        finishServerWait();  // Cancel ends the search: the phones call each other directly
-      } else {
-        showPage(settingsFrom_);  // back to the page the settings were opened from
-      }
-    };
-    ctx_.addContact = [this](const std::string& name) { return addContactName(name); };
+    ctx_.discover = [this]() { telephone_.discoverContacts(); };
+    ctx_.applyConfig = [this](const PhoneConfig& cfg) { telephone_.applyConfig(cfg); };
+    ctx_.previewRingtone = [this](int index, int volume) { telephone_.previewRingtone(index, volume); };
+    ctx_.cancelSettings = [this]() { telephone_.cancelSettings(); };
+    ctx_.addContact = [this](const std::string& name) { return telephone_.addContact(name); };
     ctx_.renameContact = [this](const std::string& oldName, const std::string& name) {
-      return renameContact(oldName, name);
+      return telephone_.renameContact(oldName, name);
     };
     ctx_.setContactNumbers = [this](const std::string& name, const std::vector<ContactNumber>& numbers) {
-      return setContactNumbers(name, numbers);
+      return telephone_.setContactNumbers(name, numbers);
     };
-    ctx_.deleteContact = [this](const std::string& name) { deleteContact(name); };
+    ctx_.deleteContact = [this](const std::string& name) { telephone_.deleteContact(name); };
   }
 
-  /// Shows the Wi-Fi state in the status bar. Call from loop(). The SIP client starts when the Wi-Fi
-  /// is connected and the settings are complete.
+  ~TelephoneGUI() override {
+    if (telephone_.listener() == this) {
+      // the unread messages are counted by the telephone again
+      if (begun_) telephone_.setUnread(messages_.unreadByConversation());
+      telephone_.setListener(nullptr);
+    }
+  }
+
+  TelephoneGUI(const TelephoneGUI&) = delete;
+  TelephoneGUI& operator=(const TelephoneGUI&) = delete;
+
+  /// The telephone: the logic of the phone
+  Telephone& telephone() { return telephone_; }
+
+  /// Shows the Wi-Fi state in the status bar and gives it to the telephone. Call from loop(). The SIP
+  /// client starts when the Wi-Fi is connected and the settings are complete.
   void setWifiConnected(bool connected) {
     statusBar_.wifi().setConnected(connected);
-    const bool came = connected && !state_.wifi;  // the WiFi came up just now
-    state_.wifi = connected;
-    (void)came;
-    if (connected && state_.waitingServer) tryStartFromDiscovery();
-    if (connected && !state_.clientStarted && state_.config.isComplete()) startClient();
+    telephone_.setWifiConnected(connected);
   }
 
   /// Finds the SIP server by mDNS. The discovered address is kept for runtime
   /// use but does not overwrite the user's server field.
-  bool discoverServer(uint32_t timeoutMs = 5000) {
-    String address;
-    if (!app_.discoverServer(address, timeoutMs)) return false;
-    state_.serverFound = true;
-    discoveredServerAddress_ = std::string(address.c_str());
-    return true;
-  }
+  bool discoverServer(uint32_t timeoutMs = 5000) { return telephone_.discoverServer(timeoutMs); }
 
   /// The telephone: the Phone tab and the calls (default on). Off, the phone has no Phone tab and
-  /// refuses the calls that come in (403); a tap on a contact writes a message instead. Call before begin().
+  /// refuses the calls that come in (403); a tap on a contact writes a message instead. Call before
+  /// begin() (and before the telephone's begin()).
   void setTelephoneActive(bool active) {
     if (begun_) {
       SIP_LOG_WARN("TelephoneGUI", "setTelephoneActive() after begin(): ignored");
       return;
     }
-    telephoneActive_ = active;
+    telephone_.setTelephoneActive(active);
   }
   /// True when the telephone (calls) is active.
-  bool isTelephoneActive() const { return telephoneActive_; }
+  bool isTelephoneActive() const { return telephone_.isTelephoneActive(); }
 
   /// Text messages: the Messages tab (default off). Off, a message that comes in gets 405. Call before
   /// begin(). See docs/text-messages.md.
@@ -194,10 +194,14 @@ class TelephoneGUI {
       SIP_LOG_WARN("TelephoneGUI", "setMessagesActive() after begin(): ignored");
       return;
     }
-    messagesActive_ = active;
+    telephone_.setMessagesActive(active);
   }
   /// True when text messages are active.
-  bool isMessagesActive() const { return messagesActive_; }
+  bool isMessagesActive() const { return telephone_.isMessagesActive(); }
+
+  /// The status bar at the top of the screen (the user name and the Wi-Fi; default shown). Hidden, the
+  /// pages start at the top of the area (e.g. when the system shows a status bar). Call before begin().
+  void setStatusBarVisible(bool visible) { statusBarVisible_ = visible; }
 
   /// The page ids of showPage() / openPage()
   static constexpr int kPagePhone = 0;
@@ -206,31 +210,32 @@ class TelephoneGUI {
   static constexpr int kPageLog = 3;
   static constexpr int kPageMessages = 4;
 
-  /// Lays the pages out in area and adds them to the screen. Call once in setup().
-  /// The settings page is shown when the configuration is not complete.
+  /// Lays the pages out in area and adds them to the screen, and shows the state of the telephone. Call
+  /// once. The settings page is shown when the configuration is not complete.
   void begin(tinymd::Screen<RGB_T>& screen, tinymd::Bounds area) {
     ctx_.screen = &screen;
     const int32_t x = area.x;
     const int32_t w = area.w;
     const int32_t tabH = 48;  // the tab bar at the bottom
-    const int32_t barH = tinymd::StatusBar<RGB_T>::kDefaultHeight;
+    const int32_t barH = statusBarVisible_ ? tinymd::StatusBar<RGB_T>::kDefaultHeight : 0;
     const int32_t y = area.y + barH;  // the pages start below the status bar
     const int32_t h = area.h - tabH - barH;
     const tinymd::Bounds pages(x, y, w, h);
 
     // ---- status bar (top, fixed): the phone's address on the left, Wi-Fi on the right
-    statusBar_.bounds = tinymd::Bounds(x, area.y, w, barH);
-    statusBar_.clock().setVisible(false);
-    statusBar_.bluetooth().setVisible(false);
-    statusBar_.battery().setVisible(false);
-    statusBar_.wifi().setStrength(4);
-    statusBar_.addLeft(addressItem_);
-    screen.addFixedWidget(statusBar_);
-
-    if (!telephoneActive_ && !messagesActive_) {
-      SIP_LOG_ERROR("TelephoneGUI", "neither the telephone nor the messages are active: the telephone is used");
-      telephoneActive_ = true;
+    if (statusBarVisible_) {
+      statusBar_.bounds = tinymd::Bounds(x, area.y, w, barH);
+      statusBar_.clock().setVisible(false);
+      statusBar_.bluetooth().setVisible(false);
+      statusBar_.battery().setVisible(false);
+      statusBar_.wifi().setStrength(4);
+      statusBar_.wifi().setConnected(telephone_.state().wifi);
+      statusBar_.addLeft(addressItem_);
+      screen.addFixedWidget(statusBar_);
     }
+
+    // a telephone that the sketch has not begun: the settings, the contacts and the messages of the last run
+    if (!telephone_.isBegun()) telephone_.begin();
     begun_ = true;
     // ---- the pages and the dialogs (each lays itself out in pages)
     phone_.begin(pages);
@@ -245,38 +250,14 @@ class TelephoneGUI {
     screen.addWidget(settings_.view);
     screen.addWidget(log_.view);
 
-    client_.onCallState([this](SipCallState callState, const String& peer) { onCallState(callState, peer); });
-    client_.onRegistration([this](bool ok, int code) { onRegistration(ok, code); });
-    client_.onPresence([this](const String&, bool) { contactsChanged(); });
-    client_.onDirectory([this](const std::vector<SipClient::UserEntry>& users) { updateDirectory(users); });
-    // the server has no user directory: the phone keeps its own contacts
-    client_.onDirectoryUnsupported([this]() { setContactsEditable(true); });
-    // "Calls from contacts only": a caller that is not in the contacts gets 403 and does not ring
-    client_.setIncomingFilter([this](const String& caller, IPAddress) {
-      if (!telephoneActive_) return false;  // no telephone: calls are refused
-      return !state_.config.contactsOnly || contacts_.isKnownCaller(std::string(caller.c_str()));
-    });
-
-    // text messages: listed on the Messages page; without it the client answers 405
-    if (messagesActive_) {
-      client_.onMessage([this](const String& from, const String& text) {
-        messages_.received(std::string(from.c_str()), std::string(text.c_str()));
-        updateTabs();  // the unread mark
-      });
-      client_.onMessageResult([this](const String& target, int code) {
-        messages_.result(std::string(target.c_str()), code);
-      });
-    }
-
     // ---- tab bar: selects the page. Phone and Messages only when they are active; Settings is opened
-    // from the Contacts menu, which leaves room for both
+    // from the menu of each page
     tabs_ = tinymd::TabBar<RGB_T>(tinymd::Bounds(x, y + h, w, tabH));
     tabPages_.clear();
-    if (telephoneActive_) tabPages_.push_back(kPagePhone);
-    if (messagesActive_) tabPages_.push_back(kPageMessages);
+    if (isTelephoneActive()) tabPages_.push_back(kPagePhone);
+    if (isMessagesActive()) tabPages_.push_back(kPageMessages);
     tabPages_.push_back(kPageContacts);
     tabPages_.push_back(kPageLog);
-    updateTabs();
     tabs_.onChange = [this](int index) {
       const int page = index >= 0 && index < static_cast<int>(tabPages_.size()) ? tabPages_[index] : kPagePhone;
       if (page == kPagePhone) {
@@ -288,54 +269,29 @@ class TelephoneGUI {
       }
     };
     screen.addWidget(tabs_);
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    attachDiscovery(&app_.discovery());  // the phones on the network are listed as contacts
-#endif
-    loadSettings();  // the settings and the addresses added by hand of the last run
-    loadContactsFile();
-    // the text messages are kept in their file (else in RAM, and lost at a restart)
-    if (messagesActive_ && app_.hasStorage() && messageFile_.begin()) messages_.setHistory(messageFile_);
-    showConfigInUse();  // the fields are created above, so they are filled here
+
+    // ---- the state of the telephone: from now on the screen follows it
+    messages_.setHistory(telephone_.history());
+    messages_.addUnread(telephone_.takeUnread());  // the messages that came in without a screen
+    telephone_.setListener(this);
+    updateTabs();
+    configChanged();
+    contactsModeChanged();
+    contactsChanged();
+    settings_.setWaiting(state_.waitingServer);
     refresh();
-    if (state_.config.isComplete() && state_.config.server.empty()) {
+    if (!state_.config.isComplete() || state_.waitingServer) {
       showSettings();
-      startServerWait();
-    } else if (state_.config.isComplete()) {
-      showPhone();
     } else {
-      showSettings();
+      showPhone();
     }
+    // a call that rings already (e.g. the screen was opened for it)
+    if (state_.callState != SipCallState::Idle) incoming_.update(state_.callState, peerNameOf(state_.peer));
   }
 
   /// Applies a configuration: shows the phone and starts the client. An incomplete
   /// configuration (no user or no password) keeps the settings page open.
-  void applyConfig(const PhoneConfig& cfg) {
-    app_.setRingtone(cfg.ringtone, cfg.ringVolume);
-    app_.setEchoCancellation(cfg.echoCancel);
-    if (state_.clientStarted && cfg.isComplete() && cfg.sameAccount(state_.config)) {
-      // only the ringtone, the calls or the echo setting changed: the SIP client keeps running
-      state_.config = cfg;
-      saveSettings();
-      showPhone();
-      return;
-    }
-    resetServerWait();
-    state_.config = cfg;
-    showConfigInUse();
-    saveSettings();
-    if (!state_.config.isComplete()) {
-      showSettings();
-      return;
-    }
-    if (state_.config.server.empty()) {
-      showSettings();
-      startServerWait();
-      return;
-    }
-    showPhone();
-    startClient();
-    contactsChanged();
-  }
+  void applyConfig(const PhoneConfig& cfg) { telephone_.applyConfig(cfg); }
 
   /// Shows the SIP log page (the last lines of the log)
   void showLog() { showPage(3); }
@@ -345,21 +301,13 @@ class TelephoneGUI {
 
   /// Edit mode of the contacts: an Edit icon next to each address (the numbers of a server row, the name
   /// and numbers of a manual one) and a Delete icon next to each manual address. Works in every mode.
-  void setContactsEditing(bool editing) {
-    state_.contactsEditing = editing;
-    contactsChanged();
-  }
+  void setContactsEditing(bool editing) { telephone_.setContactsEditing(editing); }
 
   /// Replaces the manual numbers of a contact (at most kMaxContactNumbers, each with a label). The
   /// server's extension and the number found by discovery are not changed. Returns false if the
   /// contact has no manual source or the list is too long.
   bool setContactNumbers(const std::string& name, const std::vector<ContactNumber>& numbers) {
-    const bool changed = contacts_.setManualNumbers(name, numbers);
-    if (changed) {
-      contactsChanged();
-      manualChanged();
-    }
-    return changed;
+    return telephone_.setContactNumbers(name, numbers);
   }
 
   /// Opens the list to pick the number of a contact to call (also used by the screenshot driver)
@@ -368,8 +316,13 @@ class TelephoneGUI {
   /// A tap on the row of a contact (as the Contacts page does): dials it, or lists its numbers
   void tapContact(size_t index) { contactsPage_.tap(index); }
 
-  /// Shows the incoming-call popup for peer, as an incoming call does (also used by the screenshot driver)
-  void showIncomingCall(const char* peer) { onCallState(SipCallState::Incoming, String(peer)); }
+  /// Shows the incoming-call popup for peer, as an incoming call does (used by the screenshot driver:
+  /// the screen only, no call)
+  void showIncomingCall(const char* peer) {
+    state_.callState = SipCallState::Incoming;
+    state_.peer = String(peer);
+    callStateChanged(SipCallState::Incoming, state_.peer);
+  }
 
   /// Shows a page: kPagePhone, kPageContacts, kPageSettings, kPageLog or kPageMessages (also used by the
   /// screenshot driver)
@@ -400,294 +353,64 @@ class TelephoneGUI {
   /// Edit (Edit shows an Edit and a Delete icon next to each address). The phone turns it on by
   /// itself when the server has no user directory; the application may call it too. While it is
   /// on, the phone's own list is shown and the directory of the server is not used.
-  void setContactsEditable(bool editable) {
-    state_.contactsEditable = editable;
-    state_.contactsEditing = false;
-    contactsPage_.layoutMenu();
-    if (!editable && state_.clientStarted && state_.registered) client_.subscribeDirectory();  // the server's list again
-    contactsChanged();
-  }
+  void setContactsEditable(bool editable) { telephone_.setContactsEditable(editable); }
 
   /// True while the contacts are kept in the phone (see setContactsEditable())
-  bool isContactEditable() const { return state_.contactsEditable; }
+  bool isContactEditable() const { return telephone_.isContactEditable(); }
 
-  /// Writes the addresses added by hand as {"contacts":[{"name":"bob","numbers":[{"label":"mobile",
-  /// "number":"bob-mobile"}, ...]}, ...]}; "numbers" is left out when the name is dialed. Keep this
-  /// document: it is the only copy of these addresses. Returns false when the output failed.
-  bool saveContacts(Print& out) const {
-    PrintJsonSink sink(out);
-    TinyJSON::Writer w(sink);
-    w.beginObject();
-    w.beginArray("contacts");
-    for (const PhoneContact& r : contacts_.rows()) {
-      if (!r.has(kSourceManual)) continue;
-      w.beginObject();
-      w.write("name", r.name.c_str());
-      if (!r.manual.empty()) {
-        w.beginArray("numbers");
-        for (const ContactNumber& n : r.manual) {
-          w.beginObject();
-          w.write("label", n.label.c_str());
-          w.write("number", n.number.c_str());
-          w.endObject();
-        }
-        w.endArray();
-      }
-      w.endObject();
-    }
-    w.endArray();
-    w.endObject();
-    return sink.isOk();
-  }
+  /// Writes the addresses added by hand (see Telephone::saveContacts())
+  bool saveContacts(Print& out) const { return telephone_.saveContacts(out); }
 
-  /// Adds the addresses of a document written by saveContacts() (the older form, names only, too).
-  /// Names that are not valid, are this phone's own, or do not fit are skipped and logged. Returns
-  /// false if the document is malformed. The rows keep the manual source.
-  bool loadContacts(const char* json, size_t length) {
-    /**
-     * @brief A contact read from the contacts document.
-     *
-     * A contact read from the contacts document, before it is added to the
-     * list.  A malformed entry is dropped without touching the list.
-     */
-    struct PendingContact {
-      std::string name;
-      bool hasName = false;
-      std::vector<ContactNumber> numbers;
-    };
-    std::vector<PendingContact> pending;
-    PendingContact contact;
-    ContactNumber number;
-    bool ok = true;
-    auto text = [](const TinyJSON::Value& v, std::string& out) {
-      char buf[TINYSIP_JSON_TEXT_MAX];
-      if (!v.decode(buf, sizeof(buf)).ok()) return false;
-      out = buf;
-      return true;
-    };
-    // a named lambda for each path (TinyJSON keeps a reference to it)
-    auto onName = [&](const TinyJSON::Value& v) {
-      if (contact.hasName || !text(v, contact.name)) {
-        ok = false;
-        return;
-      }
-      contact.hasName = true;
-    };
-    auto onLabel = [&](const TinyJSON::Value& v) {
-      if (!text(v, number.label)) ok = false;
-    };
-    auto onNumber = [&](const TinyJSON::Value& v) {
-      if (!text(v, number.number)) ok = false;
-    };
-    // fires at the start and the end of each element of "numbers"
-    auto onNumberEnd = [&](const TinyJSON::Value& v) {
-      if (v.type() == TinyJSON::Type::ObjectStart) {
-        number = ContactNumber();
-      } else if (v.type() == TinyJSON::Type::ObjectEnd) {
-        contact.numbers.push_back(number);
-        number = ContactNumber();
-      }
-    };
-    // fires at the start and the end of each contact
-    auto onContactEnd = [&](const TinyJSON::Value& v) {
-      if (v.type() == TinyJSON::Type::ObjectStart) {
-        contact = PendingContact();
-      } else if (v.type() == TinyJSON::Type::ObjectEnd) {
-        pending.push_back(contact);
-        contact = PendingContact();
-      }
-    };
-    TinyJSON::Reader reader;
-    reader.on("contacts[].name", onName);
-    reader.on("contacts[].numbers[].label", onLabel);
-    reader.on("contacts[].numbers[].number", onNumber);
-    reader.on("contacts[].numbers[]", onNumberEnd);
-    reader.on("contacts[]", onContactEnd);
-    if (!reader.parse(json, length).ok() || !ok) {
-      SIP_LOG_ERROR("TelephoneGUI", "contacts: malformed JSON");
-      return false;
-    }
-    for (const PendingContact& c : pending) {
-      // the own name has no manual row of its own, but its numbers (the own row exists from the settings)
-      const bool own = c.name == state_.config.user;
-      if (!c.hasName || !SipClient::isValidUserName(String(c.name.c_str())) ||
-          (!own && (!contacts_.canAdd(c.name) || !contacts_.add(c.name, kSourceManual)))) {
-        SIP_LOG_WARN("TelephoneGUI", "contact '" + String(c.name.c_str()) + "' not loaded");
-        continue;
-      }
-      std::vector<ContactNumber> list;
-      for (const ContactNumber& n : c.numbers) {
-        if (!n.number.empty() && list.size() < kMaxContactNumbers) list.push_back(n);
-      }
-      if (!list.empty()) contacts_.setManualNumbers(c.name, list);
-    }
-    if (state_.clientStarted) subscribeManualPresence();
-    contactsChanged();
-    return true;
-  }
+  /// Adds the addresses of a document written by saveContacts() (see Telephone::loadContacts())
+  bool loadContacts(const char* json, size_t length) { return telephone_.loadContacts(json, length); }
 
   /// Loads the contacts from a JSON document held in a String.
   bool loadContacts(const String& json) { return loadContacts(json.c_str(), json.length()); }
 
-  /// Writes the configuration as {"user":"...","password":"...","server":"...","number":"..."}. The password is
-  /// plain text in this document: store it on the device only. Returns false when the output failed.
-  bool saveConfig(Print& out) const {
-    PrintJsonSink sink(out);
-    TinyJSON::Writer w(sink);
-    w.beginObject();
-    w.write("user", state_.config.user.c_str());
-    w.write("password", state_.config.password.c_str());
-    w.write("server", state_.config.server.c_str());
-    w.write("number", state_.config.number.c_str());
-    w.write("ringtone", state_.config.ringtone);
-    w.write("ringVolume", state_.config.ringVolume);
-    w.write("contactsOnly", state_.config.contactsOnly);
-    w.write("echoCancel", state_.config.echoCancel);
-    w.endObject();
-    return sink.isOk();
-  }
+  /// Writes the configuration (see Telephone::saveConfig()). The password is plain text in this
+  /// document: store it on the device only.
+  bool saveConfig(Print& out) const { return telephone_.saveConfig(out); }
 
   /// Reads a document written by saveConfig() and shows it as the configuration in use. The client
   /// is not started: it starts when the Wi-Fi is connected and config().isComplete().
   /// Returns false, and keeps the current configuration, if the document is malformed.
-  bool loadConfig(const char* json, size_t length) {
-    PhoneConfig cfg;
-    bool ok = true;
-    auto text = [](const TinyJSON::Value& v, std::string& out) {
-      char buf[TINYSIP_JSON_TEXT_MAX];
-      if (!v.decode(buf, sizeof(buf)).ok()) return false;
-      out = buf;
-      return true;
-    };
-    // a named lambda for each key (TinyJSON keeps a reference to it)
-    auto onUser = [&](const TinyJSON::Value& v) {
-      if (!text(v, cfg.user)) ok = false;
-    };
-    auto onPassword = [&](const TinyJSON::Value& v) {
-      if (!text(v, cfg.password)) ok = false;
-    };
-    auto onServer = [&](const TinyJSON::Value& v) {
-      if (!text(v, cfg.server)) ok = false;
-    };
-    auto onNumber = [&](const TinyJSON::Value& v) {  // missing in the files of older versions
-      if (!text(v, cfg.number)) ok = false;
-    };
-    auto onRingtone = [&](const TinyJSON::Value& v) {
-      int32_t n = 0;
-      if (v.as(n)) cfg.ringtone = static_cast<int>(n);
-    };
-    auto onRingVolume = [&](const TinyJSON::Value& v) {
-      int32_t n = 0;
-      if (v.as(n)) cfg.ringVolume = static_cast<int>(n);
-    };
-    auto onContactsOnly = [&](const TinyJSON::Value& v) {
-      bool on = false;
-      if (v.as(on)) cfg.contactsOnly = on;
-    };
-    auto onEchoCancel = [&](const TinyJSON::Value& v) {
-      bool on = false;
-      if (v.as(on)) cfg.echoCancel = on;
-    };
-    TinyJSON::Reader reader;
-    reader.on("contactsOnly", onContactsOnly);
-    reader.on("echoCancel", onEchoCancel);
-    reader.on("user", onUser);
-    reader.on("password", onPassword);
-    reader.on("server", onServer);
-    reader.on("number", onNumber);
-    reader.on("ringtone", onRingtone);
-    reader.on("ringVolume", onRingVolume);
-    if (!reader.parse(json, length).ok() || !ok) {
-      SIP_LOG_ERROR("TelephoneGUI", "settings: malformed JSON");
-      return false;
-    }
-    state_.config = cfg;
-    app_.setRingtone(cfg.ringtone, cfg.ringVolume);
-    app_.setEchoCancellation(cfg.echoCancel);
-    showConfigInUse();
-    if (state_.config.isComplete()) showPhone();
-    return true;
-  }
+  bool loadConfig(const char* json, size_t length) { return telephone_.loadConfig(json, length); }
 
   /// Loads the settings from a JSON document held in a String.
   bool loadConfig(const String& json) { return loadConfig(json.c_str(), json.length()); }
 
   /// The one address list shown on the Contacts page (see SipContacts.h)
-  std::vector<PhoneContact> contactList() const { return contacts_.rows(); }
+  std::vector<PhoneContact> contactList() const { return telephone_.contactList(); }
 
   /// Adds an address to the contacts of the phone, in every mode. Returns false if the address is
   /// empty, not a valid user name, this phone's own, or already listed.
-  bool addContact(const String& address) { return addContactName(std::string(address.c_str())); }
+  bool addContact(const String& address) { return telephone_.addContact(std::string(address.c_str())); }
 
   /// The configuration in use (empty until one is applied)
-  const PhoneConfig& config() const { return state_.config; }
+  const PhoneConfig& config() const { return telephone_.config(); }
 
   /// Direct calls: there is no server. The contacts are then the phone's own list (editable) and
-  /// the phones found on the network are listed as well. Set to false when a server answers.
-  void setDirectMode(bool direct) {
-    state_.directMode = direct;
-    if (direct) {
-      setContactsEditable(true);
-    } else if (state_.contactsEditable) {
-      setContactsEditable(false);  // the server's list again
-    }
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    if (!direct && contacts_.forgetDiscovered()) contactsChanged();
-#endif
-    refresh();
-  }
+  /// the phones found on the network are listed too. Set to false when a server answers.
+  void setDirectMode(bool direct) { telephone_.setDirectMode(direct); }
 
   /// True when the calls go directly between the phones (no server).
-  bool isDirectMode() const { return state_.directMode; }
+  bool isDirectMode() const { return telephone_.isDirectMode(); }
   /// True while the phone looks for the SIP server by mDNS (the settings page shows "Waiting for SIP server")
-  bool isWaitingForServer() const { return state_.waitingServer; }
+  bool isWaitingForServer() const { return telephone_.isWaitingForServer(); }
 
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
   /// The phones found on the network by a PhoneDiscovery are listed as contacts, and tapping one dials
   /// it at its address. Call before the discovery's begin(), since the task uses the callbacks set here.
   /// nullptr stops listing them.
-  void attachDiscovery(PhoneDiscovery* discovery) {
-    discovery_ = discovery;
-    if (discovery == nullptr) {
-      if (contacts_.forgetDiscovered()) contactsChanged();
-      return;
-    }
-    // called from the discovery task; the list locks itself
-    discovery->onHeard([this](const PhoneInfo& phone) {
-      if (!state_.directMode) return;
-      contacts_.discovered(phone, millis());
-    });
-    discovery->onTime([this, discovery](uint32_t now) {
-      if (!state_.directMode) return;
-      contacts_.expireDiscovered(now, discovery->expireMs());
-    });
-    discovery->onStop([this]() { contacts_.forgetDiscovered(); });
-  }
+  void attachDiscovery(PhoneDiscovery* discovery) { telephone_.attachDiscovery(discovery); }
 #endif
 
-  /// Keeps the call timer running. Call from loop() with millis().
+  /// Keeps the call timer running and the pages up to date (the telephone runs in its loop()). Call from loop()
+  /// with millis().
   void update(uint32_t nowMs) {
     log_.tick(nowMs);
     settings_.tick(nowMs);
-    if (messagesActive_) messages_.tick(nowMs);
-    if (state_.waitingServer && state_.wifi) tryStartFromDiscovery();  // reads the answers, does not wait
-    // any answer of the server (a 401 too) shows that it is there: the registration may take a while
-    if (serverConnectUntilMs_ != 0 && client_.hasServerAnswered()) serverConnectUntilMs_ = 0;
-    if (serverConnectUntilMs_ != 0 && sipDue(nowMs, serverConnectUntilMs_)) startDirectFallback();
-    // the discovery task (or any other change) may have changed the list
-    if (contacts_.takeChanged()) contactsChanged();
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    // another phone on the network has our name: the status line says so
-    std::string usedBy;
-    PhoneInfo other;
-    if (discovery_ != nullptr && discovery_->isRunning() && discovery_->nameConflict(other)) {
-      usedBy = other.address.toString().c_str();
-    }
-    if (usedBy != state_.nameUsedBy) {
-      state_.nameUsedBy = usedBy;
-      refresh();
-    }
-#endif
+    if (isMessagesActive()) messages_.tick(nowMs);
     if (state_.callState == SipCallState::Connected && nowMs - lastTickMs_ >= 1000) {
       lastTickMs_ = nowMs;
       refresh();
@@ -703,14 +426,55 @@ class TelephoneGUI {
     refresh();
   }
 
+  // ---- TelephoneListener: what the telephone tells the screen
+
+  void phoneChanged() override { refresh(); }
+
+  void contactsChanged() override { contactsPage_.refresh(); }
+
+  void contactsModeChanged() override { contactsPage_.layoutMenu(); }
+
+  /// The own name (the status bar) and the settings fields show the configuration in use
+  void configChanged() override {
+    addressItem_.setText(state_.config.user.c_str());  // the SIP user name, at the left of the status bar
+    settings_.fill();
+  }
+
+  void waitingChanged(bool waiting) override { settings_.setWaiting(waiting); }
+
+  void showPhoneRequested() override { showPhone(); }
+
+  void showSettingsRequested() override { showSettings(); }
+
+  void settingsCancelled() override { showPage(settingsFrom_); }  // back to the page the settings were opened from
+
+  void callStateChanged(SipCallState callState, const String& peer) override {
+    if (callState == SipCallState::Connected) lastTickMs_ = state_.connectedAtMs;
+    incoming_.update(callState, peerNameOf(peer));
+    refresh();
+    if (onCallStateChanged) onCallStateChanged(callState, peer);
+  }
+
+  bool messageReceived(const std::string& from, const std::string& text) override {
+    if (!isMessagesActive()) return false;
+    messages_.received(from, text);
+    updateTabs();  // the unread mark
+    return true;
+  }
+
+  bool messageResult(const std::string& target, int code) override {
+    messages_.result(target, code);
+    return true;
+  }
+
  private:
   // ---- pages
 
   /// Shows one page (kPagePhone, kPageContacts, kPageSettings, kPageLog, kPageMessages) and selects its
   /// tab (none for Settings)
   void showPage(int index) {
-    if (index == kPagePhone && !telephoneActive_) index = kPageMessages;
-    if (index == kPageMessages && !messagesActive_) index = kPagePhone;
+    if (index == kPagePhone && !isTelephoneActive()) index = kPageMessages;
+    if (index == kPageMessages && !isMessagesActive()) index = kPagePhone;
     if (index != kPageSettings) settingsFrom_ = index;
     phone_.view.visible = index == kPagePhone;
     contactsPage_.view.visible = index == kPageContacts;
@@ -753,18 +517,10 @@ class TelephoneGUI {
 
   void showSettings() { settings_.show(); }
 
-  /// The own name (the contacts and the status bar) and the settings fields show the configuration in use
-  void showConfigInUse() {
-    contacts_.setOwn(state_.config.user);
-    addressItem_.setText(state_.config.user.c_str());  // the SIP user name, at the left of the status bar
-    settings_.fill();
-    contactsChanged();  // the own name is listed even before the server's directory knows it
-  }
-
   /// A dial display change: the number goes to the display and the phone page is shown. Without the
   /// telephone, the number becomes the address of a message.
   void dial(const std::string& number) {
-    if (!telephoneActive_) {
+    if (!isTelephoneActive()) {
       showPage(kPageMessages);
       messages_.writeTo(number);
       return;
@@ -778,306 +534,10 @@ class TelephoneGUI {
 
   void refresh() { phone_.refresh(); }
 
-  /// Called after the one list changed: the rows are shown again
-  void contactsChanged() { contactsPage_.refresh(); }
-
-  void manualChanged() { saveContactsFile(); }
-
-  // ---- calls
-
-  void onCallState(SipCallState callState, const String& peer) {
-    if (callState == SipCallState::Connected) {
-      state_.connectedAtMs = millis();
-      lastTickMs_ = state_.connectedAtMs;
-      state_.number.clear();  // the digits typed during the call are for a transfer
-    }
-    // an incoming call goes into the number to dial, so the caller can be called back; it is
-    // there again when the call has ended (a connected call uses the number for a transfer)
-    if (callState == SipCallState::Incoming) {
-      callbackNumber_ = callbackTarget(peer);
-      state_.number = callbackNumber_;
-    } else if (callState == SipCallState::Idle && !callbackNumber_.empty()) {
-      state_.number = callbackNumber_;
-      callbackNumber_.clear();
-    }
-    state_.callState = callState;
-    state_.peer = peer;
-    // the ringtone of an incoming call, the ringback while the other phone rings
-    app_.ringing(callState == SipCallState::Incoming || callState == SipCallState::Ringing,
-                 callState == SipCallState::Incoming);
-    incoming_.update(callState, peerNameOf(peer));
-    refresh();
-    if (onCallStateChanged) onCallStateChanged(callState, peer);
-  }
-
-  /// What dials the caller of the incoming call: through the server its name (the server routes it),
-  /// else its Contact address with the port ("alice@10.0.0.5:5062"). The display shows the name only.
-  std::string callbackTarget(const String& peer) const {
-    if (!state_.directMode && !client_.isDirectCall()) return peerNameOf(peer);
-    String target = client_.peerContact();
-    if (target.length() == 0) target = peer;
-    if (target.startsWith("sip:")) target = target.substring(4);
-    const int semi = target.indexOf(';');  // no URI parameters (;transport=udp)
-    if (semi >= 0) target = target.substring(0, semi);
-    return std::string(target.c_str());
-  }
-
-  void onRegistration(bool ok, int code) {
-    if (serverConnectUntilMs_ != 0) {
-      serverConnectUntilMs_ = 0;  // the server answered (or the REGISTER timed out): no more deadline
-      if (!ok && code == 408) {  // no answer at all: the server cannot be reached
-        startDirectFallback();
-        return;
-      }
-    }
-    state_.registered = ok;
-    state_.registrationCode = code;
-    if (ok) {
-      // The server pushes the directory after SUBSCRIBE (a server without it: onDirectoryUnsupported)
-      client_.subscribeDirectory();
-      subscribeManualPresence();  // the addresses added by hand (the ones subscribed already are kept)
-    }
-    refresh();
-  }
-
-  /// Starts the SIP client with the configuration in use, once the Wi-Fi is connected: through a
-  /// server (from the settings, else found by mDNS) or with direct calls. The contacts are subscribed again.
-  void startClient() {
-    if (!state_.wifi) return;
-    PhoneConfig cfg = state_.config;
-    if (cfg.server.empty()) {
-      if (!discoveredServerAddress_.empty()) {
-        cfg.server = discoveredServerAddress_;
-      } else if (!state_.serverSearchDone) {
-        if (!state_.waitingServer) {
-          startServerWait();
-          showSettings();
-        }
-        return;
-      }
-      // else the search is over without a server: direct calls (or the fallback server)
-    }
-    // the GUI has looked for the server already: Telephone does not search again
-    const bool server = app_.begin(cfg, false);
-    setDirectMode(!server);
-    // the server must answer the REGISTER in time, else the phones call each other directly
-    serverConnectUntilMs_ = server ? (millis() + TINYSIP_SERVER_CONNECT_MS) | 1 : 0;
-    clientStarted();
-  }
-
-  /// The server of the client does not answer: the client starts again with direct calls, and the
-  /// phones on the network are found by the phone discovery
-  void startDirectFallback() {
-    serverConnectUntilMs_ = 0;
-    SIP_LOG_WARN("TelephoneGUI", "the SIP server does not answer: direct calls between the phones");
-    state_.registered = false;
-    state_.registrationCode = 0;
-    app_.beginDirect(state_.config);
-    setDirectMode(true);
-    clientStarted();
-  }
-
-  /// The state after the client was started (through a server or direct)
-  void clientStarted() {
-    state_.clientStarted = true;
-    state_.waitingServer = false;
-    settings_.setWaiting(false);
-    contacts_.clearSubscribed();  // a new client has no subscriptions
-    // through a server the presence is subscribed once registered (onRegistration): at the start
-    // only the REGISTER goes out, a burst of packets is dropped by the ESP32 while it resolves the
-    // server's address (and is then sent twice, with the retransmission)
-    if (state_.directMode) subscribeManualPresence();
-    contactsChanged();
-  }
-
-  /// Starts looking for the SIP server by mDNS (the settings have no server address). The search
-  /// runs from update() and lasts at most TINYSIP_SERVER_DISCOVERY_MS from when the Wi-Fi is up.
-  void startServerWait() {
-    state_.waitingServer = true;
-    state_.serverFound = false;
-    state_.serverSearchDone = false;
-    discoveredServerAddress_.clear();
-    state_.clientStarted = false;
-    nextServerDiscoverAtMs_ = millis();
-    serverWaitUntilMs_ = 0;  // set at the first query: the time without Wi-Fi does not count
-    settings_.setWaiting(true);
-  }
-
-  /// Stops the search without starting the client (a new configuration is applied)
-  void resetServerWait() {
-    serverConnectUntilMs_ = 0;  // the client starts again with the new configuration
-    state_.waitingServer = false;
-    state_.serverSearchDone = false;
-    settings_.setWaiting(false);
-    nextServerDiscoverAtMs_ = 0;
-    serverWaitUntilMs_ = 0;
-    discoveredServerAddress_.clear();
-    app_.stopServerSearch();
-  }
-
-  /// Ends the search without a server (timed out or cancelled): the client starts in direct mode,
-  /// and the phones on the network are found by the phone discovery
-  void finishServerWait() {
-    app_.stopServerSearch();
-    state_.waitingServer = false;
-    state_.serverSearchDone = true;
-    settings_.setWaiting(false);
-    discoveredServerAddress_.clear();
-    SIP_LOG_INFO("TelephoneGUI", "no SIP server found: direct calls between the phones");
-    showPhone();
-    startClient();  // waits for the Wi-Fi when it is not connected (setWifiConnected)
-  }
-
-  /// One mDNS query for the server: starts the client when it answers, else goes on until the deadline
-  /// One step of the server search (from update(), does not wait): the mDNS query is sent every
-  /// kServerQueryMs, the answers are read as they arrive. The client starts with the server found,
-  /// or without a server once TINYSIP_SERVER_DISCOVERY_MS have passed.
-  void tryStartFromDiscovery() {
-    if (!state_.waitingServer || !state_.wifi) return;
-    const uint32_t now = millis();
-    if (serverWaitUntilMs_ == 0) serverWaitUntilMs_ = (now + TINYSIP_SERVER_DISCOVERY_MS) | 1;
-    if (sipDue(now, nextServerDiscoverAtMs_)) {
-      app_.startServerSearch();  // again: a query or its answer may have been lost
-      nextServerDiscoverAtMs_ = now + kServerQueryMs;
-    }
-    String address;
-    if (app_.pollServerSearch(address)) {
-      app_.stopServerSearch();
-      state_.serverFound = true;
-      discoveredServerAddress_ = std::string(address.c_str());
-      SIP_LOG_INFO("TelephoneGUI", "server discovered: starting SIP client");
-      state_.waitingServer = false;
-      settings_.setWaiting(false);
-      showPhone();
-      startClient();
-      return;
-    }
-    if (sipDue(now, serverWaitUntilMs_)) finishServerWait();
-  }
-
-
-  // ---- contacts
-
-  /// The users of the server go into the one list as the server source. This phone's own number from
-  /// the server is what discovery sends.
-  void updateDirectory(const std::vector<SipClient::UserEntry>& users) {
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    if (state_.directMode) {
-      const std::string own(state_.config.user.c_str());
-      for (const auto& u : users) {
-        if (discovery_ && std::string(u.name.c_str()) == own) discovery_->setNumber(u.number);
-      }
-    }
-#endif
-    if (contacts_.setDirectory(users)) contactsChanged();
-  }
-
-  bool isSubscribed(const std::string& name) const {
-    for (const auto& r : contacts_.rows()) {
-      if (r.name == name) return r.subscribed;
-    }
-    return false;
-  }
-
-  /// Presence is subscribed for a manual address once (the row remembers it)
-  void subscribePresence(const std::string& name) {
-    if (!state_.clientStarted || !contacts_.has(name, kSourceManual) || isSubscribed(name)) return;
-    client_.subscribe(String(name.c_str()));
-    contacts_.setSubscribed(name, true);
-  }
-
-  void unsubscribePresence(const std::string& name) {
-    if (!state_.clientStarted || !isSubscribed(name)) return;
-    client_.unsubscribe(String(name.c_str()));
-    contacts_.setSubscribed(name, false);
-  }
-
-  void subscribeManualPresence() {
-    // subscribePresence() only sets a flag on a row, so the copy stays right
-    const std::vector<PhoneContact> rows = contacts_.rows();
-    for (const auto& r : rows) {
-      if (r.has(kSourceManual)) subscribePresence(r.name);
-    }
-  }
-
-  /// Adds a manual address (the Add dialog and the file); false when it is not valid, own or listed already
-  bool addContactName(const std::string& name) {
-    if (contactProblem(name, "", state_.config.user, contacts_) != nullptr || !contacts_.add(name, kSourceManual)) {
-      SIP_LOG_WARN("TelephoneGUI", "contact '" + String(name.c_str()) + "' not added");
-      return false;
-    }
-    subscribePresence(name);
-    contactsChanged();
-    manualChanged();
-    return true;
-  }
-
-  /// Renames a manual row: the manual source moves to the new name
-  bool renameContact(const std::string& oldName, const std::string& name) {
-    if (!contacts_.has(oldName, kSourceManual) ||
-        contactProblem(name, oldName, state_.config.user, contacts_) != nullptr) {
-      return false;
-    }
-    unsubscribePresence(oldName);
-    contacts_.remove(oldName, kSourceManual);
-    contacts_.add(name, kSourceManual);
-    subscribePresence(name);
-    contactsChanged();
-    manualChanged();
-    return true;
-  }
-
-  /// Takes the manual source from a row; the row stays if the server or discovery still has it
-  void deleteContact(const std::string& name) {
-    const bool wasManual = contacts_.has(name, kSourceManual);
-    unsubscribePresence(name);
-    contacts_.remove(name, kSourceManual);
-    contactsChanged();
-    if (wasManual) manualChanged();
-  }
-
-  /// Discover: the server's and the discovered addresses are deleted, the manual ones stay. Then the
-  /// server sends its directory again and discovery asks the phones, so both come back in the list.
-  void discoverContacts() {
-    bool requested = false;
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-    if (state_.directMode && discovery_) {
-      discovery_->browseNow();
-      requested = true;
-    }
-#endif
-    if (state_.clientStarted && state_.registered && client_.refreshDirectory()) requested = true;
-    if (!requested) {
-      SIP_LOG_WARN("TelephoneGUI", "Discover skipped: no directory/discovery source available");
-      return;
-    }
-    if (contacts_.dropNonManual()) contactsChanged();
-  }
-
-  // ---- files: the settings and the addresses added by hand are kept in the files of the application's storage
-
-  void loadSettings() {
-    std::string text;
-    if (app_.readFile(Telephone::CONFIG_FILE, text)) loadConfig(text.c_str(), text.size());
-  }
-
-  void saveSettings() {
-    app_.writeFile(Telephone::CONFIG_FILE, [this](Print& out) { saveConfig(out); });
-  }
-
-  void loadContactsFile() {
-    std::string text;
-    if (app_.readFile(Telephone::CONTACTS_FILE, text)) loadContacts(text.c_str(), text.size());
-  }
-
-  void saveContactsFile() {
-    app_.writeFile(Telephone::CONTACTS_FILE, [this](Print& out) { saveContacts(out); });
-  }
-
-  Telephone& app_;
+  Telephone& telephone_;
   SipClient& client_;
-  TelephoneState state_;     // the phone's state, shared with the pages
-  ContactList contacts_;     // the one address list
+  TelephoneState& state_;   // the phone's state (the telephone's), shared with the pages
+  ContactList& contacts_;   // the one address list (the telephone's)
   TelephoneContext<RGB_T> ctx_;
   tinymd::StatusBar<RGB_T> statusBar_;
   tinymd::StatusIconItem<RGB_T> addressItem_;  // the SIP user name
@@ -1087,29 +547,14 @@ class TelephoneGUI {
   SettingsPage<RGB_T> settings_;
   LogPage<RGB_T> log_;
   MessagesPage<RGB_T> messages_;
-  // the text messages of the Messages page, in the file of the storage
-  SipFileMessageHistory<decltype(SD_MMC)> messageFile_{SD_MMC, Telephone::MESSAGES_FILE,
-                                                       MessagesPage<RGB_T>::kMaxMessages,
-                                                       MessagesPage<RGB_T>::kMaxConversations};
   IncomingCallDialog<RGB_T> incoming_;
-  bool telephoneActive_ = true;   // setTelephoneActive()
-  bool messagesActive_ = false;   // setMessagesActive()
   bool begun_ = false;
+  bool statusBarVisible_ = true;  // setStatusBarVisible()
   std::vector<int> tabPages_;     // the page of each tab
   int settingsFrom_ = kPagePhone;  // the page shown before the settings: Cancel goes back to it
   bool tabsMarked_ = false;       // the Messages tab shows the unread mark
   bool tabsBuilt_ = false;
-#if defined(TINYSIP_HAS_PHONE_DISCOVERY)
-  PhoneDiscovery* discovery_ = nullptr;  // attachDiscovery()
-#endif
   uint32_t lastTickMs_ = 0;  // the last refresh of the call timer
-  uint32_t nextServerDiscoverAtMs_ = 0;
-  std::string callbackNumber_;  // the caller of the incoming call, dialed by Call afterwards
-  uint32_t serverWaitUntilMs_ = 0;  // the end of the server search (0: not started)
-  uint32_t serverConnectUntilMs_ = 0;  // the server must answer the REGISTER by then (0: answered or direct)
-  static constexpr uint32_t kServerQueryMs = 1000;  // the mDNS query is repeated this often while searching
-  std::string discoveredServerAddress_;
 };
 
 }  // namespace tinysip
-

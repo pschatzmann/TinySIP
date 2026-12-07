@@ -6,14 +6,13 @@
 #include <stdint.h>
 #include <TinyMaterialDesign.h>
 
+#include "TinySIP/client/Telephone.h"  // kTelephoneMaxContacts
+
 #include <algorithm>
 
 #include "TinySIP/client/SipContacts.h"
 
 namespace tinysip {
-
-/// Users shown on the Contacts page (more are ignored)
-constexpr size_t kTelephoneMaxContacts = 16;
 
 /// The side margin of the pages (px)
 constexpr int32_t kTelephoneMargin = 8;

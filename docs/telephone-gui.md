@@ -39,15 +39,58 @@ void loop() {
 }
 ```
 
-The screen starts the client itself: once the Wi-Fi is connected and the settings are complete, it calls
-`Telephone::begin` (see `examples/TelephoneGUI`). The GUI installs the client's call state,
-registration and directory callbacks.
+`Telephone` is the phone; the screen is only its view. `phone.begin()` begins the telephone when the
+sketch has not (it reads the settings, the contacts and the messages of the last run); the client
+starts once the Wi-Fi is connected and the settings are complete. `telephone.loop()` runs the phone,
+`phone.update()` only the screen.
+
+### The phone without a screen
+
+`Telephone` (`src/TinySIP/client/Telephone.h`) is the whole phone: the SIP client, the settings, the
+contacts (and their files), the start of the client (waiting for the server's mDNS announcement, the
+direct fallback), the call and registration callbacks, presence, the text messages and their history,
+the ringtone and the audio. It needs no display, so the phone can run in the background and a screen
+can come and go: `TelephoneGUI` is only its view (a `TelephoneListener`).
+
+```cpp
+Telephone telephone(audio, audio);
+TelephoneGUI<RGB565>* gui = nullptr;   // created only while the phone is shown
+
+void setup() {
+  telephone.setMessagesActive(true);
+  telephone.onCallStateChanged = [](SipCallState state, const String& peer) {
+    if (state == SipCallState::Incoming) { /* switch the screen on, show the phone */ }
+  };
+  telephone.begin();  // the settings, the contacts and the messages of the last run
+}
+void loop() {
+  telephone.setWifiConnected(WiFi.status() == WL_CONNECTED);
+  telephone.loop();
+  if (gui) gui->update(millis());
+}
+void showPhone() {
+  gui = new TelephoneGUI<RGB565>(telephone);  // attaches to the running telephone
+  gui->begin(screen, bounds);
+}
+void hidePhone() { delete gui; gui = nullptr; }  // the telephone goes on
+```
+
+- Without a view a text message that comes in goes to the history and counts as unread
+  (`unreadCount()`); the next view shows the unread marks.
+- `onAudioActive(bool)`: the ringtone or a call starts or ends, so a host can stop other sounds.
+- `TelephoneGUI::setStatusBarVisible(false)` leaves out the status bar, when the host shows the time
+  and the Wi-Fi itself.
+
+`Telephone` has a few hooks for hosts that own the audio and the files:
+`setAudioStarted(true)` (the host has begun the codec in `RXTX_MODE`; the telephone does not begin it
+again), `isRinging()` and `setStorageFolder("/.tinyos/phone")` (the folder of the settings, contacts
+and messages). The [TinyOS](https://github.com/pschatzmann/TinyOS) Phone app uses them.
 
 ### Structure of the screen
 
 The screen follows the TimeServices app: one class per page or dialog, each with its own widgets
-and layout. `TelephoneGUI` is the coordinator: it owns the status bar, the tabs, the client's events
-and the contacts' logic, and it keeps the public API (the sketch and the tests use it).
+and layout. `TelephoneGUI` is the coordinator of the screen: it owns the status bar and the tabs, forwards the
+actions to the `Telephone` and keeps the public API (the sketch and the tests use it).
 
 | Class (header in `src/tinysip/`) | Shows |
 | --- | --- |

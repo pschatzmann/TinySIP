@@ -43,8 +43,8 @@ class MessagesPage {
   /// The page: TelephoneGUI adds it to the screen
   tinymd::Container<RGB_T> view;
 
-  static constexpr size_t kMaxConversations = 10;
-  static constexpr size_t kMaxMessages = 30;  // per conversation
+  static constexpr size_t kMaxConversations = Telephone::kMaxConversations;
+  static constexpr size_t kMaxMessages = Telephone::kMaxMessages;  // per conversation
 
   /// One message of a conversation
   using Message = SipChatMessage;
@@ -147,10 +147,11 @@ class MessagesPage {
 
   /// The answer to a message sent to target: the oldest of its messages that is still sending
   void result(const std::string& target, int code) {
-    for (size_t i = 0; i < pending_.size(); i++) {
-      if (pending_[i].second != target) continue;
-      const uint32_t id = pending_[i].first;
-      pending_.erase(pending_.begin() + static_cast<long>(i));
+    auto& pending = ctx_.telephone.pendingMessages();  // kept by the telephone: answers come without a screen too
+    for (size_t i = 0; i < pending.size(); i++) {
+      if (pending[i].second != target) continue;
+      const uint32_t id = pending[i].first;
+      pending.erase(pending.begin() + static_cast<long>(i));
       if (id != 0) history_->setCode(id, code);
       for (auto& m : open_) {
         if (m.id == id) m.code = code;
@@ -227,7 +228,7 @@ class MessagesPage {
     m.code = sent ? 0 : -1;
     if (sent) text_.setText("");
     const uint32_t id = addMessage(m).order;
-    if (sent) pending_.push_back({id, m.address});
+    if (sent) ctx_.telephone.pendingMessages().push_back({id, m.address});
     keyboard_.hide();
     text_.blur();
     layout();
@@ -244,6 +245,25 @@ class MessagesPage {
     size_t n = 0;
     for (const auto& c : conversations_) n += c.unread;
     return n;
+  }
+
+  /// The unread counts of each conversation (by name): given to the telephone when the screen goes
+  std::vector<std::pair<std::string, size_t>> unreadByConversation() const {
+    std::vector<std::pair<std::string, size_t>> out;
+    for (const auto& c : conversations_) {
+      if (c.unread > 0) out.push_back({c.name, c.unread});
+    }
+    return out;
+  }
+
+  /// Adds the messages that came in while no screen counted them (see Telephone::takeUnread())
+  void addUnread(const std::vector<std::pair<std::string, size_t>>& unread) {
+    for (const auto& u : unread) {
+      for (auto& c : conversations_) {
+        if (SipMessageHistory::samePeer(c.name, u.first)) c.unread += u.second;
+      }
+    }
+    layout();
   }
 
   /// The page is shown: the open conversation is read
@@ -563,7 +583,6 @@ class MessagesPage {
   SipMessageHistory* history_ = &ramHistory_;
   std::vector<Conversation> conversations_;  // the rows of the list
   std::vector<Message> open_;                // the messages of the open conversation
-  std::vector<std::pair<uint32_t, std::string>> pending_;  // the messages sending: id and address
   std::string currentName_;  // the open conversation ("" with the list, or a new one)
   bool chatOpen_ = false;
   uint32_t lastListMs_ = 0;

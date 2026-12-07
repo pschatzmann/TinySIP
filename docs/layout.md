@@ -22,7 +22,7 @@ src/tinysip/
     SipClient.h          user agent
     SipPhones.h          discovery of the phones (mDNS, optional)
     SipContacts.h        the contact list
-    Telephone.h          the telephone logic: client, discovery, files, ringtone (AudioTools, optional)
+    Telephone.h          the telephone without a screen: client, settings, contacts, messages, discovery, files, ringtone
   server/                the SIP server and its audio features
     SipServer.h          registrar and proxy
     SipIvr.h             auto reply media: recording, key input and audio relay (AudioTools, optional)
