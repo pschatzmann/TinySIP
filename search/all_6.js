@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['guitioni2sstream_0',['GuitionI2SStream',['../classtinysip_1_1GuitionI2SStream.html',1,'tinysip']]],
-  ['guitionp4audiostream_1',['guitionp4audiostream',['../classtinysip_1_1GuitionP4AudioStream.html',1,'tinysip::GuitionP4AudioStream'],['../classtinysip_1_1GuitionP4AudioStream.html#a4dcb62d337056875e2ccc6101a1041e0',1,'tinysip::GuitionP4AudioStream::GuitionP4AudioStream()']]]
+  ['guitionesp32p4board_0',['GuitionESP32P4Board',['../classtinysip_1_1GuitionESP32P4Board.html',1,'tinysip']]],
+  ['guitionesp32s3board_1',['GuitionESP32S3Board',['../classtinysip_1_1GuitionESP32S3Board.html',1,'tinysip']]]
 ];

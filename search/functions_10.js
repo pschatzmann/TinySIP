@@ -1,20 +1,13 @@
 var searchData=
 [
-  ['tagof_0',['tagOf',['../classtinysip_1_1SipMessage.html#ae6ec668f78a7bfda109e909aa157f860',1,'tinysip::SipMessage']]],
-  ['takechanged_1',['takeChanged',['../classtinysip_1_1ContactList.html#ad9cd7c220dcedbc5e3a2e581d1fa5227',1,'tinysip::ContactList']]],
-  ['takeunread_2',['takeUnread',['../classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e',1,'tinysip::Telephone']]],
-  ['tap_3',['tap',['../classtinysip_1_1ContactsPage.html#a41a3fc6386f13648a26cc19142cc49fd',1,'tinysip::ContactsPage']]],
-  ['tapcontact_4',['tapContact',['../classtinysip_1_1TelephoneGUI.html#aee3e2278a3af52a197cce388c9660f33',1,'tinysip::TelephoneGUI']]],
-  ['telephone_5',['telephone',['../classtinysip_1_1TelephoneGUI.html#a386b7d945dbb846f6685a3a559620e1d',1,'tinysip::TelephoneGUI::telephone()'],['../classtinysip_1_1Telephone.html#a43e156461697a8f8b7427927a72b129c',1,'tinysip::Telephone::Telephone()']]],
-  ['telephonecontext_6',['TelephoneContext',['../classtinysip_1_1TelephoneContext.html#aebdcd4c5937f917f9fa8ed175ff99b43',1,'tinysip::TelephoneContext']]],
-  ['telephonegui_7',['TelephoneGUI',['../classtinysip_1_1TelephoneGUI.html#a82a126e015431c5932705cd9a851800a',1,'tinysip::TelephoneGUI']]],
-  ['tick_8',['tick',['../classtinysip_1_1MessagesPage.html#a3a0d110649b19872192bd4fcd5ec15ab',1,'tinysip::MessagesPage::tick()'],['../classtinysip_1_1SettingsPage.html#a112b781ba9a47f802565c84e70403478',1,'tinysip::SettingsPage::tick()'],['../classtinysip_1_1LogPage.html#a4198553388fb869e9565e8a587ebe181',1,'tinysip::LogPage::tick()']]],
-  ['topviabranch_9',['topViaBranch',['../classtinysip_1_1SipMessage.html#afcd2ed303dd7f0e1074dfd64c773946b',1,'tinysip::SipMessage']]],
-  ['tostring_10',['toString',['../structtinysip_1_1SipUri.html#add00f6f4c5989c1e34ec3030dc8d79dc',1,'tinysip::SipUri']]],
-  ['totag_11',['toTag',['../classtinysip_1_1SipMessage.html#a79d4fc92ab33bef63857ce7ca2e6c539',1,'tinysip::SipMessage']]],
-  ['touri_12',['toUri',['../classtinysip_1_1SipMessage.html#abfb777a7fc07a5d1c3898d5c1a5df3e2',1,'tinysip::SipMessage']]],
-  ['transfer_13',['transfer',['../classtinysip_1_1SipClient.html#a8a3c4a9057d0e01517958a3b47bd2195',1,'tinysip::SipClient']]],
-  ['trunkaddress_14',['trunkAddress',['../classtinysip_1_1SipServer.html#a13867758ad58d64b9dc13ba0fcd06fd4',1,'tinysip::SipServer']]],
-  ['trunknumberof_15',['trunkNumberOf',['../classtinysip_1_1SipServer.html#a2287ba67adbdc7ae4ac44bc3a4953af6',1,'tinysip::SipServer']]],
-  ['trunkport_16',['trunkPort',['../classtinysip_1_1SipServer.html#afe380b7b66c2cf974c1cd741d7d38448',1,'tinysip::SipServer']]]
+  ['unread_0',['unread',['../classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a',1,'tinysip::MessagesPage']]],
+  ['unreadbyconversation_1',['unreadByConversation',['../classtinysip_1_1MessagesPage.html#a1394182fbd92e5cc23b7b56406bd40a6',1,'tinysip::MessagesPage']]],
+  ['unreadcount_2',['unreadCount',['../classtinysip_1_1Telephone.html#a58470e651548743d990a25147e1e5414',1,'tinysip::Telephone']]],
+  ['unreadmessages_3',['unreadMessages',['../classtinysip_1_1Telephone.html#a4435f9f2aba2e33db9e55cf4d65072f4',1,'tinysip::Telephone']]],
+  ['unregister_4',['unregister',['../classtinysip_1_1SipClient.html#a281bc620112eb70ad46f5232dc69e521',1,'tinysip::SipClient']]],
+  ['unsubscribe_5',['unsubscribe',['../classtinysip_1_1SipClient.html#a8648bd89b9b199f9c10ff1e71c6e4bbb',1,'tinysip::SipClient']]],
+  ['update_6',['update',['../classtinysip_1_1IncomingCallDialog.html#a975cd006b4ee6b42787f8c820107f424',1,'tinysip::IncomingCallDialog::update()'],['../classtinysip_1_1TelephoneGUI.html#a55dfc2ec2be1bc169fd23c9b371236c9',1,'tinysip::TelephoneGUI::update()'],['../classtinysip_1_1SipServerGUI.html#a679bfe539f0dff9b9cf44de9f4e4b96f',1,'tinysip::SipServerGUI::update()'],['../classtinysip_1_1SipMD5.html#a7571db559cba6891c8423a8fddcfe055',1,'tinysip::SipMD5::update()']]],
+  ['usercount_7',['userCount',['../classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622',1,'tinysip::SipServer']]],
+  ['usernameat_8',['userNameAt',['../classtinysip_1_1SipServer.html#aa7f911e8929c8e95f42f152ed3c71207',1,'tinysip::SipServer']]],
+  ['userversionnumber_9',['userVersionNumber',['../classtinysip_1_1SipServer.html#aa97d480383a0a0cb61110085bf1c26e1',1,'tinysip::SipServer']]]
 ];

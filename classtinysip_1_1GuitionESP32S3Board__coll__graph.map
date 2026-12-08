@@ -1,0 +1,11 @@
+<map id="tinysip::GuitionESP32S3Board" name="tinysip::GuitionESP32S3Board">
+<area shape="rect" id="Node000001" title="The Guition ESP32&#45;S3 4.3 inch display (JC4827W543)." alt="" coords="585,74,800,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="252,5,441,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,44,611,73,606,74,456,49"/>
+<area shape="rect" id="Node000003" href="$classtinysip_1_1SipBoard.html" title="The audio and the storage pins of a board." alt="" coords="280,74,412,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="427,85,588,87,582,88,427,90"/>
+<area shape="rect" id="Node000004" href="$classtinysip_1_1SipSilentMicrophone.html" title="The microphone of a board that has none: it gives silence (and the telephone sends it)" alt="" coords="243,126,449,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="465,121,561,107,607,102,612,102,562,113,465,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,126,194,154"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="209,137,245,140,240,140,209,142"/>
+</map>

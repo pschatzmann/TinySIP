@@ -135,6 +135,12 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipSDMMCStorage.html',
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaddef96fcec58594eb5478ff1769d901" id="r_aaddef96fcec58594eb5478ff1769d901"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#aaddef96fcec58594eb5478ff1769d901">SipSDMMCStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mountPoint</a>=&quot;/sdcard&quot;, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mode1bit</a>=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">true</a>)</td></tr>
 <tr class="separator:aaddef96fcec58594eb5478ff1769d901"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a510ceb0e759082a9884d57ad0b2cfdeb" id="r_a510ceb0e759082a9884d57ad0b2cfdeb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a510ceb0e759082a9884d57ad0b2cfdeb">setPins</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">clk</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">cmd</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">d0</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">d1</a>=-1, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">d2</a>=-1, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">d3</a>=-1)</td></tr>
+<tr class="memdesc:a510ceb0e759082a9884d57ad0b2cfdeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pins of the card: clk, cmd, d0 and, for the 4-bit mode (setMode1Bit(false)), d1..d3.  <br /></td></tr>
+<tr class="separator:a510ceb0e759082a9884d57ad0b2cfdeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accd628fb308b8be37b4cd6323d5576a3" id="r_accd628fb308b8be37b4cd6323d5576a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#accd628fb308b8be37b4cd6323d5576a3">setMode1Bit</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mode1bit</a>)</td></tr>
+<tr class="memdesc:accd628fb308b8be37b4cd6323d5576a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">1-bit mode (default) uses clk, cmd and d0 only; false: the 4-bit mode (faster, needs d1..d3)  <br /></td></tr>
+<tr class="separator:accd628fb308b8be37b4cd6323d5576a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b475c0b2b81fd3f11e93f22fa5cc975" id="r_a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975">begin</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the storage (mounts the card, connects to the server). Called before the first access.  <br /></td></tr>
 <tr class="separator:a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -179,6 +185,8 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:a0f9c2d3eb346f977b433e64bb34b1332"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af2baa81277e063d3708257ab92ed046d" id="r_af2baa81277e063d3708257ab92ed046d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#af2baa81277e063d3708257ab92ed046d">begun_</a> = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td></tr>
 <tr class="separator:af2baa81277e063d3708257ab92ed046d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a1dada361991d191cd02625bbe14153" id="r_a8a1dada361991d191cd02625bbe14153"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a8a1dada361991d191cd02625bbe14153">pins_</a> [6] = {-1, -1, -1, -1, -1, -1}</td></tr>
+<tr class="separator:a8a1dada361991d191cd02625bbe14153"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_classtinysip_1_1SipFSStorage"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classtinysip_1_1SipFSStorage')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="classtinysip_1_1SipFSStorage.html">tinysip::SipFSStorage&lt; decltype(SD_MMC)&gt;</a></td></tr>
 <tr class="memitem:a426ed3848f9224832fc7d9b056f8b237 inherit pro_attribs_classtinysip_1_1SipFSStorage" id="r_a426ed3848f9224832fc7d9b056f8b237"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">decltype</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>) &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a426ed3848f9224832fc7d9b056f8b237">fs_</a></td></tr>
 <tr class="separator:a426ed3848f9224832fc7d9b056f8b237 inherit pro_attribs_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -200,7 +208,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> on the SD card of the SD_MMC interface. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00021">21</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00022">22</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aaddef96fcec58594eb5478ff1769d901" name="aaddef96fcec58594eb5478ff1769d901"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaddef96fcec58594eb5478ff1769d901">&#9670;&#160;</a></span>SipSDMMCStorage()</h2>
@@ -236,7 +244,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00023">23</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00024">24</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -268,7 +276,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259">tinysip::SipFSStorage&lt; decltype(SD_MMC)&gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00026">26</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00040">40</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00182">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>.</p>
 
@@ -299,7 +307,104 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00033">33</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00052">52</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="accd628fb308b8be37b4cd6323d5576a3" name="accd628fb308b8be37b4cd6323d5576a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accd628fb308b8be37b4cd6323d5576a3">&#9670;&#160;</a></span>setMode1Bit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipSDMMCStorage::setMode1Bit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td>
+          <td class="paramname"><em>mode1bit</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>1-bit mode (default) uses clk, cmd and d0 only; false: the 4-bit mode (faster, needs d1..d3) </p>
+
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00038">38</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a510ceb0e759082a9884d57ad0b2cfdeb" name="a510ceb0e759082a9884d57ad0b2cfdeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a510ceb0e759082a9884d57ad0b2cfdeb">&#9670;&#160;</a></span>setPins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipSDMMCStorage::setPins </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>clk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>cmd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>d0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>d1</em> = <code>-1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>d2</em> = <code>-1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>d3</em> = <code>-1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The pins of the card: clk, cmd, d0 and, for the 4-bit mode (setMode1Bit(false)), d1..d3. </p>
+<p>Applied in <a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975" title="Opens the storage (mounts the card, connects to the server). Called before the first access.">begin()</a>, before the card is mounted. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00029">29</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GuitionESP32P4__43_8h_source.html#l00045">tinysip::GuitionESP32P4Board::configure()</a>, and <a class="el" href="HosyondESP32S3__28_8h_source.html#l00058">tinysip::HosyondBoard::configure()</a>.</p>
 
 </div>
 </div>
@@ -324,7 +429,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00041">41</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00060">60</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -348,7 +453,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00040">40</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00059">59</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -372,7 +477,31 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00039">39</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00058">58</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a8a1dada361991d191cd02625bbe14153" name="a8a1dada361991d191cd02625bbe14153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a1dada361991d191cd02625bbe14153">&#9670;&#160;</a></span>pins_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> tinysip::SipSDMMCStorage::pins_[6] = {-1, -1, -1, -1, -1, -1}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00061">61</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,23 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,74,33"/>
-<area shape="rect" id="Node000001" href="$classtinysip_1_1SipFile.html" title="A file of a SipStorage: a Stream." alt="" coords="122,5,238,33"/>
-<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="89,17,124,19,119,20,89,22"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,227,33"/>
+<area shape="rect" id="Node000001" href="$classtinysip_1_1DesktopBoard.html" title="The desktop: the audio is MiniAudio (the default sound devices of the computer, full duplex)." alt="" coords="299,23,464,50"/>
+<area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="241,25,301,30,296,32,243,30"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="17,57,215,102"/>
+<area shape="rect" id="Node000009" href="$classtinysip_1_1HosyondBoard.html" title="The Hosyond 2.8 inch ESP32&#45;S3 display." alt="" coords="298,108,466,136"/>
+<area shape="poly" id="edge8_Node000010_Node000009" title=" " alt="" coords="230,95,300,107,295,109,231,100"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="21,177,211,222"/>
+<area shape="rect" id="Node000003" href="$classtinysip_1_1ESP32CYD24Board.html" title="The 2.4 inch &quot;cheap yellow display&quot; (ESP32&#45;2432S028R)." alt="" coords="285,173,479,201"/>
+<area shape="poly" id="edge9_Node000004_Node000003" title=" " alt="" coords="226,192,287,190,282,193,227,197"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="21,246,211,291"/>
+<area shape="rect" id="Node000005" href="$classtinysip_1_1GuitionESP32P4Board.html" title="The Guition ESP32&#45;P4 4.3 inch display (JC4880P443C)." alt="" coords="275,247,489,274"/>
+<area shape="poly" id="edge10_Node000006_Node000005" title=" " alt="" coords="226,263,277,263,272,264,227,268"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="21,316,211,360"/>
+<area shape="rect" id="Node000007" href="$classtinysip_1_1GuitionESP32S3Board.html" title="The Guition ESP32&#45;S3 4.3 inch display (JC4827W543)." alt="" coords="275,307,489,334"/>
+<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="226,328,277,327,271,328,226,333"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipBoard.html" title="The audio and the storage pins of a board." alt="" coords="50,125,182,153"/>
+<area shape="poly" id="edge12_Node000002_Node000001" title=" " alt="" coords="196,121,226,111,297,80,358,49,354,53,299,85,228,116,198,125"/>
+<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="196,131,299,126,295,129,198,136"/>
+<area shape="poly" id="edge13_Node000002_Node000003" title=" " alt="" coords="197,151,304,171,299,174,197,156"/>
+<area shape="poly" id="edge14_Node000002_Node000005" title=" " alt="" coords="196,149,228,162,244,174,253,186,262,198,276,210,308,229,343,246,337,246,306,234,273,215,258,202,249,189,240,178,225,167,197,155"/>
+<area shape="poly" id="edge15_Node000002_Node000007" title=" " alt="" coords="197,145,228,162,242,177,249,193,254,224,258,255,265,269,276,284,310,306,305,306,273,288,260,272,253,256,249,225,244,195,237,180,225,167,197,151"/>
 </map>

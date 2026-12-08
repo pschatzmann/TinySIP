@@ -1,11 +1,9 @@
 var searchData=
 [
-  ['make_0',['make',['../structtinysip_1_1SipUri.html#a2615dd8f89c3487ad40e6043f38da70f',1,'tinysip::SipUri']]],
-  ['makedirs_1',['makedirs',['../classtinysip_1_1SipFTPStorage.html#aa9519a4373c2e5ef1cb6c0dd97f4f89b',1,'tinysip::SipFTPStorage::makeDirs()'],['../classtinysip_1_1SipStorage.html#a96e10e529b2ee91c87615f3fd56eda79',1,'tinysip::SipStorage::makeDirs()']]],
-  ['makerequest_2',['makeRequest',['../classtinysip_1_1SipMessage.html#a899a94472471977f90909ba7f9f1c4ba',1,'tinysip::SipMessage']]],
-  ['makeresponse_3',['makeResponse',['../classtinysip_1_1SipMessage.html#ad225a5483237b32485760e89692615e0',1,'tinysip::SipMessage']]],
-  ['messagereceived_4',['messagereceived',['../classtinysip_1_1TelephoneListener.html#a89f34d8602609732912212b478acd3e1',1,'tinysip::TelephoneListener::messageReceived()'],['../classtinysip_1_1TelephoneGUI.html#a65d41fc4584ddb56d98c6372aebe5e2f',1,'tinysip::TelephoneGUI::messageReceived()']]],
-  ['messageresult_5',['messageresult',['../classtinysip_1_1TelephoneListener.html#ae14ab042e09d5fe6e3f936daeca5178e',1,'tinysip::TelephoneListener::messageResult()'],['../classtinysip_1_1TelephoneGUI.html#afdceed3c92633927982c5ceed692d70b',1,'tinysip::TelephoneGUI::messageResult()']]],
-  ['messagespage_6',['messagespage',['../classtinysip_1_1MessagesPage.html#aefefe0611a69a2c7896ab6533eb7e9d7',1,'tinysip::MessagesPage::MessagesPage()'],['../classtinysip_1_1TelephoneGUI.html#ae093cc1e5492aa886e3fdb1755fe9b91',1,'tinysip::TelephoneGUI::messagesPage()']]],
-  ['mkdir_7',['mkdir',['../classtinysip_1_1SipFTPStorage.html#af5ed9334e576b922629a56648e6da18b',1,'tinysip::SipFTPStorage']]]
+  ['name_0',['name',['../classtinysip_1_1SipLogger.html#a8b5b6c008392d751ade109f20a1882ab',1,'tinysip::SipLogger']]],
+  ['needsnetwork_1',['needsnetwork',['../classtinysip_1_1SipFTPStorage.html#a224acf2370c7fb8b06f126b95082acac',1,'tinysip::SipFTPStorage::needsNetwork()'],['../classtinysip_1_1SipSMBStorage.html#abd0a67a0121b48cdadcabbcc39d4674d',1,'tinysip::SipSMBStorage::needsNetwork()'],['../classtinysip_1_1SipStorage.html#ae878f2844f8c7205ff86ca7b0e936fe3',1,'tinysip::SipStorage::needsNetwork()']]],
+  ['next_2',['next',['../classtinysip_1_1SipMessageStore.html#a0f961c8e334bc5bbc5dd979c9bbe2de9',1,'tinysip::SipMessageStore::next()'],['../classtinysip_1_1SipRamMessageStore.html#afcb373e739d7c66271ec0c2fff845641',1,'tinysip::SipRamMessageStore::next()'],['../classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd',1,'tinysip::SipFileMessageStore::next()']]],
+  ['number_3',['number',['../structtinysip_1_1PhoneContact.html#af57adb62e71e0a71b07f795e6410445e',1,'tinysip::PhoneContact::number()'],['../classtinysip_1_1TelephoneGUI.html#a5a7869251b319a4c8279c749db6399e5',1,'tinysip::TelephoneGUI::number()']]],
+  ['numberchooserdialog_4',['NumberChooserDialog',['../classtinysip_1_1NumberChooserDialog.html#ac674f7224b881de415ec65f04d3b2aa6',1,'tinysip::NumberChooserDialog']]],
+  ['numbers_5',['numbers',['../structtinysip_1_1PhoneContact.html#a78f93ad0fe348436d6076b0fd1f702fa',1,'tinysip::PhoneContact']]]
 ];

@@ -1,5 +1,7 @@
 <map id="tinysip::HosyondBoard" name="tinysip::HosyondBoard">
-<area shape="rect" id="Node000001" title="The display board, with the pins of its SD card." alt="" coords="20,98,189,126"/>
+<area shape="rect" id="Node000001" title="The Hosyond 2.8 inch ESP32&#45;S3 display." alt="" coords="115,98,283,126"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,5,204,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,64,107,98,102,96,103,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,58,187,97,181,98,140,63"/>
+<area shape="rect" id="Node000003" href="$classtinysip_1_1SipBoard.html" title="The audio and the storage pins of a board." alt="" coords="228,14,360,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,51,215,100,213,95,265,53"/>
 </map>

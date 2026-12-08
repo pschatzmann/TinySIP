@@ -1,7 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,32,57,60"/>
-<area shape="rect" id="Node000001" href="$classtinysip_1_1SipLogBuffer.html" title="Keeps the last lines of the SIP log." alt="" coords="105,5,260,33"/>
-<area shape="poly" id="edge4_Node000000_Node000001" title=" " alt="" coords="71,36,106,32,102,34,73,41"/>
-<area shape="rect" id="Node000002" href="$classtinysip_1_1StringPrint.html" title="Print that collects the bytes in a String." alt="" coords="112,57,253,85"/>
-<area shape="poly" id="edge5_Node000000_Node000002" title=" " alt="" coords="72,50,114,58,109,60,72,55"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,123,42"/>
+<area shape="rect" id="Node000001" href="$structtinysip_1_1detail_1_1HasRename.html" title=" " alt="" coords="171,5,368,50"/>
+<area shape="poly" id="edge4_Node000000_Node000001" title=" " alt="" coords="138,25,173,27,167,28,138,30"/>
 </map>

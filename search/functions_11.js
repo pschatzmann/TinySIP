@@ -1,13 +1,8 @@
 var searchData=
 [
-  ['unread_0',['unread',['../classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a',1,'tinysip::MessagesPage']]],
-  ['unreadbyconversation_1',['unreadByConversation',['../classtinysip_1_1MessagesPage.html#a1394182fbd92e5cc23b7b56406bd40a6',1,'tinysip::MessagesPage']]],
-  ['unreadcount_2',['unreadCount',['../classtinysip_1_1Telephone.html#a58470e651548743d990a25147e1e5414',1,'tinysip::Telephone']]],
-  ['unreadmessages_3',['unreadMessages',['../classtinysip_1_1Telephone.html#a4435f9f2aba2e33db9e55cf4d65072f4',1,'tinysip::Telephone']]],
-  ['unregister_4',['unregister',['../classtinysip_1_1SipClient.html#a281bc620112eb70ad46f5232dc69e521',1,'tinysip::SipClient']]],
-  ['unsubscribe_5',['unsubscribe',['../classtinysip_1_1SipClient.html#a8648bd89b9b199f9c10ff1e71c6e4bbb',1,'tinysip::SipClient']]],
-  ['update_6',['update',['../classtinysip_1_1IncomingCallDialog.html#a975cd006b4ee6b42787f8c820107f424',1,'tinysip::IncomingCallDialog::update()'],['../classtinysip_1_1TelephoneGUI.html#a55dfc2ec2be1bc169fd23c9b371236c9',1,'tinysip::TelephoneGUI::update()'],['../classtinysip_1_1SipServerGUI.html#a679bfe539f0dff9b9cf44de9f4e4b96f',1,'tinysip::SipServerGUI::update()'],['../classtinysip_1_1SipMD5.html#a7571db559cba6891c8423a8fddcfe055',1,'tinysip::SipMD5::update()']]],
-  ['usercount_7',['userCount',['../classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622',1,'tinysip::SipServer']]],
-  ['usernameat_8',['userNameAt',['../classtinysip_1_1SipServer.html#aa7f911e8929c8e95f42f152ed3c71207',1,'tinysip::SipServer']]],
-  ['userversionnumber_9',['userVersionNumber',['../classtinysip_1_1SipServer.html#aa97d480383a0a0cb61110085bf1c26e1',1,'tinysip::SipServer']]]
+  ['waitingchanged_0',['waitingchanged',['../classtinysip_1_1TelephoneListener.html#a3faeeccd71cb71ddee140731a573e447',1,'tinysip::TelephoneListener::waitingChanged()'],['../classtinysip_1_1TelephoneGUI.html#ac413e774116ad5ef9350b3508e36eb07',1,'tinysip::TelephoneGUI::waitingChanged()']]],
+  ['write_1',['write',['../classtinysip_1_1PrintJsonSink.html#a378af3206826b3a2f76bac263000074f',1,'tinysip::PrintJsonSink::write()'],['../classtinysip_1_1StringPrint.html#a0c8222dbf6e71ea0adec65f00a8e6508',1,'tinysip::StringPrint::write(uint8_t b) override'],['../classtinysip_1_1StringPrint.html#a28f549ea2c8a8db4636a138660b0af95',1,'tinysip::StringPrint::write(const uint8_t *data, size_t len) override'],['../classtinysip_1_1SipLogBuffer.html#a25c9f9e71707b0e06ca559885af3be8f',1,'tinysip::SipLogBuffer::write()'],['../classtinysip_1_1SipLogger.html#af3ba494b582e2e6053c435b67329eb30',1,'tinysip::SipLogger::write()']]],
+  ['writefile_2',['writefile',['../classtinysip_1_1Telephone.html#a330eafbc24cd12b1ead3b1a9af3e3c6e',1,'tinysip::Telephone::writeFile()'],['../classtinysip_1_1SipStorage.html#abca8d98549da696b612125e336fa3c51',1,'tinysip::SipStorage::writeFile()']]],
+  ['writeheader_3',['writeHeader',['../classtinysip_1_1SipRtp.html#a1e2da9b4f0e94b77ca96737a7977f8ef',1,'tinysip::SipRtp']]],
+  ['writeto_4',['writeTo',['../classtinysip_1_1MessagesPage.html#a617dd72a6eed7eb4c554d4008c19c8d7',1,'tinysip::MessagesPage']]]
 ];

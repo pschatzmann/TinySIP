@@ -133,6 +133,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7b3c8cae355977158c51792653dd00b8" id="r_a7b3c8cae355977158c51792653dd00b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a7b3c8cae355977158c51792653dd00b8">SipSDStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">csPin</a>=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">SS</a>)</td></tr>
 <tr class="memdesc:a7b3c8cae355977158c51792653dd00b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">csPin: the chip select of the card; -1: SD was begun by the sketch  <br /></td></tr>
 <tr class="separator:a7b3c8cae355977158c51792653dd00b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2459953913ee44ff29d726e205e7b66" id="r_aa2459953913ee44ff29d726e205e7b66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#aa2459953913ee44ff29d726e205e7b66">setPins</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">sck</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">miso</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mosi</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">cs</a>)</td></tr>
+<tr class="memdesc:aa2459953913ee44ff29d726e205e7b66"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SPI pins of the card: applied in <a class="el" href="classtinysip_1_1SipSDStorage.html#a7319b2c6fcc6e7d8defd1b7d8c98cb0b" title="Opens the storage (mounts the card, connects to the server). Called before the first access.">begin()</a>, on a SPI bus of its own (ESP32)  <br /></td></tr>
+<tr class="separator:aa2459953913ee44ff29d726e205e7b66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5667d2423f7da50ed20dbd05f1aaf72a" id="r_a5667d2423f7da50ed20dbd05f1aaf72a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a5667d2423f7da50ed20dbd05f1aaf72a">setFrequency</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">hz</a>)</td></tr>
+<tr class="memdesc:a5667d2423f7da50ed20dbd05f1aaf72a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The clock of the SPI bus in Hz (default 4 MHz)  <br /></td></tr>
+<tr class="separator:a5667d2423f7da50ed20dbd05f1aaf72a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7319b2c6fcc6e7d8defd1b7d8c98cb0b" id="r_a7319b2c6fcc6e7d8defd1b7d8c98cb0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a7319b2c6fcc6e7d8defd1b7d8c98cb0b">begin</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a7319b2c6fcc6e7d8defd1b7d8c98cb0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the storage (mounts the card, connects to the server). Called before the first access.  <br /></td></tr>
 <tr class="separator:a7319b2c6fcc6e7d8defd1b7d8c98cb0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -181,13 +187,21 @@ Protected Member Functions</h2></td></tr>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a9b8269c0f0b06b90c31e38e307503ff6" id="r_a9b8269c0f0b06b90c31e38e307503ff6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a9b8269c0f0b06b90c31e38e307503ff6">csPin_</a></td></tr>
 <tr class="separator:a9b8269c0f0b06b90c31e38e307503ff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32315ef13573dcf7ef7d59600c2fbec2" id="r_a32315ef13573dcf7ef7d59600c2fbec2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a32315ef13573dcf7ef7d59600c2fbec2">sck_</a> = -1</td></tr>
+<tr class="separator:a32315ef13573dcf7ef7d59600c2fbec2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c93056fcf2740c975e780ec597b43dd" id="r_a4c93056fcf2740c975e780ec597b43dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a4c93056fcf2740c975e780ec597b43dd">miso_</a> = -1</td></tr>
+<tr class="separator:a4c93056fcf2740c975e780ec597b43dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefd7dd617ee197eefcc5dad024d4dc37" id="r_aefd7dd617ee197eefcc5dad024d4dc37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#aefd7dd617ee197eefcc5dad024d4dc37">mosi_</a> = -1</td></tr>
+<tr class="separator:aefd7dd617ee197eefcc5dad024d4dc37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73a47ca9d0f85a1e7e23d00544ea0f57" id="r_a73a47ca9d0f85a1e7e23d00544ea0f57"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#a73a47ca9d0f85a1e7e23d00544ea0f57">frequency_</a> = 4000000</td></tr>
+<tr class="separator:a73a47ca9d0f85a1e7e23d00544ea0f57"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af283cdf26788f495daba44c749c9f58c" id="r_af283cdf26788f495daba44c749c9f58c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDStorage.html#af283cdf26788f495daba44c749c9f58c">begun_</a> = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td></tr>
 <tr class="separator:af283cdf26788f495daba44c749c9f58c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> on an SD card on SPI. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00019">19</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00022">22</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7b3c8cae355977158c51792653dd00b8" name="a7b3c8cae355977158c51792653dd00b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7b3c8cae355977158c51792653dd00b8">&#9670;&#160;</a></span>SipSDStorage()</h2>
@@ -215,7 +229,7 @@ Protected Attributes</h2></td></tr>
 
 <p>csPin: the chip select of the card; -1: SD was begun by the sketch </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00022">22</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00025">25</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -247,7 +261,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#aadd4ce6ad9f38b203b6866b75b034bd4">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00024">24</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00037">37</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00182">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>.</p>
 
@@ -279,7 +293,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00039">39</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00061">61</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -309,7 +323,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00041">41</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00063">63</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -351,7 +365,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#a7037d3738d3f534e446f1e7fbf2dbbd4">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00033">33</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00055">55</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipStorage_8h_source.html#l00090">tinysip::SipFile::of()</a>.</p>
 
@@ -383,7 +397,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00040">40</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00062">62</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -425,7 +439,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipStorage.html#ad357d0268dd96e8f5df8b6d76c84959f">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00042">42</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00064">64</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -477,7 +491,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00053">53</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00080">80</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -529,7 +543,91 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00051">51</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00078">78</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a5667d2423f7da50ed20dbd05f1aaf72a" name="a5667d2423f7da50ed20dbd05f1aaf72a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5667d2423f7da50ed20dbd05f1aaf72a">&#9670;&#160;</a></span>setFrequency()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipSDStorage::setFrequency </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>hz</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The clock of the SPI bus in Hz (default 4 MHz) </p>
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00035">35</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="aa2459953913ee44ff29d726e205e7b66" name="aa2459953913ee44ff29d726e205e7b66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2459953913ee44ff29d726e205e7b66">&#9670;&#160;</a></span>setPins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipSDStorage::setPins </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>sck</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>miso</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>mosi</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
+          <td class="paramname"><em>cs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The SPI pins of the card: applied in <a class="el" href="classtinysip_1_1SipSDStorage.html#a7319b2c6fcc6e7d8defd1b7d8c98cb0b" title="Opens the storage (mounts the card, connects to the server). Called before the first access.">begin()</a>, on a SPI bus of its own (ESP32) </p>
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00028">28</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ESP32CYD24_8h_source.html#l00029">tinysip::ESP32CYD24Board::configure()</a>, <a class="el" href="GuitionESP32P4__43_8h_source.html#l00049">tinysip::GuitionESP32P4Board::configure()</a>, <a class="el" href="GuitionESP32S3__43_8h_source.html#l00040">tinysip::GuitionESP32S3Board::configure()</a>, and <a class="el" href="HosyondESP32S3__28_8h_source.html#l00063">tinysip::HosyondBoard::configure()</a>.</p>
 
 </div>
 </div>
@@ -554,7 +652,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00048">48</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00072">72</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>
@@ -578,7 +676,103 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00047">47</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00069">69</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a73a47ca9d0f85a1e7e23d00544ea0f57" name="a73a47ca9d0f85a1e7e23d00544ea0f57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a47ca9d0f85a1e7e23d00544ea0f57">&#9670;&#160;</a></span>frequency_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipSDStorage::frequency_ = 4000000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00071">71</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a4c93056fcf2740c975e780ec597b43dd" name="a4c93056fcf2740c975e780ec597b43dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c93056fcf2740c975e780ec597b43dd">&#9670;&#160;</a></span>miso_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> tinysip::SipSDStorage::miso_ = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00070">70</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="aefd7dd617ee197eefcc5dad024d4dc37" name="aefd7dd617ee197eefcc5dad024d4dc37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefd7dd617ee197eefcc5dad024d4dc37">&#9670;&#160;</a></span>mosi_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> tinysip::SipSDStorage::mosi_ = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00070">70</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
+
+</div>
+</div>
+<a id="a32315ef13573dcf7ef7d59600c2fbec2" name="a32315ef13573dcf7ef7d59600c2fbec2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32315ef13573dcf7ef7d59600c2fbec2">&#9670;&#160;</a></span>sck_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> tinysip::SipSDStorage::sck_ = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SipSDStorage_8h_source.html#l00070">70</a> of file <a class="el" href="SipSDStorage_8h_source.html">SipSDStorage.h</a>.</p>
 
 </div>
 </div>

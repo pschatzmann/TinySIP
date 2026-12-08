@@ -1,5 +1,0 @@
-<map id="tinysip::HosyondAudioStream" name="tinysip::HosyondAudioStream">
-<area shape="rect" id="Node000001" title="Audio of the Hosyond ESP32&#45;S3 board." alt="" coords="11,81,226,109"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,232,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,47,121,82,116,79,117,51"/>
-</map>

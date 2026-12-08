@@ -2,9 +2,8 @@ var hierarchy =
 [
     [ "tinysip::AddUserDialog< RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
     [ "tinysip::AddUserDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1AddUserDialog.html", null ],
-    [ "audio_tools::AudioBoardStream", null, [
-      [ "tinysip::GuitionP4AudioStream", "classtinysip_1_1GuitionP4AudioStream.html", null ],
-      [ "tinysip::HosyondAudioStream", "classtinysip_1_1HosyondAudioStream.html", null ]
+    [ "audio_tools::AudioStream", null, [
+      [ "tinysip::SipSilentMicrophone", "classtinysip_1_1SipSilentMicrophone.html", null ]
     ] ],
     [ "tinysip::ContactEditDialog< RGB_T >", "classtinysip_1_1ContactEditDialog.html", null ],
     [ "tinysip::ContactEditDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1ContactEditDialog.html", null ],
@@ -22,17 +21,26 @@ var hierarchy =
     [ "std::false_type", null, [
       [ "tinysip::detail::HasRename< T, typename >", "structtinysip_1_1detail_1_1HasRename.html", null ]
     ] ],
-    [ "audio_tools::I2SStream", null, [
-      [ "tinysip::GuitionI2SStream", "classtinysip_1_1GuitionI2SStream.html", null ]
-    ] ],
     [ "tinysip::IncomingCallDialog< RGB_T >", "classtinysip_1_1IncomingCallDialog.html", null ],
     [ "tinysip::IncomingCallDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1IncomingCallDialog.html", null ],
     [ "tinymd::Label", null, [
       [ "tinysip::FitLabel< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1FitLabel.html", null ],
       [ "tinysip::FitLabel< RGB_T >", "classtinysip_1_1FitLabel.html", null ]
     ] ],
+    [ "tinygpu::LCDBoardDesktopSDL", null, [
+      [ "tinysip::DesktopBoard", "classtinysip_1_1DesktopBoard.html", null ]
+    ] ],
     [ "tinygpu::LCDBoardESP32S3_2_8Display", null, [
       [ "tinysip::HosyondBoard", "classtinysip_1_1HosyondBoard.html", null ]
+    ] ],
+    [ "tinygpu::LCDBoardGuitionESP32_LVGL_2_4Display", null, [
+      [ "tinysip::ESP32CYD24Board", "classtinysip_1_1ESP32CYD24Board.html", null ]
+    ] ],
+    [ "tinygpu::LCDBoardGuitionESP32H4_4_3Display", null, [
+      [ "tinysip::GuitionESP32P4Board", "classtinysip_1_1GuitionESP32P4Board.html", null ]
+    ] ],
+    [ "tinygpu::LCDBoardGuitionESP32S3_4_3Display", null, [
+      [ "tinysip::GuitionESP32S3Board", "classtinysip_1_1GuitionESP32S3Board.html", null ]
     ] ],
     [ "tinysip::LogPage< RGB_T >", "classtinysip_1_1LogPage.html", null ],
     [ "tinysip::LogPage< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1LogPage.html", null ],
@@ -62,6 +70,13 @@ var hierarchy =
       [ "tinysip::PrintJsonSink", "classtinysip_1_1PrintJsonSink.html", null ]
     ] ],
     [ "tinysip::SipAuthorization", "structtinysip_1_1SipAuthorization.html", null ],
+    [ "tinysip::SipBoard", "classtinysip_1_1SipBoard.html", [
+      [ "tinysip::DesktopBoard", "classtinysip_1_1DesktopBoard.html", null ],
+      [ "tinysip::ESP32CYD24Board", "classtinysip_1_1ESP32CYD24Board.html", null ],
+      [ "tinysip::GuitionESP32P4Board", "classtinysip_1_1GuitionESP32P4Board.html", null ],
+      [ "tinysip::GuitionESP32S3Board", "classtinysip_1_1GuitionESP32S3Board.html", null ],
+      [ "tinysip::HosyondBoard", "classtinysip_1_1HosyondBoard.html", null ]
+    ] ],
     [ "tinysip::SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
     [ "tinysip::SipChatMessage", "structtinysip_1_1SipChatMessage.html", null ],
     [ "tinysip::SipClient", "classtinysip_1_1SipClient.html", null ],
