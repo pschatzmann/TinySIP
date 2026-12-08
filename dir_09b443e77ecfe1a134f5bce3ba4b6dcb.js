@@ -5,6 +5,7 @@ var dir_09b443e77ecfe1a134f5bce3ba4b6dcb =
     [ "gui", "dir_fa5a1b3152763c6cf97752a9ef13bf92.html", "dir_fa5a1b3152763c6cf97752a9ef13bf92" ],
     [ "server", "dir_e056d16730d44cfa93dda9d0cf513b98.html", "dir_e056d16730d44cfa93dda9d0cf513b98" ],
     [ "storage", "dir_f80927fa2b5b7abc9772b361f391a3c5.html", "dir_f80927fa2b5b7abc9772b361f391a3c5" ],
+    [ "SipClock.h", "SipClock_8h_source.html", null ],
     [ "SipConfig.h", "SipConfig_8h_source.html", null ],
     [ "SipDialog.h", "SipDialog_8h_source.html", null ],
     [ "SipDigest.h", "SipDigest_8h_source.html", null ],

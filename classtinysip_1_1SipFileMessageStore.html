@@ -145,6 +145,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a772a227b8e1f80c81a6d5d3c4bc1e679" id="r_a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">removeUser</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages of user (the account was deleted); returns how many.  <br /></td></tr>
 <tr class="separator:a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fee85c2811dfd0e34bae3ec1be3f75d" id="r_a5fee85c2811dfd0e34bae3ec1be3f75d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a5fee85c2811dfd0e34bae3ec1be3f75d">removeOlderThan</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> time) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a5fee85c2811dfd0e34bae3ec1be3f75d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages that came before time (seconds since 1970); the ones without a time stay.  <br /></td></tr>
+<tr class="separator:a5fee85c2811dfd0e34bae3ec1be3f75d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a059eafcd42906b18975af10ce26b6f5b" id="r_a059eafcd42906b18975af10ce26b6f5b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">count</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a059eafcd42906b18975af10ce26b6f5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of messages kept.  <br /></td></tr>
 <tr class="separator:a059eafcd42906b18975af10ce26b6f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -160,10 +163,10 @@ class tinysip::SipFileMessageStore&lt; FS_T &gt;</div><p>The text messages in a 
 <div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>.<a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>();</div>
 <div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">messages</a>.<a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>();</div>
 <div class="line">server.setMessageStore(<a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">messages</a>);</div>
-<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html">tinysip::SipFileMessageHistory</a></div><div class="ttdoc">The messages of the phone in a JSON file: they survive a restart.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00234">SipMessageHistory.h:234</a></div></div>
-<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html_af867a3a6a1e7a2cdf260c786fa6cb6bb"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">tinysip::SipFileMessageHistory::begin</a></div><div class="ttdeci">bool begin()</div><div class="ttdoc">Reads the file: the last id.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00241">SipMessageHistory.h:241</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html">tinysip::SipFileMessageHistory</a></div><div class="ttdoc">The messages of the phone in a JSON file: they survive a restart.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00222">SipMessageHistory.h:222</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html_af867a3a6a1e7a2cdf260c786fa6cb6bb"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">tinysip::SipFileMessageHistory::begin</a></div><div class="ttdeci">bool begin()</div><div class="ttdoc">Reads the file: the last id.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00229">SipMessageHistory.h:229</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00127">127</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00150">150</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a871eec9d99701e961cb6a06e5b7f6ed5" name="a871eec9d99701e961cb6a06e5b7f6ed5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a871eec9d99701e961cb6a06e5b7f6ed5">&#9670;&#160;</a></span>SipFileMessageStore()</h2>
@@ -207,7 +210,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00129">129</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00152">152</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>
@@ -258,7 +261,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a23633076467978c72d184df5df4dbea7">tinysip::SipMessageStore</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00149">149</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00172">172</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipClock_8h_source.html#l00028">tinysip::SipClock::now()</a>.</p>
 
 </div>
 </div>
@@ -290,7 +295,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Reads the file: the number of messages and the last id. </p>
 <p>A file that is not valid JSON is kept as it is and nothing is added to it (<a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49" title="Keeps a message; false when the store is full or cannot be written.">add()</a> is false, the senders get 480): false. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00135">135</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00158">158</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>
@@ -323,7 +328,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197">tinysip::SipMessageStore</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00185">185</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00222">222</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>
@@ -373,7 +378,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a0f961c8e334bc5bbc5dd979c9bbe2de9">tinysip::SipMessageStore</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00161">161</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00185">185</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>
@@ -404,7 +409,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The path of the file. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00188">188</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00225">225</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>
@@ -438,7 +443,44 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a92829a1544460136919bf68c3ff64c16">tinysip::SipMessageStore</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00172">172</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00196">196</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+
+</div>
+</div>
+<a id="a5fee85c2811dfd0e34bae3ec1be3f75d" name="a5fee85c2811dfd0e34bae3ec1be3f75d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fee85c2811dfd0e34bae3ec1be3f75d">&#9670;&#160;</a></span>removeOlderThan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::removeOlderThan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>time</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes the messages that came before time (seconds since 1970); the ones without a time stay. </p>
+<p>Returns how many. </p>
+
+<p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a2a5ae817c6a108d34b90a9d6f3b30da2">tinysip::SipMessageStore</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00209">209</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipMessageStore_8h_source.html#l00127">tinysip::SipRamMessageStore::isOlder()</a>.</p>
 
 </div>
 </div>
@@ -472,7 +514,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Implements <a class="el" href="classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49">tinysip::SipMessageStore</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00178">178</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00202">202</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
 </div>
 </div>

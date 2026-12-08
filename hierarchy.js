@@ -80,6 +80,7 @@ var hierarchy =
     [ "tinysip::SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
     [ "tinysip::SipChatMessage", "structtinysip_1_1SipChatMessage.html", null ],
     [ "tinysip::SipClient", "classtinysip_1_1SipClient.html", null ],
+    [ "tinysip::SipClock", "classtinysip_1_1SipClock.html", null ],
     [ "tinysip::SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
     [ "tinysip::SipDialog", "structtinysip_1_1SipDialog.html", null ],
     [ "tinysip::SipDigest", "classtinysip_1_1SipDigest.html", null ],

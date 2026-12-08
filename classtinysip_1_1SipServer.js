@@ -17,6 +17,7 @@ var classtinysip_1_1SipServer =
     [ "domainName", "classtinysip_1_1SipServer.html#ac738ba59c1253f71d8ace2ec51ea6278", null ],
     [ "editAccount", "classtinysip_1_1SipServer.html#a8f4eb581d163c459713a471ae237c0f4", null ],
     [ "end", "classtinysip_1_1SipServer.html#a2651fbb2c5777d5be1d55d54c7918417", null ],
+    [ "expireStoredMessages", "classtinysip_1_1SipServer.html#a995d11d42d3d60b152d0d68e03274477", null ],
     [ "extensionLengthOf", "classtinysip_1_1SipServer.html#a680310220996007d6b8d759d217cd35e", null ],
     [ "extensionOf", "classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515", null ],
     [ "freeExtension", "classtinysip_1_1SipServer.html#a48abd9291ec66171d7575cf87fdf0de6", null ],

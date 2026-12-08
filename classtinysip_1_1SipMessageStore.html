@@ -130,6 +130,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a47203868fdf8a45ed1d1a3cf5fcaaf49" id="r_a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49">removeUser</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user)=0</td></tr>
 <tr class="memdesc:a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages of user (the account was deleted); returns how many.  <br /></td></tr>
 <tr class="separator:a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a5ae817c6a108d34b90a9d6f3b30da2" id="r_a2a5ae817c6a108d34b90a9d6f3b30da2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a2a5ae817c6a108d34b90a9d6f3b30da2">removeOlderThan</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> time)=0</td></tr>
+<tr class="memdesc:a2a5ae817c6a108d34b90a9d6f3b30da2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages that came before time (seconds since 1970); the ones without a time stay.  <br /></td></tr>
+<tr class="separator:a2a5ae817c6a108d34b90a9d6f3b30da2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f2c45e49cb142011110d94cb088b197" id="r_a6f2c45e49cb142011110d94cb088b197"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197">count</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> =0</td></tr>
 <tr class="memdesc:a6f2c45e49cb142011110d94cb088b197"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of messages kept.  <br /></td></tr>
 <tr class="separator:a6f2c45e49cb142011110d94cb088b197"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -138,7 +141,7 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>The text messages the server keeps for users that are offline. </p>
 <p>Implemented in RAM (<a class="el" href="classtinysip_1_1SipRamMessageStore.html" title="The text messages in RAM: lost at a restart.">SipRamMessageStore</a>) and in a JSON file (<a class="el" href="classtinysip_1_1SipFileMessageStore.html" title="The text messages in a JSON file: they survive a restart of the server.">SipFileMessageStore</a>). The server reads the messages of a user one at a time with <a class="el" href="classtinysip_1_1SipMessageStore.html#a0f961c8e334bc5bbc5dd979c9bbe2de9" title="The first message of user (case is ignored) with an id above after; false when there is none.">next()</a>, in the order they came. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00040">40</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00045">45</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a23633076467978c72d184df5df4dbea7" name="a23633076467978c72d184df5df4dbea7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a23633076467978c72d184df5df4dbea7">&#9670;&#160;</a></span>add()</h2>
@@ -213,7 +216,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a2c8c6b4c62b99b51565f96d10aa38685">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l01916">tinysip::SipServer::storedMessageCount()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l01947">tinysip::SipServer::storedMessageCount()</a>.</p>
 
 </div>
 </div>
@@ -290,6 +293,39 @@ Public Member Functions</h2></td></tr>
 <p>Removes one message (delivered, or refused for good) </p>
 
 <p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a3c08382120c59451c4c78179afd842b4">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a2a5ae817c6a108d34b90a9d6f3b30da2" name="a2a5ae817c6a108d34b90a9d6f3b30da2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a5ae817c6a108d34b90a9d6f3b30da2">&#9670;&#160;</a></span>removeOlderThan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipMessageStore::removeOlderThan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>time</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes the messages that came before time (seconds since 1970); the ones without a time stay. </p>
+<p>Returns how many. </p>
+
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a9d20c1ecf654fb76981ebf791e710260">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a5fee85c2811dfd0e34bae3ec1be3f75d">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l01951">tinysip::SipServer::expireStoredMessages()</a>.</p>
 
 </div>
 </div>

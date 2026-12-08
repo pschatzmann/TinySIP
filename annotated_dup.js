@@ -37,6 +37,7 @@ var annotated_dup =
       [ "SipChallenge", "structtinysip_1_1SipChallenge.html", null ],
       [ "SipChatMessage", "structtinysip_1_1SipChatMessage.html", null ],
       [ "SipClient", "classtinysip_1_1SipClient.html", "classtinysip_1_1SipClient" ],
+      [ "SipClock", "classtinysip_1_1SipClock.html", "classtinysip_1_1SipClock" ],
       [ "SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
       [ "SipDialog", "structtinysip_1_1SipDialog.html", "structtinysip_1_1SipDialog" ],
       [ "SipDigest", "classtinysip_1_1SipDigest.html", null ],

@@ -6,6 +6,7 @@ var searchData=
   ['exists_3',['exists',['../classtinysip_1_1SipFTPStorage.html#adeb1791d12d00d899c8ef0d32182ddff',1,'tinysip::SipFTPStorage::exists()'],['../classtinysip_1_1SipFSStorage.html#a7c13798b98fc207c92cda6dcf39a32cc',1,'tinysip::SipFSStorage::exists()'],['../classtinysip_1_1SipStorage.html#ad28ebd0b2813162f18c8d54ed88ff526',1,'tinysip::SipStorage::exists()'],['../classtinysip_1_1SipSMBStorage.html#a649faccd31cd3e1283545a95958ca9fd',1,'tinysip::SipSMBStorage::exists()'],['../classtinysip_1_1SipSDStorage.html#aff5badfe206ffbac2add54ce74ff7bb8',1,'tinysip::SipSDStorage::exists()']]],
   ['expire_4',['expire',['../classtinysip_1_1SipTransactionTable.html#a32c1e4eb4eade652f43f083b67521e72',1,'tinysip::SipTransactionTable']]],
   ['expirediscovered_5',['expireDiscovered',['../classtinysip_1_1ContactList.html#ac38ff41c99702836c087039b64d89cff',1,'tinysip::ContactList']]],
-  ['extensionlengthof_6',['extensionLengthOf',['../classtinysip_1_1SipServer.html#a680310220996007d6b8d759d217cd35e',1,'tinysip::SipServer']]],
-  ['extensionof_7',['extensionOf',['../classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515',1,'tinysip::SipServer']]]
+  ['expirestoredmessages_6',['expireStoredMessages',['../classtinysip_1_1SipServer.html#a995d11d42d3d60b152d0d68e03274477',1,'tinysip::SipServer']]],
+  ['extensionlengthof_7',['extensionLengthOf',['../classtinysip_1_1SipServer.html#a680310220996007d6b8d759d217cd35e',1,'tinysip::SipServer']]],
+  ['extensionof_8',['extensionOf',['../classtinysip_1_1SipServer.html#af2d580671b61e49e08306f5fd0ddb515',1,'tinysip::SipServer']]]
 ];

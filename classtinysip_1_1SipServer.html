@@ -298,6 +298,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adea3b45d66084df81712910c139eeaa5" id="r_adea3b45d66084df81712910c139eeaa5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#adea3b45d66084df81712910c139eeaa5">storedMessageCount</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:adea3b45d66084df81712910c139eeaa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of text messages waiting for users that are not registered.  <br /></td></tr>
 <tr class="separator:adea3b45d66084df81712910c139eeaa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a995d11d42d3d60b152d0d68e03274477" id="r_a995d11d42d3d60b152d0d68e03274477"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServer.html#a995d11d42d3d60b152d0d68e03274477">expireStoredMessages</a> ()</td></tr>
+<tr class="memdesc:a995d11d42d3d60b152d0d68e03274477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops the stored text messages older than TINYSIP_STORED_MESSAGE_MAX_AGE_S (called once a minute and before a delivery); returns how many.  <br /></td></tr>
+<tr class="separator:a995d11d42d3d60b152d0d68e03274477"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -396,11 +399,11 @@ Static Public Attributes</h2></td></tr>
 
 <p>Adds (or changes the password of) a user with the given extension; an empty extension gives the lowest free number instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00090">90</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00091">91</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipDigest_8h_source.html#l00106">tinysip::SipDigest::computeHa1()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00084">addUser()</a>, <a class="el" href="SipServer_8h_source.html#l00115">editAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00302">loadUsers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00085">addUser()</a>, <a class="el" href="SipServer_8h_source.html#l00116">editAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00303">loadUsers()</a>.</p>
 
 </div>
 </div>
@@ -446,11 +449,11 @@ Static Public Attributes</h2></td></tr>
 
 <p>Adds (or changes) an account with its HA1 (MD5(user:realm:password), see <a class="el" href="classtinysip_1_1SipDigest.html#ae44fea9a3cf11ae5c056f283a5f21b73" title="HA1 of RFC 2617: MD5(user:realm:password) as 32 lower-case hex digits.">SipDigest::computeHa1()</a>) instead of the password: for accounts that were saved by <a class="el" href="classtinysip_1_1SipServer.html#a86b6c6a8588e79d95b15a7d4ec9d4658" title="Writes the accounts as {&quot;realm&quot;:&quot;tinysip&quot;,&quot;users&quot;:[{&quot;name&quot;:&quot;alice&quot;,&quot;ha1&quot;:&quot;...&quot;,&quot;extension&quot;:&quot;100&quot;},...">saveUsers()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00102">102</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00103">103</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipDigest_8h_source.html#l00111">tinysip::SipDigest::isHa1()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00302">loadUsers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00303">loadUsers()</a>.</p>
 
 </div>
 </div>
@@ -491,9 +494,9 @@ Static Public Attributes</h2></td></tr>
 <p>Adds (or changes the password of) a user that may register. </p>
 <p>The server gives the account the lowest free number. Returns false when there is no room, no free number, or the name is too long. The password itself is not kept: only HA1 = MD5(user:realm:password). </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00084">84</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00085">85</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00090">addAccount()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00091">addAccount()</a>.</p>
 
 </div>
 </div>
@@ -536,7 +539,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Advertises the server as "&lt;instance&gt;._sip._udp.local" (TinyMDNS) on mdnsUdp, so the clients find it on the network. </p>
 <p>Call after <a class="el" href="classtinysip_1_1SipServer.html#ac3bcb4215434d9fc63be68afb883c0c7" title="Opens the SIP socket on port.">begin()</a>; the domain must be an IP address. <a class="el" href="classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55" title="Processes incoming packets and timers. Call it regularly from loop().">loop()</a> answers the queries. The UDP object is used by the server from now on. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00542">542</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00543">543</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -565,7 +568,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The file of the recording of the auto reply ("": none) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00635">635</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00636">636</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -594,7 +597,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>RTP packets relayed between the caller and the callee so far. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00649">649</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00650">650</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -623,7 +626,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The stage of the auto reply call: 0 none, 1 greeting, 2 collecting the digits, 3 connecting the callee, 4 connected. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00620">620</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00621">621</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -672,7 +675,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00064">64</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>.</p>
+<p class="reference">References <a class="el" href="SipClock_8h_source.html#l00046">tinysip::SipClock::begin()</a>, and <a class="el" href="SipTransport_8h_source.html#l00025">tinysip::SipTransport::begin()</a>.</p>
 
 </div>
 </div>
@@ -701,7 +704,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Number of current registrations. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00718">718</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00719">719</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -741,7 +744,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when password is the password of user (it gives the HA1 that is kept) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00128">128</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00129">129</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipDigest_8h_source.html#l00106">tinysip::SipDigest::computeHa1()</a>.</p>
 
@@ -772,7 +775,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Calls to unknown numbers are rejected again (404) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00573">573</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00574">574</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -801,7 +804,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Counts the changes of the registrations (a registration, an unregistration, an expiry) and of the accounts: it goes up on each of them, so the sketch saves only when it has moved. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00728">728</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00729">729</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">tinysip::SipServerFiles::begin()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00099">tinysip::SipServerFiles::saveChanges()</a>, and <a class="el" href="SipServerFiles_8h_source.html#l00122">tinysip::SipServerFiles::saveRegistrations()</a>.</p>
 
@@ -832,7 +835,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The SIP domain of the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00272">272</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00273">273</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -879,9 +882,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Changes an existing account, as the server screen's Edit user does: a new password (empty: the password stays, the server cannot show it), and a new extension (empty: it stays). </p>
 <p>false when the account does not exist or the extension is not valid or taken. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00115">115</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00116">116</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00090">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00688">setExtension()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00091">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00689">setExtension()</a>.</p>
 
 </div>
 </div>
@@ -910,9 +913,43 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Stops the server and closes its socket. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00076">76</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00077">77</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipTransport_8h_source.html#l00031">tinysip::SipTransport::end()</a>.</p>
+
+</div>
+</div>
+<a id="a995d11d42d3d60b152d0d68e03274477" name="a995d11d42d3d60b152d0d68e03274477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a995d11d42d3d60b152d0d68e03274477">&#9670;&#160;</a></span>expireStoredMessages()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipServer::expireStoredMessages </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Drops the stored text messages older than TINYSIP_STORED_MESSAGE_MAX_AGE_S (called once a minute and before a delivery); returns how many. </p>
+<p>Nothing expires while the clock is not set (<a class="el" href="classtinysip_1_1SipClock.html" title="The time of day of TinySIP: seconds since 1970, 0 while it is not known.">SipClock</a>). </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l01951">1951</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipClock_8h_source.html#l00028">tinysip::SipClock::now()</a>, and <a class="el" href="classtinysip_1_1SipMessageStore.html#a2a5ae817c6a108d34b90a9d6f3b30da2">tinysip::SipMessageStore::removeOlderThan()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00772">loop()</a>.</p>
 
 </div>
 </div>
@@ -941,7 +978,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The number of digits of an extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00676">676</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00677">677</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -971,7 +1008,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The extension of a user, empty when it has none. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00707">707</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00708">708</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -1002,7 +1039,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The lowest free number of extensionLength digits, or "" when all of them are taken. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00240">240</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00241">241</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +1068,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when the auto reply is set up. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00657">657</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00658">658</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1060,7 +1097,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when a trunk to a provider is configured. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00579">579</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00580">580</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1090,9 +1127,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when an account with this name exists. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00715">715</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00716">716</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00472">loadSettings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00473">loadSettings()</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1158,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when the requests of unknown users need a password. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00256">256</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00257">257</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1150,7 +1187,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True when a phone may create its own account by registering. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00267">267</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00268">268</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1180,9 +1217,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Digits only, at least one. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00231">231</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00232">232</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00688">setExtension()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00689">setExtension()</a>.</p>
 
 </div>
 </div>
@@ -1211,7 +1248,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The port and domain given to <a class="el" href="classtinysip_1_1SipServer.html#ac3bcb4215434d9fc63be68afb883c0c7" title="Opens the SIP socket on port.">begin()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00270">270</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00271">271</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1252,9 +1289,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Reads a document written by <a class="el" href="classtinysip_1_1SipServer.html#a44b797cf7a8275f27039df091c1b72b5" title="Writes the settings: the switches, the trunk, the extensions and the file of the recording,...">saveSettings()</a> (or an older one with the switches only). </p>
 <p>A value that is missing keeps its value. Returns false, and changes nothing, when the document is malformed or its trunk server is not an IP address with a port. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00472">472</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00473">473</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00715">hasUser()</a>, and <a class="el" href="SipServer_8h_source.html#l00583">trunkPort()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00716">hasUser()</a>, and <a class="el" href="SipServer_8h_source.html#l00584">trunkPort()</a>.</p>
 
 </div>
 </div>
@@ -1297,9 +1334,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>A user of the accounts document.</p>
 <p>A user of the accounts document, read before it is added to the accounts: its fields, and which of them the document had.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00302">302</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00303">303</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00090">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00102">addAccountHa1()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00091">addAccount()</a>, and <a class="el" href="SipServer_8h_source.html#l00103">addAccountHa1()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">tinysip::SipServerFiles::begin()</a>.</p>
 
@@ -1331,11 +1368,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Loads the accounts from a JSON document held in a String. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00420">420</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00421">421</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00420">loadUsers()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00421">loadUsers()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00420">loadUsers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00421">loadUsers()</a>.</p>
 
 </div>
 </div>
@@ -1381,7 +1418,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Address (source of the REGISTER) of a registered user. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00762">762</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00763">763</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1410,9 +1447,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Processes incoming packets and timers. Call it regularly from <a class="el" href="classtinysip_1_1SipServer.html#a0b1c1c4d7ef3b677daf1da46cca07b55" title="Processes incoming packets and timers. Call it regularly from loop().">loop()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00771">771</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00772">772</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00124">tinysip::SipTransactionTable::expire()</a>, and <a class="el" href="SipTransport_8h_source.html#l00053">tinysip::SipTransport::receive()</a>.</p>
+<p class="reference">References <a class="el" href="SipTransaction_8h_source.html#l00124">tinysip::SipTransactionTable::expire()</a>, <a class="el" href="SipServer_8h_source.html#l01951">expireStoredMessages()</a>, and <a class="el" href="SipTransport_8h_source.html#l00053">tinysip::SipTransport::receive()</a>.</p>
 
 </div>
 </div>
@@ -1442,7 +1479,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Sets the callback called when a phone registers or leaves. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00556">556</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00557">557</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -1474,7 +1511,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Sets the callback called for each routed request. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00558">558</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00559">559</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -1505,9 +1542,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The digest realm. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00148">148</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00149">149</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00139">setRealm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00140">setRealm()</a>.</p>
 
 </div>
 </div>
@@ -1536,7 +1573,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The user that answers the calls from the trunk that have no extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00685">685</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00686">686</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1566,7 +1603,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Removes an account (and its current registration), false when the user does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00211">211</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00212">212</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1597,7 +1634,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Writes the current registrations as {"bindings":[{"user":"bob","address":"10.0.0.5:5062","contact":"sip:...","expiresIn":3500}, ...]} expiresIn is the remaining lifetime in seconds. </p>
 <p>Returns false when the output failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00425">425</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00426">426</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00122">tinysip::SipServerFiles::saveRegistrations()</a>.</p>
 
@@ -1630,7 +1667,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Writes the settings: the switches, the trunk, the extensions and the file of the recording, as {"authRequired":true,"selfRegistration":true,"trunkServer":"192.168.1.20:5060","trunkUser":"..", "trunkPassword":"..","trunkNumber":"+4930111","extensionLength":3,"receptionist":"alice", "recording":"/greeting.wav"} ("trunkServer" is "" without a trunk). </p>
 <p>The trunk password is written as plain text: the provider's digest challenge needs it. Returns false when the output failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00451">451</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00452">452</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00110">tinysip::SipServerFiles::saveSettings()</a>.</p>
 
@@ -1663,7 +1700,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Writes the accounts as {"realm":"tinysip","users":[{"name":"alice","ha1":"...","extension":"100"}, ...]}: HA1 = MD5(name:realm:password), not the password. </p>
 <p>Returns false when the output failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00276">276</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00277">277</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00116">tinysip::SipServerFiles::saveAccounts()</a>.</p>
 
@@ -1695,7 +1732,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>false (default): any REGISTER is accepted. true: REGISTER must be authenticated with the password of the user </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00251">251</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00252">252</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -1762,9 +1799,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Auto reply (needs arduino-audio-tools): a call from the trunk that selects no extension is answered by the server, which plays the recording (8 kHz, 16 bit mono PCM), asks for the extension by key presses and connects the call. </p>
 <p>Legs A and B are UDP sockets for the media. The recording array must stay valid. Returns false without arduino-audio-tools. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00602">602</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00603">603</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00241">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00229">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -1805,7 +1842,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>The recording of the auto reply: 8 kHz, 16 bit mono PCM; nullptr: no message. </p>
 <p>The array must stay valid while calls use it. Takes effect for the next call. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00639">639</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00640">640</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00461">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00432">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
 
@@ -1838,7 +1875,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>The file the recording of the auto reply comes from ("": none): kept with the settings (<a class="el" href="classtinysip_1_1SipServer.html#a44b797cf7a8275f27039df091c1b72b5" title="Writes the settings: the switches, the trunk, the extensions and the file of the recording,...">saveSettings()</a>), so that the screen (<a class="el" href="classtinysip_1_1SipServerGUI.html" title="The server status screen.">SipServerGUI</a>) reads it again at the next start. </p>
 <p>The server itself plays what <a class="el" href="classtinysip_1_1SipServer.html#a657b92905ce03e5221cbdfd586f5b2a7" title="The recording of the auto reply: 8 kHz, 16 bit mono PCM; nullptr: no message.">setAutoReplyRecording()</a> gives it. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00630">630</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00631">631</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00461">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00432">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
 
@@ -1880,11 +1917,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Sets the extension of an account (digits only). Returns false if the user does not exist. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00688">688</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00689">689</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00231">isValidExtension()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00232">isValidExtension()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00115">editAccount()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00116">editAccount()</a>.</p>
 
 </div>
 </div>
@@ -1915,7 +1952,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Number of digits of an extension (default 3) Number of digits of an extension, 1 to 9 (default 3). </p>
 <p>Other values are set to the nearest. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00667">667</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00668">668</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -1946,7 +1983,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Where the text messages for users that are offline are kept: in RAM by default; a <a class="el" href="classtinysip_1_1SipFileMessageStore.html" title="The text messages in a JSON file: they survive a restart of the server.">SipFileMessageStore</a> keeps them in a JSON file, so they survive a restart and use almost no RAM. </p>
 <p>Set it before <a class="el" href="classtinysip_1_1SipServer.html#ac3bcb4215434d9fc63be68afb883c0c7" title="Opens the SIP socket on port.">begin()</a>; the store must live as long as the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l01913">1913</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l01944">1944</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">tinysip::SipServerFiles::begin()</a>.</p>
 
@@ -1979,9 +2016,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>The digest realm (default TINYSIP_REALM). </p>
 <p>The accounts keep HA1, which depends on the realm: set it before the accounts are added or loaded. Accounts that exist then can no longer register (their HA1 is for the old realm) until they get a password again. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00139">139</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00140">140</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00148">realmName()</a>, and <a class="el" href="SipServer_8h_source.html#l00744">userCount()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00149">realmName()</a>, and <a class="el" href="SipServer_8h_source.html#l00745">userCount()</a>.</p>
 
 </div>
 </div>
@@ -2011,7 +2048,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The user who takes the calls that select no extension: 0 or 1, a wrong number of digits, an unknown extension, or a provider that delivers no extension at all. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00680">680</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00681">681</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2042,7 +2079,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>true (default): a REGISTER for an unknown user with a digest challenge answer and the header "X-TinySIP-Password" creates the account with that password. </p>
 <p>The password travels in plain text: use it on a trusted network only. Needs <a class="el" href="classtinysip_1_1SipServer.html#a0a13ddc5d1375b65949e189a8c96eeee" title="false (default): any REGISTER is accepted. true: REGISTER must be authenticated with the password of ...">setAuthRequired(true)</a>. false: accounts are added by <a class="el" href="classtinysip_1_1SipServer.html#af8e38a301125799880c3b691291868f5" title="Adds (or changes the password of) a user that may register.">addUser()</a> / <a class="el" href="classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e" title="Adds the accounts of a document written by saveUsers(): {&quot;realm&quot;, &quot;users&quot;:[{&quot;name&quot;,...">loadUsers()</a> only. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00262">262</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00263">263</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -2073,7 +2110,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Counts the changes of the settings (<a class="el" href="classtinysip_1_1SipServer.html#a44b797cf7a8275f27039df091c1b72b5" title="Writes the settings: the switches, the trunk, the extensions and the file of the recording,...">saveSettings()</a>): it goes up on each of them, so the sketch saves only when it has moved. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00536">536</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00537">537</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">tinysip::SipServerFiles::begin()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00099">tinysip::SipServerFiles::saveChanges()</a>, and <a class="el" href="SipServerFiles_8h_source.html#l00110">tinysip::SipServerFiles::saveSettings()</a>.</p>
 
@@ -2128,9 +2165,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Trunk: calls to numbers that are not registered here are sent to this server (a SIP provider or another PBX). </p>
 <p>user/password answer its digest challenge (INVITE 401/407); without them the challenge is passed on to the caller. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00563">563</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00564">564</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00583">trunkPort()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00584">trunkPort()</a>.</p>
 
 </div>
 </div>
@@ -2161,7 +2198,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>The number the provider delivers the trunk calls to (the trunk number), e.g. </p>
 <p>"+4930111". Digits after it are the extension of a user. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00591">591</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00592">592</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2190,7 +2227,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The number of text messages waiting for users that are not registered. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l01916">1916</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l01947">1947</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">References <a class="el" href="classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197">tinysip::SipMessageStore::count()</a>.</p>
 
@@ -2221,7 +2258,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Number of active presence subscriptions. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00753">753</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00754">754</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2250,7 +2287,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The address of the trunk. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00581">581</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00582">582</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2279,7 +2316,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The trunk's own number: the number callers dial from outside. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00596">596</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00597">597</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2308,7 +2345,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The password of the account at the trunk. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00587">587</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00588">588</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2337,9 +2374,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The port of the trunk. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00583">583</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00584">584</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00472">loadSettings()</a>, and <a class="el" href="SipServer_8h_source.html#l00563">setTrunk()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00473">loadSettings()</a>, and <a class="el" href="SipServer_8h_source.html#l00564">setTrunk()</a>.</p>
 
 </div>
 </div>
@@ -2368,7 +2405,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The account at the trunk (answers its digest challenge) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00585">585</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00586">586</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2397,9 +2434,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Number of accounts. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00744">744</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00745">745</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00139">setRealm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l00140">setRealm()</a>.</p>
 
 </div>
 </div>
@@ -2429,7 +2466,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The name of the account with the given index (0 .. <a class="el" href="classtinysip_1_1SipServer.html#a2fc7e28b849be439b18ec20cdc93b622" title="Number of accounts.">userCount()</a> - 1); empty when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00734">734</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00735">735</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
@@ -2458,7 +2495,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Counts account-table changes (add, edit, remove). </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00731">731</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00732">732</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">tinysip::SipServerFiles::begin()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00116">tinysip::SipServerFiles::saveAccounts()</a>, and <a class="el" href="SipServerFiles_8h_source.html#l00099">tinysip::SipServerFiles::saveChanges()</a>.</p>
 
@@ -2487,7 +2524,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Longest user name: the directory document stores names in TINYSIP_JSON_TEXT_MAX bytes. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00079">79</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServer_8h_source.html#l00080">80</a> of file <a class="el" href="SipServer_8h_source.html">SipServer.h</a>.</p>
 
 </div>
 </div>
