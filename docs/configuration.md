@@ -16,7 +16,8 @@ For example `TINYSIP_MAX_BINDINGS`, `TINYSIP_MAX_USERS`,
 `TINYSIP_MAX_TRANSACTIONS`, `TINYSIP_T1_MS`, `TINYSIP_LOG_LEVEL` (0–5, output on Serial),
 `TINYSIP_INVITE_TIMEOUT_MS` (how long a forwarded INVITE stays open after a 180 Ringing, default 185000),
 `TINYSIP_MAX_TEXT_BYTES` (longest text of a MESSAGE, default 800) and `TINYSIP_MAX_STORED_MESSAGES`
-(messages the server keeps for users that are offline, default 16), `TINYSIP_MAX_MESSAGE_DELIVERIES`
+(messages the server keeps for users that are offline, default 16), `TINYSIP_STORED_MESSAGE_MAX_AGE_S`
+(a stored message older than this is dropped, default 7 days, 0 keeps them), `TINYSIP_MAX_MESSAGE_DELIVERIES`
 (users whose stored messages are delivered at the same time, default 4), see [Text messages](text-messages.md),
 `TINYSIP_REALM` (the digest realm of the server, default "tinysip": the saved accounts are valid for
 it only), and `TINYSIP_JSON_TEXT_MAX` (longest user name, password or HA1 read from JSON, see
@@ -29,3 +30,11 @@ answer, default 30000), see [Tutorial](tutorial.md).
 Set at run time, not with `#define`: the extension length (`setExtensionLength()`, default 3, the number
 of digits of the numbers the server assigns, 1 to 9, see [User directory](user-directory.md)), the trunk and the
 receptionist (`setTrunk()`, `setReceptionist()`), and the auto reply (`setAutoAttendant()`).
+
+## The clock
+
+The times of the text messages (the phone's list, the age of the server's stored messages) come from
+`SipClock`: seconds since 1970, 0 while not known. On the ESP32 the telephone (at the first Wi-Fi
+connection) and the server (in `begin()`) start NTP with `TINYSIP_NTP_SERVER` (default
+`"pool.ntp.org"`, `""` turns it off). On the desktop the system clock is used. A host that sets the
+clock itself calls `SipClock::setNtpServer(nullptr)` (TinyOS does: its time services set `time()`).

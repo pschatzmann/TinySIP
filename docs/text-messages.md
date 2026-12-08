@@ -62,6 +62,11 @@ order they came, with the original sender in From, so `onMessage()` gets the sen
 answer goes back through the server. Up to `TINYSIP_MAX_MESSAGE_DELIVERIES` (4) users get their
 messages at the same time; the others get them at their next registration.
 
+A stored message older than `TINYSIP_STORED_MESSAGE_MAX_AGE_S` (7 days by default, 0 keeps them) is
+dropped: the server checks once a minute and before a delivery. The age needs the clock (`SipClock`:
+NTP on the ESP32, see [Configuration](configuration.md)): while it is not set nothing expires, and a
+message stored without a time never does.
+
 - A delivery is sent again (T1 doubling up to T2) until the phone answers. The message is removed
   when the phone takes it (2xx) or refuses it for good (e.g. 415). After 408, 480, 486 or 503, or with
   no answer within 64 × T1, it is kept and sent again at the next registration (a phone registers

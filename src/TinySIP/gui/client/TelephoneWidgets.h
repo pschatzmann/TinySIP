@@ -32,6 +32,20 @@ void drawEditGlyph(tinygpu::ISurface<RGB_T>& target, const tinymd::Bounds& r, RG
                         thickness);  // its tip
 }
 
+// Contacts glyph (a head above the shoulders), drawn inside the bounds of its icon button
+template <typename RGB_T>
+void drawContactsGlyph(tinygpu::ISurface<RGB_T>& target, const tinymd::Bounds& r, RGB_T color,
+                       uint8_t thickness = 2) {
+  (void)thickness;
+  const tinymd::Bounds in = r.inset(-2);  // IconButton gives the middle half of the button: a bit more
+  const int32_t head = std::max<int32_t>(3, in.h * 3 / 11);  // the radius of the head
+  const int32_t bodyY = in.y + 2 * head + 2;
+  const int32_t bodyW = std::max<int32_t>(4 * head, in.w * 3 / 4);
+  target.fillCircle(tinymd::toPx(in.centerX()), tinymd::toPx(in.y + head), static_cast<int>(head), color);
+  target.fillRoundRect(tinymd::toPx(in.centerX() - bodyW / 2), tinymd::toPx(bodyY), tinymd::toPx(bodyW),
+                       tinymd::toPx(in.bottom() - bodyY), static_cast<size_t>(head), color);
+}
+
 // A keyboard sits at the bottom of a page pageH px high. Its five rows are 20 to 36 px tall, as the
 // room above the form (formH px) allows.
 inline int32_t keyboardRowHeight(int32_t pageH, int32_t formH) {

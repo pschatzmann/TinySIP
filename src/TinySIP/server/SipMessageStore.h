@@ -5,7 +5,10 @@
 //   SipFileMessageStore<FS>   in a JSON file: survives a restart, and keeps only one message in RAM
 //                             at a time (while it is read or delivered)
 //
-// The file is {"messages":[{"id":1,"user":"carol","from":"<sip:alice@tinysip>;tag=8f2c","text":"..."}]}.
+// The file is {"messages":[{"id":1,"user":"carol","from":"<sip:alice@tinysip>;tag=8f2c","time":1765180800,
+// "text":"..."}]}. "time" is when the message came (seconds since 1970, SipClock; 0 when the clock was not
+// set, and missing in older files): the server drops the messages older than
+// TINYSIP_STORED_MESSAGE_MAX_AGE_S (removeOlderThan()).
 // It is read as a stream, one message at a time; a change (a message added or removed) writes a new
 // file next to it (path + ".tmp") and renames it, so the file is never half written.
 
@@ -17,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "TinySIP/SipClock.h"
 #include "TinySIP/SipConfig.h"
 #include "TinySIP/SipDirectory.h"  // PrintJsonSink
 #include "TinySIP/SipLogger.h"
@@ -28,6 +32,7 @@ struct SipStoredMessage {
   uint32_t id = 0;  // given by the store: increases with each message
   String user;      // the account it is for
   String from;      // the sender's From header (with its tag), sent with the delivery
+  uint32_t time = 0;  // when it came: seconds since 1970 (0: unknown, the clock was not set)
   String text;
 };
 
@@ -48,6 +53,9 @@ class SipMessageStore {
   virtual bool remove(uint32_t id) = 0;
   /// Removes the messages of user (the account was deleted); returns how many
   virtual size_t removeUser(const String& user) = 0;
+  /// Removes the messages that came before time (seconds since 1970); the ones without a time stay.
+  /// Returns how many.
+  virtual size_t removeOlderThan(uint32_t time) = 0;
   /// The number of messages kept
   virtual size_t count() const = 0;
 };
@@ -65,6 +73,7 @@ class SipRamMessageStore : public SipMessageStore {
     m.id = ++lastId_;
     m.user = user;
     m.from = from;
+    m.time = SipClock::now();
     m.text = text;
     messages_.push_back(std::move(m));
     return true;
@@ -101,7 +110,21 @@ class SipRamMessageStore : public SipMessageStore {
     return n;
   }
 
+  size_t removeOlderThan(uint32_t time) override {
+    size_t n = 0;
+    for (size_t i = messages_.size(); i-- > 0;) {
+      if (isOlder(messages_[i], time)) {
+        messages_.erase(messages_.begin() + static_cast<long>(i));
+        n++;
+      }
+    }
+    return n;
+  }
+
   size_t count() const override { return messages_.size(); }
+
+  /// True when m came before time (a message without a time is never older)
+  static bool isOlder(const SipStoredMessage& m, uint32_t time) { return m.time != 0 && m.time < time; }
 
  private:
   std::vector<SipStoredMessage> messages_;
@@ -152,6 +175,7 @@ class SipFileMessageStore : public SipMessageStore {
     m.id = lastId_ + 1;
     m.user = user;
     m.from = from;
+    m.time = SipClock::now();
     m.text = text;
     if (!rewrite([](const SipStoredMessage&) { return true; }, &m)) return false;
     lastId_ = m.id;
@@ -179,6 +203,19 @@ class SipFileMessageStore : public SipMessageStore {
     if (broken_) return 0;
     const size_t before = count_;
     if (!rewrite([&](const SipStoredMessage& m) { return !m.user.equalsIgnoreCase(user); }, nullptr)) return 0;
+    return before - count_;
+  }
+
+  size_t removeOlderThan(uint32_t time) override {
+    if (broken_) return 0;
+    bool any = false;  // the file is written only when a message goes
+    scanFile([&](const SipStoredMessage& m) {
+      any = SipRamMessageStore::isOlder(m, time);
+      return !any;
+    });
+    if (!any) return 0;
+    const size_t before = count_;
+    if (!rewrite([&](const SipStoredMessage& m) { return !SipRamMessageStore::isOlder(m, time); }, nullptr)) return 0;
     return before - count_;
   }
 
@@ -231,6 +268,11 @@ class SipFileMessageStore : public SipMessageStore {
       if (!v.as(id)) ok = false;
       m.id = static_cast<uint32_t>(id);
     };
+    auto onTime = [&](const TinyJSON::Value& v) {
+      unsigned long t = 0;
+      if (!v.as(t)) ok = false;
+      m.time = static_cast<uint32_t>(t);
+    };
     auto onEntry = [&](const TinyJSON::Value& v) -> bool {
       if (v.type() == TinyJSON::Type::ObjectStart) return true;
       if (v.type() != TinyJSON::Type::ObjectEnd || m.id == 0 || m.user.length() == 0) {
@@ -248,6 +290,7 @@ class SipFileMessageStore : public SipMessageStore {
     reader.on("messages[].id", onId);
     reader.onString("messages[].user", onUser);
     reader.onString("messages[].from", onFrom);
+    reader.on("messages[].time", onTime);
     reader.onString("messages[].text", onText);
     reader.on("messages[]", onEntry);
     TinyJSON::StreamSource<File_T> source(file);
@@ -261,6 +304,7 @@ class SipFileMessageStore : public SipMessageStore {
     w.write("id", static_cast<unsigned long>(m.id));
     w.write("user", m.user.c_str());
     w.write("from", m.from.c_str());
+    w.write("time", static_cast<unsigned long>(m.time));
     w.write("text", m.text.c_str());
     w.endObject();
   }

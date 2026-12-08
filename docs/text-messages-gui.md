@@ -39,8 +39,19 @@ sketch. The settings page is in the menu of the Contacts page, so there is room 
   message (`You: ...` when this phone sent it) and how long ago (`now`, `5 min`, `2 h`, `1 d`).
 - A conversation with unread messages has a badge with their number under the time. While any
   message is unread the tab says **Messages\***.
-- **New message** (in the menu at the right of the title) starts a conversation: the header shows a **To** field for a name, a number or an address.
+- **New message** (in the menu at the right of the title) starts a conversation: at the top a **To**
+  field for a name, a number or an address, and the contacts icon next to it, which lists the contacts
+  (not this phone itself; the list scrolls): a tap puts the name into **To**. The text is right below
+  and takes the room that is left (less while the keyboard is shown); **Cancel** (back to the list)
+  and **Send** are under it. Once sent, the conversation is shown.
 - A tap on a row opens the conversation.
+
+## A new message on another page
+
+A message that comes in plays a short tone of two beeps (with the volume of the ringtone; not during a
+call, and not while a call rings: `Telephone::setMessageTone(false)` turns it off). On any page but
+Messages a bar above the tabs shows the sender and the start of the text for 5 s; **Open** shows the
+conversation.
 
 ## A conversation
 
@@ -61,8 +72,9 @@ sketch. The settings page is in the menu of the Contacts page, so there is room 
   | Not sent | the client did not take it (not started, no server for a name, too long) |
   | Failed (code) | any other final answer, e.g. 404 (no such user) or 408 (no answer); shown under each message it happened to |
 
-- The text field and **Send** are at the bottom. While the keyboard is shown they move above it.
-  A text is at most `TINYSIP_MAX_TEXT_BYTES` (800) bytes.
+- The text and **Send** are at the bottom. While the keyboard is shown they move above it. The text has
+  several lines: **Enter** on the keyboard adds a line, **Done** closes the keyboard. The list shows
+  the start of a message on one line. A text is at most `TINYSIP_MAX_TEXT_BYTES` (800) bytes.
 - **< Back** returns to the list.
 
 ## Who a conversation is with
@@ -109,6 +121,8 @@ The GUI connects it to the client; the methods are public for sketches and tests
 | `result(target, code)` | the final answer to the oldest message to `target` that is still sending (from `onMessageResult`) |
 | `writeTo(target)` | opens the conversation with `target` (a new one when there is none) |
 | `compose()`, `open(row)`, `showList()` | New, a tap on a row, Back |
+| `showContactPicker()`, `pickContact(i)` | the contacts icon next to **To**, and a tap on a contact |
+| `showConversation(name)` | opens the conversation with `name` (the **Open** of a notification) |
 | `setText(text)`, `send()` | the text field and Send; `send()` is `false` when nothing was sent |
 | `unread()`, `conversations()`, `isConversationOpen()` | the state |
 | `setHistory(history)` | where the messages are kept: a `SipFileMessageHistory` (the GUI uses `/messages.json` when it has storage) or a `SipRamMessageHistory` (the default) |
@@ -122,5 +136,7 @@ The bubbles are `tinymd::Bubble` and `tinymd::BubbleView` of TinyMaterialDesign;
   counts, a message that cannot be sent, the limits, and the messages file.
 - `tests/test_loopback.cpp` tests the messages themselves between clients and the server.
 - The pictures come from the screen test: `TEL_HOOK=messages` (the list) and
-  `TEL_HOOK=conversation` (the conversation with bob) with `tinysip_telephone_screen_test`. Run it in
+  `TEL_HOOK=conversation` (the conversation with bob) with `tinysip_telephone_screen_test`;
+  `TEL_HOOK=compose` (a new message with two lines), `picker` (the contacts of the contacts icon) and
+  `notify` (a message comes in on the phone page) show the rest. Run it in
   an empty folder: it writes `config.json`, `contacts.json`, `messages.json` and `telephone-screen.bmp` where it runs.

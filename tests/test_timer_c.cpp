@@ -177,3 +177,53 @@ TEST_CASE(a_callee_that_ignores_the_cancel_ends_with_408) {
   CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 408; }) == 1);
   server.end();
 }
+
+// The caller cancels a ringing call (RFC 3261 16.10): the server answers the CANCEL itself, the callee
+// gets a CANCEL of the server on the branch of the forwarded INVITE, and the callee's 487 reaches the
+// caller
+TEST_CASE(the_callers_cancel_reaches_the_callee_on_the_branch_of_the_invite) {
+  WiFiUDP udpServer;
+  SipServer server;
+  CHECK(server.begin(udpServer, 15480, "127.0.0.1"));
+  RawEndpoint caller, callee;
+  CHECK(caller.begin(15481));
+  CHECK(callee.begin(15482));
+  registerBob(server, caller, callee, 15480);
+  const SipMessage callerInvite = caller.request("INVITE", "sip:bob@127.0.0.1", "z9hG4bKcc1", "cc1@raw");
+  caller.send(callerInvite, 15480);
+  runFor(server, caller, callee, 200);
+  CHECK(callee.count(isInvite) == 1);
+  if (callee.count(isInvite) != 1) return;
+  const SipMessage invite = *callee.find(isInvite);
+  SipMessage ringing = SipMessage::makeResponse(invite, 180);
+  ringing.addToTag("calleeF");
+  callee.t.send(IPAddress(127, 0, 0, 1), 15480, ringing);
+  runFor(server, caller, callee, 100);
+
+  // the caller's CANCEL: the branch and the CSeq number of its INVITE
+  SipMessage cancel = caller.request("CANCEL", "sip:bob@127.0.0.1", "z9hG4bKcc1", "cc1@raw");
+  cancel.removeHeader("Contact", 0);
+  caller.send(cancel, 15480);
+  runFor(server, caller, callee, 200);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200 && m.cseqMethod() == "CANCEL"; }) == 1);
+  CHECK(callee.count(isCancel) == 1);
+  const SipMessage* forwarded = callee.find(isCancel);
+  if (!forwarded) return;
+  CHECK_STR(forwarded->topViaBranch(), invite.topViaBranch());
+  CHECK(forwarded->cseqNumber() == invite.cseqNumber());
+
+  // the callee answers the CANCEL (not seen by the caller) and ends the INVITE with 487
+  callee.t.send(IPAddress(127, 0, 0, 1), 15480, SipMessage::makeResponse(*forwarded, 200));
+  SipMessage terminated = SipMessage::makeResponse(invite, 487);
+  terminated.addToTag("calleeF");
+  callee.t.send(IPAddress(127, 0, 0, 1), 15480, terminated);
+  runFor(server, caller, callee, 200);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 200 && m.cseqMethod() == "CANCEL"; }) == 1);
+  CHECK(caller.count([](const SipMessage& m) { return m.statusCode == 487; }) == 1);
+
+  // a retransmitted CANCEL is answered again, and the callee does not get a second one
+  caller.send(cancel, 15480);
+  runFor(server, caller, callee, 100);
+  CHECK(callee.count(isCancel) == 1);
+  server.end();
+}

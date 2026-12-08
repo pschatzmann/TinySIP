@@ -66,6 +66,7 @@ class SipServer {
     this->port = port;
     this->domain = domain;
     secret = sipRandomTag() + sipRandomTag();
+    SipClock::begin();  // the age of the stored text messages (NTP on the ESP32, once)
     SIP_LOG_INFO("SipServer", "start on port " + String(port) + ", domain " + domain);
     for (auto& b : bindings) b.used = false;
     for (auto& s : subscriptions) s.used = false;
@@ -787,6 +788,10 @@ class SipServer {
     expireSubscriptions(now);
     retransmitForwardedRequests(now);
     retransmitStored(now);
+    if (sipDue(now, nextExpiryMs_)) {  // once a minute
+      nextExpiryMs_ = now + 60000UL;
+      expireStoredMessages();
+    }
     txs.expire(now);
     if (mdns_) mdns_->update();
   }
@@ -868,6 +873,7 @@ class SipServer {
       }
       if (tx && tx->branch.length() == 0) return;  // answered here, nothing to send again
     }
+    if (req.method == "CANCEL" && cancelForwarded(req, ip, p, now)) return;
     SipUri target;
     const bool local = req.method == "REGISTER" || req.method == "SUBSCRIBE" ||
                        (req.method == "OPTIONS" && target.parse(req.requestUri) && target.user.length() == 0);
@@ -1105,12 +1111,33 @@ class SipServer {
   /// Timer C of a forwarded INVITE that rings: the callee gets a CANCEL (with the branch of the INVITE,
   /// RFC 3261 16.8), and its 487 goes to the caller. Without an answer the caller gets 408 after 64*T1.
   void cancelRinging(SipTransaction& tx, uint32_t now) {
+    SIP_LOG_WARN("SipServer", "INVITE not answered by " + tx.forwardIp.toString() + ":" + String(tx.forwardPort) +
+                                  " in " + String(TINYSIP_INVITE_TIMEOUT_MS / 1000) + " s: CANCEL");
+    sendCancel(tx, now);
+  }
+
+  /// The caller's CANCEL of an INVITE the server forwarded (RFC 3261 16.10): answered here with 200, and
+  /// the callee gets a CANCEL of the server with the branch of the forwarded INVITE; its 487 goes to the
+  /// caller. False when no INVITE of the caller is known (the CANCEL is routed as before).
+  bool cancelForwarded(SipMessage& req, IPAddress ip, uint16_t p, uint32_t now) {
+    SipTransaction* invite = txs.findRetransmission(req.topViaBranch(), "INVITE", ip, p);
+    if (invite == nullptr || invite->branch.length() == 0) return false;
+    reply(req, 200, ip, p);
+    // an INVITE that was answered, or is cancelled already, is not cancelled again
+    if (invite->completed || invite->cancelled || invite->forwarded.length() == 0) return true;
+    SIP_LOG_INFO("SipServer", "CANCEL " + fromUserOf(req) + ": the callee is cancelled");
+    sendCancel(*invite, now);
+    return true;
+  }
+
+  /// A CANCEL of the server for the forwarded INVITE of tx (its branch); the INVITE is no longer sent
+  /// again. Without an answer of the callee the caller gets 408 after 64*T1.
+  void sendCancel(SipTransaction& tx, uint32_t now) {
     SipMessage invite;
     tx.cancelled = true;
     tx.giveUpAt = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+    if ((int32_t)(tx.deadline - tx.giveUpAt) < 0) tx.deadline = tx.giveUpAt;
     if (!SipMessage::parse(tx.forwarded, invite)) return;
-    SIP_LOG_WARN("SipServer", "INVITE not answered by " + tx.forwardIp.toString() + ":" + String(tx.forwardPort) +
-                                  " in " + String(TINYSIP_INVITE_TIMEOUT_MS / 1000) + " s: CANCEL");
     SipMessage cancel = SipMessage::makeRequest("CANCEL", invite.requestUri);
     cancel.addHeader("Via", invite.header("Via"));  // our Via: the branch of the INVITE
     cancel.addHeader("Max-Forwards", "70");
@@ -1118,6 +1145,10 @@ class SipServer {
     cancel.addHeader("To", invite.header("To"));
     cancel.addHeader("Call-ID", invite.callId());
     cancel.addHeader("CSeq", String(invite.cseqNumber()) + " CANCEL");
+    // the trunk had challenged the INVITE: the CANCEL carries the same credentials
+    if (TrunkCall* call = findTrunkCallByBranch(tx.branch)) {
+      if (call->auth.length()) cancel.addHeader(call->authName, call->auth);
+    }
     transport.send(tx.forwardIp, tx.forwardPort, cancel);
   }
 
@@ -1915,6 +1946,17 @@ class SipServer {
   /// The number of text messages waiting for users that are not registered.
   size_t storedMessageCount() const { return messageStore->count(); }
 
+  /// Drops the stored text messages older than TINYSIP_STORED_MESSAGE_MAX_AGE_S (called once a minute
+  /// and before a delivery); returns how many. Nothing expires while the clock is not set (SipClock).
+  size_t expireStoredMessages() {
+    const uint32_t maxAge = static_cast<uint32_t>(TINYSIP_STORED_MESSAGE_MAX_AGE_S);
+    const uint32_t now = SipClock::now();
+    if (maxAge == 0 || now <= maxAge) return 0;
+    const size_t n = messageStore->removeOlderThan(now - maxAge);
+    if (n > 0) SIP_LOG_INFO("SipServer", String(static_cast<unsigned>(n)) + " stored message(s) expired");
+    return n;
+  }
+
   private:
   bool storeMessage(const String& user, const SipMessage& req, uint32_t now) {
     (void)now;
@@ -1940,6 +1982,7 @@ class SipServer {
       if (!d.used && !slot) slot = &d;
     }
     if (!slot) return;
+    if (after == 0) expireStoredMessages();  // an old message is not delivered
     SipStoredMessage m;
     if (!messageStore->next(user, after, m)) return;
     Delivery& d = *slot;
@@ -2109,6 +2152,7 @@ class SipServer {
   String domain;
   String realm = TINYSIP_REALM;  // the digest realm: the accounts' HA1 depend on it
   SipRamMessageStore ramMessages;                       // the default message store
+  uint32_t nextExpiryMs_ = 0;  // when the stored messages are checked for their age again
   SipMessageStore* messageStore = &ramMessages;         // text messages for users that are not registered
   Delivery deliveries[TINYSIP_MAX_MESSAGE_DELIVERIES];  // the stored messages on their way
   String secret;

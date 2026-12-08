@@ -1903,3 +1903,51 @@ TEST_CASE(server_replaces_the_subscription_of_a_phone_that_started_again) {
   CHECK(rawSubscribe(server, other, 15092, "alice", "second", "bob", "presence") == 200);
   CHECK(server.subscriptionCount() == 3);
 }
+
+// A stored message older than TINYSIP_STORED_MESSAGE_MAX_AGE_S is dropped; one stored without a clock,
+// and all of them while the clock is not set, stay
+static uint32_t gTestClock = 0;
+static uint32_t testClock() { return gTestClock; }
+TEST_CASE(stored_messages_expire_after_their_maximum_age) {
+  char dir[] = "/tmp/tinysip-expiryXXXXXX";
+  CHECK(mkdtemp(dir) != nullptr);
+  SDMMCFS fs;
+  fs.setRoot(dir);
+  SipClock::setClock(testClock);
+  const uint32_t maxAge = static_cast<uint32_t>(TINYSIP_STORED_MESSAGE_MAX_AGE_S);
+  for (int kind = 0; kind < 2; kind++) {  // in a file and in RAM
+    fs.remove("/messages.json");
+    SipFileMessageStore<SDMMCFS> file(fs, "/messages.json");
+    SipRamMessageStore ram;
+    SipMessageStore& store = kind == 0 ? static_cast<SipMessageStore&>(file) : ram;
+    if (kind == 0) CHECK(file.begin());
+    SipServer server;
+    server.setMessageStore(store);
+    gTestClock = 0;
+    CHECK(store.add("carol", "<sip:alice@tinysip>;tag=1", "no time"));
+    gTestClock = 1765180800;
+    CHECK(store.add("carol", "<sip:alice@tinysip>;tag=2", "old"));
+    gTestClock += maxAge / 2;
+    CHECK(store.add("carol", "<sip:alice@tinysip>;tag=3", "new"));
+    CHECK(server.expireStoredMessages() == 0);
+    gTestClock += maxAge / 2 + 10;  // "old" is older than the maximum age now
+    CHECK(server.expireStoredMessages() == 1);
+    CHECK(store.count() == 2);
+    SipStoredMessage m;
+    CHECK(store.next("carol", 0, m) && m.text == "no time" && m.time == 0);
+    CHECK(store.next("carol", m.id, m) && m.text == "new" && m.time == 1765180800 + maxAge / 2);
+    if (kind == 0) {  // the times survive a restart of the file store
+      SipFileMessageStore<SDMMCFS> again(fs, "/messages.json");
+      CHECK(again.begin() && again.count() == 2);
+      CHECK(again.next("carol", 0, m) && again.next("carol", m.id, m) && m.time == 1765180800 + maxAge / 2);
+    }
+    gTestClock = 0;  // the clock is not set: nothing expires
+    CHECK(server.expireStoredMessages() == 0);
+    gTestClock = 1765180800 + 3 * maxAge;
+    CHECK(server.expireStoredMessages() == 1);
+    CHECK(store.count() == 1);
+  }
+  SipClock::setClock(nullptr);
+  fs.remove("/messages.json");
+  rmdir(dir);
+}

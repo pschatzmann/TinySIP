@@ -269,6 +269,10 @@ class TelephoneGUI : public TelephoneListener {
       }
     };
     screen.addWidget(tabs_);
+    // ---- the notification of a new message on the other pages: above the tab bar
+    snackbar_ = tinymd::Snackbar<RGB_T>(tinymd::Bounds(x + 8, y + h - 48, w - 16, 40));
+    snackbar_.onAction = [this]() { openNotification(); };
+    screen.addWidget(snackbar_);
 
     // ---- the state of the telephone: from now on the screen follows it
     messages_.setHistory(telephone_.history());  // counts the unread messages (the ones of the last run too)
@@ -459,7 +463,21 @@ class TelephoneGUI : public TelephoneListener {
     if (!isMessagesActive()) return false;
     messages_.received(from, text);
     updateTabs();  // the unread mark
+    if (!messages_.view.visible) notifyMessage(MessagesPage<RGB_T>::conversationName(from), text);
     return true;
+  }
+
+  /// The notification of a new message shown on the other pages (the snackbar at the bottom)
+  const std::string& notification() const { return notification_; }
+  /// True while the notification of a new message is shown
+  bool isNotificationShown() const { return snackbar_.visible; }
+  /// Opens the conversation of the notification (its Open action)
+  void openNotification() {
+    snackbar_.dismiss();
+    if (notificationFrom_.empty()) return;
+    showPage(kPageMessages);
+    messages_.showConversation(notificationFrom_);
+    updateTabs();
   }
 
   bool messageResult(const std::string& target, int code) override {
@@ -534,6 +552,22 @@ class TelephoneGUI : public TelephoneListener {
 
   void refresh() { phone_.refresh(); }
 
+  // a message came in while another page is shown: "bob: the start of the text", and Open
+  void notifyMessage(const std::string& from, const std::string& text) {
+    std::string line = from + ": ";
+    size_t n = 0;  // the start of the text, one line, whole UTF-8 characters
+    for (; n < text.size() && n < kNotificationBytes; n++) {
+      if (text[n] == '\n' || text[n] == '\r') break;
+    }
+    while (n > 0 && n < text.size() && (static_cast<unsigned char>(text[n]) & 0xC0) == 0x80) n--;
+    line += text.substr(0, n);
+    if (n < text.size()) line += "...";
+    notification_ = line;
+    notificationFrom_ = from;
+    snackbar_.show(notification_.c_str(), "Open", 5000);
+    invalidate();
+  }
+
   Telephone& telephone_;
   SipClient& client_;
   TelephoneState& state_;   // the phone's state (the telephone's), shared with the pages
@@ -548,6 +582,10 @@ class TelephoneGUI : public TelephoneListener {
   LogPage<RGB_T> log_;
   MessagesPage<RGB_T> messages_;
   IncomingCallDialog<RGB_T> incoming_;
+  tinymd::Snackbar<RGB_T> snackbar_;  // a new message on the other pages
+  std::string notification_;          // its text
+  std::string notificationFrom_;      // the conversation it opens
+  static constexpr size_t kNotificationBytes = 16;  // of the text: the snackbar is one line
   bool begun_ = false;
   bool statusBarVisible_ = true;  // setStatusBarVisible()
   std::vector<int> tabPages_;     // the page of each tab

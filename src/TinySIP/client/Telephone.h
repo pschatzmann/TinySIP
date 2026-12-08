@@ -297,6 +297,7 @@ class Telephone {
   /// settings are complete.
   void setWifiConnected(bool connected) {
     state_.wifi = connected;
+    if (connected) SipClock::begin();  // the times of the messages (NTP on the ESP32, once)
     if (connected && filesPending_) {
       filesPending_ = false;
       loadFiles();
@@ -397,6 +398,21 @@ class Telephone {
     } else if (listener_) {
       listener_->settingsCancelled();
     }
+  }
+
+  /// A short tone (two beeps, with the volume of the ringtone) when a text message comes in; not during
+  /// a call. Default on.
+  void setMessageTone(bool on) { messageTone_ = on; }
+  /// True when a text message that comes in plays a tone
+  bool isMessageTone() const { return messageTone_; }
+
+  /// Plays the tone of a new text message, unless a call is going on or a ringtone plays
+  void playMessageTone() {
+    if (state_.callState != SipCallState::Idle || ringing_ || ringVolume_ == 0) return;
+    setAudioActive(true);
+    ringing(true, true);
+    ringTone_ = kMessageTone;
+    ringPreviewUntilMs_ = (millis() + kMessageToneMs) | 1;  // stops by itself, as a preview
   }
 
   /// Plays a ringtone (index, volume in percent) for a moment: the choice on the settings page
@@ -1118,6 +1134,7 @@ class Telephone {
       }
       if (!counted) unread_.push_back({m.peer, 1});
     }
+    if (messageTone_) playMessageTone();
     if (onMessageReceived) onMessageReceived(from, text);
   }
 
@@ -1434,10 +1451,13 @@ class Telephone {
     uint16_t pattern[6];  // on, off, on, off, ...; 0 ends it
   };
   static constexpr int kRingtoneCount = 3;
-  static constexpr Ringtone kRingtones[kRingtoneCount] = {
+  static constexpr int kMessageTone = kRingtoneCount;  // after the ringtones: not one to choose
+  static constexpr uint32_t kMessageToneMs = 330;         // its two beeps
+  static constexpr Ringtone kRingtones[kRingtoneCount + 1] = {
       {"Classic", 440.0f, 480.0f, {2000, 4000, 0, 0, 0, 0}},       // the North American ring
       {"Double", 400.0f, 450.0f, {400, 200, 400, 2000, 0, 0}},     // the British double ring
       {"Beeps", 880.0f, 0.0f, {150, 100, 150, 100, 150, 1350}},  // three short beeps
+      {"Message", 1320.0f, 0.0f, {110, 80, 110, 2000, 0, 0}},    // a new text message: two short beeps
   };
   static constexpr uint32_t kRingRate = 8000;
   static constexpr uint32_t kRingChunk = 80;  // 10 ms
@@ -1470,7 +1490,8 @@ class Telephone {
       v *= 2.0f;  // one tone as loud as two
     }
     // 50 % is the level of the earlier fixed ringtone (4000 per tone), 100 % twice that
-    const int volume = ringTone_ == ringtone_ ? ringVolume_ : 50;  // the ringback is not changed
+    // the ringback is not changed; the message tone has the volume of the ringtone
+    const int volume = ringTone_ == ringtone_ || ringTone_ == kMessageTone ? ringVolume_ : 50;
     return static_cast<int16_t>(v * 80.0f * static_cast<float>(volume));
   }
 
@@ -1511,7 +1532,8 @@ class Telephone {
   int ringTone_ = 0;     // the tone playing now (the ringback is 0)
   float ringPhaseLow_ = 0.0f;
   float ringPhaseHigh_ = 0.0f;
-  uint32_t ringPreviewUntilMs_ = 0;  // a preview stops by itself
+  uint32_t ringPreviewUntilMs_ = 0;  // a preview (and the message tone) stops by itself
+  bool messageTone_ = true;          // setMessageTone()
   uint32_t ringStartMs_ = 0;
   uint32_t ringSamples_ = 0;  // samples of the ringtone written since the call came in
   const char* fallbackServer_ = "";

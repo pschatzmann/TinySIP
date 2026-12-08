@@ -182,7 +182,8 @@ int main() {
 #endif
 #if defined(GUI_TELEPHONE) && defined(TINYSIP_SCREEN_TEST)
   // the pages and the dialogs, chosen in the environment: TEL_PAGE (0 phone, 1 contacts, 2 settings,
-  // 3 log, 4 messages), TEL_HOOK (incoming, choose, edit, editing, menu, add, delete, messages, conversation)
+  // 3 log, 4 messages), TEL_HOOK (incoming, choose, edit, editing, menu, add, delete, messages, conversation,
+  // compose, picker, notify)
   if (const char* page = getenv("TEL_PAGE")) phone.openPage(atoi(page));
   if (const char* hook = getenv("TEL_HOOK")) {
     std::vector<ContactNumber> numbers(2);  // bob's numbers, for the numbers and choose hooks
@@ -251,6 +252,19 @@ int main() {
         messages.send();
         messages.received("dave@192.168.1.40:5062", "The parcel is here");
         if (!strcmp(hook, "messages")) messages.showList();
+      } else if (hook && (!strcmp(hook, "compose") || !strcmp(hook, "picker"))) {
+        // a new message: "compose" with a text of two lines, "picker" with the list of the contacts icon
+        auto& messages = phone.messagesPage();
+        phone.openPage(4);
+        messages.compose();
+        if (!strcmp(hook, "compose")) {
+          messages.setText("Are you coming tonight?\nThe train is late");
+        } else {
+          messages.showContactPicker();
+        }
+      } else if (hook && !strcmp(hook, "notify")) {  // a message comes in while the phone page is shown
+        phone.openPage(0);
+        phone.messageReceived("carol@192.168.1.31:5062", "Call me when you are back");
       } else if (const char* page = getenv("TEL_PAGE")) {
         phone.openPage(atoi(page));
       }

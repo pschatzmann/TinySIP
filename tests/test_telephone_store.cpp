@@ -540,3 +540,54 @@ TEST_CASE(unread_messages_and_times_survive_a_restart) {
   fs.remove("/messages.json");
   rmdir(dir);
 }
+
+// The contacts icon of a new message lists the contacts; a tap puts the name into To, and the message
+// (several lines) goes to that contact
+TEST_CASE(a_new_message_takes_its_address_from_the_contacts) {
+  Telephone app(microphone, speaker);
+  TelephoneGUI<RGB565> phone(app);
+  phone.setContactsEditable(true);
+  CHECK(phone.addContact("bob"));
+  CHECK(phone.addContact("carol"));
+  auto& page = phone.messagesPage();
+  page.showContactPicker();  // only for a new message
+  CHECK(!page.isContactPickerShown());
+  page.compose();
+  page.showContactPicker();
+  CHECK(page.isContactPickerShown());
+  CHECK(page.pickerNames().size() == 2);
+  if (page.pickerNames().size() != 2) return;
+  CHECK(page.pickerNames()[1] == "carol");
+  page.pickContact(1);
+  CHECK(!page.isContactPickerShown());
+  CHECK(page.toText() == "carol");
+  page.setText("first line\nsecond line");
+  page.send();  // the client is not started: listed as not sent
+  const auto& list = page.conversations();
+  CHECK(list.size() == 1);
+  if (list.size() == 1) {
+    CHECK(list[0].name == "carol");
+    CHECK(list[0].preview == "first line second line");  // one line in the list
+  }
+  CHECK(page.openMessages().size() == 1 && page.openMessages()[0].text == "first line\nsecond line");
+}
+
+// A message that comes in while another page is shown: a notification with the sender and the start of
+// the text; Open shows the conversation. On the Messages page there is none.
+TEST_CASE(a_new_message_on_another_page_is_notified) {
+  Telephone app(microphone, speaker);
+  app.setMessagesActive(true);
+  TelephoneGUI<RGB565> phone(app);
+  auto& page = phone.messagesPage();
+  page.view.visible = true;  // the Messages page is shown
+  phone.messageReceived("bob@192.168.1.23:5062", "hi");
+  CHECK(!phone.isNotificationShown());
+  page.view.visible = false;  // another page
+  phone.messageReceived("carol@192.168.1.31:5062", "Lunch at 12?\nThe new place");
+  CHECK(phone.isNotificationShown());
+  CHECK(phone.notification() == "carol: Lunch at 12?...");
+  phone.openNotification();
+  CHECK(!phone.isNotificationShown());
+  CHECK(page.isConversationOpen("carol"));
+  CHECK(page.unread() == 1);  // bob's
+}

@@ -101,6 +101,18 @@
 #define TINYSIP_MAX_STORED_MESSAGES 16
 #endif
 
+// Server: a stored text message older than this (seconds) is dropped instead of delivered. 0 keeps the
+// messages until they are delivered. Needs the clock (SipClock): without it nothing expires.
+#ifndef TINYSIP_STORED_MESSAGE_MAX_AGE_S
+#define TINYSIP_STORED_MESSAGE_MAX_AGE_S (7UL * 24UL * 3600UL)
+#endif
+
+// The NTP server of the clock (SipClock: the times of the text messages). "" leaves the clock to the
+// sketch (configTime()) or the host.
+#ifndef TINYSIP_NTP_SERVER
+#define TINYSIP_NTP_SERVER "pool.ntp.org"
+#endif
+
 // Stored text messages on their way to their users at the same time (one per user): each holds the
 // request until the phone answers it.
 #ifndef TINYSIP_MAX_MESSAGE_DELIVERIES

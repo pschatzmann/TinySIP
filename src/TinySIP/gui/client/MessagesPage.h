@@ -9,7 +9,11 @@
 //                 came in on the left, the ones sent on the right, the newest at the bottom; drag to
 //                 see the older ones. Under the last message sent its state: Sending, Delivered,
 //                 Stored (the server keeps it for a user that is offline), Failed (404) or Not sent.
-//                 The text field and Send are at the bottom, above the keyboard while typing.
+//                 The text (several lines: Enter adds a line, Done closes the keyboard) and Send
+//                 are at the bottom, above the keyboard while typing.
+//   New message   the To field and, next to it, the contacts icon (it lists the contacts: a tap puts
+//                 the name into To); the text right below, as high as the room allows; Cancel (back
+//                 to the list) and Send under it.
 //
 // A conversation is the other side's name: "bob" from the server and "bob@192.168.1.23:5062" without
 // one are the same conversation, and the answer goes to the address it last came from.
@@ -110,19 +114,28 @@ class MessagesPage {
     name_ = tinymd::Label<RGB_T>(tinymd::Bounds(x_ + 60, y_ + 4, w_ - 120, 28), "", tinymd::TypographyRole::kTitle,
                                  tinymd::TextAlign::kCenter);
     name_.setOnBackground(true);
-    to_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x_ + 60, y_ + 4, w_ - 60 - m, 28), nullptr, "To: name or number");
+    to_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x_ + m, y_ + 4, w_ - 2 * m - kPickW - 4, 28), nullptr,
+                                   "To: name or number");
+    pick_ = tinymd::IconButton<RGB_T>(tinymd::Bounds(x_ + w_ - m - kPickW, y_ + 0, kPickW, kPickW),
+                                      drawContactsGlyph<RGB_T>);
+    pick_.onClick = [this]() { showContactPicker(); };
     bubbles_ = tinymd::BubbleView<RGB_T>(tinymd::Bounds(x_, y_ + kHeaderH, w_, 10));
-    text_ = tinymd::TextField<RGB_T>(tinymd::Bounds(x_ + m, 0, w_ - 3 * m - kSendW, kInputH), nullptr, "Message");
+    text_ = tinymd::TextArea<RGB_T>(tinymd::Bounds(x_ + m, 0, w_ - 3 * m - kSendW, kInputH), nullptr, "Message");
     text_.setMaxLength(TINYSIP_MAX_TEXT_BYTES);
-    send_ = tinymd::Button<RGB_T>(tinymd::Bounds(x_ + w_ - m - kSendW, 0, kSendW, kInputH), "Send",
+    send_ = tinymd::Button<RGB_T>(tinymd::Bounds(x_ + w_ - m - kSendW, 0, kSendW, kSendH), "Send",
                                   tinymd::ButtonVariant::kFilled);
     send_.onClick = [this]() { send(); };
+    cancel_ = tinymd::Button<RGB_T>(tinymd::Bounds(x_ + w_ - 2 * m - 2 * kSendW - 8, 0, kSendW + 8, kSendH), "Cancel",
+                                    tinymd::ButtonVariant::kOutlined);
+    cancel_.onClick = [this]() { showList(); };
     view.addChild(back_);
     view.addChild(name_);
     view.addChild(to_);
+    view.addChild(pick_);
     view.addChild(bubbles_);
     view.addChild(text_);
     view.addChild(send_);
+    view.addChild(cancel_);
     // the keyboard covers the lower part of the conversation; the text field moves above it
     const int32_t keyboardRowH = keyboardRowHeight(h_, kHeaderH + 40 + kInputH + 8);
     keyboardH_ = 5 * keyboardRowH;
@@ -175,6 +188,23 @@ class MessagesPage {
     text_.focus();
   }
 
+  /// Opens the conversation with name (e.g. from the notification of a new message); false when there
+  /// is none
+  bool showConversation(const std::string& name) {
+    for (const auto& c : conversations_) {
+      if (!SipMessageHistory::samePeer(c.name, name)) continue;
+      currentName_ = c.name;
+      openCurrent();
+      return true;
+    }
+    return false;
+  }
+
+  /// True while the conversation with name is open
+  bool isConversationOpen(const std::string& name) const {
+    return chatOpen_ && !currentName_.empty() && SipMessageHistory::samePeer(currentName_, name);
+  }
+
   /// Opens the conversation of row i of the list
   void open(size_t i) {
     const auto order = byRecent();
@@ -192,6 +222,62 @@ class MessagesPage {
     layout();
     to_.focus();
   }
+
+  /// The contacts icon next to To: lists the contacts (not this phone itself); a tap puts the name into
+  /// To. Nothing happens without a new message.
+  void showContactPicker() {
+    if (!chatOpen_ || current() != nullptr) return;
+    pickNames_.clear();
+    for (const auto& row : ctx_.contacts.rows()) {
+      if (row.sources & kSourceOwn) continue;  // this phone itself
+      if (pickNames_.size() >= kTelephoneMaxContacts) break;
+      pickNames_.push_back(row.name);
+    }
+    const size_t shown = std::max<size_t>(1, std::min(pickNames_.size(), kPickShown));
+    const int32_t m = kTelephoneMargin;
+    const int32_t pw = std::min<int32_t>(w_ - 2 * m, 200);
+    picker_ = tinymd::Menu<RGB_T>(
+        tinymd::Bounds(x_ + w_ - m - pw, y_ + kHeaderH, pw, static_cast<int32_t>(shown) * kPickRowH));
+    picker_.onOutsideTap = [this]() { closeContactPicker(); };
+    const auto rows = ctx_.contacts.rows();
+    for (size_t i = 0; i < pickNames_.size(); i++) {
+      std::string number;
+      for (const auto& row : rows) {
+        if (row.name == pickNames_[i] && !row.numbers().empty()) number = row.numbers().front().number;
+      }
+      pickRows_[i] = tinymd::ListItem<RGB_T>(picker_.itemRect(static_cast<int>(i), kPickRowH), pickNames_[i].c_str());
+      if (number.size() && number != pickNames_[i]) pickRows_[i].setSupportingText(number.c_str());
+      pickRows_[i].onClick = [this, i]() { pickContact(i); };
+      picker_.addItem(pickRows_[i]);
+    }
+    if (pickNames_.empty()) {
+      pickRows_[0] = tinymd::ListItem<RGB_T>(picker_.itemRect(0, kPickRowH), "No contacts");
+      pickRows_[0].onClick = [this]() { closeContactPicker(); };
+      picker_.addItem(pickRows_[0]);
+    }
+    keyboard_.hide();
+    pickerShown_ = true;
+    if (ctx_.screen) ctx_.screen->presentDialog(picker_);
+    layout();
+  }
+
+  /// Row i of the contact list: its name goes into To, and the text is next
+  void pickContact(size_t i) {
+    if (i >= pickNames_.size()) return;
+    to_.setText(pickNames_[i].c_str());
+    to_.setError("");
+    closeContactPicker();
+    text_.focus();
+  }
+
+  /// True while the contact list of the contacts icon is open
+  bool isContactPickerShown() const { return pickerShown_; }
+
+  /// The names the contact list shows (after showContactPicker())
+  const std::vector<std::string>& pickerNames() const { return pickNames_; }
+
+  /// The To field of a new message (its text)
+  const std::string& toText() const { return to_.text(); }
 
   /// Back to the list of conversations
   void showList() {
@@ -236,6 +322,9 @@ class MessagesPage {
     layout();
     return sent;
   }
+
+  /// The name of a conversation for an address ("bob@192.168.1.23:5062" -> "bob")
+  static std::string conversationName(const std::string& address) { return nameOf(address); }
 
   /// Sets the text of the message being written (used by the screenshot driver)
   void setText(const char* text) { text_.setText(text); }
@@ -302,8 +391,12 @@ class MessagesPage {
  private:
   static constexpr int32_t kHeaderH = 36;
   static constexpr int32_t kRowH = 56;
-  static constexpr int32_t kInputH = 30;
+  static constexpr int32_t kInputH = 56;  // the text: about 3 lines
   static constexpr int32_t kSendW = 60;
+  static constexpr int32_t kSendH = 30;
+  static constexpr int32_t kPickW = 36;      // the contacts icon next to To
+  static constexpr int32_t kPickRowH = 44;   // a row of the contact list
+  static constexpr size_t kPickShown = 5;    // rows shown at once: the list scrolls
   static constexpr size_t kPreviewBytes = 48;  // of the last message, in the list
 
   static std::string trim(const std::string& s) {
@@ -420,7 +513,11 @@ class MessagesPage {
   }
 
   // the start of a text for the list (whole UTF-8 characters)
-  static std::string previewOf(const std::string& text) {
+  static std::string previewOf(const std::string& message) {
+    std::string text = message;
+    for (auto& ch : text) {  // one line in the list
+      if (ch == '\n' || ch == '\r') ch = ' ';
+    }
     if (text.size() <= kPreviewBytes) return text;
     size_t n = kPreviewBytes;
     while (n > 0 && (static_cast<unsigned char>(text[n]) & 0xC0) == 0x80) n--;
@@ -457,6 +554,13 @@ class MessagesPage {
     uint32_t h = 0;
     for (char ch : lower(name)) h = h * 31 + static_cast<unsigned char>(ch);
     return static_cast<int>(h % 4);
+  }
+
+  // closes the contact list of the contacts icon
+  void closeContactPicker() {
+    if (pickerShown_ && ctx_.screen) ctx_.screen->dismissDialog();
+    pickerShown_ = false;
+    layout();
   }
 
   // the conversation is shown: its messages are read (also in the history)
@@ -497,21 +601,34 @@ class MessagesPage {
     title_.visible = list;
     menu_.button.visible = list;
     list_.visible = list;
-    back_.visible = !list;
-    bubbles_.visible = !list;
+    Conversation* c = current();
+    const bool composing = !list && c == nullptr;  // a new message
+    back_.visible = !list && !composing;
+    bubbles_.visible = !list && !composing;
     text_.visible = !list;
     send_.visible = !list;
-    Conversation* c = current();
+    cancel_.visible = composing;
     name_.visible = !list && c != nullptr;
-    to_.visible = !list && c == nullptr;
+    to_.visible = composing;
+    pick_.visible = composing;
     empty_.visible = false;
+    const int32_t m = kTelephoneMargin;
+    const int32_t bottom = keyboardShown_ ? y_ + h_ - keyboardH_ : y_ + h_;  // above the keyboard while typing
     if (list) {
       fillList();
+    } else if (composing) {
+      // To, the text right below it (all the room that is left), then Cancel and Send
+      const int32_t textY = y_ + kHeaderH + 4;
+      const int32_t buttonsY = bottom - kSendH - 4;
+      text_.bounds = tinymd::Bounds(x_ + m, textY, w_ - 2 * m, std::max<int32_t>(kSendH, buttonsY - 6 - textY));
+      send_.bounds.y = buttonsY;
+      cancel_.bounds.y = buttonsY;
+      bubbles_.clear();
     } else {
-      // the text field at the bottom, or above the keyboard while typing
-      const int32_t inputY = (keyboardShown_ ? y_ + h_ - keyboardH_ : y_ + h_) - kInputH - 4;
-      text_.bounds.y = inputY;
-      send_.bounds.y = inputY;
+      // the conversation: the text at the bottom with Send next to it
+      const int32_t inputY = bottom - kInputH - 4;
+      text_.bounds = tinymd::Bounds(x_ + m, inputY, w_ - 3 * m - kSendW, kInputH);
+      send_.bounds.y = inputY + kInputH - kSendH;  // at the bottom of the text
       bubbles_.bounds = tinymd::Bounds(x_, y_ + kHeaderH, w_, inputY - 4 - (y_ + kHeaderH));
       if (c) {
         name_.setText(c->name.c_str());
@@ -594,9 +711,14 @@ class MessagesPage {
   tinymd::Button<RGB_T> back_;
   tinymd::Label<RGB_T> name_;
   tinymd::TextField<RGB_T> to_;
+  tinymd::IconButton<RGB_T> pick_;  // the contacts icon next to To
+  tinymd::Menu<RGB_T> picker_;      // the contacts it lists
+  tinymd::ListItem<RGB_T> pickRows_[kTelephoneMaxContacts];
+  std::vector<std::string> pickNames_;  // the names of the rows
   tinymd::BubbleView<RGB_T> bubbles_;
-  tinymd::TextField<RGB_T> text_;
+  tinymd::TextArea<RGB_T> text_;
   tinymd::Button<RGB_T> send_;
+  tinymd::Button<RGB_T> cancel_;  // a new message: back to the list
   tinymd::Keyboard<RGB_T> keyboard_;
   int32_t keyboardH_ = 0;
   bool keyboardShown_ = false;
@@ -607,6 +729,7 @@ class MessagesPage {
   std::vector<Message> open_;                // the messages of the open conversation
   std::string currentName_;  // the open conversation ("" with the list, or a new one)
   bool chatOpen_ = false;
+  bool pickerShown_ = false;
   uint32_t lastListMs_ = 0;
   size_t shownMessages_ = static_cast<size_t>(-1);  // the bubbles show that many (see fillBubbles())
 };

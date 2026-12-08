@@ -41,8 +41,7 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   (`endPacket(): could not send data: 12`, no buffer): RTP packets and even an INVITE are lost. 40 ms
   packets would halve the packet rate. **Open.**
 - **Presence** is open / closed only (PIDF basic status). **Open.**
-- **Transactions** are simplified (fixed T1 retransmission, one call at a time). A CANCEL of the caller
-  is forwarded with a branch of its own, not the INVITE's. **Open.**
+- **Transactions** are simplified (fixed T1 retransmission, one call at a time). **Open.**
 
 ## Security
 
@@ -60,12 +59,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
   (`docs/telephone-gui.md`). Keeping only a digest is not possible while digest authentication needs
   the password. **Open.**
 - **Registrations are not stored.** Phones register again after a restart. **Open.**
-- **Nothing sets the clock of the phone.** The times of the messages are `time()`, known only once the
-  sketch set it (e.g. `configTime()` with an NTP server); without it the Messages list shows how long
-  ago only for the messages since the start. **Open.**
-- **Stored messages never expire.** The server keeps the messages for offline users until they
-  register or the account is deleted. An age limit needs a clock (NTP) for the time a message came.
-  **Open.**
 - **The message file is written again for each change.** `SipFileMessageStore` copies the whole file
   to add or remove one message: simple and safe against a power cut, but it writes the SD card
   `TINYSIP_MAX_STORED_MESSAGES` times more than needed when the store is full. **Known limit.**
@@ -113,8 +106,6 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 
 - **Ringtones are generated tones.** Three patterns (Classic, Double, Beeps) are built in; a
   ringtone from a file (as the server's recording) is not supported. **Open.**
-- **No notification for a new message.** A message that comes in marks the Messages tab (**Messages\***)
-  and shows a badge in the list, but plays no sound and shows no popup on the other pages. **Open.**
 
 ## Server GUI
 
