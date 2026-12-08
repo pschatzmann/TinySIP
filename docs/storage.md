@@ -22,10 +22,11 @@ Each storage has its own header, so a sketch only needs the libraries of the sto
 #include <TinySIP/gui/GUI.h>
 #include <TinySIP/storage/SipSDMMCStorage.h>
 
-Telephone telephone(audio, audio);
+Telephone telephone(board.microphone(), board.speaker());
 SipSDMMCStorage storage;  // 1-bit mode, mounted at /sdcard
 
 void setup() {
+  board.configure(storage);              // the pins of the board's SD card (boards/)
   telephone.setStorage(storage);         // before begin()
   telephone.setStorageFolder("/phone");  // optional: default the root
   telephone.begin();                     // or gui.begin(...)
@@ -54,6 +55,15 @@ SipFTPStorage<WiFiClient> storage(IPAddress(192, 168, 1, 10), "user", "password"
 
 In TinyOS the phone uses the storage of TinyOS (`TinyOS::setFileSystem()`), in `/.tinyos/phone`;
 `PhoneService::setStorage()` picks another one.
+
+## The pins
+
+The board classes (`src/TinySIP/boards/`) know the pins of their SD card:
+`board.configure(storage)` sets them on a `SipSDMMCStorage` or `SipSDStorage` (see
+[Boards](telephone-gui.md#boards)). Without a board file the sketch sets them itself:
+`storage.setPins(clk, cmd, d0, d1, d2, d3)` for SD_MMC (1-bit mode by default, `setMode1Bit(false)`
+for 4 bits), `storage.setPins(sck, miso, mosi, cs)` for SD on SPI. The pins are applied in `begin()`,
+before the card is mounted.
 
 ## The server
 
@@ -94,8 +104,8 @@ methods. Without a `rename()` of its own the file is copied and the original rem
 - **SD**: the SD library takes `FILE_READ` and `FILE_WRITE`. `FILE_WRITE` appends on some boards, so
   an old file is removed before it is written. `SipSDStorage(-1)`: the sketch begins SD itself, e.g.
   with its own SPI pins.
-- **SD_MMC**: pins other than the default ones are set with `SD_MMC.setPins()` before the first
-  access (the board files of the examples do this).
+- **SD_MMC**: the pins are set before the card is mounted (see [The pins](#the-pins)):
+  `SD_MMC.setPins()` fails afterwards.
 - **SMB**: the client connects in `begin()` and connects again when the connection was lost. An
   empty user logs in as a guest.
 - **FTP**: TinyFTP's client has no `exists()` and no `rename()`. `SipFTPStorage` sends the commands

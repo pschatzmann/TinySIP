@@ -19,6 +19,7 @@
 #include "TinySIP/storage/SipSDStorage.h"
 #include "TinySIP/storage/SipSMBStorage.h"
 #include "TinySIP/storage/SipFTPStorage.h"
+#include "TinySIP/boards/SipBoard.h"
 #include "AudioTools/CoreAudio/AnalogAudioStream.h"
 #include "LoopNetwork.h"  // TinyFTP/tests
 
@@ -261,6 +262,36 @@ TEST_CASE(server_files_keep_the_accounts_and_settings) {
   CHECK(files.begin());
   CHECK(restarted.hasUser("alice") && restarted.hasUser("bob"));
   CHECK(restarted.isSelfRegistration());
+  unsetenv("SD_MMC_ROOT");
+  std::filesystem::remove_all(dir);
+}
+
+// A board sets the pins of the storage it has; it refuses one it does not have, and a storage on the
+// network needs no pins
+TEST_CASE(board_configures_the_storage_it_has) {
+  struct MmcBoard : public SipBoard {
+    SipSilentMicrophone audio;
+    audio_tools::AudioStream& speaker() override { return audio; }
+    audio_tools::AudioStream& microphone() override { return audio; }
+    using SipBoard::configure;
+    int calls = 0;
+    bool configure(SipSDMMCStorage& storage) override {
+      calls++;
+      storage.setPins(38, 40, 39, 41, 48, 47);
+      return true;
+    }
+  } board;
+  const std::string dir = tempDir("board");
+  setenv("SD_MMC_ROOT", dir.c_str(), 1);
+  SipSDMMCStorage mmc;
+  CHECK(board.configure(mmc));
+  CHECK(board.calls == 1);
+  CHECK(mmc.begin());  // the pins are applied before the card is mounted
+  SipSDStorage sd(-1);
+  CHECK(!board.configure(sd));  // no SD card on SPI
+  LoopClient connection;
+  SipSMBStorage smb(connection, "127.0.0.1", "share");
+  CHECK(board.configure(smb));
   unsetenv("SD_MMC_ROOT");
   std::filesystem::remove_all(dir);
 }

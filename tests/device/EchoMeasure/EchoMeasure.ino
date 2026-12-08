@@ -13,7 +13,7 @@
 // Put the board where it is used (in its case, on the table) and keep the room quiet. The speaker is loud.
 // Needs PSRAM (two recordings of 8 s at 16 kHz: 512 KB).
 //
-// The board: the audio stream `audio` of the board's header. The I2S buffers are I2S_BUFFER_COUNT x
+// The board: the audio of the board of the header (its speaker and microphone: one codec). The I2S buffers are I2S_BUFFER_COUNT x
 // I2S_BUFFER_SIZE frames (SipConfig.h): define them before the includes to measure other sizes, e.g.
 //   #define I2S_BUFFER_SIZE 256
 
@@ -27,6 +27,8 @@
 // the FFT of the MDF canceller, as in the TelephoneGUI example: esp32-fft, the fastest on an ESP32
 audio_tools::AudioESP32FFT echoFFT;
 using namespace tinysip;
+// the codec of the board: the speaker and the microphone are one stream
+audio_tools::AudioStream& audio = board.speaker();
 
 static const uint32_t kClickSeconds = 4;  // 1 s of silence (the room), then the clicks
 static const uint32_t kNoiseSeconds = 8;  // 1 s of silence, then the noise
@@ -263,6 +265,7 @@ static void suggest(const Echo* results, size_t n) {
 void setup() {
   Serial.begin(115200);
   delay(2000);
+  board.begin();  // the display and the codec with the settings of the board (RX/TX, buffers)
   audio.setAudioInfo(audio_tools::AudioInfo(8000, 1, 16));
   if (!audio.begin()) {
     Serial.println("RESULT the audio did not start");

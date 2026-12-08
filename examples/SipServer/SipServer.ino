@@ -24,7 +24,9 @@ const char USERS_JSON[] =
 
 WiFiUDP udp;
 SipServer server;
-SipSDMMCStorage storage;               // where the data is kept: the SD card
+// where the data is kept: the SD card (pins other than the default ones: storage.setPins(), or
+// board.configure(storage) with the board file of the GUI examples, see boards/SipBoard.h)
+SipSDMMCStorage storage;
 SipServerFiles files(server, storage);  // reads and saves the server's data
 
 void setup() {

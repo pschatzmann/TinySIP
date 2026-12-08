@@ -41,7 +41,7 @@ src/tinysip/
   guiserver/             the server status screen (TinyMaterialDesign, optional)
     SipServerGUI.h       server status screen
     AddUserDialog.h      the Add user dialog of the server screen
-  boards/                one file per board: display, touch and audio
+  boards/                one class per board: display, audio (speaker(), microphone()) and SD pins (configure())
 examples/                Arduino sketches (SipServer, SipClient, TelephoneGUI, SipServerGUI), built for boards and the desktop
 tests/                   unit, loopback, media and interop tests
 docs/                    tutorial and reference pages (presence.md, user-directory.md: SUBSCRIBE / NOTIFY)

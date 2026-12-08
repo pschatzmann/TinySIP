@@ -35,7 +35,7 @@ const char* SIP_SERVER = "";
 
 tinygpu::LCDBoardRotated portraitBoard(board);
 App<RGB565> app(portraitBoard, guiTheme<RGB565>());
-Telephone telephone(audio, audio, SIP_SERVER);
+Telephone telephone(board.microphone(), board.speaker(), SIP_SERVER);
 TelephoneGUI<RGB565> gui(telephone);
 // the echo canceller of the calls: MDF with the FFT of esp32-fft (the fastest on an ESP32)
 audio_tools::AudioESP32FFT echoFFT;
@@ -106,6 +106,7 @@ void command(const String& text) {
 void setup() {
   Serial.begin(115200);
   app.begin();
+  board.configure(storage);  // the pins of the board's SD card
   telephone.setStorage(storage);
   telephone.setEchoCanceller(echoCanceller);
   gui.begin(app.screen(), Bounds(0, 0, static_cast<int32_t>(app.width()), static_cast<int32_t>(app.height())));

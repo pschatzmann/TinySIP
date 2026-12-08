@@ -33,8 +33,8 @@ bool MESSAGES_ACTIVE = true;
 
 tinygpu::LCDBoardRotated portraitBoard(board);  // the board of the include (boards/)
 App<RGB565> app(portraitBoard, guiTheme<RGB565>());
-// the board's audio (audio in the board file): one device is the microphone and the speaker
-Telephone telephone(audio, audio, SIP_SERVER);  // the logic: SIP client, discovery, files, audio
+// the logic: SIP client, discovery, files and the audio of the board (its microphone and speaker)
+Telephone telephone(board.microphone(), board.speaker(), SIP_SERVER);
 TelephoneGUI<RGB565> gui(telephone);     // the phone screen
 // the echo canceller of the calls: MDF with the FFT of esp32-fft (the fastest on an ESP32)
 audio_tools::AudioESP32FFT echoFFT;
@@ -46,6 +46,7 @@ SipSDMMCStorage storage;
 void setup() {
   Serial.begin(115200);
   app.begin();
+  board.configure(storage);  // the pins of the board's SD card
   telephone.setStorage(storage);
   telephone.setEchoCanceller(echoCanceller);  // used when the Echo cancel setting is on
   gui.setTelephoneActive(TELEPHONE_ACTIVE);

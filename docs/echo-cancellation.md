@@ -198,7 +198,7 @@ tables. What came out of the comparison:
 ## Measuring the echo of a board
 
 `tests/device/EchoMeasure` measures the echo of a board and suggests the settings. It sends nothing
-over the network. It uses the audio stream `audio` of the board's header (the Hosyond board; change the
+over the network. It uses the audio of the board of its header (`board.speaker()`) (the Hosyond board; change the
 include for another one). It needs PSRAM.
 
 ```sh

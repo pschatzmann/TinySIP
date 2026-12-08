@@ -22,12 +22,15 @@ It is not part of `TinySIP.h`, so the library works without TinyMaterialDesign.
 
 App<RGB565> app(board, guiTheme<RGB565>());  // board: the include of boards/ (the dark theme with the TinyFonts fonts)
                                              // (see examples/TelephoneGUI)
-// the board's audio (boards/): one device is the microphone and the speaker
-Telephone telephone(audio, audio, SIP_SERVER);  // the logic: SIP client, discovery, files, audio
+// the logic: SIP client, discovery, files and the audio of the board (boards/)
+Telephone telephone(board.microphone(), board.speaker(), SIP_SERVER);
 TelephoneGUI<RGB565> phone(telephone);  // the screen, which uses the logic
+SipSDMMCStorage storage;                // the files (TinySIP/storage/SipSDMMCStorage.h)
 
 void setup() {
   app.begin();
+  board.configure(storage);  // the pins of the board's SD card
+  telephone.setStorage(storage);
   phone.begin(app.screen(), Bounds(0, 0, app.width(), app.height()));
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 }
@@ -53,7 +56,7 @@ the ringtone and the audio. It needs no display, so the phone can run in the bac
 can come and go: `TelephoneGUI` is only its view (a `TelephoneListener`).
 
 ```cpp
-Telephone telephone(audio, audio);
+Telephone telephone(board.microphone(), board.speaker());
 TelephoneGUI<RGB565>* gui = nullptr;   // created only while the phone is shown
 
 void setup() {
@@ -349,9 +352,11 @@ gives it (`Telephone telephone(microphone, speaker)`), as 16 bit mono 8 kHz PCM.
 the input of the calls: it is sent to the peer over RTP, and the peer's voice is written to the speaker. The screen only reports the
 call state (`telephone.ringing(...)`). Without an output the phone is silent.
 
-Each board has its audio object in its file under `src/tinysip/boards/`: the codec of the Hosyond and the
-Guition P4 boards (`AudioBoardStream`), the I2S output of the Guition S3 4.3" board, the internal DAC of the
-CYD 2.4" board (`AnalogAudioStream`), and on the desktop `MiniAudioStream` (`tinysip_desktop_audio`). The output is set to the ringtone's format (8 kHz,
+Each board has a class in its file under `src/TinySIP/boards/` (see [Boards](#boards)) that owns its
+audio: `board.speaker()` and `board.microphone()`. The codec of the Hosyond and the Guition P4 boards
+(`AudioBoardStream`, one stream for both), the I2S output of the Guition S3 4.3" board (no microphone:
+`microphone()` is silent), the internal DAC and ADC of the CYD 2.4" board (`AnalogAudioStream`), and on
+the desktop `MiniAudioStream` (`tinysip_desktop_audio`). The output is set to the ringtone's format (8 kHz,
 mono, 16 bit) and then begun. The screenshot targets for the incoming call and the screen
 test link the desktop target. Without a sound device the phone prints "No audio output" and
 stays silent.
@@ -369,8 +374,33 @@ without a call. See [Scope and limits](scope-and-limits.md#transfer).
 
 The example `examples/TelephoneGUI` runs on the ESP32 touch display and, with
 `TINYMATERIALDESIGN_DIR` and `TINYGPU_DIR` set at configure time, in an SDL window on the desktop.
-The same code runs on both. The board comes from the include in `src/tinysip/boards/` (one file per
+The same code runs on both. The board comes from the include in `src/TinySIP/boards/` (one file per
 board, with its display and audio), so the boards without one, such as the RP2040, do not build.
+
+### Boards
+
+Each file in `src/TinySIP/boards/` defines a class for its board and the object `board`. The class is
+the display of TinyGPU (the sketch passes `board` to the App) and a `SipBoard`
+(`boards/SipBoard.h`):
+
+- `speaker()` and `microphone()`: the audio of the board. They are the same stream on a codec with
+  both. `hasMicrophone()` is false when `microphone()` only gives silence.
+- `configure(SipSDMMCStorage&)` and `configure(SipSDStorage&)`: set the pins of the board's SD card on
+  the storage, which applies them in its `begin()`, before it mounts the card. They return false when
+  the board has no such card. `configure()` of a storage on the network (SMB, FTP) does nothing.
+
+| File | Class | Audio | SD_MMC | SD on SPI (SCK, MISO, MOSI, CS) |
+|---|---|---|---|---|
+| `Desktop.h` | `DesktopBoard` | MiniAudio, both | a directory | the paths of the computer |
+| `HosyondESP32S3_28.h` | `HosyondBoard` | ES8311, both | CLK 38, CMD 40, D0 39, D1 41, D2 48, D3 47 | 38, 39, 40, 47 |
+| `GuitionESP32P4_43.h` | `GuitionESP32P4Board` | ES8311, both | CLK 43, CMD 44, D0..D3 39..42 | 43, 39, 44, 42 |
+| `GuitionESP32S3_43.h` | `GuitionESP32S3Board` | I2S speaker, no microphone | no | 12, 13, 11, 10 |
+| `ESP32CYD24.h` | `ESP32CYD24Board` | DAC and ADC | no | 18, 19, 23, 5 |
+
+The Hosyond pins are those of arduino-audio-driver (`ESP32S3HosyondDisplay.h`). The Guition P4 pins are
+those of TinyGPU, and they are the same as the ESP32-P4 board of Waveshare in arduino-audio-driver.
+The SD pins of the Guition S3 and the CYD come from the vendors' documentation and have not been checked
+on a board. On SPI, the card gets a bus of its own (HSPI), so the display keeps the default bus.
 
 The pictures in the sections above come from the desktop screenshot targets, which render the
 phone to a BMP file:

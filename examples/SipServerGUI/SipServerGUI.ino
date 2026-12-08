@@ -49,6 +49,7 @@ void setup() {
   if (!server.begin(udp, TINYSIP_DEFAULT_PORT, address)) SIP_LOG_ERROR("SipServerGUI", "cannot open the SIP port");
   if (!server.advertise(mdnsUdp, "tinysip")) SIP_LOG_ERROR("SipServerGUI", "mDNS advertising failed");
   server.setAuthRequired(true);  // the default; the settings file may change it
+  board.configure(storage);  // the pins of the board's SD card
   gui.setStorage(storage);
   gui.loadStorage(USERS_JSON, sizeof(USERS_JSON) - 1);
 
