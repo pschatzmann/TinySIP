@@ -85,8 +85,12 @@ A conversation is the other side's **name** (case is ignored):
 - The file keeps the last 30 messages of each conversation and the last 10 conversations
   (`MessagesPage::kMaxMessages`, `kMaxConversations`); the conversation with the oldest last message
   is dropped for a new one. Each change writes the file again (through `/messages.json.tmp`).
-- Unread counts and times are not stored: after a restart no conversation is unread and the times are
-  empty. A message that was still being sent when the phone stopped shows as not sent.
+- Each message has its time and its unread mark in the file: after a restart the badges are back, and
+  opening a conversation clears its mark in the file too. The time is `time()` (seconds since 1970),
+  which is known only once the sketch set the clock (e.g. `configTime(0, 0, "pool.ntp.org")` on the
+  ESP32; `SipMessageHistory::setClock()` sets another clock). Without a clock the list shows how long
+  ago only for the messages since the start. A message that was still being sent when the phone stopped
+  shows as not sent.
 - Messages that come while the phone is off are kept by the server only when the phone has an
   account there (see [Text messages](text-messages.md#the-server)). In direct mode the other phone
   must be on.

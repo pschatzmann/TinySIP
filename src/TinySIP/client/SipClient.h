@@ -174,8 +174,21 @@ class SipClient {
     if (on && !TINYSIP_USE_G722) SIP_LOG_WARN("SipClient", "G.722 is not built in (TINYSIP_USE_G722)");
     g722 = on && TINYSIP_USE_G722;
   }
-  /// True when G.722 is offered and taken
+  /// True when G.722 is offered and taken (see also isG722Used())
   bool isG722() const { return g722; }
+
+  /// G.722 while the echo cancellation is on (default TINYSIP_G722_WITH_ECHO_CANCELLATION: off on the
+  /// boards, where both together are too slow): false offers and takes only G.711 then
+  void setG722WithEchoCancellation(bool on) { g722WithEcho = on; }
+  /// True when the next call offers and takes G.722: it is on (setG722()), and the echo cancellation is
+  /// off or may run with it (setG722WithEchoCancellation())
+  bool isG722Used() {
+    if (!g722) return false;
+#if TINYSIP_HAS_AUDIOTOOLS && TINYSIP_USE_ECHO_CANCELLATION
+    if (!g722WithEcho && rtpMedia.isEchoCancellation() && rtpMedia.echoCanceller() != nullptr) return false;
+#endif
+    return true;
+  }
 
   /// Sets the callback called when the call state changes.
   void onCallState(CallStateCallback cb) { callCb = cb; }
@@ -621,7 +634,7 @@ class SipClient {
     req.addHeader("Contact", "<" + myContact() + ">");
     if (auth.length()) req.addHeader(authName, auth);
     req.addHeader("Content-Type", "application/sdp");
-    req.body = SipSdp::offer(localIp.toString(), rtpPort, g722);
+    req.body = SipSdp::offer(localIp.toString(), rtpPort, isG722Used());
     String branch = sipRandomBranch();
     dialog.inviteBranch = branch;
     sendDialog(req, branch);
@@ -914,7 +927,7 @@ class SipClient {
     dialog.localUri = toUri.length() ? toUri : myUri();
     String contact = req.contactUri();
     dialog.remoteTarget = contact.length() ? contact : dialog.remoteUri;
-    dialog.remoteSdp = SipSdp::parse(req.body, g722);
+    dialog.remoteSdp = SipSdp::parse(req.body, isG722Used());
     dialog.incoming = req;
     dialog.peerIp = ip;
     dialog.direct = directMode || ip != serverIp;
@@ -1255,7 +1268,7 @@ class SipClient {
       dialog.remoteTag = msg.toTag();
       String target = msg.contactUri();
       dialog.remoteTarget = target.length() ? target : dialog.inviteUri;
-      dialog.remoteSdp = SipSdp::parse(msg.body, g722);
+      dialog.remoteSdp = SipSdp::parse(msg.body, isG722Used());
 
       SipMessage ack = SipMessage::makeRequest("ACK", dialog.remoteTarget);
       ack.addHeader("From", "<" + dialog.localUri + ">;tag=" + dialog.localTag);
@@ -1404,6 +1417,7 @@ class SipClient {
 
   std::function<void(uint32_t)> audioFormatCb;
   bool g722 = TINYSIP_USE_G722;  // offer and take G.722 (setG722)
+  bool g722WithEcho = TINYSIP_G722_WITH_ECHO_CANCELLATION;  // setG722WithEchoCancellation()
 #if TINYSIP_HAS_AUDIOTOOLS
   SipMedia rtpMedia;
   UDP* p_rtpUdp = nullptr;

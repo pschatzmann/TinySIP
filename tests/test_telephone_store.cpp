@@ -484,3 +484,59 @@ TEST_CASE(messages_are_kept_in_their_file) {
   fs.remove("/messages.json");
   rmdir(dir);
 }
+
+
+// The unread marks and the times of the messages survive a restart: the list shows the badge and how
+// long ago the last message came; opening the conversation clears the mark in the file too
+static uint32_t testClock() { return 1765180800; }  // 2025-12-08
+TEST_CASE(unread_messages_and_times_survive_a_restart) {
+  char dir[] = "/tmp/tinysip-unreadXXXXXX";
+  CHECK(mkdtemp(dir) != nullptr);
+  SDMMCFS fs;
+  fs.setRoot(dir);
+  SipMessageHistory::setClock(testClock);
+  {
+    SipFileMessageHistory<SDMMCFS> file(fs, "/messages.json", 30, 10);
+    CHECK(file.begin());
+    Telephone app(microphone, speaker);
+    TelephoneGUI<RGB565> phone(app);
+    auto& page = phone.messagesPage();
+    page.setHistory(file);
+    page.received("bob@192.168.1.23:5062", "one");
+    page.received("bob@192.168.1.23:5062", "two");
+    page.received("carol@192.168.1.31:5062", "hello");
+    CHECK(page.unread() == 3);
+  }
+  {
+    SipFileMessageHistory<SDMMCFS> file(fs, "/messages.json", 30, 10);
+    CHECK(file.begin());
+    const auto unread = file.unreadByPeer();
+    CHECK(unread.size() == 2);
+    Telephone app(microphone, speaker);
+    TelephoneGUI<RGB565> phone(app);
+    auto& page = phone.messagesPage();
+    page.setHistory(file);
+    CHECK(page.unread() == 3);
+    const auto& list = page.conversations();
+    CHECK(list.size() == 2);
+    if (list.size() == 2) {
+      CHECK(list[0].name == "bob" && list[0].unread == 2);
+      CHECK(list[0].lastTime == testClock());
+    }
+    page.open(1);  // bob (carol is the latest)
+    CHECK(page.unread() == 1);
+  }
+  SipFileMessageHistory<SDMMCFS> file(fs, "/messages.json", 30, 10);
+  CHECK(file.begin());
+  const auto unread = file.unreadByPeer();
+  CHECK(unread.size() == 1 && unread[0].first == "carol" && unread[0].second == 1);
+  bool timed = true;
+  file.forEach([&](const SipChatMessage& m) {
+    timed = timed && m.time == testClock();
+    return true;
+  });
+  CHECK(timed);
+  SipMessageHistory::setClock(nullptr);
+  fs.remove("/messages.json");
+  rmdir(dir);
+}

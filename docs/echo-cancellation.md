@@ -77,8 +77,9 @@ phone, through the WiFi (`tests/device/TelephoneSerialTest`):
 
 G.711 with echo cancellation works. G.722 with echo cancellation still needs more than a core: the
 canceller takes 43 %, the G.722 call itself 45 %, and with the network the audio task cannot keep up.
-Turn G.722 off (`setG722(false)`) while echo cancellation is on; see
-[improvements.md](improvements.md).
+So while the canceller runs, the client offers and takes only G.711: `TINYSIP_G722_WITH_ECHO_CANCELLATION`
+is 0 on a board (1 on the desktop), and `SipClient::setG722WithEchoCancellation(true)` allows G.722 again.
+See [improvements.md](improvements.md).
 
 ## Choosing the echo canceller
 

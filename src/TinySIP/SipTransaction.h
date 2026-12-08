@@ -42,7 +42,9 @@ struct SipTransaction {
   String forwarded;        // the request as it was forwarded (empty: not retransmitted)
   IPAddress forwardIp;     // where it was forwarded to
   uint16_t forwardPort = 0;
-  uint32_t giveUpAt = 0;   // no answer by then: the caller gets 408
+  uint32_t giveUpAt = 0;   // no answer by then: the caller gets 408 (ringing: the callee gets a CANCEL)
+  bool ringing = false;    // the callee answered with a provisional response: no retransmissions (Timer C)
+  bool cancelled = false;  // Timer C fired: the callee got a CANCEL, its 487 goes to the caller
 };
 
 /**

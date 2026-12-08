@@ -55,9 +55,10 @@ class MessagesPage {
     std::string address;  // where an answer goes (what sendMessage() takes)
     std::string preview;  // the start of the last message
     bool lastOutgoing = false;
-    size_t unread = 0;    // since the phone started
+    size_t unread = 0;    // the messages marked unread in the history (also the ones of the last run)
     uint32_t lastMs = 0;  // millis() of the last message (timeKnown: since the phone started)
     bool timeKnown = false;
+    uint32_t lastTime = 0;  // the time of the last message: seconds since 1970 (0: unknown)
     uint32_t order = 0;   // the id of the last message: the list is sorted by it (0: no message yet)
   };
 
@@ -140,8 +141,9 @@ class MessagesPage {
     m.peer = nameOf(from);
     m.address = from;  // the answer goes where it came from
     m.text = text;
+    m.unread = !(view.visible && chatOpen_ && SipMessageHistory::samePeer(currentName_, m.peer));
     Conversation& c = addMessage(m);
-    if (!(view.visible && chatOpen_ && &c == current())) c.unread++;
+    if (m.unread) c.unread++;
     update();
   }
 
@@ -256,7 +258,8 @@ class MessagesPage {
     return out;
   }
 
-  /// Adds the messages that came in while no screen counted them (see Telephone::takeUnread())
+  /// Adds unread messages that the history does not mark (the ones of Telephone::takeUnread() are in the
+  /// history: setHistory() counts them)
   void addUnread(const std::vector<std::pair<std::string, size_t>>& unread) {
     for (const auto& u : unread) {
       for (auto& c : conversations_) {
@@ -268,7 +271,7 @@ class MessagesPage {
 
   /// The page is shown: the open conversation is read
   void shown() {
-    if (chatOpen_ && current()) current()->unread = 0;
+    if (chatOpen_ && current()) markShown(*current());
     layout();
   }
 
@@ -367,6 +370,7 @@ class MessagesPage {
     c.lastOutgoing = m.outgoing;
     c.lastMs = millis();
     c.timeKnown = true;
+    c.lastTime = m.time;
     c.order = m.id != 0 ? m.id : c.order + 1;
     if (chatOpen_ && &c == current()) {
       if (open_.size() >= kMaxMessages) open_.erase(open_.begin());
@@ -384,6 +388,8 @@ class MessagesPage {
       c.preview = previewOf(m.text);
       c.lastOutgoing = m.outgoing;
       c.order = m.id;
+      c.lastTime = m.time;
+      if (m.unread) c.unread++;
       return true;
     });
     if (chatOpen_ && current()) loadOpen();
@@ -435,7 +441,7 @@ class MessagesPage {
     open_.clear();
     chatOpen_ = true;
     loadOpen();
-    if (current()) current()->unread = 0;
+    if (current()) markShown(*current());
     if (ctx_.updateTabs) ctx_.updateTabs();
     layout();
   }
@@ -453,8 +459,23 @@ class MessagesPage {
     return static_cast<int>(h % 4);
   }
 
-  static std::string ago(uint32_t ms) {
-    const uint32_t s = ms / 1000;
+  // the conversation is shown: its messages are read (also in the history)
+  void markShown(Conversation& c) {
+    if (c.unread == 0) return;
+    c.unread = 0;
+    history_->markRead(c.name);
+  }
+
+  // how long ago the last message of c came or was sent: "" when it is not known
+  static std::string agoOf(const Conversation& c, uint32_t nowMs, uint32_t nowTime) {
+    if (c.lastTime != 0 && nowTime >= c.lastTime) return agoSeconds(nowTime - c.lastTime);  // the clock
+    if (c.timeKnown) return ago(nowMs - c.lastMs);  // since the phone started
+    return "";
+  }
+
+  static std::string ago(uint32_t ms) { return agoSeconds(ms / 1000); }
+
+  static std::string agoSeconds(uint32_t s) {
     if (s < 60) return "now";
     if (s < 3600) return std::to_string(s / 60) + " min";
     if (s < 86400) return std::to_string(s / 3600) + " h";
@@ -505,6 +526,7 @@ class MessagesPage {
   void fillList() {
     const auto order = byRecent();
     const uint32_t now = millis();
+    const uint32_t nowTime = SipMessageHistory::now();
     for (size_t i = 0; i < kMaxConversations; i++) {
       tinymd::ListItem<RGB_T>& row = rows_[i];
       row.visible = i < order.size();
@@ -517,7 +539,7 @@ class MessagesPage {
       row.setTitle(c.name.c_str());
       row.setSupportingText(preview.c_str());
       // the time over a badge with the number of unread messages
-      row.setTrailingText(c.timeKnown ? ago(now - c.lastMs).c_str() : "");
+      row.setTrailingText(agoOf(c, now, nowTime).c_str());
       const std::string count = c.unread > 9 ? std::string("9+") : std::to_string(c.unread);
       row.setBadge(c.unread ? count.c_str() : "");
       if (ctx_.screen != nullptr) {  // each name has its color

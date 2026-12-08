@@ -7,7 +7,9 @@
 //                               being read
 //
 // The file is {"messages":[{"id":1,"peer":"bob","address":"bob@192.168.1.23:5062","out":false,
-// "code":0,"text":"..."}, ...]}, the oldest first. It is read as a stream, one message at a time; a
+// "code":0,"time":1765180800,"text":"..."}, ...]}, the oldest first. "code" is the answer of an
+// outgoing message, and 1 for an incoming one that is unread. "time" is in seconds since 1970 (0 when
+// the clock was not set: see SipMessageHistory::setClock()); older files have none. It is read as a stream, one message at a time; a
 // change writes a new file next to it (path + ".tmp") and renames it, so the file is never half written.
 // Both keep the last maxPerPeer messages of the last maxPeers conversations: the oldest message of a
 // conversation, and the conversation with the oldest last message, make room for new ones.
@@ -16,6 +18,8 @@
 #include <stdint.h>
 #include <Arduino.h>
 #include <TinyJSON.h>
+
+#include <time.h>
 
 #include <cctype>
 #include <functional>
@@ -36,6 +40,8 @@ struct SipChatMessage {
   std::string address;   // where it came from, or where it was sent
   bool outgoing = false;
   int code = 0;          // outgoing: 0 sending, -1 not sent, then the final answer (200, 202, 404 ...)
+  uint32_t time = 0;     // when it came or was sent: seconds since 1970 (0: unknown, the clock was not set)
+  bool unread = false;   // a message that came in and was not shown yet
   std::string text;
 };
 
@@ -56,7 +62,53 @@ class SipMessageHistory {
   /// Visits the messages, the oldest first, until visit returns false; false when they cannot be read
   virtual bool forEach(const Visitor& visit) = 0;
 
-  /// Adds a message (its id is given here); 0 when it cannot be kept. The oldest message of its
+  /// The clock of the messages' times: seconds since 1970, 0 while not known. The default is time(),
+  /// which is known once the sketch set it (e.g. configTime() with an NTP server on the ESP32).
+  using Clock = uint32_t (*)();
+  /// Sets the clock of the messages' times (nullptr: the default, time())
+  static void setClock(Clock clock) { clockRef() = clock; }
+  /// The time now: seconds since 1970, 0 while the clock is not set
+  static uint32_t now() {
+    if (clockRef() != nullptr) return clockRef()();
+    const time_t t = ::time(nullptr);
+    return t > kClockSet ? static_cast<uint32_t>(t) : 0;  // before 2020: the clock was not set
+  }
+
+  /// The unread messages of each conversation (by the other side's name)
+  std::vector<std::pair<std::string, size_t>> unreadByPeer() {
+    std::vector<std::pair<std::string, size_t>> out;
+    forEach([&](const SipChatMessage& m) {
+      if (!m.unread) return true;
+      for (auto& u : out) {
+        if (samePeer(u.first, m.peer)) {
+          u.second++;
+          return true;
+        }
+      }
+      out.push_back({m.peer, 1});
+      return true;
+    });
+    return out;
+  }
+
+  /// The messages of a conversation were shown: they are no longer unread (nothing is written when none
+  /// was unread)
+  bool markRead(const std::string& peer) {
+    bool any = false;
+    forEach([&](const SipChatMessage& m) {
+      any = m.unread && samePeer(m.peer, peer);
+      return !any;
+    });
+    if (!any) return true;
+    return rewrite(
+        [&](SipChatMessage& x) {
+          if (samePeer(x.peer, peer)) x.unread = false;
+          return true;
+        },
+        nullptr);
+  }
+
+  /// Adds a message (its id is given here, and its time when it has none); 0 when it cannot be kept. The oldest message of its
   /// conversation, or the conversation with the oldest last message, makes room when needed.
   uint32_t add(SipChatMessage m) {
     size_t ofPeer = 0;
@@ -87,6 +139,7 @@ class SipMessageHistory {
       dropPeer = peers[oldest].first;
     }
     m.id = lastId_ + 1;
+    if (m.time == 0) m.time = now();
     const bool ok = rewrite(
         [&](SipChatMessage& x) { return x.id != dropId && !(dropPeer.size() && samePeer(x.peer, dropPeer)); }, &m);
     if (!ok) return 0;
@@ -132,6 +185,12 @@ class SipMessageHistory {
   size_t maxPerPeer_;
   size_t maxPeers_;
   uint32_t lastId_ = 0;
+
+  static constexpr time_t kClockSet = 1577836800;  // 2020-01-01
+  static Clock& clockRef() {
+    static Clock clock = nullptr;
+    return clock;
+  }
 };
 
 /**
@@ -251,6 +310,7 @@ class SipFileMessageHistory : public SipMessageHistory {
   static constexpr int kMalformed = 0;
   static constexpr int kDone = 1;
   static constexpr int kStopped = 2;
+  static constexpr int kUnreadCode = 1;  // the "code" of an incoming message that is unread
 
   FS_T& fs_;
   String path_;
@@ -293,11 +353,20 @@ class SipFileMessageHistory : public SipMessageHistory {
       if (!v.as(code)) ok = false;
       m.code = static_cast<int>(code);
     };
+    auto onTime = [&](const TinyJSON::Value& v) {
+      unsigned long t = 0;
+      if (!v.as(t)) ok = false;
+      m.time = static_cast<uint32_t>(t);
+    };
     auto onEntry = [&](const TinyJSON::Value& v) -> bool {
       if (v.type() == TinyJSON::Type::ObjectStart) return true;
       if (v.type() != TinyJSON::Type::ObjectEnd || m.id == 0 || m.peer.empty()) {
         ok = false;
         return false;
+      }
+      if (!m.outgoing) {  // an incoming message has no answer: its code is the unread mark
+        m.unread = m.code == kUnreadCode;
+        m.code = 0;
       }
       if (!visit(m)) {
         stopped = true;
@@ -312,6 +381,7 @@ class SipFileMessageHistory : public SipMessageHistory {
     reader.onString("messages[].address", onAddress);
     reader.on("messages[].out", onOut);
     reader.on("messages[].code", onCode);
+    reader.on("messages[].time", onTime);
     reader.onString("messages[].text", onText);
     reader.on("messages[]", onEntry);
     TinyJSON::StreamSource<File_T> source(file);
@@ -326,7 +396,8 @@ class SipFileMessageHistory : public SipMessageHistory {
     w.write("peer", m.peer.c_str());
     w.write("address", m.address.c_str());
     w.write("out", m.outgoing);
-    w.write("code", static_cast<long>(m.code));
+    w.write("code", static_cast<long>(m.outgoing ? m.code : (m.unread ? kUnreadCode : 0)));
+    w.write("time", static_cast<unsigned long>(m.time));
     w.write("text", m.text.c_str());
     w.endObject();
   }

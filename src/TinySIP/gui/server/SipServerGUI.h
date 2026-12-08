@@ -311,7 +311,7 @@ class SipServerGUI {
     manageField(trunkPasswordField_);
     manageField(extensionField_);
     manageField(receptionistField_);
-
+    showStoredSettings();  // the trunk and the recording of the settings file (loadStorage())
 
     // ---- info page
     info_.bounds = pages;
@@ -448,6 +448,7 @@ class SipServerGUI {
     recording_.swap(pcm);
     recordingName_ = baseName(path);
     server_.setAutoReplyRecording(recording_.data(), recording_.size());
+    server_.setAutoReplyRecordingFile(path.c_str());  // read again at the next start
     char text[96];
     snprintf(text, sizeof(text), "%s, %.1f s", recordingName_.c_str(),
              recording_.size() / static_cast<double>(SipRecording::RATE));
@@ -462,6 +463,7 @@ class SipServerGUI {
     recording_.shrink_to_fit();
     recordingName_.clear();
     server_.setAutoReplyRecording(nullptr, 0);
+    server_.setAutoReplyRecordingFile("");
     recordingLabel_.setText("No recording: callers are asked for the extension only");
   }
 
@@ -634,15 +636,36 @@ class SipServerGUI {
     server_.setExtensionLength(static_cast<size_t>(digits));
     server_.setReceptionist(receptionist);
 
+    showTrunkStatus();
+    refresh();
+  }
+
+  /// The trunk in the status line of the settings page
+  void showTrunkStatus() {
     String text;
-    if (server.length()) {
-      text = "Trunk " + host + ":" + String(trunkPort);
+    if (server_.hasTrunk()) {
+      text = "Trunk " + server_.trunkAddress().toString() + ":" + String(server_.trunkPort());
     } else {
       text = "No trunk: calls to other numbers are rejected.";
     }
     text += server_.hasAutoAttendant() ? ". Auto reply on." : ". Auto reply off.";
     trunkStatus_.setText(text.c_str());
-    refresh();
+  }
+
+  /// The settings of the server in the fields of the settings page (the ones read by loadStorage()),
+  /// and the recording of the auto reply read from its file
+  void showStoredSettings() {
+    if (server_.hasTrunk()) {
+      trunkServerField_.setText((server_.trunkAddress().toString() + ":" + String(server_.trunkPort())).c_str());
+    }
+    trunkNumberField_.setText(server_.trunkNumberOf().c_str());
+    trunkUserField_.setText(server_.trunkUser().c_str());
+    trunkPasswordField_.setText(server_.trunkPassword().c_str());
+    extensionField_.setText(String(static_cast<unsigned>(server_.extensionLengthOf())).c_str());
+    receptionistField_.setText(server_.receptionistOf().c_str());
+    showTrunkStatus();
+    const String recording = server_.autoReplyRecordingFile();
+    if (recording.length()) loadRecording(recording.c_str());
   }
 
   // ---- server events

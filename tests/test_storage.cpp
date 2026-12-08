@@ -266,6 +266,47 @@ TEST_CASE(server_files_keep_the_accounts_and_settings) {
   std::filesystem::remove_all(dir);
 }
 
+// The trunk, the extensions and the file of the recording are saved when they change, and a restarted
+// server reads them back
+TEST_CASE(server_files_keep_the_trunk_and_the_recording) {
+  const std::string dir = tempDir("trunk");
+  setenv("SD_MMC_ROOT", dir.c_str(), 1);
+  SipSDMMCStorage storage;
+  {
+    SipServer server;
+    SipServerFiles files(server, storage);
+    CHECK(files.begin());
+    server.setTrunk(IPAddress(192, 168, 1, 20), 5070, "provider-user", "provider-secret");
+    server.setTrunkNumber("0441234567");
+    server.setExtensionLength(4);
+    server.setReceptionist("alice");
+    server.setAutoReplyRecordingFile("/recordings/welcome.wav");
+    files.saveChanges();
+  }
+  SipServer restarted;
+  SipServerFiles files(restarted, storage);
+  CHECK(files.begin());
+  CHECK(restarted.hasTrunk());
+  CHECK(restarted.trunkAddress() == IPAddress(192, 168, 1, 20));
+  CHECK(restarted.trunkPort() == 5070);
+  CHECK(restarted.trunkUser() == "provider-user");
+  CHECK(restarted.trunkPassword() == "provider-secret");
+  CHECK(restarted.trunkNumberOf() == "0441234567");
+  CHECK(restarted.extensionLengthOf() == 4);
+  CHECK(restarted.receptionistOf() == "alice");
+  CHECK(restarted.autoReplyRecordingFile() == "/recordings/welcome.wav");
+  // the trunk is removed: saved again
+  restarted.clearTrunk();
+  files.saveChanges();
+  SipServer third;
+  SipServerFiles thirdFiles(third, storage);
+  CHECK(thirdFiles.begin());
+  CHECK(!third.hasTrunk());
+  CHECK(third.extensionLengthOf() == 4);
+  unsetenv("SD_MMC_ROOT");
+  std::filesystem::remove_all(dir);
+}
+
 // A board sets the pins of the storage it has; it refuses one it does not have, and a storage on the
 // network needs no pins
 TEST_CASE(board_configures_the_storage_it_has) {

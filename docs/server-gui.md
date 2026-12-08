@@ -54,6 +54,10 @@ The Settings page has a section **Trunk and extensions**:
 | Extension digits | digits per extension (default 3) |
 | Receptionist | the user who takes the calls that select no extension |
 
+With a storage (`gui.setStorage()`, `gui.loadStorage()`) these settings and the file of the auto reply's
+recording are kept in `/server-settings.json` and shown again after a restart; the recording is read
+from its file again.
+
 The example sketch also sets up the auto reply (see [Tutorial](tutorial.md)): a call from the trunk
 without an extension is answered with a recording, and the caller enters the extension. The recording is
 chosen in Settings under **Auto reply recording**: **Choose file** opens a file dialog that lists the

@@ -23,6 +23,7 @@
 #include <TinyMDNS.h>
 #include <functional>
 #include <optional>
+#include <string>
 
 #include "TinySIP/SipConfig.h"
 #include "TinySIP/SipDigest.h"
@@ -247,7 +248,10 @@ class SipServer {
   }
 
   /// false (default): any REGISTER is accepted. true: REGISTER must be authenticated with the password of the user
-  void setAuthRequired(bool required) { authRequired = required; }
+  void setAuthRequired(bool required) {
+    if (authRequired != required) settingsVersion++;
+    authRequired = required;
+  }
   /// True when the requests of unknown users need a password.
   bool isAuthRequired() const { return authRequired; }
 
@@ -255,7 +259,10 @@ class SipServer {
   /// header "X-TinySIP-Password" creates the account with that password. The
   /// password travels in plain text: use it on a trusted network only.
   /// Needs setAuthRequired(true). false: accounts are added by addUser() / loadUsers() only.
-  void setSelfRegistration(bool on) { selfRegistration = on; }
+  void setSelfRegistration(bool on) {
+    if (selfRegistration != on) settingsVersion++;
+    selfRegistration = on;
+  }
   /// True when a phone may create its own account by registering.
   bool isSelfRegistration() const { return selfRegistration; }
 
@@ -435,33 +442,98 @@ class SipServer {
     w.endObject();
     return sink.isOk();
   }
-  /// Writes the switches as {"authRequired":true,"selfRegistration":true}. Returns false when the
-  /// output failed.
+  /// Writes the settings: the switches, the trunk, the extensions and the file of the recording, as
+  /// {"authRequired":true,"selfRegistration":true,"trunkServer":"192.168.1.20:5060","trunkUser":"..",
+  /// "trunkPassword":"..","trunkNumber":"+4930111","extensionLength":3,"receptionist":"alice",
+  /// "recording":"/greeting.wav"} ("trunkServer" is "" without a trunk). The trunk password is
+  /// written as plain text: the provider's digest challenge needs it. Returns false when the output
+  /// failed.
   bool saveSettings(Print& out) const {
     PrintJsonSink sink(out);
     TinyJSON::Writer w(sink);
     w.beginObject();
     w.write("authRequired", authRequired);
     w.write("selfRegistration", selfRegistration);
+    const String server = trunk.enabled ? trunk.ip.toString() + ":" + String(trunk.port) : String();
+    w.write("trunkServer", server.c_str());
+    w.write("trunkUser", trunk.user.c_str());
+    w.write("trunkPassword", trunk.password.c_str());
+    w.write("trunkNumber", trunkNumber.c_str());
+    w.write("extensionLength", static_cast<long>(extensionLength));
+    w.write("receptionist", receptionist.c_str());
+    w.write("recording", recordingFile.c_str());
     w.endObject();
     return sink.isOk();
   }
 
-  /// Reads the switches of a document written by saveSettings(). A switch that is missing keeps its
-  /// value. Returns false, and changes nothing, when the document is malformed.
+  /// Reads a document written by saveSettings() (or an older one with the switches only). A value that
+  /// is missing keeps its value. Returns false, and changes nothing, when the document is malformed or
+  /// its trunk server is not an IP address with a port.
   bool loadSettings(const char* json, size_t length) {
     bool auth = authRequired;
     bool self = selfRegistration;
+    bool hasServer = false;
+    std::string server, user, password, number, recep, recording;
+    bool hasUser = false, hasPassword = false, hasNumber = false, hasRecep = false, hasRecording = false;
+    int32_t digits = static_cast<int32_t>(extensionLength);
+    auto text = [](const TinyJSON::Value& v, std::string& out) {  // a string of any length
+      std::string buf(v.decodedSize() + 1, '\0');
+      if (!v.decode(&buf[0], buf.size()).ok()) return false;
+      out.assign(buf.c_str());
+      return true;
+    };
     TinyJSON::Reader reader;
     auto onAuthRequired = [&](const TinyJSON::Value& v) { v.as(auth); };
     auto onSelfRegistration = [&](const TinyJSON::Value& v) { v.as(self); };
+    auto onServer = [&](const TinyJSON::Value& v) { hasServer = text(v, server); };
+    auto onUser = [&](const TinyJSON::Value& v) { hasUser = text(v, user); };
+    auto onPassword = [&](const TinyJSON::Value& v) { hasPassword = text(v, password); };
+    auto onNumber = [&](const TinyJSON::Value& v) { hasNumber = text(v, number); };
+    auto onDigits = [&](const TinyJSON::Value& v) { v.as(digits); };
+    auto onReceptionist = [&](const TinyJSON::Value& v) { hasRecep = text(v, recep); };
+    auto onRecording = [&](const TinyJSON::Value& v) { hasRecording = text(v, recording); };
     reader.on("authRequired", onAuthRequired);
     reader.on("selfRegistration", onSelfRegistration);
+    reader.on("trunkServer", onServer);
+    reader.on("trunkUser", onUser);
+    reader.on("trunkPassword", onPassword);
+    reader.on("trunkNumber", onNumber);
+    reader.on("extensionLength", onDigits);
     if (!reader.parse(json, length).ok()) return false;
+    TinyJSON::Reader more;  // a reader takes TinyJSON_MAX_PATHS (8) paths: the rest in a second pass
+    more.on("receptionist", onReceptionist);
+    more.on("recording", onRecording);
+    if (!more.parse(json, length).ok()) return false;
+    IPAddress ip;
+    uint16_t trunkPort = TINYSIP_DEFAULT_PORT;
+    if (hasServer && !server.empty()) {
+      const String text(server.c_str());
+      const int colon = text.indexOf(':');
+      if (colon >= 0) trunkPort = static_cast<uint16_t>(text.substring(colon + 1).toInt());
+      if (!ip.fromString(colon < 0 ? text.c_str() : text.substring(0, colon).c_str()) || trunkPort == 0) return false;
+    }
     authRequired = auth;
     selfRegistration = self;
+    if (hasUser) trunk.user = user.c_str();
+    if (hasPassword) trunk.password = password.c_str();
+    if (hasServer) {
+      trunk.enabled = !server.empty();
+      if (trunk.enabled) {
+        trunk.ip = ip;
+        trunk.port = trunkPort;
+      }
+    }
+    if (hasNumber) trunkNumber = number.c_str();
+    if (digits >= 1 && digits <= 9) extensionLength = static_cast<size_t>(digits);
+    if (hasRecep) receptionist = recep.c_str();
+    if (hasRecording) recordingFile = recording.c_str();
+    settingsVersion++;
     return true;
   }
+
+  /// Counts the changes of the settings (saveSettings()): it goes up on each of them, so the sketch
+  /// saves only when it has moved
+  uint32_t settingsVersionNumber() const { return settingsVersion; }
 
   /// Advertises the server as "<instance>._sip._udp.local" (TinyMDNS) on mdnsUdp, so the clients find
   /// it on the network. Call after begin(); the domain must be an IP address. loop() answers the queries.
@@ -494,10 +566,14 @@ class SipServer {
     trunk.port = trunkPort;
     trunk.user = user;
     trunk.password = password;
+    settingsVersion++;
   }
 
   /// Calls to unknown numbers are rejected again (404)
-  void clearTrunk() { trunk.enabled = false; }
+  void clearTrunk() {
+    if (trunk.enabled) settingsVersion++;
+    trunk.enabled = false;
+  }
 
   /// True when a trunk to a provider is configured.
   bool hasTrunk() const { return trunk.enabled; }
@@ -505,10 +581,17 @@ class SipServer {
   IPAddress trunkAddress() const { return trunk.ip; }
   /// The port of the trunk.
   uint16_t trunkPort() const { return trunk.port; }
+  /// The account at the trunk (answers its digest challenge)
+  const String& trunkUser() const { return trunk.user; }
+  /// The password of the account at the trunk
+  const String& trunkPassword() const { return trunk.password; }
 
   /// The number the provider delivers the trunk calls to (the trunk number), e.g. "+4930111".
   /// Digits after it are the extension of a user.
-  void setTrunkNumber(const String& number) { trunkNumber = number; }
+  void setTrunkNumber(const String& number) {
+    if (trunkNumber != number) settingsVersion++;
+    trunkNumber = number;
+  }
   /// The trunk's own number: the number callers dial from outside.
   const String& trunkNumberOf() const { return trunkNumber; }
 
@@ -541,6 +624,16 @@ class SipServer {
     return 0;
 #endif
   }
+  /// The file the recording of the auto reply comes from ("": none): kept with the settings
+  /// (saveSettings()), so that the screen (SipServerGUI) reads it again at the next start. The server
+  /// itself plays what setAutoReplyRecording() gives it.
+  void setAutoReplyRecordingFile(const String& path) {
+    if (recordingFile != path) settingsVersion++;
+    recordingFile = path;
+  }
+  /// The file of the recording of the auto reply ("": none)
+  const String& autoReplyRecordingFile() const { return recordingFile; }
+
   /// The recording of the auto reply: 8 kHz, 16 bit mono PCM; nullptr: no message. The array must stay
   /// valid while calls use it. Takes effect for the next call.
   void setAutoReplyRecording(const int16_t* pcm, size_t samples) {
@@ -576,6 +669,7 @@ class SipServer {
       digits = digits < 1 ? 1 : 9;
       SIP_LOG_WARN("SipServer", "extension length must be 1 to 9 digits: using " + String(digits));
     }
+    if (extensionLength != digits) settingsVersion++;
     extensionLength = digits;
   }
   /// The number of digits of an extension.
@@ -583,7 +677,10 @@ class SipServer {
 
   /// The user who takes the calls that select no extension: 0 or 1, a wrong number of digits,
   /// an unknown extension, or a provider that delivers no extension at all.
-  void setReceptionist(const String& user) { receptionist = user; }
+  void setReceptionist(const String& user) {
+    if (receptionist != user) settingsVersion++;
+    receptionist = user;
+  }
   /// The user that answers the calls from the trunk that have no extension.
   const String& receptionistOf() const { return receptionist; }
 
@@ -960,6 +1057,11 @@ class SipServer {
     if (ivrCalleeCallId.length() && msg.callId() == ivrCalleeCallId) return;  // e.g. the 200 OK to our BYE
 #endif
     const String branch = msg.topViaBranch();
+    if (msg.cseqMethod() == "CANCEL") {
+      // the answer to the CANCEL of Timer C (it has the branch of the INVITE): the caller does not see it
+      SipTransaction* invite = txs.findServer(branch);
+      if (invite && invite->method == "INVITE" && invite->cancelled) return;
+    }
     if (msg.cseqMethod() == "MESSAGE" && onStoredMessageResponse(msg)) return;  // a stored message delivered
     if (msg.cseqMethod() == "INVITE" && answerTrunkChallenge(msg)) return;  // the caller does not see it
     if (msg.cseqMethod() == "INVITE" && msg.statusCode >= 200) freeTrunkCall(branch);
@@ -970,15 +1072,21 @@ class SipServer {
       return;
     }
     msg.removeHeader("Via", 0);
-    tx->forwarded = String();  // the callee has it: no more retransmissions
     tx->data = msg.serialize();  // the answer for a retransmission of the request
     transport.send(tx->ip, tx->port, tx->data);
     // a final response ends the forwarded request: the entry is kept only for its retransmissions
     if (msg.statusCode >= 200) {
+      tx->forwarded = String();
       tx->completed = true;
-    } else if (tx->method == "INVITE" && !tx->completed) {
-      // ringing: the call may be answered minutes later (Timer C), not only within 64*T1
-      tx->deadline = millis() + TINYSIP_INVITE_TIMEOUT_MS;
+    } else if (tx->method == "INVITE" && !tx->completed && !tx->cancelled) {
+      // ringing: the callee has it (no more retransmissions), and the call may be answered minutes
+      // later. Timer C (restarted by each provisional response): then the callee gets a CANCEL.
+      const uint32_t now = millis();
+      tx->ringing = true;
+      tx->giveUpAt = now + TINYSIP_INVITE_TIMEOUT_MS;
+      tx->deadline = tx->giveUpAt + 2 * TINYSIP_TRANSACTION_TIMEOUT_MS;  // the CANCEL and the 408 after it
+    } else if (tx->method != "INVITE") {
+      tx->forwarded = String();
     }
   }
 
@@ -994,11 +1102,35 @@ class SipServer {
     if ((int32_t)(tx.deadline - tx.giveUpAt) < 0) tx.deadline = tx.giveUpAt;  // freed after the 408, not before
   }
 
+  /// Timer C of a forwarded INVITE that rings: the callee gets a CANCEL (with the branch of the INVITE,
+  /// RFC 3261 16.8), and its 487 goes to the caller. Without an answer the caller gets 408 after 64*T1.
+  void cancelRinging(SipTransaction& tx, uint32_t now) {
+    SipMessage invite;
+    tx.cancelled = true;
+    tx.giveUpAt = now + TINYSIP_TRANSACTION_TIMEOUT_MS;
+    if (!SipMessage::parse(tx.forwarded, invite)) return;
+    SIP_LOG_WARN("SipServer", "INVITE not answered by " + tx.forwardIp.toString() + ":" + String(tx.forwardPort) +
+                                  " in " + String(TINYSIP_INVITE_TIMEOUT_MS / 1000) + " s: CANCEL");
+    SipMessage cancel = SipMessage::makeRequest("CANCEL", invite.requestUri);
+    cancel.addHeader("Via", invite.header("Via"));  // our Via: the branch of the INVITE
+    cancel.addHeader("Max-Forwards", "70");
+    cancel.addHeader("From", invite.header("From"));
+    cancel.addHeader("To", invite.header("To"));
+    cancel.addHeader("Call-ID", invite.callId());
+    cancel.addHeader("CSeq", String(invite.cseqNumber()) + " CANCEL");
+    transport.send(tx.forwardIp, tx.forwardPort, cancel);
+  }
+
   /// Sends the forwarded INVITEs again that have no answer yet; the ones without an answer after
   /// 64*T1 end with 408 to the caller
   void retransmitForwardedRequests(uint32_t now) {
     for (auto& tx : txs.entries) {
       if (tx.role != SipTransaction::Server || tx.forwarded.length() == 0) continue;
+      if (tx.ringing && !tx.cancelled) {
+        if ((int32_t)(now - tx.giveUpAt) >= 0) cancelRinging(tx, now);  // Timer C
+        continue;  // the callee has the INVITE: no retransmissions
+      }
+      if (tx.cancelled && (int32_t)(now - tx.giveUpAt) < 0) continue;  // waiting for the 487 of the callee
       if ((int32_t)(now - tx.giveUpAt) >= 0) {
         SIP_LOG_WARN("SipServer", tx.method + " not answered by " + tx.forwardIp.toString() + ":" +
                                       String(tx.forwardPort) + ", 408");
@@ -1959,6 +2091,8 @@ class SipServer {
   Trunk trunk;
   String trunkNumber;
   size_t extensionLength = 3;
+  String recordingFile;          // setAutoReplyRecordingFile()
+  uint32_t settingsVersion = 0;  // settingsVersionNumber()
   String receptionist;
   TrunkCall trunkCalls[TINYSIP_MAX_TRUNK_CALLS];
   size_t trunkNext = 0;

@@ -750,7 +750,7 @@ class Telephone {
 
   /// The unread messages of each conversation (by the other side's name), while no view counts them: a
   /// view takes them when it is attached (takeUnread()) and gives its counts back when it goes
-  /// (setUnread())
+  /// (setUnread()). They are marked in the history too, so a file history has them after a restart.
   const std::vector<std::pair<std::string, size_t>>& unreadMessages() const { return unread_; }
   /// All the unread messages (also the ones a view counts while it is attached: see setUnread())
   size_t unreadCount() const {
@@ -1107,6 +1107,7 @@ class Telephone {
       m.peer = peerNameOf(String(from.c_str()));
       m.address = from;  // the answer goes where it came from
       m.text = text;
+      m.unread = true;  // kept in the history: still unread after a restart
       if (history_->add(m) == 0) SIP_LOG_WARN("Telephone", "the message cannot be kept");
       bool counted = false;
       for (auto& u : unread_) {
@@ -1145,6 +1146,7 @@ class Telephone {
           new SipFileMessageHistory<SipStorage>(*storage_, messagesPath_.c_str(), kMaxMessages, kMaxConversations));
       if (fileHistory_->begin()) {
         history_ = fileHistory_.get();
+        unread_ = history_->unreadByPeer();  // the messages not read before the restart
       } else {
         fileHistory_.reset();
       }

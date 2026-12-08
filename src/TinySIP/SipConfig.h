@@ -186,6 +186,17 @@
 #define TINYSIP_ECHO_TAIL_MS 128
 #endif
 
+// G.722 while the echo cancellation is on: 0 offers and takes only G.711 then. On an ESP32-S3 a G.722
+// call with the canceller needs 98 % of a core and skips 30 % of the microphone's audio; a G.711 call
+// with it needs 46 %. The desktop is fast enough for both.
+#ifndef TINYSIP_G722_WITH_ECHO_CANCELLATION
+#if defined(IS_DESKTOP)
+#define TINYSIP_G722_WITH_ECHO_CANCELLATION 1
+#else
+#define TINYSIP_G722_WITH_ECHO_CANCELLATION 0
+#endif
+#endif
+
 // The latest echo the canceller finds, in ms. The echo comes after the audio waited in the speaker's and
 // the microphone's buffers: about 140 ms at 8 kHz and 90 ms at 16 kHz on the Hosyond ESP32-S3 board
 // with the I2S buffers below (tests/device/EchoMeasure measures it). The canceller measures the delay

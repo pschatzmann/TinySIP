@@ -88,6 +88,8 @@ void loop() {
 }
 ```
 
+The settings file has the switches, the trunk (server, user, password, number), the extension length,
+the receptionist and the file of the auto reply's recording; it is written when one of them changes.
 The files are `/server-settings.json`, `/server-users.json`, `/server-registrations.json` and
 `/server-messages.json` (see [JSON storage](json-storage.md)). `SipServerGUI` uses `SipServerFiles`
 too: `gui.setStorage(storage)` and `gui.loadStorage(users, length)`.

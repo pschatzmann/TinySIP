@@ -271,8 +271,8 @@ class TelephoneGUI : public TelephoneListener {
     screen.addWidget(tabs_);
 
     // ---- the state of the telephone: from now on the screen follows it
-    messages_.setHistory(telephone_.history());
-    messages_.addUnread(telephone_.takeUnread());  // the messages that came in without a screen
+    messages_.setHistory(telephone_.history());  // counts the unread messages (the ones of the last run too)
+    telephone_.takeUnread();  // the ones that came in without a screen are in the history: the page counts them
     telephone_.setListener(this);
     updateTabs();
     configChanged();

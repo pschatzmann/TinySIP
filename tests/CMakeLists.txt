@@ -15,6 +15,13 @@ target_compile_options(tinysip_tests PRIVATE -Wall -Wextra -Wno-unused-parameter
 
 add_test(NAME tinysip COMMAND tinysip_tests)
 
+# Timer C of the server with a short timeout (1.5 s instead of 185 s): a separate binary, the other
+# tests keep the default
+add_executable(tinysip_timer_c_test test_main.cpp test_timer_c.cpp)
+target_link_libraries(tinysip_timer_c_test PRIVATE tinysip_arduino)
+target_compile_definitions(tinysip_timer_c_test PRIVATE TINYSIP_INVITE_TIMEOUT_MS=1500UL)
+add_test(NAME tinysip_timer_c COMMAND tinysip_timer_c_test)
+
 # The storages of the files (SipStorage): SD_MMC, SD, SMB (TinySMB) and FTP (TinyFTP). The SMB and FTP
 # servers run in a thread, reached through the in-memory network of the TinyFTP tests. Needs the
 # sibling folders ../TinySMB and ../TinyFTP (or TINYSMB_DIR and TINYFTP_DIR).

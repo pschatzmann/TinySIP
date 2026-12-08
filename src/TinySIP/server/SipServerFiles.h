@@ -1,7 +1,8 @@
 #pragma once
 // SipServerFiles: keeps the data of a SipServer in the files of a SipStorage, so that a sketch does not
 // read and write them itself. Four JSON files:
-//   /server-settings.json       the switches: authRequired and selfRegistration (read at start)
+//   /server-settings.json       the switches (authRequired, selfRegistration), the trunk, the extensions
+//                               and the file of the auto reply's recording (read at start)
 //   /server-users.json          the accounts (the digest of each password, not the password), saved when
 //                               they change (read at start; a file written with passwords is rewritten)
 //   /server-registrations.json  the registrations, saved on each change (for reference: they are not
@@ -76,8 +77,7 @@ class SipServerFiles {
       if (!server_.loadUsers(defaultUsers, defaultLength)) SIP_LOG_ERROR("SipServerFiles", "bad user document");
       saveAccounts();
     }
-    savedAuthRequired_ = server_.isAuthRequired();
-    savedSelfRegistration_ = server_.isSelfRegistration();
+    savedSettingsVersion_ = server_.settingsVersionNumber();
     savedUserVersion_ = server_.userVersionNumber();
     savedRegistrationVersion_ = server_.directoryVersionNumber();
     // the text messages for users that are offline are kept in their file only (they survive a restart)
@@ -92,14 +92,12 @@ class SipServerFiles {
     return storageOpen_;
   }
 
-  /// Saves what changed since the last save: the switches when they change, the accounts when they
+  /// Saves what changed since the last save: the settings when they change, the accounts when they
   /// change (also the ones of self-registration), and the registrations when one comes, leaves or
   /// expires. The stored text messages are written by their store each time they change. Call from
   /// loop().
   void saveChanges() {
-    if (server_.isAuthRequired() != savedAuthRequired_ || server_.isSelfRegistration() != savedSelfRegistration_) {
-      saveSettings();
-    }
+    if (server_.settingsVersionNumber() != savedSettingsVersion_) saveSettings();
     if (server_.userVersionNumber() != savedUserVersion_) saveAccounts();
     if (server_.directoryVersionNumber() != savedRegistrationVersion_) saveRegistrations();
   }
@@ -107,10 +105,10 @@ class SipServerFiles {
   /// True when the storage is open
   bool isOpen() const { return storageOpen_; }
 
-  /// Writes the settings file (the switches authRequired and selfRegistration)
+  /// Writes the settings file (SipServer::saveSettings(): the switches, the trunk, the extensions and the
+  /// file of the recording)
   void saveSettings() {
-    savedAuthRequired_ = server_.isAuthRequired();
-    savedSelfRegistration_ = server_.isSelfRegistration();
+    savedSettingsVersion_ = server_.settingsVersionNumber();
     writeFile(SETTINGS_FILE, [this](Print& out) { server_.saveSettings(out); });
   }
 
@@ -130,8 +128,7 @@ class SipServerFiles {
   SipServer& server_;
   SipStorage* storage_ = nullptr;
   bool storageOpen_ = false;
-  bool savedAuthRequired_ = false;  // the values at the last save
-  bool savedSelfRegistration_ = false;
+  uint32_t savedSettingsVersion_ = 0;  // the versions at the last save
   uint32_t savedUserVersion_ = 0;
   uint32_t savedRegistrationVersion_ = 0;
   std::unique_ptr<SipFileMessageStore<SipStorage>> messages_;  // the stored text messages

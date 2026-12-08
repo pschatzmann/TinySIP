@@ -554,3 +554,24 @@ TEST_CASE(media_plays_reordered_packets_in_order) {
 }
 
 #endif  // TINYSIP_HAS_AUDIOTOOLS
+
+// G.722 with the echo cancellation is too slow on the boards: then only G.711 is offered and taken
+TEST_CASE(g722_is_not_used_while_the_echo_cancellation_runs) {
+#if TINYSIP_USE_G722
+  SipClient client;
+  client.setG722(true);
+  client.setG722WithEchoCancellation(false);  // as on the boards
+  CHECK(client.isG722Used());
+  CHECK(client.media().setEchoCancellation(true));
+  CHECK(client.isG722Used());  // no canceller: the calls run without it
+  TestFFT fft;
+  SipEchoCanceller aec(fft);
+  client.media().setEchoCanceller(aec);
+  CHECK(!client.isG722Used());
+  client.setG722WithEchoCancellation(true);  // fast enough (the desktop)
+  CHECK(client.isG722Used());
+  client.setG722WithEchoCancellation(false);
+  CHECK(client.media().setEchoCancellation(false));
+  CHECK(client.isG722Used());
+#endif
+}
