@@ -134,13 +134,13 @@ $(document).ready(function(){initNavTree('classtinysip_1_1ESP32CYD24Board.html',
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa75422dc60b2fb42d4d41c7cd50de27e" id="r_aa75422dc60b2fb42d4d41c7cd50de27e"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ESP32CYD24Board.html#aa75422dc60b2fb42d4d41c7cd50de27e">speaker</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:aa75422dc60b2fb42d4d41c7cd50de27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board.  <br /></td></tr>
+<tr class="memdesc:aa75422dc60b2fb42d4d41c7cd50de27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:aa75422dc60b2fb42d4d41c7cd50de27e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3b766cf30777dd47fbf5b7219c7ed71" id="r_ad3b766cf30777dd47fbf5b7219c7ed71"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ESP32CYD24Board.html#ad3b766cf30777dd47fbf5b7219c7ed71">microphone</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:ad3b766cf30777dd47fbf5b7219c7ed71"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>)  <br /></td></tr>
+<tr class="memdesc:ad3b766cf30777dd47fbf5b7219c7ed71"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:ad3b766cf30777dd47fbf5b7219c7ed71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36c265d064dc1e917ffc36c8ef357f33" id="r_a36c265d064dc1e917ffc36c8ef357f33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ESP32CYD24Board.html#a36c265d064dc1e917ffc36c8ef357f33">configure</a> (<a class="el" href="classtinysip_1_1SipSDStorage.html">SipSDStorage</a> &amp;storage) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a36c265d064dc1e917ffc36c8ef357f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's SD card; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:a36c265d064dc1e917ffc36c8ef357f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's card.  <br /></td></tr>
 <tr class="separator:a36c265d064dc1e917ffc36c8ef357f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9cbc658f8c5c92a23030210c1b7c97a" id="r_ae9cbc658f8c5c92a23030210c1b7c97a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1ESP32CYD24Board.html#ae9cbc658f8c5c92a23030210c1b7c97a">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;storage)</td></tr>
 <tr class="memdesc:ae9cbc658f8c5c92a23030210c1b7c97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
@@ -152,6 +152,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6864554f174e02dc23e86702691d0078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other storage (SMB, FTP...): no pins to set.  <br /></td></tr>
 <tr class="separator:a6864554f174e02dc23e86702691d0078"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipBoard"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipBoard')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipBoard.html">tinysip::SipBoard</a></td></tr>
+<tr class="memitem:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard" id="r_ac1b794b7ef94f37fdcba4d07dfdb3402"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipBoard</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard" id="r_a23bada86f186b9e21f074b9a58ce6a8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e">hasMicrophone</a> ()</td></tr>
 <tr class="memdesc:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent.  <br /></td></tr>
 <tr class="separator:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -168,7 +172,7 @@ Protected Attributes</h2></td></tr>
 <div class="textblock"><p>The 2.4 inch "cheap yellow display" (ESP32-2432S028R). </p>
 <p>Audio: the internal DAC (speaker) and ADC (microphone) of the ESP32, one stream for both directions. The board has no microphone of its own: one can be connected to the ADC. SD card: the TF card is on SPI (SCK 18, MISO 19, MOSI 23, CS 5, the VSPI pins of the vendor's documentation; not checked on a board), on a bus of its own (the display uses the default SPI bus). It has no SD_MMC card. </p>
 
-<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00023">23</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00025">25</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae9cbc658f8c5c92a23030210c1b7c97a" name="ae9cbc658f8c5c92a23030210c1b7c97a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae9cbc658f8c5c92a23030210c1b7c97a">&#9670;&#160;</a></span>configure() <span class="overload">[1/4]</span></h2>
@@ -198,7 +202,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00056">56</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00061">61</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -230,7 +234,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00063">63</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00068">68</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -258,11 +262,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the SPI pins of the board's SD card; false when the board has none. </p>
+<p>Sets the SPI pins of the board's card. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00029">29</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00034">34</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipSDStorage_8h_source.html#l00028">tinysip::SipSDStorage::setPins()</a>.</p>
 
@@ -294,7 +298,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Any other storage (SMB, FTP...): no pins to set. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00070">70</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00075">75</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -321,11 +325,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>) </p>
+<p>The microphone of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00026">26</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00030">30</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
 
 </div>
 </div>
@@ -352,11 +356,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The speaker of the board. </p>
+<p>The speaker of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#ab6de8a70769ef9df6a2216da6beed21c">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00025">25</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00028">28</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
 
 </div>
 </div>
@@ -381,7 +385,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00035">35</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ESP32CYD24_8h_source.html#l00040">40</a> of file <a class="el" href="ESP32CYD24_8h_source.html">ESP32CYD24.h</a>.</p>
 
 </div>
 </div>

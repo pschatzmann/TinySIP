@@ -1,5 +1,6 @@
 var classtinysip_1_1SipBoard =
 [
+    [ "~SipBoard", "classtinysip_1_1SipBoard.html#ac1b794b7ef94f37fdcba4d07dfdb3402", null ],
     [ "configure", "classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a", null ],
     [ "configure", "classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d", null ],
     [ "configure", "classtinysip_1_1SipBoard.html#a6864554f174e02dc23e86702691d0078", null ],

@@ -141,16 +141,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab285b7984eb05f58dfc9dd5d1cda5281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the display and the touch, then the I2S output.  <br /></td></tr>
 <tr class="separator:ab285b7984eb05f58dfc9dd5d1cda5281"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c8f213ba4403ca5640d27fda56159e6" id="r_a3c8f213ba4403ca5640d27fda56159e6"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a3c8f213ba4403ca5640d27fda56159e6">speaker</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a3c8f213ba4403ca5640d27fda56159e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board.  <br /></td></tr>
+<tr class="memdesc:a3c8f213ba4403ca5640d27fda56159e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board (I2S)  <br /></td></tr>
 <tr class="separator:a3c8f213ba4403ca5640d27fda56159e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1295add3e836b708307a4ed68dac13ec" id="r_a1295add3e836b708307a4ed68dac13ec"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec">microphone</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a1295add3e836b708307a4ed68dac13ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a70e033e0fbce7281b709ab4e06002a27" title="False when microphone() is silent.">hasMicrophone()</a>)  <br /></td></tr>
+<tr class="memdesc:a1295add3e836b708307a4ed68dac13ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone: silent (the board has none)  <br /></td></tr>
 <tr class="separator:a1295add3e836b708307a4ed68dac13ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70e033e0fbce7281b709ab4e06002a27" id="r_a70e033e0fbce7281b709ab4e06002a27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a70e033e0fbce7281b709ab4e06002a27">hasMicrophone</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a70e033e0fbce7281b709ab4e06002a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent.  <br /></td></tr>
+<tr class="memdesc:a70e033e0fbce7281b709ab4e06002a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">False: the board has no microphone (<a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone: silent (the board has none)">microphone()</a> is silent)  <br /></td></tr>
 <tr class="separator:a70e033e0fbce7281b709ab4e06002a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a787c67b1e36f61e0ef854ef6dc1abc47" id="r_a787c67b1e36f61e0ef854ef6dc1abc47"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a787c67b1e36f61e0ef854ef6dc1abc47">configure</a> (<a class="el" href="classtinysip_1_1SipSDStorage.html">SipSDStorage</a> &amp;storage) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a787c67b1e36f61e0ef854ef6dc1abc47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's SD card; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:a787c67b1e36f61e0ef854ef6dc1abc47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's card.  <br /></td></tr>
 <tr class="separator:a787c67b1e36f61e0ef854ef6dc1abc47"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9cbc658f8c5c92a23030210c1b7c97a" id="r_ae9cbc658f8c5c92a23030210c1b7c97a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#ae9cbc658f8c5c92a23030210c1b7c97a">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;storage)</td></tr>
 <tr class="memdesc:ae9cbc658f8c5c92a23030210c1b7c97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
@@ -162,6 +162,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6864554f174e02dc23e86702691d0078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other storage (SMB, FTP...): no pins to set.  <br /></td></tr>
 <tr class="separator:a6864554f174e02dc23e86702691d0078"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipBoard"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipBoard')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipBoard.html">tinysip::SipBoard</a></td></tr>
+<tr class="memitem:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard" id="r_ac1b794b7ef94f37fdcba4d07dfdb3402"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipBoard</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6864554f174e02dc23e86702691d0078 inherit pub_methods_classtinysip_1_1SipBoard" id="r_a6864554f174e02dc23e86702691d0078"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipBoard.html#a6864554f174e02dc23e86702691d0078">configure</a> (<a class="el" href="classtinysip_1_1SipStorage.html">SipStorage</a> &amp;storage)</td></tr>
 <tr class="memdesc:a6864554f174e02dc23e86702691d0078 inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other storage (SMB, FTP...): no pins to set.  <br /></td></tr>
 <tr class="separator:a6864554f174e02dc23e86702691d0078 inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -175,9 +179,9 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The Guition ESP32-S3 4.3 inch display (JC4827W543). </p>
-<p>Audio: a speaker on I2S (the NS4168 amplifier, no codec): <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#ab285b7984eb05f58dfc9dd5d1cda5281" title="Starts the display and the touch, then the I2S output.">begin()</a> (app.begin()) starts it with the pins of the board; the telephone begins it again with its format, and the pins stay. The board has no microphone (<a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent). SD card: the TF card is on SPI (SCK 12, MISO 13, MOSI 11, CS 10, from the vendor's documentation; not checked on a board). It has no SD_MMC card. </p>
+<p>Audio: a speaker on I2S (the NS4168 amplifier, no codec): <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#ab285b7984eb05f58dfc9dd5d1cda5281" title="Starts the display and the touch, then the I2S output.">begin()</a> (app.begin()) starts it with the pins of the board; the telephone begins it again with its format, and the pins stay. The board has no microphone (<a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone: silent (the board has none)">microphone()</a> is silent). SD card: the TF card is on SPI (SCK 12, MISO 13, MOSI 11, CS 10, from the vendor's documentation; not checked on a board). It has no SD_MMC card. </p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00023">23</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00024">24</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab285b7984eb05f58dfc9dd5d1cda5281" name="ab285b7984eb05f58dfc9dd5d1cda5281"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab285b7984eb05f58dfc9dd5d1cda5281">&#9670;&#160;</a></span>begin()</h2>
@@ -204,7 +208,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Starts the display and the touch, then the I2S output. </p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00026">26</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00027">27</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>
@@ -236,7 +240,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00056">56</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00061">61</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -268,7 +272,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00063">63</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00068">68</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -296,11 +300,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the SPI pins of the board's SD card; false when the board has none. </p>
+<p>Sets the SPI pins of the board's card. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00040">40</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00045">45</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipSDStorage_8h_source.html#l00028">tinysip::SipSDStorage::setPins()</a>.</p>
 
@@ -332,7 +336,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Any other storage (SMB, FTP...): no pins to set. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00070">70</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00075">75</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -359,11 +363,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>False when <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent. </p>
+<p>False: the board has no microphone (<a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a1295add3e836b708307a4ed68dac13ec" title="The microphone: silent (the board has none)">microphone()</a> is silent) </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00037">37</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00041">41</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>
@@ -390,11 +394,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1GuitionESP32S3Board.html#a70e033e0fbce7281b709ab4e06002a27" title="False when microphone() is silent.">hasMicrophone()</a>) </p>
+<p>The microphone: silent (the board has none) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00036">36</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00039">39</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>
@@ -421,11 +425,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The speaker of the board. </p>
+<p>The speaker of the board (I2S) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#ab6de8a70769ef9df6a2216da6beed21c">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00035">35</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00037">37</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>
@@ -450,7 +454,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00047">47</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00052">52</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>
@@ -474,7 +478,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00046">46</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GuitionESP32S3__43_8h_source.html#l00051">51</a> of file <a class="el" href="GuitionESP32S3__43_8h_source.html">GuitionESP32S3_43.h</a>.</p>
 
 </div>
 </div>

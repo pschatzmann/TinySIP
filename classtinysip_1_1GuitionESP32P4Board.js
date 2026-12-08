@@ -1,5 +1,6 @@
 var classtinysip_1_1GuitionESP32P4Board =
 [
+    [ "GuitionESP32P4Board", "classtinysip_1_1GuitionESP32P4Board.html#a26fc99f7878a819eeea5890c2ac0327b", null ],
     [ "begin", "classtinysip_1_1GuitionESP32P4Board.html#a90052a288d079ca244b294ffdaea2bd4", null ],
     [ "configure", "classtinysip_1_1GuitionESP32P4Board.html#ae9cbc658f8c5c92a23030210c1b7c97a", null ],
     [ "configure", "classtinysip_1_1GuitionESP32P4Board.html#a1733ac0c09bd55fd33974f1ec787cd07", null ],

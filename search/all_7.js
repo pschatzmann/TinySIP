@@ -16,5 +16,5 @@ var searchData=
   ['hidekeyboard_13',['hidekeyboard',['../classtinysip_1_1MessagesPage.html#a72096b858b567b3ed4ab3cf7a673b8a6',1,'tinysip::MessagesPage::hideKeyboard()'],['../classtinysip_1_1SettingsPage.html#a3bb06fa01ef7dab4029eadcc6fa7f02b',1,'tinysip::SettingsPage::hideKeyboard()']]],
   ['history_14',['history',['../classtinysip_1_1Telephone.html#ab6b3cc80aa80867cbec98ee7d81070fe',1,'tinysip::Telephone']]],
   ['hostport_15',['hostPort',['../structtinysip_1_1SipUri.html#ad34c15ea0440cc5daf6fc1f295fc83bb',1,'tinysip::SipUri']]],
-  ['hosyondboard_16',['HosyondBoard',['../classtinysip_1_1HosyondBoard.html',1,'tinysip']]]
+  ['hosyondboard_16',['hosyondboard',['../classtinysip_1_1HosyondBoard.html',1,'tinysip::HosyondBoard'],['../classtinysip_1_1HosyondBoard.html#acd183a1674a6487c64a52eecc0f388a6',1,'tinysip::HosyondBoard::HosyondBoard()']]]
 ];

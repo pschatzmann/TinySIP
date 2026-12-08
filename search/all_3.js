@@ -5,7 +5,7 @@ var searchData=
   ['deletecontactdialog_2',['deletecontactdialog',['../classtinysip_1_1DeleteContactDialog.html',1,'tinysip::DeleteContactDialog&lt; RGB_T &gt;'],['../classtinysip_1_1DeleteContactDialog.html#a7672757f3ac8c3d9bc01a30a9de762c1',1,'tinysip::DeleteContactDialog::DeleteContactDialog()']]],
   ['deletecontactdialog_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_3',['DeleteContactDialog&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1DeleteContactDialog.html',1,'tinysip']]],
   ['dependencies_4',['Dependencies',['../md_README.html#autotoc_md3',1,'']]],
-  ['desktopboard_5',['DesktopBoard',['../classtinysip_1_1DesktopBoard.html',1,'tinysip']]],
+  ['desktopboard_5',['desktopboard',['../classtinysip_1_1DesktopBoard.html',1,'tinysip::DesktopBoard'],['../classtinysip_1_1DesktopBoard.html#ad51c72da8f61eb7f875bd4e558ea1b0a',1,'tinysip::DesktopBoard::DesktopBoard()']]],
   ['dial_6',['dial',['../classtinysip_1_1TelephoneContext.html#acf9d285451537ae586060ce6e2f88b18',1,'tinysip::TelephoneContext']]],
   ['dialtarget_7',['dialTarget',['../structtinysip_1_1PhoneContact.html#a23a924242cd4fe30ab25a1aff69b38dd',1,'tinysip::PhoneContact']]],
   ['directoryreader_8',['DirectoryReader',['../structtinysip_1_1DirectoryReader.html',1,'tinysip']]],

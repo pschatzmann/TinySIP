@@ -99,7 +99,7 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipFSStorage.html','')
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> for a file system FS_T with the API of the Arduino FS: open(path, "r"/"w"), exists(), remove(), mkdir() and (if it has it) <a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983" title="Renames a file (to must not exist): copies it when the storage has no rename.">rename()</a>.  
+<p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> for a file system FS_T with the API of the Arduino FS: open(path, "r"/"w"), <a class="el" href="classtinysip_1_1SipFSStorage.html#a7c13798b98fc207c92cda6dcf39a32cc" title="True when the file (or folder) exists.">exists()</a>, <a class="el" href="classtinysip_1_1SipFSStorage.html#aa49e09edec15d45e57af89c6aed76e40" title="Removes a file.">remove()</a>, <a class="el" href="classtinysip_1_1SipFSStorage.html#a313e17844d01350d2dfe1d7c44e8f5b4" title="Makes a folder (one level)">mkdir()</a> and (if it has it) <a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983" title="Renames a file (to must not exist)">rename()</a>.  
  <a href="classtinysip_1_1SipFSStorage.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>&gt;</code></p>
@@ -130,33 +130,43 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipFSStorage.html','')
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a76bbe4da3a427ad9ca2225f44c0dfb94" id="r_a76bbe4da3a427ad9ca2225f44c0dfb94"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a76bbe4da3a427ad9ca2225f44c0dfb94">SipFSStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &amp;fs, std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>()&gt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">onBegin</a>=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nullptr</a>)</td></tr>
+<tr class="memitem:a76bbe4da3a427ad9ca2225f44c0dfb94" id="r_a76bbe4da3a427ad9ca2225f44c0dfb94"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a76bbe4da3a427ad9ca2225f44c0dfb94">SipFSStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &amp;<a class="el" href="classtinysip_1_1SipFSStorage.html#afcfe82d56ac330654f9060fdaa32f90e">fs</a>, std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>()&gt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">onBegin</a>=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nullptr</a>)</td></tr>
+<tr class="memdesc:a76bbe4da3a427ad9ca2225f44c0dfb94"><td class="mdescLeft">&#160;</td><td class="mdescRight">fs: the file system; onBegin: called by <a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259" title="Calls onBegin (e.g. to mount the card); true without one.">begin()</a> (nullptr: the sketch begins fs)  <br /></td></tr>
 <tr class="separator:a76bbe4da3a427ad9ca2225f44c0dfb94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a108f862f4d212031a2495f50141c7259" id="r_a108f862f4d212031a2495f50141c7259"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259">begin</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a108f862f4d212031a2495f50141c7259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the storage (mounts the card, connects to the server). Called before the first access.  <br /></td></tr>
+<tr class="memdesc:a108f862f4d212031a2495f50141c7259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls onBegin (e.g. to mount the card); true without one.  <br /></td></tr>
 <tr class="separator:a108f862f4d212031a2495f50141c7259"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c13798b98fc207c92cda6dcf39a32cc" id="r_a7c13798b98fc207c92cda6dcf39a32cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a7c13798b98fc207c92cda6dcf39a32cc">exists</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a7c13798b98fc207c92cda6dcf39a32cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the file (or folder) exists.  <br /></td></tr>
 <tr class="separator:a7c13798b98fc207c92cda6dcf39a32cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91669cec42a60d3861bbc89aa3899463" id="r_a91669cec42a60d3861bbc89aa3899463"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFile.html">SipFile</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a91669cec42a60d3861bbc89aa3899463">open</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mode</a>=&quot;r&quot;) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a91669cec42a60d3861bbc89aa3899463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file: mode "r" (read) or "w" (write: a new, empty file)  <br /></td></tr>
+<tr class="memdesc:a91669cec42a60d3861bbc89aa3899463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file: "r" to read, "w" to write a new one.  <br /></td></tr>
 <tr class="separator:a91669cec42a60d3861bbc89aa3899463"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa49e09edec15d45e57af89c6aed76e40" id="r_aa49e09edec15d45e57af89c6aed76e40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#aa49e09edec15d45e57af89c6aed76e40">remove</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:aa49e09edec15d45e57af89c6aed76e40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a file.  <br /></td></tr>
 <tr class="separator:aa49e09edec15d45e57af89c6aed76e40"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a313e17844d01350d2dfe1d7c44e8f5b4" id="r_a313e17844d01350d2dfe1d7c44e8f5b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a313e17844d01350d2dfe1d7c44e8f5b4">mkdir</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a313e17844d01350d2dfe1d7c44e8f5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a folder (one level)  <br /></td></tr>
 <tr class="separator:a313e17844d01350d2dfe1d7c44e8f5b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45135f048669253b1bdc78550876f983" id="r_a45135f048669253b1bdc78550876f983"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983">rename</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *from, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">to</a>) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a45135f048669253b1bdc78550876f983"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames a file (to must not exist): copies it when the storage has no rename.  <br /></td></tr>
+<tr class="memdesc:a45135f048669253b1bdc78550876f983"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames a file (to must not exist)  <br /></td></tr>
 <tr class="separator:a45135f048669253b1bdc78550876f983"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afcfe82d56ac330654f9060fdaa32f90e" id="r_afcfe82d56ac330654f9060fdaa32f90e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#afcfe82d56ac330654f9060fdaa32f90e">fs</a> ()</td></tr>
+<tr class="memdesc:afcfe82d56ac330654f9060fdaa32f90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The file system.  <br /></td></tr>
 <tr class="separator:afcfe82d56ac330654f9060fdaa32f90e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipStorage"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipStorage')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a></td></tr>
+<tr class="memitem:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage" id="r_a0bded561fd6c8bff33f73f993d098a9c"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipStorage</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef004dc42f0f65560c86dc5af395c0b1 inherit pub_methods_classtinysip_1_1SipStorage" id="r_aef004dc42f0f65560c86dc5af395c0b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#aef004dc42f0f65560c86dc5af395c0b1">end</a> ()</td></tr>
+<tr class="memdesc:aef004dc42f0f65560c86dc5af395c0b1 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the storage.  <br /></td></tr>
 <tr class="separator:aef004dc42f0f65560c86dc5af395c0b1 inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage" id="r_ae878f2844f8c7205ff86ca7b0e936fe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#ae878f2844f8c7205ff86ca7b0e936fe3">needsNetwork</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the storage is on the network: it is used once the Wi-Fi is connected.  <br /></td></tr>
 <tr class="separator:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage" id="r_a96e10e529b2ee91c87615f3fd56eda79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#a96e10e529b2ee91c87615f3fd56eda79">makeDirs</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">folder</a>)</td></tr>
-<tr class="memdesc:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the folder and its parents (mkdir() makes one level)  <br /></td></tr>
+<tr class="memdesc:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the folder and its parents (<a class="el" href="classtinysip_1_1SipStorage.html#aa9455e060c40d0ad373d54fc55f13b09" title="Makes a folder (one level)">mkdir()</a> makes one level)  <br /></td></tr>
 <tr class="separator:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbd152406f8b0ca2b854378067eab3f5 inherit pub_methods_classtinysip_1_1SipStorage" id="r_afbd152406f8b0ca2b854378067eab3f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#afbd152406f8b0ca2b854378067eab3f5">readFile</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path, std::string &amp;text)</td></tr>
 <tr class="memdesc:afbd152406f8b0ca2b854378067eab3f5 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a whole file into text; false when the file does not exist.  <br /></td></tr>
@@ -185,10 +195,10 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a>&gt;<br />
-class tinysip::SipFSStorage&lt; FS_T &gt;</div><p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> for a file system FS_T with the API of the Arduino FS: open(path, "r"/"w"), exists(), remove(), mkdir() and (if it has it) <a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983" title="Renames a file (to must not exist): copies it when the storage has no rename.">rename()</a>. </p>
-<p><a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259" title="Opens the storage (mounts the card, connects to the server). Called before the first access.">begin()</a> calls onBegin (e.g. to mount the card): without one, the file system must be begun by the sketch. </p>
+class tinysip::SipFSStorage&lt; FS_T &gt;</div><p><a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a> for a file system FS_T with the API of the Arduino FS: open(path, "r"/"w"), <a class="el" href="classtinysip_1_1SipFSStorage.html#a7c13798b98fc207c92cda6dcf39a32cc" title="True when the file (or folder) exists.">exists()</a>, <a class="el" href="classtinysip_1_1SipFSStorage.html#aa49e09edec15d45e57af89c6aed76e40" title="Removes a file.">remove()</a>, <a class="el" href="classtinysip_1_1SipFSStorage.html#a313e17844d01350d2dfe1d7c44e8f5b4" title="Makes a folder (one level)">mkdir()</a> and (if it has it) <a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983" title="Renames a file (to must not exist)">rename()</a>. </p>
+<p><a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259" title="Calls onBegin (e.g. to mount the card); true without one.">begin()</a> calls onBegin (e.g. to mount the card): without one, the file system must be begun by the sketch. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00206">206</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00247">247</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a76bbe4da3a427ad9ca2225f44c0dfb94" name="a76bbe4da3a427ad9ca2225f44c0dfb94"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76bbe4da3a427ad9ca2225f44c0dfb94">&#9670;&#160;</a></span>SipFSStorage()</h2>
@@ -226,7 +236,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00208">208</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p>fs: the file system; onBegin: called by <a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259" title="Calls onBegin (e.g. to mount the card); true without one.">begin()</a> (nullptr: the sketch begins fs) </p>
+
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00250">250</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -256,13 +268,13 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Opens the storage (mounts the card, connects to the server). Called before the first access. </p>
+<p>Calls onBegin (e.g. to mount the card); true without one. </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#aadd4ce6ad9f38b203b6866b75b034bd4">tinysip::SipStorage</a>.</p>
 
 <p>Reimplemented in <a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975">tinysip::SipSDMMCStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00210">210</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00253">253</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -292,9 +304,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
+<p>True when the file (or folder) exists. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00211">211</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#ad28ebd0b2813162f18c8d54ed88ff526">tinysip::SipStorage</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00255">255</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -323,7 +337,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00219">219</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p>The file system. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00268">268</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -353,9 +369,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
+<p>Makes a folder (one level) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00214">214</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#aa9455e060c40d0ad373d54fc55f13b09">tinysip::SipStorage</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00261">261</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -395,13 +413,13 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Opens a file: mode "r" (read) or "w" (write: a new, empty file) </p>
+<p>Opens a file: "r" to read, "w" to write a new one. </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#a7037d3738d3f534e446f1e7fbf2dbbd4">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00212">212</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00257">257</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipStorage_8h_source.html#l00090">tinysip::SipFile::of()</a>.</p>
+<p class="reference">References <a class="el" href="SipStorage_8h_source.html#l00115">tinysip::SipFile::of()</a>.</p>
 
 </div>
 </div>
@@ -431,9 +449,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
+<p>Removes a file. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00213">213</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p>Implements <a class="el" href="classtinysip_1_1SipStorage.html#a1e225cf32f64464fd509694bd4c8e8ca">tinysip::SipStorage</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00259">259</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -473,11 +493,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Renames a file (to must not exist): copies it when the storage has no rename. </p>
+<p>Renames a file (to must not exist) </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipStorage.html#ad357d0268dd96e8f5df8b6d76c84959f">tinysip::SipStorage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00215">215</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00263">263</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -523,7 +543,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00226">226</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00275">275</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -569,7 +589,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00225">225</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00274">274</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -596,7 +616,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00222">222</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00271">271</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>
@@ -622,7 +642,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00223">223</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipStorage_8h_source.html#l00272">272</a> of file <a class="el" href="SipStorage_8h_source.html">SipStorage.h</a>.</p>
 
 </div>
 </div>

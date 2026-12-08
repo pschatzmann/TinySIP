@@ -142,33 +142,43 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:accd628fb308b8be37b4cd6323d5576a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">1-bit mode (default) uses clk, cmd and d0 only; false: the 4-bit mode (faster, needs d1..d3)  <br /></td></tr>
 <tr class="separator:accd628fb308b8be37b4cd6323d5576a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b475c0b2b81fd3f11e93f22fa5cc975" id="r_a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975">begin</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the storage (mounts the card, connects to the server). Called before the first access.  <br /></td></tr>
+<tr class="memdesc:a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a510ceb0e759082a9884d57ad0b2cfdeb" title="The pins of the card: clk, cmd, d0 and, for the 4-bit mode (setMode1Bit(false)), d1....">setPins()</a>) and mounts the card.  <br /></td></tr>
 <tr class="separator:a7b475c0b2b81fd3f11e93f22fa5cc975"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63a0d8f7b35edd3edb36fd7c47fe2cb0" id="r_a63a0d8f7b35edd3edb36fd7c47fe2cb0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a63a0d8f7b35edd3edb36fd7c47fe2cb0">end</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a63a0d8f7b35edd3edb36fd7c47fe2cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the storage.  <br /></td></tr>
 <tr class="separator:a63a0d8f7b35edd3edb36fd7c47fe2cb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipFSStorage"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipFSStorage')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipFSStorage.html">tinysip::SipFSStorage&lt; decltype(SD_MMC)&gt;</a></td></tr>
 <tr class="memitem:a76bbe4da3a427ad9ca2225f44c0dfb94 inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_a76bbe4da3a427ad9ca2225f44c0dfb94"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a76bbe4da3a427ad9ca2225f44c0dfb94">SipFSStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">decltype</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>) &amp;fs, std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>()&gt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">onBegin</a>=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nullptr</a>)</td></tr>
+<tr class="memdesc:a76bbe4da3a427ad9ca2225f44c0dfb94 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">fs: the file system; onBegin: called by <a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259" title="Calls onBegin (e.g. to mount the card); true without one.">begin()</a> (nullptr: the sketch begins fs)  <br /></td></tr>
 <tr class="separator:a76bbe4da3a427ad9ca2225f44c0dfb94 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c13798b98fc207c92cda6dcf39a32cc inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_a7c13798b98fc207c92cda6dcf39a32cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a7c13798b98fc207c92cda6dcf39a32cc">exists</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a7c13798b98fc207c92cda6dcf39a32cc inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the file (or folder) exists.  <br /></td></tr>
 <tr class="separator:a7c13798b98fc207c92cda6dcf39a32cc inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91669cec42a60d3861bbc89aa3899463 inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_a91669cec42a60d3861bbc89aa3899463"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFile.html">SipFile</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a91669cec42a60d3861bbc89aa3899463">open</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">mode</a>=&quot;r&quot;) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a91669cec42a60d3861bbc89aa3899463 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file: mode "r" (read) or "w" (write: a new, empty file)  <br /></td></tr>
+<tr class="memdesc:a91669cec42a60d3861bbc89aa3899463 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a file: "r" to read, "w" to write a new one.  <br /></td></tr>
 <tr class="separator:a91669cec42a60d3861bbc89aa3899463 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa49e09edec15d45e57af89c6aed76e40 inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_aa49e09edec15d45e57af89c6aed76e40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#aa49e09edec15d45e57af89c6aed76e40">remove</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:aa49e09edec15d45e57af89c6aed76e40 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a file.  <br /></td></tr>
 <tr class="separator:aa49e09edec15d45e57af89c6aed76e40 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a313e17844d01350d2dfe1d7c44e8f5b4 inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_a313e17844d01350d2dfe1d7c44e8f5b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a313e17844d01350d2dfe1d7c44e8f5b4">mkdir</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
+<tr class="memdesc:a313e17844d01350d2dfe1d7c44e8f5b4 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a folder (one level)  <br /></td></tr>
 <tr class="separator:a313e17844d01350d2dfe1d7c44e8f5b4 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45135f048669253b1bdc78550876f983 inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_a45135f048669253b1bdc78550876f983"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983">rename</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *from, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">to</a>) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a45135f048669253b1bdc78550876f983 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames a file (to must not exist): copies it when the storage has no rename.  <br /></td></tr>
+<tr class="memdesc:a45135f048669253b1bdc78550876f983 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames a file (to must not exist)  <br /></td></tr>
 <tr class="separator:a45135f048669253b1bdc78550876f983 inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afcfe82d56ac330654f9060fdaa32f90e inherit pub_methods_classtinysip_1_1SipFSStorage" id="r_afcfe82d56ac330654f9060fdaa32f90e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">decltype</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>) &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFSStorage.html#afcfe82d56ac330654f9060fdaa32f90e">fs</a> ()</td></tr>
+<tr class="memdesc:afcfe82d56ac330654f9060fdaa32f90e inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">The file system.  <br /></td></tr>
 <tr class="separator:afcfe82d56ac330654f9060fdaa32f90e inherit pub_methods_classtinysip_1_1SipFSStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipStorage"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipStorage')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a></td></tr>
+<tr class="memitem:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage" id="r_a0bded561fd6c8bff33f73f993d098a9c"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipStorage</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:a0bded561fd6c8bff33f73f993d098a9c inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage" id="r_ae878f2844f8c7205ff86ca7b0e936fe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#ae878f2844f8c7205ff86ca7b0e936fe3">needsNetwork</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the storage is on the network: it is used once the Wi-Fi is connected.  <br /></td></tr>
 <tr class="separator:ae878f2844f8c7205ff86ca7b0e936fe3 inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage" id="r_a96e10e529b2ee91c87615f3fd56eda79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#a96e10e529b2ee91c87615f3fd56eda79">makeDirs</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">folder</a>)</td></tr>
-<tr class="memdesc:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the folder and its parents (mkdir() makes one level)  <br /></td></tr>
+<tr class="memdesc:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the folder and its parents (<a class="el" href="classtinysip_1_1SipStorage.html#aa9455e060c40d0ad373d54fc55f13b09" title="Makes a folder (one level)">mkdir()</a> makes one level)  <br /></td></tr>
 <tr class="separator:a96e10e529b2ee91c87615f3fd56eda79 inherit pub_methods_classtinysip_1_1SipStorage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbd152406f8b0ca2b854378067eab3f5 inherit pub_methods_classtinysip_1_1SipStorage" id="r_afbd152406f8b0ca2b854378067eab3f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipStorage.html#afbd152406f8b0ca2b854378067eab3f5">readFile</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *path, std::string &amp;text)</td></tr>
 <tr class="memdesc:afbd152406f8b0ca2b854378067eab3f5 inherit pub_methods_classtinysip_1_1SipStorage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a whole file into text; false when the file does not exist.  <br /></td></tr>
@@ -272,11 +282,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Opens the storage (mounts the card, connects to the server). Called before the first access. </p>
+<p>Sets the pins (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a510ceb0e759082a9884d57ad0b2cfdeb" title="The pins of the card: clk, cmd, d0 and, for the 4-bit mode (setMode1Bit(false)), d1....">setPins()</a>) and mounts the card. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipFSStorage.html#a108f862f4d212031a2495f50141c7259">tinysip::SipFSStorage&lt; decltype(SD_MMC)&gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00040">40</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00041">41</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00182">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>.</p>
 
@@ -305,9 +315,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reimplemented from <a class="el" href="classtinysip_1_1SipStorage.html">tinysip::SipStorage</a>.</p>
+<p>Closes the storage. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00052">52</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p>Reimplemented from <a class="el" href="classtinysip_1_1SipStorage.html#aef004dc42f0f65560c86dc5af395c0b1">tinysip::SipStorage</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00054">54</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -400,11 +412,11 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The pins of the card: clk, cmd, d0 and, for the 4-bit mode (setMode1Bit(false)), d1..d3. </p>
-<p>Applied in <a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975" title="Opens the storage (mounts the card, connects to the server). Called before the first access.">begin()</a>, before the card is mounted. </p>
+<p>Applied in <a class="el" href="classtinysip_1_1SipSDMMCStorage.html#a7b475c0b2b81fd3f11e93f22fa5cc975" title="Sets the pins (setPins()) and mounts the card.">begin()</a>, before the card is mounted. </p>
 
 <p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00029">29</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GuitionESP32P4__43_8h_source.html#l00045">tinysip::GuitionESP32P4Board::configure()</a>, and <a class="el" href="HosyondESP32S3__28_8h_source.html#l00058">tinysip::HosyondBoard::configure()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GuitionESP32P4__43_8h_source.html#l00051">tinysip::GuitionESP32P4Board::configure()</a>, and <a class="el" href="HosyondESP32S3__28_8h_source.html#l00064">tinysip::HosyondBoard::configure()</a>.</p>
 
 </div>
 </div>
@@ -429,7 +441,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00060">60</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00062">62</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -453,7 +465,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00059">59</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00061">61</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -477,7 +489,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00058">58</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00060">60</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>
@@ -501,7 +513,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00061">61</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipSDMMCStorage_8h_source.html#l00063">63</a> of file <a class="el" href="SipSDMMCStorage_8h_source.html">SipSDMMCStorage.h</a>.</p>
 
 </div>
 </div>

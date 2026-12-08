@@ -134,18 +134,19 @@ $(document).ready(function(){initNavTree('classtinysip_1_1DesktopBoard.html','')
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad51c72da8f61eb7f875bd4e558ea1b0a" id="r_ad51c72da8f61eb7f875bd4e558ea1b0a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#ad51c72da8f61eb7f875bd4e558ea1b0a">DesktopBoard</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">width</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">height</a>)</td></tr>
+<tr class="memdesc:ad51c72da8f61eb7f875bd4e558ea1b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The window of width x height pixels.  <br /></td></tr>
 <tr class="separator:ad51c72da8f61eb7f875bd4e558ea1b0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a340cc6d251d06b8bfa571da57c4067d0" id="r_a340cc6d251d06b8bfa571da57c4067d0"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#a340cc6d251d06b8bfa571da57c4067d0">speaker</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a340cc6d251d06b8bfa571da57c4067d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board.  <br /></td></tr>
+<tr class="memdesc:a340cc6d251d06b8bfa571da57c4067d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:a340cc6d251d06b8bfa571da57c4067d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad43b9602776a0c1c6bef2b9a8f73b2cd" id="r_ad43b9602776a0c1c6bef2b9a8f73b2cd"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#ad43b9602776a0c1c6bef2b9a8f73b2cd">microphone</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:ad43b9602776a0c1c6bef2b9a8f73b2cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>)  <br /></td></tr>
+<tr class="memdesc:ad43b9602776a0c1c6bef2b9a8f73b2cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:ad43b9602776a0c1c6bef2b9a8f73b2cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a7856ec7d76997d60e86b7fa05501f0" id="r_a1a7856ec7d76997d60e86b7fa05501f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#a1a7856ec7d76997d60e86b7fa05501f0">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a1a7856ec7d76997d60e86b7fa05501f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:a1a7856ec7d76997d60e86b7fa05501f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nothing to set on the desktop: true.  <br /></td></tr>
 <tr class="separator:a1a7856ec7d76997d60e86b7fa05501f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad1c8efa31d7a05d608841b0aec030ea0" id="r_ad1c8efa31d7a05d608841b0aec030ea0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#ad1c8efa31d7a05d608841b0aec030ea0">configure</a> (<a class="el" href="classtinysip_1_1SipSDStorage.html">SipSDStorage</a> &amp;) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:ad1c8efa31d7a05d608841b0aec030ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's SD card; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:ad1c8efa31d7a05d608841b0aec030ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nothing to set on the desktop: true.  <br /></td></tr>
 <tr class="separator:ad1c8efa31d7a05d608841b0aec030ea0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9cbc658f8c5c92a23030210c1b7c97a" id="r_ae9cbc658f8c5c92a23030210c1b7c97a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1DesktopBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;storage)</td></tr>
 <tr class="memdesc:ae9cbc658f8c5c92a23030210c1b7c97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
@@ -157,6 +158,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6864554f174e02dc23e86702691d0078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other storage (SMB, FTP...): no pins to set.  <br /></td></tr>
 <tr class="separator:a6864554f174e02dc23e86702691d0078"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipBoard"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipBoard')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipBoard.html">tinysip::SipBoard</a></td></tr>
+<tr class="memitem:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard" id="r_ac1b794b7ef94f37fdcba4d07dfdb3402"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipBoard</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard" id="r_a23bada86f186b9e21f074b9a58ce6a8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e">hasMicrophone</a> ()</td></tr>
 <tr class="memdesc:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent.  <br /></td></tr>
 <tr class="separator:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -209,7 +214,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00026">26</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p>The window of width x height pixels. </p>
+
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00027">27</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>
@@ -227,7 +234,7 @@ Protected Attributes</h2></td></tr>
           <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::DesktopBoard::configure </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;&#160;</td>
-          <td class="paramname"><em>storage</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -238,11 +245,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none. </p>
+<p>Nothing to set on the desktop: true. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00032">32</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00036">36</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>
@@ -274,7 +281,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00056">56</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00061">61</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -291,7 +298,7 @@ Protected Attributes</h2></td></tr>
           <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::DesktopBoard::configure </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classtinysip_1_1SipSDStorage.html">SipSDStorage</a> &amp;&#160;</td>
-          <td class="paramname"><em>storage</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -302,11 +309,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the SPI pins of the board's SD card; false when the board has none. </p>
+<p>Nothing to set on the desktop: true. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00033">33</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00038">38</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>
@@ -338,7 +345,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00063">63</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00068">68</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -368,7 +375,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Any other storage (SMB, FTP...): no pins to set. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00070">70</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00075">75</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -395,11 +402,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>) </p>
+<p>The microphone of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00029">29</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00032">32</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>
@@ -426,11 +433,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The speaker of the board. </p>
+<p>The speaker of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#ab6de8a70769ef9df6a2216da6beed21c">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00028">28</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00030">30</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>
@@ -455,7 +462,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00036">36</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Desktop_8h_source.html#l00041">41</a> of file <a class="el" href="Desktop_8h_source.html">Desktop.h</a>.</p>
 
 </div>
 </div>

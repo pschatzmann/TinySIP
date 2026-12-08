@@ -133,20 +133,23 @@ $(document).ready(function(){initNavTree('classtinysip_1_1HosyondBoard.html','')
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:acd183a1674a6487c64a52eecc0f388a6" id="r_acd183a1674a6487c64a52eecc0f388a6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#acd183a1674a6487c64a52eecc0f388a6">HosyondBoard</a> ()</td></tr>
+<tr class="memdesc:acd183a1674a6487c64a52eecc0f388a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The board with its ES8311 codec.  <br /></td></tr>
+<tr class="separator:acd183a1674a6487c64a52eecc0f388a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79725f60e116b4083b79731cbb211dce" id="r_a79725f60e116b4083b79731cbb211dce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#a79725f60e116b4083b79731cbb211dce">begin</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a79725f60e116b4083b79731cbb211dce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the display and the touch, then the codec.  <br /></td></tr>
 <tr class="separator:a79725f60e116b4083b79731cbb211dce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0f946a1138a8f62feddf88272ce67cd" id="r_ad0f946a1138a8f62feddf88272ce67cd"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#ad0f946a1138a8f62feddf88272ce67cd">speaker</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:ad0f946a1138a8f62feddf88272ce67cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board.  <br /></td></tr>
+<tr class="memdesc:ad0f946a1138a8f62feddf88272ce67cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speaker of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:ad0f946a1138a8f62feddf88272ce67cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c98f7e0b6e7a37b0aacfe421a621715" id="r_a2c98f7e0b6e7a37b0aacfe421a621715"><td class="memItemLeft" align="right" valign="top">audio_tools::AudioStream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#a2c98f7e0b6e7a37b0aacfe421a621715">microphone</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a2c98f7e0b6e7a37b0aacfe421a621715"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>)  <br /></td></tr>
+<tr class="memdesc:a2c98f7e0b6e7a37b0aacfe421a621715"><td class="mdescLeft">&#160;</td><td class="mdescRight">The microphone of the board (one stream for both)  <br /></td></tr>
 <tr class="separator:a2c98f7e0b6e7a37b0aacfe421a621715"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad05a65b854c98530b4f400ac6e36e9a6" id="r_ad05a65b854c98530b4f400ac6e36e9a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#ad05a65b854c98530b4f400ac6e36e9a6">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;storage) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:ad05a65b854c98530b4f400ac6e36e9a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:ad05a65b854c98530b4f400ac6e36e9a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SD_MMC pins of the board's card.  <br /></td></tr>
 <tr class="separator:ad05a65b854c98530b4f400ac6e36e9a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a754358d5e996e8bdd9f729d99655ed38" id="r_a754358d5e996e8bdd9f729d99655ed38"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#a754358d5e996e8bdd9f729d99655ed38">configure</a> (<a class="el" href="classtinysip_1_1SipSDStorage.html">SipSDStorage</a> &amp;storage) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
-<tr class="memdesc:a754358d5e996e8bdd9f729d99655ed38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's SD card; false when the board has none.  <br /></td></tr>
+<tr class="memdesc:a754358d5e996e8bdd9f729d99655ed38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the SPI pins of the board's card.  <br /></td></tr>
 <tr class="separator:a754358d5e996e8bdd9f729d99655ed38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9cbc658f8c5c92a23030210c1b7c97a" id="r_ae9cbc658f8c5c92a23030210c1b7c97a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1HosyondBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">configure</a> (<a class="el" href="classtinysip_1_1SipSDMMCStorage.html">SipSDMMCStorage</a> &amp;storage)</td></tr>
 <tr class="memdesc:ae9cbc658f8c5c92a23030210c1b7c97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none.  <br /></td></tr>
@@ -158,6 +161,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6864554f174e02dc23e86702691d0078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any other storage (SMB, FTP...): no pins to set.  <br /></td></tr>
 <tr class="separator:a6864554f174e02dc23e86702691d0078"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinysip_1_1SipBoard"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinysip_1_1SipBoard')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinysip_1_1SipBoard.html">tinysip::SipBoard</a></td></tr>
+<tr class="memitem:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard" id="r_ac1b794b7ef94f37fdcba4d07dfdb3402"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><b>~SipBoard</b> ()=<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">default</a></td></tr>
+<tr class="memdesc:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:ac1b794b7ef94f37fdcba4d07dfdb3402 inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard" id="r_a23bada86f186b9e21f074b9a58ce6a8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e">hasMicrophone</a> ()</td></tr>
 <tr class="memdesc:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521" title="The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on ...">microphone()</a> is silent.  <br /></td></tr>
 <tr class="separator:a23bada86f186b9e21f074b9a58ce6a8e inherit pub_methods_classtinysip_1_1SipBoard"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -174,7 +181,7 @@ Protected Attributes</h2></td></tr>
 <div class="textblock"><p>The Hosyond 2.8 inch ESP32-S3 display. </p>
 <p>Audio: the ES8311 codec, one stream for the speaker and the microphone. <a class="el" href="classtinysip_1_1HosyondBoard.html#a79725f60e116b4083b79731cbb211dce" title="Starts the display and the touch, then the codec.">begin()</a> (app.begin()) starts it with the settings of the board (RX/TX, the I2S buffers, the volume); the telephone begins it again with its format, and the settings stay. SD card: the TF card is on SD_MMC (the pins of arduino-audio-driver: CLK 38, CMD 40, D0 39, D1 41, D2 48, D3 47), or on SPI with the same pins (SCK 38, MISO 39, MOSI 40, CS 47). The storage sets the pins in its <a class="el" href="classtinysip_1_1HosyondBoard.html#a79725f60e116b4083b79731cbb211dce" title="Starts the display and the touch, then the codec.">begin()</a>, before it mounts the card (SD_MMC.setPins() fails afterwards). (The codec's sdmmc_active option is not used: it mounts the card in the audio's <a class="el" href="classtinysip_1_1HosyondBoard.html#a79725f60e116b4083b79731cbb211dce" title="Starts the display and the touch, then the codec.">begin()</a>.) </p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00035">35</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00037">37</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acd183a1674a6487c64a52eecc0f388a6" name="acd183a1674a6487c64a52eecc0f388a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd183a1674a6487c64a52eecc0f388a6">&#9670;&#160;</a></span>HosyondBoard()</h2>
@@ -199,7 +206,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00037">37</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p>The board with its ES8311 codec. </p>
+
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00040">40</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 </div>
 </div>
@@ -229,7 +238,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Starts the display and the touch, then the codec. </p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00040">40</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00043">43</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 </div>
 </div>
@@ -261,7 +270,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00056">56</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00061">61</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -289,11 +298,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the pins of the board's SD card on the SD_MMC interface; false when the board has none. </p>
+<p>Sets the SD_MMC pins of the board's card. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#ae9cbc658f8c5c92a23030210c1b7c97a">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00058">58</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00064">64</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipSDMMCStorage_8h_source.html#l00029">tinysip::SipSDMMCStorage::setPins()</a>.</p>
 
@@ -327,7 +336,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00063">63</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00068">68</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -355,11 +364,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Sets the SPI pins of the board's SD card; false when the board has none. </p>
+<p>Sets the SPI pins of the board's card. </p>
 
 <p>Reimplemented from <a class="el" href="classtinysip_1_1SipBoard.html#aa0518eec21154b117e121b032aa3387d">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00063">63</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00070">70</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipSDStorage_8h_source.html#l00028">tinysip::SipSDStorage::setPins()</a>.</p>
 
@@ -391,7 +400,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Any other storage (SMB, FTP...): no pins to set. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00070">70</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipBoard_8h_source.html#l00075">75</a> of file <a class="el" href="SipBoard_8h_source.html">SipBoard.h</a>.</p>
 
 </div>
 </div>
@@ -418,11 +427,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The microphone of the board: the same stream as the speaker on a codec with both, a silent stream on a board without one (see <a class="el" href="classtinysip_1_1SipBoard.html#a23bada86f186b9e21f074b9a58ce6a8e" title="False when microphone() is silent.">hasMicrophone()</a>) </p>
+<p>The microphone of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#a10e7e5cb0b122ab8d1bdfcd9188cf521">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00055">55</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00060">60</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 </div>
 </div>
@@ -449,11 +458,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The speaker of the board. </p>
+<p>The speaker of the board (one stream for both) </p>
 
 <p>Implements <a class="el" href="classtinysip_1_1SipBoard.html#ab6de8a70769ef9df6a2216da6beed21c">tinysip::SipBoard</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00054">54</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00058">58</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 </div>
 </div>
@@ -478,7 +487,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00069">69</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="HosyondESP32S3__28_8h_source.html#l00076">76</a> of file <a class="el" href="HosyondESP32S3__28_8h_source.html">HosyondESP32S3_28.h</a>.</p>
 
 </div>
 </div>

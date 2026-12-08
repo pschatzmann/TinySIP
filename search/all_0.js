@@ -17,5 +17,5 @@ var searchData=
   ['arduino_14',['Installation in Arduino',['../md_README.html#autotoc_md2',1,'']]],
   ['autoreplyrelayed_15',['autoReplyRelayed',['../classtinysip_1_1SipServer.html#a101a2744c1e9da86a5bae671b858a24b',1,'tinysip::SipServer']]],
   ['autoreplystage_16',['autoReplyStage',['../classtinysip_1_1SipServer.html#ae2ac37ffaaf177671864946f4404ab70',1,'tinysip::SipServer']]],
-  ['available_17',['available',['../classtinysip_1_1SipRecording.html#aabe70bbadc20a7e2f7f7e19b4b507813',1,'tinysip::SipRecording']]]
+  ['available_17',['available',['../classtinysip_1_1SipSilentMicrophone.html#a279dd8b957d210e9ad1321fc3fa10468',1,'tinysip::SipSilentMicrophone::available()'],['../classtinysip_1_1SipRecording.html#aabe70bbadc20a7e2f7f7e19b4b507813',1,'tinysip::SipRecording::available()'],['../classtinysip_1_1SipFileImpl.html#a64649c9bcf932adc0b2bf899cec7fd11',1,'tinysip::SipFileImpl::available()'],['../classtinysip_1_1SipFileOf.html#a4196e26bee28dae9dd4f2f0350221446',1,'tinysip::SipFileOf::available()'],['../classtinysip_1_1SipFile.html#afbce63ac8f46679868a2bc350d808348',1,'tinysip::SipFile::available()']]]
 ];
