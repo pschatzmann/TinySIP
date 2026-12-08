@@ -4,9 +4,10 @@
 // include: boards/), with its audio and the pins of its SD card.
 
 #include "AudioTools.h"  // first: the Arduino library discovery finds a library by its top level header
+#include <SPI.h>   // the display (TinyGPU)
+#include <Wire.h>  // the touch (TinyGPU)
 #include <TinyGPU.h>
 #include <TinyGPU/Boards/LCDBoards.h>
-#include "AudioTools/AudioLibs/I2SStream.h"
 #include "TinySIP/boards/SipBoard.h"
 
 namespace tinysip {
@@ -32,11 +33,15 @@ class GuitionESP32S3Board : public tinygpu::LCDBoardGuitionESP32S3_4_3Display, p
     return true;
   }
 
+  /// The speaker of the board (I2S)
   audio_tools::AudioStream& speaker() override { return speaker_; }
+  /// The microphone: silent (the board has none)
   audio_tools::AudioStream& microphone() override { return microphone_; }
+  /// False: the board has no microphone (microphone() is silent)
   bool hasMicrophone() override { return false; }
 
   using SipBoard::configure;
+  /// Sets the SPI pins of the board's card
   bool configure(SipSDStorage& storage) override {
     storage.setPins(12, 13, 11, 10);
     return true;

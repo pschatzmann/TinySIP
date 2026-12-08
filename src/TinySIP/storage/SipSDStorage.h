@@ -34,6 +34,7 @@ class SipSDStorage : public SipStorage {
   /// The clock of the SPI bus in Hz (default 4 MHz)
   void setFrequency(uint32_t hz) { frequency_ = hz; }
 
+  /// Starts the SPI bus with the pins (setPins()) and mounts the card
   bool begin() override {
     if (begun_ || csPin_ < 0) return true;
 #if defined(ESP32)
@@ -58,9 +59,13 @@ class SipSDStorage : public SipStorage {
     return SipFile::of(SD.open(path, write ? FILE_WRITE : FILE_READ));
   }
 
+  /// True when the file (or folder) exists
   bool exists(const char* path) override { return SD.exists(path); }
+  /// Removes a file
   bool remove(const char* path) override { return SD.remove(path); }
+  /// Makes a folder (one level)
   bool mkdir(const char* path) override { return SD.mkdir(path); }
+  /// Renames a file (to must not exist)
   bool rename(const char* from, const char* to) override {
     return renameSD(SD, from, to, detail::HasRename<decltype(SD)>());
   }

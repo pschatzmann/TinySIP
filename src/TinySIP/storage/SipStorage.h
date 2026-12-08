@@ -31,20 +31,31 @@ namespace tinysip {
  */
 class SipFileImpl {
  public:
+  /// Destructor
   virtual ~SipFileImpl() = default;
+  /// The bytes that can be read
   virtual int available() = 0;
+  /// Reads a byte: -1 at the end
   virtual int read() = 0;
+  /// Reads up to len bytes: fewer at the end of the file
   virtual size_t read(uint8_t* data, size_t len) {
     size_t n = 0;
     for (int c; n < len && (c = read()) >= 0; n++) data[n] = static_cast<uint8_t>(c);
     return n;
   }
+  /// The next byte without reading it: -1 at the end
   virtual int peek() = 0;
+  /// Writes a byte
   virtual size_t write(uint8_t c) = 0;
+  /// Writes len bytes: the bytes written
   virtual size_t write(const uint8_t* data, size_t len) = 0;
+  /// Writes what is buffered
   virtual void flush() = 0;
+  /// Closes the file
   virtual void close() = 0;
+  /// The size of the file in bytes
   virtual size_t size() = 0;
+  /// True while the file is open
   virtual bool isOpen() = 0;
 };
 
@@ -55,20 +66,32 @@ class SipFileImpl {
 template <typename F>
 class SipFileOf : public SipFileImpl {
  public:
+  /// Takes the open file
   explicit SipFileOf(F file) : file_(std::move(file)) {}
+  /// Destructor
   ~SipFileOf() override { close(); }
+  /// The bytes that can be read
   int available() override { return file_.available(); }
+  /// Reads a byte: -1 at the end
   int read() override { return file_.read(); }
+  /// Reads up to len bytes: fewer at the end of the file
   size_t read(uint8_t* data, size_t len) override { return file_.readBytes(reinterpret_cast<char*>(data), len); }
+  /// The next byte without reading it: -1 at the end
   int peek() override { return file_.peek(); }
+  /// Writes a byte
   size_t write(uint8_t c) override { return file_.write(c); }
+  /// Writes len bytes: the bytes written
   size_t write(const uint8_t* data, size_t len) override { return file_.write(data, len); }
+  /// Writes what is buffered
   void flush() override { file_.flush(); }
+  /// Closes the file
   void close() override {
     if (!closed_) file_.close();
     closed_ = true;
   }
+  /// The size of the file in bytes
   size_t size() override { return static_cast<size_t>(file_.size()); }
+  /// True while the file is open
   bool isOpen() override { return !closed_ && static_cast<bool>(file_); }
 
  protected:
@@ -82,7 +105,9 @@ class SipFileOf : public SipFileImpl {
  */
 class SipFile : public Stream {
  public:
+  /// An empty file (not open)
   SipFile() = default;
+  /// The file of impl
   explicit SipFile(std::shared_ptr<SipFileImpl> impl) : impl_(std::move(impl)) {}
 
   /// A SipFile of an open file of any kind: an empty one when the file is not open
@@ -92,21 +117,32 @@ class SipFile : public Stream {
     return SipFile(std::make_shared<SipFileOf<F>>(std::move(file)));
   }
 
+  /// The bytes that can be read
   int available() override { return impl_ ? impl_->available() : 0; }
+  /// Reads a byte: -1 at the end
   int read() override { return impl_ ? impl_->read() : -1; }
+  /// Reads up to len bytes: fewer at the end of the file
   size_t read(uint8_t* data, size_t len) { return impl_ ? impl_->read(data, len) : 0; }
+  /// Reads up to len bytes: fewer at the end of the file
   size_t readBytes(char* data, size_t len) { return read(reinterpret_cast<uint8_t*>(data), len); }
+  /// The next byte without reading it: -1 at the end
   int peek() override { return impl_ ? impl_->peek() : -1; }
+  /// Writes a byte
   size_t write(uint8_t c) override { return impl_ ? impl_->write(c) : 0; }
+  /// Writes len bytes: the bytes written
   size_t write(const uint8_t* data, size_t len) override { return impl_ ? impl_->write(data, len) : 0; }
   using Print::write;
+  /// Writes what is buffered
   void flush() override {
     if (impl_) impl_->flush();
   }
+  /// Closes the file
   void close() {
     if (impl_) impl_->close();
   }
+  /// The size of the file in bytes
   size_t size() { return impl_ ? impl_->size() : 0; }
+  /// True while the file is open
   explicit operator bool() const { return impl_ && impl_->isOpen(); }
 
  protected:
@@ -119,18 +155,23 @@ class SipFile : public Stream {
  */
 class SipStorage {
  public:
+  /// Destructor
   virtual ~SipStorage() = default;
 
   /// Opens the storage (mounts the card, connects to the server). Called before the first access.
   virtual bool begin() = 0;
+  /// Closes the storage
   virtual void end() {}
   /// True when the storage is on the network: it is used once the Wi-Fi is connected
   virtual bool needsNetwork() const { return false; }
 
+  /// True when the file (or folder) exists
   virtual bool exists(const char* path) = 0;
   /// Opens a file: mode "r" (read) or "w" (write: a new, empty file)
   virtual SipFile open(const char* path, const char* mode = "r") = 0;
+  /// Removes a file
   virtual bool remove(const char* path) = 0;
+  /// Makes a folder (one level)
   virtual bool mkdir(const char* path) = 0;
   /// Renames a file (to must not exist): copies it when the storage has no rename
   virtual bool rename(const char* from, const char* to) { return copyRename(from, to); }
@@ -205,17 +246,25 @@ struct HasRename<T, decltype(void(std::declval<T&>().rename("", "")))> : std::tr
 template <typename FS_T>
 class SipFSStorage : public SipStorage {
  public:
+  /// fs: the file system; onBegin: called by begin() (nullptr: the sketch begins fs)
   explicit SipFSStorage(FS_T& fs, std::function<bool()> onBegin = nullptr) : fs_(fs), onBegin_(std::move(onBegin)) {}
 
+  /// Calls onBegin (e.g. to mount the card); true without one
   bool begin() override { return onBegin_ ? onBegin_() : true; }
+  /// True when the file (or folder) exists
   bool exists(const char* path) override { return fs_.exists(path); }
+  /// Opens a file: "r" to read, "w" to write a new one
   SipFile open(const char* path, const char* mode = "r") override { return SipFile::of(fs_.open(path, mode)); }
+  /// Removes a file
   bool remove(const char* path) override { return fs_.remove(path); }
+  /// Makes a folder (one level)
   bool mkdir(const char* path) override { return fs_.mkdir(path); }
+  /// Renames a file (to must not exist)
   bool rename(const char* from, const char* to) override {
     return renameFS(from, to, detail::HasRename<FS_T>());
   }
 
+  /// The file system
   FS_T& fs() { return fs_; }
 
  protected:

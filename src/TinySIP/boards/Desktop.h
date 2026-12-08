@@ -23,13 +23,18 @@ namespace tinysip {
  */
 class DesktopBoard : public tinygpu::LCDBoardDesktopSDL, public SipBoard {
  public:
+  /// The window of width x height pixels
   DesktopBoard(int width, int height) : tinygpu::LCDBoardDesktopSDL(width, height) {}
 
+  /// The speaker of the board (one stream for both)
   audio_tools::AudioStream& speaker() override { return audio_; }
+  /// The microphone of the board (one stream for both)
   audio_tools::AudioStream& microphone() override { return audio_; }
 
   using SipBoard::configure;
+  /// Nothing to set on the desktop: true
   bool configure(SipSDMMCStorage&) override { return true; }
+  /// Nothing to set on the desktop: true
   bool configure(SipSDStorage&) override { return true; }
 
  protected:

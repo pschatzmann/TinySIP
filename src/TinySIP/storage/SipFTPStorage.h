@@ -26,15 +26,18 @@ class SipFTPStorage : public SipStorage {
                 int port = FTP_COMMAND_PORT)
       : ftp_(port), server_(server), user_(user), password_(password) {}
 
+  /// Defines the server: the connections are opened on demand
   bool begin() override {
     if (begun_) return true;
     begun_ = ftp_.begin(server_, user_.c_str(), password_.c_str());
     return begun_;
   }
+  /// Closes the storage
   void end() override {
     ftp_.end();
     begun_ = false;
   }
+  /// True: the storage is on the network (used once the Wi-Fi is connected)
   bool needsNetwork() const override { return true; }
 
   /// True when the path is a file (SIZE answers 213)
@@ -43,11 +46,13 @@ class SipFTPStorage : public SipStorage {
     return api != nullptr && api->objectType(path) == tinyftp::TypeFile;
   }
 
+  /// Opens a file: "r" to read, "w" to write a new one
   SipFile open(const char* path, const char* mode = "r") override {
     const bool write = mode != nullptr && mode[0] == 'w';
     return SipFile::of(ftp_.open(path, write ? tinyftp::WRITE_MODE : tinyftp::READ_MODE));
   }
 
+  /// Removes a file
   bool remove(const char* path) override {
     tinyftp::FTPBasicAPI* api = ftp_.idleSession();
     return api != nullptr && api->del(path);
@@ -70,6 +75,7 @@ class SipFTPStorage : public SipStorage {
     return ok;
   }
 
+  /// Renames a file (to must not exist)
   bool rename(const char* from, const char* to) override {
     tinyftp::FTPBasicAPI* api = ftp_.idleSession();
     return api != nullptr && api->cmd("RNFR", from, "350") && api->cmd("RNTO", to, "250");

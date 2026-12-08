@@ -4,6 +4,8 @@
 // boards/), with its audio and the pins of its SD card.
 
 #include "AudioTools.h"  // first: the Arduino library discovery finds a library by its top level header
+#include <SPI.h>   // the display (TinyGPU)
+#include <Wire.h>  // the touch (TinyGPU)
 #include <TinyGPU.h>
 #include <TinyGPU/Boards/LCDBoards.h>
 #include "AudioTools/AudioLibs/AudioBoardStream.h"
@@ -34,6 +36,7 @@ namespace tinysip {
  */
 class HosyondBoard : public tinygpu::LCDBoardESP32S3_2_8Display, public SipBoard {
  public:
+  /// The board with its ES8311 codec
   HosyondBoard() : audio_(audio_driver::ESP32S3HosyondDisplay) {}
 
   /// Starts the display and the touch, then the codec
@@ -51,15 +54,19 @@ class HosyondBoard : public tinygpu::LCDBoardESP32S3_2_8Display, public SipBoard
     return true;
   }
 
+  /// The speaker of the board (one stream for both)
   audio_tools::AudioStream& speaker() override { return audio_; }
+  /// The microphone of the board (one stream for both)
   audio_tools::AudioStream& microphone() override { return audio_; }
 
   using SipBoard::configure;
+  /// Sets the SD_MMC pins of the board's card
   bool configure(SipSDMMCStorage& storage) override {
     storage.setPins(HOSYOND_SD_MMC_SCK, HOSYOND_SD_MMC_CMD, HOSYOND_SD_MMC_D0, HOSYOND_SD_MMC_D1,
                     HOSYOND_SD_MMC_D2, HOSYOND_SD_MMC_D3);
     return true;
   }
+  /// Sets the SPI pins of the board's card
   bool configure(SipSDStorage& storage) override {
     storage.setPins(HOSYOND_SD_MMC_SCK, HOSYOND_SD_MMC_D0, HOSYOND_SD_MMC_CMD, HOSYOND_SD_CS);
     return true;

@@ -48,7 +48,9 @@ class SipServerFiles {
   static constexpr const char* REGISTRATIONS_FILE = "/server-registrations.json";
   static constexpr const char* MESSAGES_FILE = "/server-messages.json";
 
+  /// The files of server: the storage is set with setStorage()
   explicit SipServerFiles(SipServer& server) : server_(server) {}
+  /// The files of server in storage
   SipServerFiles(SipServer& server, SipStorage& storage) : server_(server), storage_(&storage) {}
 
   /// Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage... There is
@@ -105,17 +107,20 @@ class SipServerFiles {
   /// True when the storage is open
   bool isOpen() const { return storageOpen_; }
 
+  /// Writes the settings file (the switches authRequired and selfRegistration)
   void saveSettings() {
     savedAuthRequired_ = server_.isAuthRequired();
     savedSelfRegistration_ = server_.isSelfRegistration();
     writeFile(SETTINGS_FILE, [this](Print& out) { server_.saveSettings(out); });
   }
 
+  /// Writes the users file (the digests of the passwords, not the passwords)
   void saveAccounts() {
     savedUserVersion_ = server_.userVersionNumber();
     writeFile(USERS_FILE, [this](Print& out) { server_.saveUsers(out); });
   }
 
+  /// Writes the registrations file (for reference: it is not read at start)
   void saveRegistrations() {
     savedRegistrationVersion_ = server_.directoryVersionNumber();
     writeFile(REGISTRATIONS_FILE, [this](Print& out) { server_.saveBindings(out); });

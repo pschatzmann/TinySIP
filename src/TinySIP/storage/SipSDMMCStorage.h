@@ -37,6 +37,7 @@ class SipSDMMCStorage : public SipFSStorage<decltype(SD_MMC)> {
   /// 1-bit mode (default) uses clk, cmd and d0 only; false: the 4-bit mode (faster, needs d1..d3)
   void setMode1Bit(bool mode1bit) { mode1bit_ = mode1bit; }
 
+  /// Sets the pins (setPins()) and mounts the card
   bool begin() override {
     if (begun_) return true;
     if (pins_[0] >= 0) {
@@ -49,6 +50,7 @@ class SipSDMMCStorage : public SipFSStorage<decltype(SD_MMC)> {
     return begun_;
   }
 
+  /// Closes the storage
   void end() override {
     if (begun_) SD_MMC.end();
     begun_ = false;

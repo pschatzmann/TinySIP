@@ -28,12 +28,16 @@ namespace tinysip {
  */
 class SipSilentMicrophone : public audio_tools::AudioStream {
  public:
+  /// Nothing to start: always true
   bool begin() override { return true; }
+  /// Always data: the silence is read at the pace of the telephone
   int available() override { return 1024; }
+  /// Fills data with silence
   size_t readBytes(uint8_t* data, size_t len) override {
     memset(data, 0, len);
     return len;
   }
+  /// Ignores what is written
   size_t write(const uint8_t*, size_t len) override { return len; }
 };
 
@@ -42,6 +46,7 @@ class SipSilentMicrophone : public audio_tools::AudioStream {
  */
 class SipBoard {
  public:
+  /// Destructor
   virtual ~SipBoard() = default;
 
   /// The speaker of the board
