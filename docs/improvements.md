@@ -99,6 +99,27 @@ not started; **in progress** items are being worked on. Nothing here is a promis
 - **Memory on boards without PSRAM.** Several buffers are sized for the desktop (1500-byte receive
   buffer per transport, 8 MB recording limit). A profile for a small board would help. **Open.**
 
+## Boards
+
+- **The board classes belong in a library of their own.** `src/TinySIP/boards/` has one class per
+  board (see [Boards](telephone-gui.md#boards)): the display of TinyGPU, the speaker and the
+  microphone (`speaker()`, `microphone()`), the start of the audio with the board's settings
+  (`begin()`), and the pins of the SD card (`configure()`). None of this is about SIP, and TinyOS
+  repeats the same per-board display, audio and storage setup in its `Device.h`. A split in two:
+  - The pins go to arduino-audio-driver, which already describes boards by their pins (I2C, I2S,
+    amplifier, SD on SPI) and has the SD pins of the Hosyond board. The Guition S3, Guition P4 and
+    CYD boards would be added there, so that a pin is defined in one place.
+  - The board classes go to a new small library (e.g. "TinyBoards") that depends on TinyGPU,
+    arduino-audio-tools and arduino-audio-driver. TinyGPU itself is not the place: it would pull the
+    audio into projects that only use the display. TinySIP, TinyOS and the TinyMaterialDesign
+    examples would use it.
+  The new library would not know `SipStorage`: it gives the pins (e.g. `sdmmcPins()`,
+  `sdSpiPins()`), and TinySIP keeps one line of adapter, `storage.setPins(board.sdmmcPins())`, in
+  place of `board.configure(storage)`. **Open.**
+- **The SD pins of the Guition S3 and the CYD boards are not checked.** They come from the vendors'
+  documentation (they are not in arduino-audio-driver or TinyGPU), and no card has been read on these
+  boards. **Open.**
+
 ## Telephone GUI
 
 - **Ringtones are generated tones.** Three patterns (Classic, Double, Beeps) are built in; a
