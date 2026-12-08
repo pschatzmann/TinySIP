@@ -110,72 +110,78 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a39bf4aadecd589ae65ae35f448c4bf07" id="r_a39bf4aadecd589ae65ae35f448c4bf07"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a39bf4aadecd589ae65ae35f448c4bf07">SipServerGUI</a> (<a class="el" href="classtinysip_1_1SipServer.html">SipServer</a> &amp;server)</td></tr>
 <tr class="memdesc:a39bf4aadecd589ae65ae35f448c4bf07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the screen for the server.  <br /></td></tr>
 <tr class="separator:a39bf4aadecd589ae65ae35f448c4bf07"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3534550479f104e3d231bd08ecbc9e57" id="r_a3534550479f104e3d231bd08ecbc9e57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a3534550479f104e3d231bd08ecbc9e57">begin</a> (tinymd::Screen&lt; RGB_T &gt; &amp;screen, tinymd::Bounds area)</td></tr>
+<tr class="memitem:a3534550479f104e3d231bd08ecbc9e57" id="r_a3534550479f104e3d231bd08ecbc9e57"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a3534550479f104e3d231bd08ecbc9e57">begin</a> (tinymd::Screen&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt; &amp;screen, tinymd::Bounds <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">area</a>)</td></tr>
 <tr class="memdesc:a3534550479f104e3d231bd08ecbc9e57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lays the pages out in area, adds them to the screen and installs the server callbacks.  <br /></td></tr>
 <tr class="separator:a3534550479f104e3d231bd08ecbc9e57"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57b79eba7f0af0fa034406f1042c09c8" id="r_a57b79eba7f0af0fa034406f1042c09c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a57b79eba7f0af0fa034406f1042c09c8">setWifiConnected</a> (bool connected)</td></tr>
+<tr class="memitem:a57b79eba7f0af0fa034406f1042c09c8" id="r_a57b79eba7f0af0fa034406f1042c09c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a57b79eba7f0af0fa034406f1042c09c8">setWifiConnected</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">connected</a>)</td></tr>
 <tr class="memdesc:a57b79eba7f0af0fa034406f1042c09c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Wi-Fi state in the status bar (call it from loop(), e.g. with WiFi.status())  <br /></td></tr>
 <tr class="separator:a57b79eba7f0af0fa034406f1042c09c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a679bfe539f0dff9b9cf44de9f4e4b96f" id="r_a679bfe539f0dff9b9cf44de9f4e4b96f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a679bfe539f0dff9b9cf44de9f4e4b96f">update</a> (uint32_t nowMs)</td></tr>
+<tr class="memitem:a679bfe539f0dff9b9cf44de9f4e4b96f" id="r_a679bfe539f0dff9b9cf44de9f4e4b96f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a679bfe539f0dff9b9cf44de9f4e4b96f">update</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nowMs</a>)</td></tr>
 <tr class="memdesc:a679bfe539f0dff9b9cf44de9f4e4b96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refreshes the labels once a second (subscriptions and registrations change without a callback).  <br /></td></tr>
 <tr class="separator:a679bfe539f0dff9b9cf44de9f4e4b96f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a33b657695bd5ff0afe46856ac49815d3" id="r_a33b657695bd5ff0afe46856ac49815d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3">loadStorage</a> (const char *defaultUsers, size_t defaultLength)</td></tr>
-<tr class="memdesc:a33b657695bd5ff0afe46856ac49815d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the settings and the accounts from the SD card at start.  <br /></td></tr>
+<tr class="memitem:ae58262a18a9c039658523acb3a8c37c1" id="r_ae58262a18a9c039658523acb3a8c37c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#ae58262a18a9c039658523acb3a8c37c1">setStorage</a> (<a class="el" href="classtinysip_1_1SipStorage.html">SipStorage</a> &amp;storage)</td></tr>
+<tr class="memdesc:ae58262a18a9c039658523acb3a8c37c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the server's data is kept: <a class="el" href="classtinysip_1_1SipSDMMCStorage.html" title="SipStorage on the SD card of the SD_MMC interface.">SipSDMMCStorage</a>, <a class="el" href="classtinysip_1_1SipSDStorage.html" title="SipStorage on an SD card on SPI.">SipSDStorage</a>, <a class="el" href="classtinysip_1_1SipSMBStorage.html" title="SipStorage on a share of a SMB server (TinySMB&#39;s SMBClient)">SipSMBStorage</a>, <a class="el" href="classtinysip_1_1SipFTPStorage.html" title="SipStorage on a FTP server (TinyFTP&#39;s FTPClient)">SipFTPStorage</a>... There is no default: without a storage nothing is saved.  <br /></td></tr>
+<tr class="separator:ae58262a18a9c039658523acb3a8c37c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33b657695bd5ff0afe46856ac49815d3" id="r_a33b657695bd5ff0afe46856ac49815d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3">loadStorage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">defaultUsers</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">defaultLength</a>)</td></tr>
+<tr class="memdesc:a33b657695bd5ff0afe46856ac49815d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the settings and the accounts at start (see <a class="el" href="classtinysip_1_1SipServerFiles.html#af524bdde841d7e5c61b5efb38e218d63" title="Opens the storage and reads the settings and the accounts.">SipServerFiles::begin()</a>).  <br /></td></tr>
 <tr class="separator:a33b657695bd5ff0afe46856ac49815d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae3d6b64ae8e1350bed671775f025b890" id="r_ae3d6b64ae8e1350bed671775f025b890"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890">saveChanges</a> ()</td></tr>
-<tr class="memdesc:ae3d6b64ae8e1350bed671775f025b890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves what changed since the last save: the switches when they change, the accounts when their number changes (also the ones of self-registration), and the registrations when one comes, leaves or expires.  <br /></td></tr>
+<tr class="memitem:ae3d6b64ae8e1350bed671775f025b890" id="r_ae3d6b64ae8e1350bed671775f025b890"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890">saveChanges</a> ()</td></tr>
+<tr class="memdesc:ae3d6b64ae8e1350bed671775f025b890"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves what changed since the last save (see <a class="el" href="classtinysip_1_1SipServerFiles.html#ac10c630f75a21f25d7f3a94e4d4cb31a" title="Saves what changed since the last save: the switches when they change, the accounts when they change ...">SipServerFiles::saveChanges()</a>)  <br /></td></tr>
 <tr class="separator:ae3d6b64ae8e1350bed671775f025b890"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5990577247d66244228ca1e76e73d886" id="r_a5990577247d66244228ca1e76e73d886"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a5990577247d66244228ca1e76e73d886">showPage</a> (int index)</td></tr>
+<tr class="memitem:af7ab4356be68047ed2421970280eac84" id="r_af7ab4356be68047ed2421970280eac84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipServerFiles.html">SipServerFiles</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#af7ab4356be68047ed2421970280eac84">files</a> ()</td></tr>
+<tr class="memdesc:af7ab4356be68047ed2421970280eac84"><td class="mdescLeft">&#160;</td><td class="mdescRight">The files of the server's data.  <br /></td></tr>
+<tr class="separator:af7ab4356be68047ed2421970280eac84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5990577247d66244228ca1e76e73d886" id="r_a5990577247d66244228ca1e76e73d886"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a5990577247d66244228ca1e76e73d886">showPage</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> index)</td></tr>
 <tr class="memdesc:a5990577247d66244228ca1e76e73d886"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one page: 0 users, 1 settings, 2 info, 3 log.  <br /></td></tr>
 <tr class="separator:a5990577247d66244228ca1e76e73d886"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae7ab0ff2602d619955d1ed12261feee0" id="r_ae7ab0ff2602d619955d1ed12261feee0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#ae7ab0ff2602d619955d1ed12261feee0">showMenu</a> ()</td></tr>
+<tr class="memitem:ae7ab0ff2602d619955d1ed12261feee0" id="r_ae7ab0ff2602d619955d1ed12261feee0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#ae7ab0ff2602d619955d1ed12261feee0">showMenu</a> ()</td></tr>
 <tr class="memdesc:ae7ab0ff2602d619955d1ed12261feee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the menu, as the menu button does (also used by the screenshot driver)  <br /></td></tr>
 <tr class="separator:ae7ab0ff2602d619955d1ed12261feee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aadeef14f56fc1de1cd3fa37313694470" id="r_aadeef14f56fc1de1cd3fa37313694470"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aadeef14f56fc1de1cd3fa37313694470">editTrunkField</a> (int index)</td></tr>
+<tr class="memitem:aadeef14f56fc1de1cd3fa37313694470" id="r_aadeef14f56fc1de1cd3fa37313694470"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aadeef14f56fc1de1cd3fa37313694470">editTrunkField</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> index)</td></tr>
 <tr class="memdesc:aadeef14f56fc1de1cd3fa37313694470"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the settings page with trunk field <code>index</code> in edit mode (0 trunk server .  <br /></td></tr>
 <tr class="separator:aadeef14f56fc1de1cd3fa37313694470"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a198abd78593e8aabdf32276696fadfa3" id="r_a198abd78593e8aabdf32276696fadfa3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a198abd78593e8aabdf32276696fadfa3">loadRecording</a> (const std::string &amp;path)</td></tr>
+<tr class="memitem:a198abd78593e8aabdf32276696fadfa3" id="r_a198abd78593e8aabdf32276696fadfa3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a198abd78593e8aabdf32276696fadfa3">loadRecording</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;path)</td></tr>
 <tr class="memdesc:a198abd78593e8aabdf32276696fadfa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the recording of the auto reply from a WAV, MP3 or AAC file (decoded and converted to 8 kHz mono, see <a class="el" href="classtinysip_1_1SipRecording.html" title="Decodes the auto reply recording to 8 kHz.">SipRecording</a>) and gives it to the server.  <br /></td></tr>
 <tr class="separator:a198abd78593e8aabdf32276696fadfa3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a0453e75557302672d460629ccf3ebf" id="r_a7a0453e75557302672d460629ccf3ebf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a7a0453e75557302672d460629ccf3ebf">clearRecording</a> ()</td></tr>
+<tr class="memitem:a7a0453e75557302672d460629ccf3ebf" id="r_a7a0453e75557302672d460629ccf3ebf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a7a0453e75557302672d460629ccf3ebf">clearRecording</a> ()</td></tr>
 <tr class="memdesc:a7a0453e75557302672d460629ccf3ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the recording: the callers are only asked for the extension.  <br /></td></tr>
 <tr class="separator:a7a0453e75557302672d460629ccf3ebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5338b61301d8ea14ae6852d7961e3ce0" id="r_a5338b61301d8ea14ae6852d7961e3ce0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a5338b61301d8ea14ae6852d7961e3ce0">openRecordingDialog</a> ()</td></tr>
+<tr class="memitem:a5338b61301d8ea14ae6852d7961e3ce0" id="r_a5338b61301d8ea14ae6852d7961e3ce0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a5338b61301d8ea14ae6852d7961e3ce0">openRecordingDialog</a> ()</td></tr>
 <tr class="memdesc:a5338b61301d8ea14ae6852d7961e3ce0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the Choose file dialog for the recording (WAV, MP3 or AAC files)  <br /></td></tr>
 <tr class="separator:a5338b61301d8ea14ae6852d7961e3ce0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa8ac86afdc54a2f3559b54157087a87" id="r_afa8ac86afdc54a2f3559b54157087a87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#afa8ac86afdc54a2f3559b54157087a87">showShutdown</a> ()</td></tr>
+<tr class="memitem:afa8ac86afdc54a2f3559b54157087a87" id="r_afa8ac86afdc54a2f3559b54157087a87"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#afa8ac86afdc54a2f3559b54157087a87">showShutdown</a> ()</td></tr>
 <tr class="memdesc:afa8ac86afdc54a2f3559b54157087a87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the shut-down confirmation, as the menu's "Shut down" item does.  <br /></td></tr>
 <tr class="separator:afa8ac86afdc54a2f3559b54157087a87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a00e99b0af2dfe46a392328c1d195da35" id="r_a00e99b0af2dfe46a392328c1d195da35"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a00e99b0af2dfe46a392328c1d195da35">routedCount</a> () const</td></tr>
+<tr class="memitem:a00e99b0af2dfe46a392328c1d195da35" id="r_a00e99b0af2dfe46a392328c1d195da35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a00e99b0af2dfe46a392328c1d195da35">routedCount</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:a00e99b0af2dfe46a392328c1d195da35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of requests routed since the start or the last Reset.  <br /></td></tr>
 <tr class="separator:a00e99b0af2dfe46a392328c1d195da35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a3525279e13d5ccda3a18aa847da0a7ca" id="r_a3525279e13d5ccda3a18aa847da0a7ca"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a3525279e13d5ccda3a18aa847da0a7ca">onShutdown</a></td></tr>
+<tr class="memitem:a3525279e13d5ccda3a18aa847da0a7ca" id="r_a3525279e13d5ccda3a18aa847da0a7ca"><td class="memItemLeft" align="right" valign="top">std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a3525279e13d5ccda3a18aa847da0a7ca">onShutdown</a></td></tr>
 <tr class="memdesc:a3525279e13d5ccda3a18aa847da0a7ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called after the user confirmed "Shut down" (the SIP server is already stopped).  <br /></td></tr>
 <tr class="separator:a3525279e13d5ccda3a18aa847da0a7ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a59b6bb5d1c584a6be799c1cbe19eb55f" id="r_a59b6bb5d1c584a6be799c1cbe19eb55f"><td class="memItemLeft" align="right" valign="top">std::function&lt; std::vector&lt; tinymd::FileEntry &gt;(const std::string &amp;dir)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a59b6bb5d1c584a6be799c1cbe19eb55f">listDirectory</a> = listDirectoryDefault</td></tr>
+<tr class="memitem:a59b6bb5d1c584a6be799c1cbe19eb55f" id="r_a59b6bb5d1c584a6be799c1cbe19eb55f"><td class="memItemLeft" align="right" valign="top">std::function&lt; std::vector&lt; tinymd::FileEntry &gt;(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">dir</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a59b6bb5d1c584a6be799c1cbe19eb55f">listDirectory</a> = listDirectoryDefault</td></tr>
 <tr class="memdesc:a59b6bb5d1c584a6be799c1cbe19eb55f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The file system of the recording: the entries of a folder and the bytes of a file.  <br /></td></tr>
 <tr class="separator:a59b6bb5d1c584a6be799c1cbe19eb55f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d44ff0611c959c429e6302541c8ebfb" id="r_a4d44ff0611c959c429e6302541c8ebfb"><td class="memItemLeft" align="right" valign="top">std::function&lt; bool(const std::string &amp;path, std::vector&lt; uint8_t &gt; &amp;data)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a4d44ff0611c959c429e6302541c8ebfb">readFile</a> = readFileDefault</td></tr>
+<tr class="memitem:a4d44ff0611c959c429e6302541c8ebfb" id="r_a4d44ff0611c959c429e6302541c8ebfb"><td class="memItemLeft" align="right" valign="top">std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;path, std::vector&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint8_t</a> &gt; &amp;data)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a4d44ff0611c959c429e6302541c8ebfb">readFile</a> = readFileDefault</td></tr>
 <tr class="separator:a4d44ff0611c959c429e6302541c8ebfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:aa0645b007f5de9878f0d6a3e6035c619" id="r_aa0645b007f5de9878f0d6a3e6035c619"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aa0645b007f5de9878f0d6a3e6035c619">kRows</a> = TINYSIP_MAX_BINDINGS</td></tr>
+<tr class="memitem:aa0645b007f5de9878f0d6a3e6035c619" id="r_aa0645b007f5de9878f0d6a3e6035c619"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aa0645b007f5de9878f0d6a3e6035c619">kRows</a> = TINYSIP_MAX_BINDINGS</td></tr>
 <tr class="separator:aa0645b007f5de9878f0d6a3e6035c619"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4520ee12199162dc5fa39412238659b1" id="r_a4520ee12199162dc5fa39412238659b1"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a4520ee12199162dc5fa39412238659b1">kLogLines</a> = 12</td></tr>
+<tr class="memitem:a4520ee12199162dc5fa39412238659b1" id="r_a4520ee12199162dc5fa39412238659b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#a4520ee12199162dc5fa39412238659b1">kLogLines</a> = 12</td></tr>
 <tr class="separator:a4520ee12199162dc5fa39412238659b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa07d6920118ec371ec5293ea7e1bf348" id="r_aa07d6920118ec371ec5293ea7e1bf348"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aa07d6920118ec371ec5293ea7e1bf348">kLogChars</a> = 40</td></tr>
+<tr class="memitem:aa07d6920118ec371ec5293ea7e1bf348" id="r_aa07d6920118ec371ec5293ea7e1bf348"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerGUI.html#aa07d6920118ec371ec5293ea7e1bf348">kLogChars</a> = 40</td></tr>
 <tr class="separator:aa07d6920118ec371ec5293ea7e1bf348"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename RGB_T = TINYMD_DEFAULT_RGB_T&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> = TINYMD_DEFAULT_RGB_T&gt;<br />
 class tinysip::SipServerGUI&lt; RGB_T &gt;</div><p>The server status screen. </p>
-<p>The server status screen: the registered users, the trunk and auto reply settings, and the log. It also stores the server's data on the SD card (see <a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3" title="Reads the settings and the accounts from the SD card at start.">loadStorage()</a> and <a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890" title="Saves what changed since the last save: the switches when they change, the accounts when their number...">saveChanges()</a>). Needs TinyMaterialDesign. </p>
+<p>The server status screen: the registered users, the trunk and auto reply settings, and the log. It also stores the server's data on the SD card (see <a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3" title="Reads the settings and the accounts at start (see SipServerFiles::begin()).">loadStorage()</a> and <a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890" title="Saves what changed since the last save (see SipServerFiles::saveChanges())">saveChanges()</a>). Needs TinyMaterialDesign. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00078">78</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00083">83</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a39bf4aadecd589ae65ae35f448c4bf07" name="a39bf4aadecd589ae65ae35f448c4bf07"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39bf4aadecd589ae65ae35f448c4bf07">&#9670;&#160;</a></span>SipServerGUI()</h2>
@@ -183,13 +189,13 @@ class tinysip::SipServerGUI&lt; RGB_T &gt;</div><p>The server status screen. </p
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::SipServerGUI </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::SipServerGUI </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classtinysip_1_1SipServer.html">SipServer</a> &amp;&#160;</td>
           <td class="paramname"><em>server</em></td><td>)</td>
@@ -205,7 +211,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Creates the screen for the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00085">85</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00090">90</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -216,15 +222,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::begin </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::begin </td>
           <td>(</td>
-          <td class="paramtype">tinymd::Screen&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramtype">tinymd::Screen&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt; &amp;&#160;</td>
           <td class="paramname"><em>screen</em>, </td>
         </tr>
         <tr>
@@ -249,9 +255,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Lays the pages out in area, adds them to the screen and installs the server callbacks. </p>
 <p>Call once in setup(), after server.begin(). </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00093">93</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00098">98</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipLogBuffer_8h_source.html#l00044">tinysip::SipLogBuffer::clear()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00477">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, <a class="el" href="SipServer_8h_source.html#l00610">tinysip::SipServer::extensionOf()</a>, <a class="el" href="SipLogger_8h_source.html#l00040">tinysip::SipLogger::logger</a>, <a class="el" href="SipServer_8h_source.html#l00484">tinysip::SipServer::onRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00486">tinysip::SipServer::onRouted()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00486">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>, <a class="el" href="SipServer_8h_source.html#l00250">tinysip::SipServer::setAuthRequired()</a>, <a class="el" href="SipLogger_8h_source.html#l00048">tinysip::SipLogger::setOutput()</a>, <a class="el" href="SipServer_8h_source.html#l00258">tinysip::SipServer::setSelfRegistration()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00417">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00182">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>, <a class="el" href="SipLogBuffer_8h_source.html#l00044">tinysip::SipLogBuffer::clear()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00460">tinysip::SipServerGUI&lt; RGB_T &gt;::clearRecording()</a>, <a class="el" href="SipServer_8h_source.html#l00610">tinysip::SipServer::extensionOf()</a>, <a class="el" href="SipLogger_8h_source.html#l00040">tinysip::SipLogger::logger</a>, <a class="el" href="SipServer_8h_source.html#l00484">tinysip::SipServer::onRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00486">tinysip::SipServer::onRouted()</a>, <a class="el" href="SipServerGUI_8h_source.html#l00469">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>, <a class="el" href="SipServer_8h_source.html#l00250">tinysip::SipServer::setAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00258">tinysip::SipServer::setSelfRegistration()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00400">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
 
 </div>
 </div>
@@ -261,13 +267,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::clearRecording </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::clearRecording </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -282,11 +288,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Removes the recording: the callers are only asked for the extension. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00477">477</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00460">460</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipServer_8h_source.html#l00546">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -296,15 +302,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::editTrunkField </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::editTrunkField </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
           <td class="paramname"><em>index</em></td><td>)</td>
           <td></td>
         </tr>
@@ -319,9 +325,40 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Opens the settings page with trunk field <code>index</code> in edit mode (0 trunk server . </p>
 <p>. 5 receptionist), as tapping the field does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00434">434</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00417">417</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00417">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00400">tinysip::SipServerGUI&lt; RGB_T &gt;::showPage()</a>.</p>
+
+</div>
+</div>
+<a id="af7ab4356be68047ed2421970280eac84" name="af7ab4356be68047ed2421970280eac84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7ab4356be68047ed2421970280eac84">&#9670;&#160;</a></span>files()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipServerFiles.html">SipServerFiles</a> &amp; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::files </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The files of the server's data. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00397">397</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -331,15 +368,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::loadRecording </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::loadRecording </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>path</em></td><td>)</td>
           <td></td>
         </tr>
@@ -354,11 +391,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Loads the recording of the auto reply from a WAV, MP3 or AAC file (decoded and converted to 8 kHz mono, see <a class="el" href="classtinysip_1_1SipRecording.html" title="Decodes the auto reply recording to 8 kHz.">SipRecording</a>) and gives it to the server. </p>
 <p>Returns false, and says why on the settings page, if the file cannot be used. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00449">449</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00432">432</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 <p class="reference">References <a class="el" href="SipRecording_8h_source.html#l00060">tinysip::SipRecording::decode()</a>, <a class="el" href="SipRecording_8h_source.html#l00043">tinysip::SipRecording::RATE</a>, and <a class="el" href="SipServer_8h_source.html#l00546">tinysip::SipServer::setAutoReplyRecording()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00486">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00469">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
 
 </div>
 </div>
@@ -368,21 +405,21 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::loadStorage </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::loadStorage </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *&#160;</td>
           <td class="paramname"><em>defaultUsers</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td>
           <td class="paramname"><em>defaultLength</em>&#160;</td>
         </tr>
         <tr>
@@ -398,12 +435,12 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reads the settings and the accounts from the SD card at start. </p>
-<p>Without a users file, the accounts come from defaultUsers (a JSON document, see <a class="el" href="classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e" title="Adds the accounts of a document written by saveUsers(): {&quot;realm&quot;, &quot;users&quot;:[{&quot;name&quot;,...">SipServer::loadUsers</a>) and that document is written. Call once, after the server began and before the GUI shows its data. </p>
+<p>Reads the settings and the accounts at start (see <a class="el" href="classtinysip_1_1SipServerFiles.html#af524bdde841d7e5c61b5efb38e218d63" title="Opens the storage and reads the settings and the accounts.">SipServerFiles::begin()</a>). </p>
+<p>Without a users file, the accounts come from defaultUsers. Call once, after the server began and before the GUI shows its data. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00381">381</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00391">391</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessageStore_8h_source.html#l00135">tinysip::SipFileMessageStore&lt; FS_T &gt;::begin()</a>, <a class="el" href="SipServer_8h_source.html#l00631">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00252">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00260">tinysip::SipServer::isSelfRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00295">tinysip::SipServer::loadUsers()</a>, <a class="el" href="SipServer_8h_source.html#l01781">tinysip::SipServer::setMessageStore()</a>, <a class="el" href="SipServer_8h_source.html#l00647">tinysip::SipServer::userCount()</a>, and <a class="el" href="SipServer_8h_source.html#l00634">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerFiles_8h_source.html#l00062">tinysip::SipServerFiles::begin()</a>.</p>
 
 </div>
 </div>
@@ -413,13 +450,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::openRecordingDialog </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::openRecordingDialog </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -434,11 +471,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the Choose file dialog for the recording (WAV, MP3 or AAC files) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00486">486</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00469">469</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00443">tinysip::SipServerGUI&lt; RGB_T &gt;::listDirectory</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00449">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00426">tinysip::SipServerGUI&lt; RGB_T &gt;::listDirectory</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00432">tinysip::SipServerGUI&lt; RGB_T &gt;::loadRecording()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -448,13 +485,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::routedCount </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::routedCount </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -469,7 +506,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Number of requests routed since the start or the last Reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00506">506</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00489">489</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -479,13 +516,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::saveChanges </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::saveChanges </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -498,14 +535,48 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Saves what changed since the last save: the switches when they change, the accounts when their number changes (also the ones of self-registration), and the registrations when one comes, leaves or expires. </p>
-<p>The registrations are written for reference; <a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3" title="Reads the settings and the accounts from the SD card at start.">loadStorage()</a> does not restore them. The stored text messages are written by their store (<a class="el" href="classtinysip_1_1SipFileMessageStore.html" title="The text messages in a JSON file: they survive a restart of the server.">SipFileMessageStore</a>) each time they change. </p>
+<p>Saves what changed since the last save (see <a class="el" href="classtinysip_1_1SipServerFiles.html#ac10c630f75a21f25d7f3a94e4d4cb31a" title="Saves what changed since the last save: the switches when they change, the accounts when they change ...">SipServerFiles::saveChanges()</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00408">408</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00394">394</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00631">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00252">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00260">tinysip::SipServer::isSelfRegistration()</a>, and <a class="el" href="SipServer_8h_source.html#l00634">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerFiles_8h_source.html#l00097">tinysip::SipServerFiles::saveChanges()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00373">tinysip::SipServerGUI&lt; RGB_T &gt;::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00378">tinysip::SipServerGUI&lt; RGB_T &gt;::update()</a>.</p>
+
+</div>
+</div>
+<a id="ae58262a18a9c039658523acb3a8c37c1" name="ae58262a18a9c039658523acb3a8c37c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae58262a18a9c039658523acb3a8c37c1">&#9670;&#160;</a></span>setStorage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::setStorage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipStorage.html">SipStorage</a> &amp;&#160;</td>
+          <td class="paramname"><em>storage</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the server's data is kept: <a class="el" href="classtinysip_1_1SipSDMMCStorage.html" title="SipStorage on the SD card of the SD_MMC interface.">SipSDMMCStorage</a>, <a class="el" href="classtinysip_1_1SipSDStorage.html" title="SipStorage on an SD card on SPI.">SipSDStorage</a>, <a class="el" href="classtinysip_1_1SipSMBStorage.html" title="SipStorage on a share of a SMB server (TinySMB&#39;s SMBClient)">SipSMBStorage</a>, <a class="el" href="classtinysip_1_1SipFTPStorage.html" title="SipStorage on a FTP server (TinyFTP&#39;s FTPClient)">SipFTPStorage</a>... There is no default: without a storage nothing is saved. </p>
+<p>Call before <a class="el" href="classtinysip_1_1SipServerGUI.html#a33b657695bd5ff0afe46856ac49815d3" title="Reads the settings and the accounts at start (see SipServerFiles::begin()).">loadStorage()</a>; a storage on the network needs the Wi-Fi. </p>
+
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00386">386</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+
+<p class="reference">References <a class="el" href="SipServerFiles_8h_source.html#l00056">tinysip::SipServerFiles::setStorage()</a>.</p>
 
 </div>
 </div>
@@ -515,15 +586,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::setWifiConnected </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::setWifiConnected </td>
           <td>(</td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td>
           <td class="paramname"><em>connected</em></td><td>)</td>
           <td></td>
         </tr>
@@ -537,7 +608,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>The Wi-Fi state in the status bar (call it from loop(), e.g. with WiFi.status()) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00368">368</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00373">373</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -547,13 +618,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::showMenu </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::showMenu </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -568,7 +639,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the menu, as the menu button does (also used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00428">428</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00411">411</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -578,15 +649,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::showPage </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::showPage </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
           <td class="paramname"><em>index</em></td><td>)</td>
           <td></td>
         </tr>
@@ -600,9 +671,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Shows one page: 0 users, 1 settings, 2 info, 3 log. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00417">417</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00400">400</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00093">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00434">tinysip::SipServerGUI&lt; RGB_T &gt;::editTrunkField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00098">tinysip::SipServerGUI&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="SipServerGUI_8h_source.html#l00417">tinysip::SipServerGUI&lt; RGB_T &gt;::editTrunkField()</a>.</p>
 
 </div>
 </div>
@@ -612,13 +683,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::showShutdown </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::showShutdown </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -633,7 +704,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 
 <p>Opens the shut-down confirmation, as the menu's "Shut down" item does. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00501">501</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00484">484</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -643,15 +714,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::update </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::update </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>nowMs</em></td><td>)</td>
           <td></td>
         </tr>
@@ -664,11 +735,11 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </div><div class="memdoc">
 
 <p>Refreshes the labels once a second (subscriptions and registrations change without a callback). </p>
-<p>Call from loop() with millis(). Also saves what changed (see <a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890" title="Saves what changed since the last save: the switches when they change, the accounts when their number...">saveChanges()</a>). </p>
+<p>Call from loop() with millis(). Also saves what changed (see <a class="el" href="classtinysip_1_1SipServerGUI.html#ae3d6b64ae8e1350bed671775f025b890" title="Saves what changed since the last save (see SipServerFiles::saveChanges())">saveChanges()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00373">373</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00378">378</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00408">tinysip::SipServerGUI&lt; RGB_T &gt;::saveChanges()</a>.</p>
+<p class="reference">References <a class="el" href="SipServerGUI_8h_source.html#l00394">tinysip::SipServerGUI&lt; RGB_T &gt;::saveChanges()</a>.</p>
 
 </div>
 </div>
@@ -679,13 +750,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const int <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::kLogChars = 40</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::kLogChars = 40</td>
         </tr>
       </table>
   </td>
@@ -695,7 +766,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00082">82</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00087">87</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -705,13 +776,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const int <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::kLogLines = 12</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::kLogLines = 12</td>
         </tr>
       </table>
   </td>
@@ -721,7 +792,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00081">81</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00086">86</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -731,13 +802,13 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const int <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::kRows = TINYSIP_MAX_BINDINGS</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::kRows = TINYSIP_MAX_BINDINGS</td>
         </tr>
       </table>
   </td>
@@ -747,7 +818,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00080">80</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00085">85</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -757,10 +828,10 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">std::function&lt;std::vector&lt;tinymd::FileEntry&gt;(const std::string&amp; dir)&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::listDirectory = listDirectoryDefault</td>
+          <td class="memname">std::function&lt;std::vector&lt;tinymd::FileEntry&gt;(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string&amp; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">dir</a>)&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::listDirectory = listDirectoryDefault</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -768,9 +839,9 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>The file system of the recording: the entries of a folder and the bytes of a file. </p>
 <p>The defaults use the C library (desktop, or a board with a mounted file system); a sketch can replace them. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00443">443</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00426">426</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00486">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00469">tinysip::SipServerGUI&lt; RGB_T &gt;::openRecordingDialog()</a>.</p>
 
 </div>
 </div>
@@ -780,10 +851,10 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">std::function&lt;void()&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::onShutdown</td>
+          <td class="memname">std::function&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>()&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::onShutdown</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -791,7 +862,7 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <p>Called after the user confirmed "Shut down" (the SIP server is already stopped). </p>
 <p>Set it to close the window or restart the board; it may stay empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00089">89</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00094">94</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>
@@ -801,15 +872,15 @@ template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename RGB_T  = TINYMD_DEFAULT_RGB_T&gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a>  = TINYMD_DEFAULT_RGB_T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">std::function&lt;bool(const std::string&amp; path, std::vector&lt;uint8_t&gt;&amp; data)&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; RGB_T &gt;::readFile = readFileDefault</td>
+          <td class="memname">std::function&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string&amp; path, std::vector&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint8_t</a>&gt;&amp; data)&gt; <a class="el" href="classtinysip_1_1SipServerGUI.html">tinysip::SipServerGUI</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">RGB_T</a> &gt;::readFile = readFileDefault</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00444">444</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerGUI_8h_source.html#l00427">427</a> of file <a class="el" href="SipServerGUI_8h_source.html">SipServerGUI.h</a>.</p>
 
 </div>
 </div>

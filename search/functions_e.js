@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['readfile_0',['readFile',['../classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902',1,'tinysip::Telephone']]],
+  ['readfile_0',['readfile',['../classtinysip_1_1SipStorage.html#afbd152406f8b0ca2b854378067eab3f5',1,'tinysip::SipStorage::readFile()'],['../classtinysip_1_1Telephone.html#a24e82b31b9013fddd9b70137dfcff902',1,'tinysip::Telephone::readFile()']]],
   ['realmname_1',['realmName',['../classtinysip_1_1SipServer.html#af9a06c72ed81f2da857ceb3a040d002c',1,'tinysip::SipServer']]],
   ['receive_2',['receive',['../classtinysip_1_1SipTransport.html#a69aba88463391c4eb7368213fcd05796',1,'tinysip::SipTransport']]],
   ['received_3',['received',['../classtinysip_1_1MessagesPage.html#adf9222528c2367494611d9efb2233876',1,'tinysip::MessagesPage']]],
@@ -15,14 +15,15 @@ var searchData=
   ['removeallheaders_12',['removeAllHeaders',['../classtinysip_1_1SipMessage.html#a0979eb3ef962023a43141d21ceb694b9',1,'tinysip::SipMessage']]],
   ['removeheader_13',['removeHeader',['../classtinysip_1_1SipMessage.html#a54991cd167d0950cc1cb785ded1c659f',1,'tinysip::SipMessage']]],
   ['removepeer_14',['removePeer',['../classtinysip_1_1SipMessageHistory.html#aca8e5be2eb5239441cebcf7ae936504f',1,'tinysip::SipMessageHistory']]],
-  ['removeuser_15',['removeuser',['../classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49',1,'tinysip::SipMessageStore::removeUser()'],['../classtinysip_1_1SipRamMessageStore.html#a0ebe050925786ed0cd8c44299b523b07',1,'tinysip::SipRamMessageStore::removeUser()'],['../classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679',1,'tinysip::SipFileMessageStore::removeUser()']]],
-  ['renamecontact_16',['renameContact',['../classtinysip_1_1Telephone.html#a1cc30d09eff3bafcd4f2f500169c5067',1,'tinysip::Telephone']]],
-  ['reset_17',['reset',['../structtinysip_1_1SipDialog.html#a7fcccb38c1b24cb9c9590ced7a0080b8',1,'tinysip::SipDialog::reset()'],['../classtinysip_1_1SipJitterBuffer.html#a8ebee3ed014fc3590b08ca0d7c954258',1,'tinysip::SipJitterBuffer::reset()'],['../classtinysip_1_1SipMD5.html#af0fcdf475752007ffb5ccfe6e4607865',1,'tinysip::SipMD5::reset()']]],
-  ['responsefromha1_18',['responseFromHa1',['../classtinysip_1_1SipDigest.html#a0ec82e68ab02b5b9604ca75247c9a2f2',1,'tinysip::SipDigest']]],
-  ['result_19',['result',['../classtinysip_1_1MessagesPage.html#a09fe368847fff44c77648d249c035f3a',1,'tinysip::MessagesPage']]],
-  ['rewrite_20',['rewrite',['../classtinysip_1_1SipMessageHistory.html#a4882126db3decbd99495c134ae138714',1,'tinysip::SipMessageHistory::rewrite()'],['../classtinysip_1_1SipRamMessageHistory.html#ab906d693d2dad3f3316b2ab4e986d8b6',1,'tinysip::SipRamMessageHistory::rewrite()'],['../classtinysip_1_1SipFileMessageHistory.html#a3b2339100d1c35a6529ab80a6f8aedce',1,'tinysip::SipFileMessageHistory::rewrite()']]],
-  ['ringtonecount_21',['ringtoneCount',['../classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158',1,'tinysip::Telephone']]],
-  ['ringtonename_22',['ringtoneName',['../classtinysip_1_1Telephone.html#ab83a7efc2c161cb6b3faf85a72d219e6',1,'tinysip::Telephone']]],
-  ['routedcount_23',['routedCount',['../classtinysip_1_1SipServerGUI.html#a00e99b0af2dfe46a392328c1d195da35',1,'tinysip::SipServerGUI']]],
-  ['rows_24',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
+  ['removeuser_15',['removeuser',['../classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49',1,'tinysip::SipMessageStore::removeUser()'],['../classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679',1,'tinysip::SipFileMessageStore::removeUser()'],['../classtinysip_1_1SipRamMessageStore.html#a0ebe050925786ed0cd8c44299b523b07',1,'tinysip::SipRamMessageStore::removeUser()']]],
+  ['rename_16',['rename',['../classtinysip_1_1SipFTPStorage.html#ac2f19f53cee2ff6d409720c9ee12056f',1,'tinysip::SipFTPStorage::rename()'],['../classtinysip_1_1SipSDStorage.html#afa8e172e0d9b75af0fd9728749c663cd',1,'tinysip::SipSDStorage::rename()'],['../classtinysip_1_1SipSMBStorage.html#af5ba95e476068e8c5fffbceb4d13979b',1,'tinysip::SipSMBStorage::rename()'],['../classtinysip_1_1SipStorage.html#ad357d0268dd96e8f5df8b6d76c84959f',1,'tinysip::SipStorage::rename()'],['../classtinysip_1_1SipFSStorage.html#a45135f048669253b1bdc78550876f983',1,'tinysip::SipFSStorage::rename()']]],
+  ['renamecontact_17',['renameContact',['../classtinysip_1_1Telephone.html#a1cc30d09eff3bafcd4f2f500169c5067',1,'tinysip::Telephone']]],
+  ['reset_18',['reset',['../classtinysip_1_1SipMD5.html#af0fcdf475752007ffb5ccfe6e4607865',1,'tinysip::SipMD5::reset()'],['../classtinysip_1_1SipJitterBuffer.html#a8ebee3ed014fc3590b08ca0d7c954258',1,'tinysip::SipJitterBuffer::reset()'],['../structtinysip_1_1SipDialog.html#a7fcccb38c1b24cb9c9590ced7a0080b8',1,'tinysip::SipDialog::reset()']]],
+  ['responsefromha1_19',['responseFromHa1',['../classtinysip_1_1SipDigest.html#a0ec82e68ab02b5b9604ca75247c9a2f2',1,'tinysip::SipDigest']]],
+  ['result_20',['result',['../classtinysip_1_1MessagesPage.html#a09fe368847fff44c77648d249c035f3a',1,'tinysip::MessagesPage']]],
+  ['rewrite_21',['rewrite',['../classtinysip_1_1SipMessageHistory.html#a4882126db3decbd99495c134ae138714',1,'tinysip::SipMessageHistory::rewrite()'],['../classtinysip_1_1SipRamMessageHistory.html#ab906d693d2dad3f3316b2ab4e986d8b6',1,'tinysip::SipRamMessageHistory::rewrite()'],['../classtinysip_1_1SipFileMessageHistory.html#a3b2339100d1c35a6529ab80a6f8aedce',1,'tinysip::SipFileMessageHistory::rewrite()']]],
+  ['ringtonecount_22',['ringtoneCount',['../classtinysip_1_1Telephone.html#aa8345ae62b0480391fa1ce98f5d62158',1,'tinysip::Telephone']]],
+  ['ringtonename_23',['ringtoneName',['../classtinysip_1_1Telephone.html#ab83a7efc2c161cb6b3faf85a72d219e6',1,'tinysip::Telephone']]],
+  ['routedcount_24',['routedCount',['../classtinysip_1_1SipServerGUI.html#a00e99b0af2dfe46a392328c1d195da35',1,'tinysip::SipServerGUI']]],
+  ['rows_25',['rows',['../classtinysip_1_1ContactList.html#af762f74aa30ad4c1235afb848ff963cd',1,'tinysip::ContactList']]]
 ];

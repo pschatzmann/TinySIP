@@ -25,7 +25,7 @@ var searchData=
   ['ismessagesactive_22',['isMessagesActive',['../classtinysip_1_1TelephoneGUI.html#a686404d2e74b86f7bb39f6f52dd34ac0',1,'tinysip::TelephoneGUI']]],
   ['isok_23',['isOk',['../classtinysip_1_1PrintJsonSink.html#a8436aa73568769f6faf5b304820da9bf',1,'tinysip::PrintJsonSink']]],
   ['isonline_24',['isOnline',['../structtinysip_1_1PhoneContact.html#a0d667c80bab8752561c12792657935d9',1,'tinysip::PhoneContact']]],
-  ['isopen_25',['isOpen',['../classtinysip_1_1SipTransport.html#a9f0aedc4e35bfe65c6ac8578c6482483',1,'tinysip::SipTransport']]],
+  ['isopen_25',['isopen',['../classtinysip_1_1SipTransport.html#a9f0aedc4e35bfe65c6ac8578c6482483',1,'tinysip::SipTransport::isOpen()'],['../classtinysip_1_1SipServerFiles.html#a2e5c505415458c685c31c33ea8c22fc4',1,'tinysip::SipServerFiles::isOpen()']]],
   ['isplaying_26',['isPlaying',['../classtinysip_1_1SipJitterBuffer.html#a432f650b69d74b3f4a6f3b1b7bd66930',1,'tinysip::SipJitterBuffer']]],
   ['ispresenceopen_27',['isPresenceOpen',['../classtinysip_1_1SipClient.html#a9625ce42d9efa59440f9720ef0406a1c',1,'tinysip::SipClient']]],
   ['isreachable_28',['isReachable',['../classtinysip_1_1Telephone.html#ab7f68a691dd0c64d0f9a8e2d6ccba220',1,'tinysip::Telephone']]],

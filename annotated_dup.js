@@ -1,6 +1,10 @@
 var annotated_dup =
 [
     [ "tinysip", null, [
+      [ "detail", null, [
+        [ "HasRename", "structtinysip_1_1detail_1_1HasRename.html", null ],
+        [ "HasRename< T, decltype(void(std::declval< T & >().rename(\"\", \"\")))>", "structtinysip_1_1detail_1_1HasRename_3_01T_00_01decltype_07void_07std_1_1declval_3_01T_01_6_01_435eb163184229c6e9234efc1997a4981.html", null ]
+      ] ],
       [ "AddUserDialog", "classtinysip_1_1AddUserDialog.html", "classtinysip_1_1AddUserDialog" ],
       [ "ContactEditDialog", "classtinysip_1_1ContactEditDialog.html", "classtinysip_1_1ContactEditDialog" ],
       [ "ContactList", "classtinysip_1_1ContactList.html", "classtinysip_1_1ContactList" ],
@@ -34,8 +38,13 @@ var annotated_dup =
       [ "SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
       [ "SipDialog", "structtinysip_1_1SipDialog.html", "structtinysip_1_1SipDialog" ],
       [ "SipDigest", "classtinysip_1_1SipDigest.html", null ],
+      [ "SipFile", "classtinysip_1_1SipFile.html", null ],
+      [ "SipFileImpl", "classtinysip_1_1SipFileImpl.html", null ],
       [ "SipFileMessageHistory", "classtinysip_1_1SipFileMessageHistory.html", "classtinysip_1_1SipFileMessageHistory" ],
       [ "SipFileMessageStore", "classtinysip_1_1SipFileMessageStore.html", "classtinysip_1_1SipFileMessageStore" ],
+      [ "SipFileOf", "classtinysip_1_1SipFileOf.html", null ],
+      [ "SipFSStorage", "classtinysip_1_1SipFSStorage.html", "classtinysip_1_1SipFSStorage" ],
+      [ "SipFTPStorage", "classtinysip_1_1SipFTPStorage.html", "classtinysip_1_1SipFTPStorage" ],
       [ "SipHeader", "structtinysip_1_1SipHeader.html", null ],
       [ "SipJitterBuffer", "classtinysip_1_1SipJitterBuffer.html", "classtinysip_1_1SipJitterBuffer" ],
       [ "SipLogBuffer", "classtinysip_1_1SipLogBuffer.html", "classtinysip_1_1SipLogBuffer" ],
@@ -49,10 +58,15 @@ var annotated_dup =
       [ "SipRecording", "classtinysip_1_1SipRecording.html", null ],
       [ "SipRtp", "classtinysip_1_1SipRtp.html", null ],
       [ "SipRtpHeader", "structtinysip_1_1SipRtpHeader.html", null ],
+      [ "SipSDMMCStorage", "classtinysip_1_1SipSDMMCStorage.html", "classtinysip_1_1SipSDMMCStorage" ],
       [ "SipSdp", "classtinysip_1_1SipSdp.html", null ],
       [ "SipSdpInfo", "structtinysip_1_1SipSdpInfo.html", null ],
+      [ "SipSDStorage", "classtinysip_1_1SipSDStorage.html", "classtinysip_1_1SipSDStorage" ],
       [ "SipServer", "classtinysip_1_1SipServer.html", "classtinysip_1_1SipServer" ],
+      [ "SipServerFiles", "classtinysip_1_1SipServerFiles.html", "classtinysip_1_1SipServerFiles" ],
       [ "SipServerGUI", "classtinysip_1_1SipServerGUI.html", "classtinysip_1_1SipServerGUI" ],
+      [ "SipSMBStorage", "classtinysip_1_1SipSMBStorage.html", "classtinysip_1_1SipSMBStorage" ],
+      [ "SipStorage", "classtinysip_1_1SipStorage.html", "classtinysip_1_1SipStorage" ],
       [ "SipStoredMessage", "structtinysip_1_1SipStoredMessage.html", null ],
       [ "SipTransaction", "structtinysip_1_1SipTransaction.html", null ],
       [ "SipTransactionTable", "classtinysip_1_1SipTransactionTable.html", "classtinysip_1_1SipTransactionTable" ],

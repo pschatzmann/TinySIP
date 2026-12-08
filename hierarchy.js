@@ -19,6 +19,9 @@ var hierarchy =
     [ "tinysip::DeleteContactDialog< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1DeleteContactDialog.html", null ],
     [ "tinysip::DirectoryReader", "structtinysip_1_1DirectoryReader.html", null ],
     [ "tinysip::DirectoryUser", "structtinysip_1_1DirectoryUser.html", null ],
+    [ "std::false_type", null, [
+      [ "tinysip::detail::HasRename< T, typename >", "structtinysip_1_1detail_1_1HasRename.html", null ]
+    ] ],
     [ "audio_tools::I2SStream", null, [
       [ "tinysip::GuitionI2SStream", "classtinysip_1_1GuitionI2SStream.html", null ]
     ] ],
@@ -65,6 +68,9 @@ var hierarchy =
     [ "tinysip::SipCredentials", "structtinysip_1_1SipCredentials.html", null ],
     [ "tinysip::SipDialog", "structtinysip_1_1SipDialog.html", null ],
     [ "tinysip::SipDigest", "classtinysip_1_1SipDigest.html", null ],
+    [ "tinysip::SipFileImpl", "classtinysip_1_1SipFileImpl.html", [
+      [ "tinysip::SipFileOf< F >", "classtinysip_1_1SipFileOf.html", null ]
+    ] ],
     [ "tinysip::SipHeader", "structtinysip_1_1SipHeader.html", null ],
     [ "tinysip::SipJitterBuffer", "classtinysip_1_1SipJitterBuffer.html", null ],
     [ "tinysip::SipLogger", "classtinysip_1_1SipLogger.html", null ],
@@ -75,7 +81,6 @@ var hierarchy =
       [ "tinysip::SipRamMessageHistory", "classtinysip_1_1SipRamMessageHistory.html", null ]
     ] ],
     [ "tinysip::SipMessageStore", "classtinysip_1_1SipMessageStore.html", [
-      [ "tinysip::SipFileMessageStore< decltype(SD_MMC)>", "classtinysip_1_1SipFileMessageStore.html", null ],
       [ "tinysip::SipFileMessageStore< FS_T >", "classtinysip_1_1SipFileMessageStore.html", null ],
       [ "tinysip::SipRamMessageStore", "classtinysip_1_1SipRamMessageStore.html", null ]
     ] ],
@@ -85,12 +90,25 @@ var hierarchy =
     [ "tinysip::SipSdp", "classtinysip_1_1SipSdp.html", null ],
     [ "tinysip::SipSdpInfo", "structtinysip_1_1SipSdpInfo.html", null ],
     [ "tinysip::SipServer", "classtinysip_1_1SipServer.html", null ],
+    [ "tinysip::SipServerFiles", "classtinysip_1_1SipServerFiles.html", null ],
     [ "tinysip::SipServerGUI< RGB_T >", "classtinysip_1_1SipServerGUI.html", null ],
+    [ "tinysip::SipStorage", "classtinysip_1_1SipStorage.html", [
+      [ "tinysip::SipFSStorage< decltype(SD_MMC)>", "classtinysip_1_1SipFSStorage.html", [
+        [ "tinysip::SipSDMMCStorage", "classtinysip_1_1SipSDMMCStorage.html", null ]
+      ] ],
+      [ "tinysip::SipFSStorage< FS_T >", "classtinysip_1_1SipFSStorage.html", null ],
+      [ "tinysip::SipFTPStorage< ClientType >", "classtinysip_1_1SipFTPStorage.html", null ],
+      [ "tinysip::SipSDStorage", "classtinysip_1_1SipSDStorage.html", null ],
+      [ "tinysip::SipSMBStorage", "classtinysip_1_1SipSMBStorage.html", null ]
+    ] ],
     [ "tinysip::SipStoredMessage", "structtinysip_1_1SipStoredMessage.html", null ],
     [ "tinysip::SipTransaction", "structtinysip_1_1SipTransaction.html", null ],
     [ "tinysip::SipTransactionTable", "classtinysip_1_1SipTransactionTable.html", null ],
     [ "tinysip::SipTransport", "classtinysip_1_1SipTransport.html", null ],
     [ "tinysip::SipUri", "structtinysip_1_1SipUri.html", null ],
+    [ "Stream", null, [
+      [ "tinysip::SipFile", "classtinysip_1_1SipFile.html", null ]
+    ] ],
     [ "tinysip::Telephone", "classtinysip_1_1Telephone.html", null ],
     [ "tinysip::TelephoneContext< RGB_T >", "classtinysip_1_1TelephoneContext.html", null ],
     [ "tinysip::TelephoneContext< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1TelephoneContext.html", null ],
@@ -98,6 +116,9 @@ var hierarchy =
       [ "tinysip::TelephoneGUI< RGB_T >", "classtinysip_1_1TelephoneGUI.html", null ]
     ] ],
     [ "tinysip::TelephoneState", "structtinysip_1_1TelephoneState.html", null ],
+    [ "std::true_type", null, [
+      [ "tinysip::detail::HasRename< T, decltype(void(std::declval< T & >().rename(\"\", \"\")))>", "structtinysip_1_1detail_1_1HasRename_3_01T_00_01decltype_07void_07std_1_1declval_3_01T_01_6_01_435eb163184229c6e9234efc1997a4981.html", null ]
+    ] ],
     [ "tinymd::Widget", null, [
       [ "tinysip::PresenceIcon< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1PresenceIcon.html", null ],
       [ "tinysip::SourceIcons< TINYMD_DEFAULT_RGB_T >", "classtinysip_1_1SourceIcons.html", null ],

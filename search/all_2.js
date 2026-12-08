@@ -12,7 +12,7 @@ var searchData=
   ['clearrecording_9',['clearRecording',['../classtinysip_1_1SipServerGUI.html#a7a0453e75557302672d460629ccf3ebf',1,'tinysip::SipServerGUI']]],
   ['clearsubscribed_10',['clearSubscribed',['../classtinysip_1_1ContactList.html#ae8c370ec480e159c6b7dd626ce1bf550',1,'tinysip::ContactList']]],
   ['cleartrunk_11',['clearTrunk',['../classtinysip_1_1SipServer.html#a45ffc10fff616a0f2ae05b463f8f5a8f',1,'tinysip::SipServer']]],
-  ['client_12',['client',['../classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21',1,'tinysip::Telephone']]],
+  ['client_12',['client',['../classtinysip_1_1Telephone.html#a8b789bf613e5e03a3d34cb674461ce21',1,'tinysip::Telephone::client()'],['../classtinysip_1_1SipFTPStorage.html#a5048d8935469e623d2bc50fd69fe8e81',1,'tinysip::SipFTPStorage::client()'],['../classtinysip_1_1SipSMBStorage.html#a0d74b012a56a4ddce12fd6609f1b2d50',1,'tinysip::SipSMBStorage::client()']]],
   ['compose_13',['compose',['../classtinysip_1_1MessagesPage.html#a649d594afa3b702390ca00f17e26164c',1,'tinysip::MessagesPage']]],
   ['computeha1_14',['computeHa1',['../classtinysip_1_1SipDigest.html#ae44fea9a3cf11ae5c056f283a5f21b73',1,'tinysip::SipDigest']]],
   ['computeresponse_15',['computeResponse',['../classtinysip_1_1SipDigest.html#aeb8b8dab58c5d00874066e3160f8e32f',1,'tinysip::SipDigest']]],
@@ -21,7 +21,7 @@ var searchData=
   ['configchanged_18',['configchanged',['../classtinysip_1_1TelephoneListener.html#ac8cc580f954e73176d1ee02dabd57647',1,'tinysip::TelephoneListener::configChanged()'],['../classtinysip_1_1TelephoneGUI.html#a86e20363f53b93a512ac4662af983707',1,'tinysip::TelephoneGUI::configChanged()']]],
   ['contacteditdialog_19',['contacteditdialog',['../classtinysip_1_1ContactEditDialog.html#a6ea93b4e4f9359a9fb245d3ad7701bb1',1,'tinysip::ContactEditDialog::ContactEditDialog()'],['../classtinysip_1_1ContactEditDialog.html',1,'tinysip::ContactEditDialog&lt; RGB_T &gt;']]],
   ['contacteditdialog_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_20',['ContactEditDialog&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactEditDialog.html',1,'tinysip']]],
-  ['contactlist_21',['contactlist',['../classtinysip_1_1ContactList.html',1,'tinysip::ContactList'],['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()'],['../classtinysip_1_1Telephone.html#a3abb588fe8fca086ed7710e3ba3e11eb',1,'tinysip::Telephone::contactList()'],['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()']]],
+  ['contactlist_21',['contactlist',['../classtinysip_1_1ContactList.html',1,'tinysip::ContactList'],['../classtinysip_1_1Telephone.html#a3abb588fe8fca086ed7710e3ba3e11eb',1,'tinysip::Telephone::contactList()'],['../classtinysip_1_1TelephoneGUI.html#ad2f91d33ceeff15743305ca90a210d47',1,'tinysip::TelephoneGUI::contactList()'],['../classtinysip_1_1ContactList.html#a778d85212ea11c76eff17f634bd01791',1,'tinysip::ContactList::ContactList()']]],
   ['contactmenu_22',['contactmenu',['../classtinysip_1_1ContactMenu.html',1,'tinysip::ContactMenu&lt; RGB_T &gt;'],['../classtinysip_1_1ContactMenu.html#ab0d260fb54c89bb2fd1f2ee051528971',1,'tinysip::ContactMenu::ContactMenu()']]],
   ['contactmenu_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_23',['ContactMenu&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinysip_1_1ContactMenu.html',1,'tinysip']]],
   ['contactnumber_24',['ContactNumber',['../structtinysip_1_1ContactNumber.html',1,'tinysip']]],
@@ -33,9 +33,10 @@ var searchData=
   ['contacturi_30',['contactUri',['../classtinysip_1_1SipMessage.html#a5adaf0ee5754303bc1b2c01a236c7928',1,'tinysip::SipMessage']]],
   ['conversation_31',['Conversation',['../structtinysip_1_1MessagesPage_1_1Conversation.html',1,'tinysip::MessagesPage']]],
   ['conversations_32',['conversations',['../classtinysip_1_1MessagesPage.html#a60ea881880a88ebdaf669993f90a8d3a',1,'tinysip::MessagesPage']]],
-  ['count_33',['count',['../classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197',1,'tinysip::SipMessageStore::count()'],['../classtinysip_1_1SipRamMessageStore.html#a2c8c6b4c62b99b51565f96d10aa38685',1,'tinysip::SipRamMessageStore::count()'],['../classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b',1,'tinysip::SipFileMessageStore::count()'],['../classtinysip_1_1SipJitterBuffer.html#ab2bb28347e164d8de56dd976e39c2f77',1,'tinysip::SipJitterBuffer::count()'],['../classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e',1,'tinysip::SipTransactionTable::count()']]],
-  ['countheader_34',['countHeader',['../classtinysip_1_1SipMessage.html#a91aba6ff65d33ba91b3907ba46a23001',1,'tinysip::SipMessage']]],
-  ['create_35',['create',['../classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19',1,'tinysip::SipTransactionTable']]],
-  ['cseqmethod_36',['cseqMethod',['../classtinysip_1_1SipMessage.html#a19d9e19a2fc5aa37757f65ca071a768a',1,'tinysip::SipMessage']]],
-  ['cseqnumber_37',['cseqNumber',['../classtinysip_1_1SipMessage.html#a740ef0fb52c0787a3c8db93a14c778dc',1,'tinysip::SipMessage']]]
+  ['copyrename_33',['copyRename',['../classtinysip_1_1SipStorage.html#a77273887cb8da9619f211df4658657a1',1,'tinysip::SipStorage']]],
+  ['count_34',['count',['../classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197',1,'tinysip::SipMessageStore::count()'],['../classtinysip_1_1SipRamMessageStore.html#a2c8c6b4c62b99b51565f96d10aa38685',1,'tinysip::SipRamMessageStore::count()'],['../classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b',1,'tinysip::SipFileMessageStore::count()'],['../classtinysip_1_1SipJitterBuffer.html#ab2bb28347e164d8de56dd976e39c2f77',1,'tinysip::SipJitterBuffer::count()'],['../classtinysip_1_1SipTransactionTable.html#a2a779cc714ac1df9e41720bdbcd59e7e',1,'tinysip::SipTransactionTable::count()']]],
+  ['countheader_35',['countHeader',['../classtinysip_1_1SipMessage.html#a91aba6ff65d33ba91b3907ba46a23001',1,'tinysip::SipMessage']]],
+  ['create_36',['create',['../classtinysip_1_1SipTransactionTable.html#a9fd3a11c660fca8c7dd63ef298d59e19',1,'tinysip::SipTransactionTable']]],
+  ['cseqmethod_37',['cseqMethod',['../classtinysip_1_1SipMessage.html#a19d9e19a2fc5aa37757f65ca071a768a',1,'tinysip::SipMessage']]],
+  ['cseqnumber_38',['cseqNumber',['../classtinysip_1_1SipMessage.html#a740ef0fb52c0787a3c8db93a14c778dc',1,'tinysip::SipMessage']]]
 ];

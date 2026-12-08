@@ -1,0 +1,5 @@
+<map id="tinysip::SipSMBStorage" name="tinysip::SipSMBStorage">
+<area shape="rect" id="Node000001" title="SipStorage on a share of a SMB server (TinySMB&#39;s SMBClient)" alt="" coords="5,81,178,109"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys..." alt="" coords="20,5,163,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,82,89,80,90,51"/>
+</map>

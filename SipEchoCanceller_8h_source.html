@@ -151,7 +151,7 @@ $(document).ready(function(){initNavTree('SipEchoCanceller_8h_source.html',''); 
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> <span class="keyword">public</span>:</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keyword">virtual</span> ~SipEchoCancellerBase() = <span class="keywordflow">default</span>;<span class="comment"></span></div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">  /// Starts for a call with the sample rate 8000 or 16000; false when it cannot (memory)</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> begin(uint32_t sampleRate) = 0;<span class="comment"></span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>(uint32_t sampleRate) = 0;<span class="comment"></span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">  /// Frees what the call needed</span></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> end() = 0;<span class="comment"></span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">  /// True after begin() worked</span></div>
@@ -178,7 +178,7 @@ $(document).ready(function(){initNavTree('SipEchoCanceller_8h_source.html',''); 
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  ~SipAlignedEchoCanceller()<span class="keyword"> override </span>{ freeBuffers(); }</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">bool</span> begin(uint32_t sampleRate)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>(uint32_t sampleRate)<span class="keyword"> override </span>{</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    end();</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    rate_ = sampleRate;</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    block_ = blockSamples(sampleRate);</div>
@@ -490,6 +490,7 @@ $(document).ready(function(){initNavTree('SipEchoCanceller_8h_source.html',''); 
 <div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>}  <span class="comment">// namespace tinysip</span></div>
 <div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span> </div>
 <div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html_af867a3a6a1e7a2cdf260c786fa6cb6bb"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">tinysip::SipFileMessageHistory::begin</a></div><div class="ttdeci">bool begin()</div><div class="ttdoc">Reads the file: the last id.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00182">SipMessageHistory.h:182</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

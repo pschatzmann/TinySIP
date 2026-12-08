@@ -1,0 +1,5 @@
+<map id="tinysip::SipFSStorage&lt; FS_T &gt;" name="tinysip::SipFSStorage&lt; FS_T &gt;">
+<area shape="rect" id="Node000001" title="SipStorage for a file system FS_T with the API of the Arduino FS: open(path, &quot;r&quot;/&quot;w&quot;),..." alt="" coords="5,81,164,126"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys..." alt="" coords="13,5,156,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,47,87,81,82,80,83,51"/>
+</map>

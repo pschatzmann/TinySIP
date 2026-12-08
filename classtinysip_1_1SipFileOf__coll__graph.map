@@ -1,0 +1,5 @@
+<map id="tinysip::SipFileOf&lt; F &gt;" name="tinysip::SipFileOf&lt; F &gt;">
+<area shape="rect" id="Node000001" title="SipFileImpl for a file of type F with the API of the Arduino File (fs::File, the File of SD and SdFat..." alt="" coords="5,81,175,109"/>
+<area shape="rect" id="Node000002" href="$classtinysip_1_1SipFileImpl.html" title="An open file of a SipStorage: implemented for each kind of file (see SipFileOf)" alt="" coords="17,5,163,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,47,92,82,88,80,88,51"/>
+</map>

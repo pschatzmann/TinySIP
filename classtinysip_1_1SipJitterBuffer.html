@@ -106,47 +106,47 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipJitterBuffer.html',
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8ebee3ed014fc3590b08ca0d7c954258" id="r_a8ebee3ed014fc3590b08ca0d7c954258"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a8ebee3ed014fc3590b08ca0d7c954258">reset</a> ()</td></tr>
+<tr class="memitem:a8ebee3ed014fc3590b08ca0d7c954258" id="r_a8ebee3ed014fc3590b08ca0d7c954258"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a8ebee3ed014fc3590b08ca0d7c954258">reset</a> ()</td></tr>
 <tr class="memdesc:a8ebee3ed014fc3590b08ca0d7c954258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets all packets: a new call.  <br /></td></tr>
 <tr class="separator:a8ebee3ed014fc3590b08ca0d7c954258"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aad96b376d6944ca50c19dca3f639bc6d" id="r_aad96b376d6944ca50c19dca3f639bc6d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#aad96b376d6944ca50c19dca3f639bc6d">push</a> (uint16_t seq, const uint8_t *data, size_t len, uint32_t nowMs)</td></tr>
+<tr class="memitem:aad96b376d6944ca50c19dca3f639bc6d" id="r_aad96b376d6944ca50c19dca3f639bc6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#aad96b376d6944ca50c19dca3f639bc6d">push</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint16_t</a> seq, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint8_t</a> *data, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> len, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nowMs</a>)</td></tr>
 <tr class="memdesc:aad96b376d6944ca50c19dca3f639bc6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a packet; false when it is not kept (late, a duplicate or too large)  <br /></td></tr>
 <tr class="separator:aad96b376d6944ca50c19dca3f639bc6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b14f3242e072e8f4529b5aad1176070" id="r_a7b14f3242e072e8f4529b5aad1176070"><td class="memTemplParams" colspan="2">template&lt;typename Out &gt; </td></tr>
-<tr class="memitem:a7b14f3242e072e8f4529b5aad1176070"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a7b14f3242e072e8f4529b5aad1176070">playout</a> (uint32_t nowMs, Out out)</td></tr>
+<tr class="memitem:a7b14f3242e072e8f4529b5aad1176070" id="r_a7b14f3242e072e8f4529b5aad1176070"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">Out</a> &gt; </td></tr>
+<tr class="memitem:a7b14f3242e072e8f4529b5aad1176070"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a7b14f3242e072e8f4529b5aad1176070">playout</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">nowMs</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">Out</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">out</a>)</td></tr>
 <tr class="memdesc:a7b14f3242e072e8f4529b5aad1176070"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls out(const uint8_t* data, size_t len) for each packet due by nowMs; data is nullptr for a lost packet, with the length of the packet before it.  <br /></td></tr>
 <tr class="separator:a7b14f3242e072e8f4529b5aad1176070"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2bb28347e164d8de56dd976e39c2f77" id="r_ab2bb28347e164d8de56dd976e39c2f77"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#ab2bb28347e164d8de56dd976e39c2f77">count</a> () const</td></tr>
+<tr class="memitem:ab2bb28347e164d8de56dd976e39c2f77" id="r_ab2bb28347e164d8de56dd976e39c2f77"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#ab2bb28347e164d8de56dd976e39c2f77">count</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:ab2bb28347e164d8de56dd976e39c2f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packets waiting to be played.  <br /></td></tr>
 <tr class="separator:ab2bb28347e164d8de56dd976e39c2f77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a432f650b69d74b3f4a6f3b1b7bd66930" id="r_a432f650b69d74b3f4a6f3b1b7bd66930"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a432f650b69d74b3f4a6f3b1b7bd66930">isPlaying</a> () const</td></tr>
+<tr class="memitem:a432f650b69d74b3f4a6f3b1b7bd66930" id="r_a432f650b69d74b3f4a6f3b1b7bd66930"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a432f650b69d74b3f4a6f3b1b7bd66930">isPlaying</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:a432f650b69d74b3f4a6f3b1b7bd66930"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while packets are played (after the prefill, until the buffer ran empty)  <br /></td></tr>
 <tr class="separator:a432f650b69d74b3f4a6f3b1b7bd66930"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af2f845bd2133562f9f2fc3b0575d514f" id="r_af2f845bd2133562f9f2fc3b0575d514f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af2f845bd2133562f9f2fc3b0575d514f">lost</a> () const</td></tr>
+<tr class="memitem:af2f845bd2133562f9f2fc3b0575d514f" id="r_af2f845bd2133562f9f2fc3b0575d514f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af2f845bd2133562f9f2fc3b0575d514f">lost</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:af2f845bd2133562f9f2fc3b0575d514f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packets that were missing at their turn.  <br /></td></tr>
 <tr class="separator:af2f845bd2133562f9f2fc3b0575d514f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af7de6d7969068000bb8645929e4bd7bb" id="r_af7de6d7969068000bb8645929e4bd7bb"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af7de6d7969068000bb8645929e4bd7bb">late</a> () const</td></tr>
+<tr class="memitem:af7de6d7969068000bb8645929e4bd7bb" id="r_af7de6d7969068000bb8645929e4bd7bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af7de6d7969068000bb8645929e4bd7bb">late</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:af7de6d7969068000bb8645929e4bd7bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packets that came after their turn.  <br /></td></tr>
 <tr class="separator:af7de6d7969068000bb8645929e4bd7bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af5a05cc492b8cf6dfbef71ea9e210366" id="r_af5a05cc492b8cf6dfbef71ea9e210366"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af5a05cc492b8cf6dfbef71ea9e210366">dropped</a> () const</td></tr>
+<tr class="memitem:af5a05cc492b8cf6dfbef71ea9e210366" id="r_af5a05cc492b8cf6dfbef71ea9e210366"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#af5a05cc492b8cf6dfbef71ea9e210366">dropped</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:af5a05cc492b8cf6dfbef71ea9e210366"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packets dropped to keep the delay down.  <br /></td></tr>
 <tr class="separator:af5a05cc492b8cf6dfbef71ea9e210366"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:a139593a7965a96630bd2599995931b3b" id="r_a139593a7965a96630bd2599995931b3b"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a139593a7965a96630bd2599995931b3b">kSlots</a> = 16</td></tr>
+<tr class="memitem:a139593a7965a96630bd2599995931b3b" id="r_a139593a7965a96630bd2599995931b3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a139593a7965a96630bd2599995931b3b">kSlots</a> = 16</td></tr>
 <tr class="separator:a139593a7965a96630bd2599995931b3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaefbf0a8e828ab93375572740f91b6ec" id="r_aaefbf0a8e828ab93375572740f91b6ec"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#aaefbf0a8e828ab93375572740f91b6ec">kSlotBytes</a> = 480</td></tr>
+<tr class="memitem:aaefbf0a8e828ab93375572740f91b6ec" id="r_aaefbf0a8e828ab93375572740f91b6ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#aaefbf0a8e828ab93375572740f91b6ec">kSlotBytes</a> = 480</td></tr>
 <tr class="separator:aaefbf0a8e828ab93375572740f91b6ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8078b2c6d2593d5e278f5f1debc7e5f3" id="r_a8078b2c6d2593d5e278f5f1debc7e5f3"><td class="memItemLeft" align="right" valign="top">static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a8078b2c6d2593d5e278f5f1debc7e5f3">kBytesPerMs</a> = 8</td></tr>
+<tr class="memitem:a8078b2c6d2593d5e278f5f1debc7e5f3" id="r_a8078b2c6d2593d5e278f5f1debc7e5f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a8078b2c6d2593d5e278f5f1debc7e5f3">kBytesPerMs</a> = 8</td></tr>
 <tr class="separator:a8078b2c6d2593d5e278f5f1debc7e5f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adf82770b7c9effcd6deea602916a8260" id="r_adf82770b7c9effcd6deea602916a8260"><td class="memItemLeft" align="right" valign="top">static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#adf82770b7c9effcd6deea602916a8260">kPrefillMs</a> = 40</td></tr>
+<tr class="memitem:adf82770b7c9effcd6deea602916a8260" id="r_adf82770b7c9effcd6deea602916a8260"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#adf82770b7c9effcd6deea602916a8260">kPrefillMs</a> = 40</td></tr>
 <tr class="separator:adf82770b7c9effcd6deea602916a8260"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acec4203ffc856fb55d11fd0d4137c9e9" id="r_acec4203ffc856fb55d11fd0d4137c9e9"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#acec4203ffc856fb55d11fd0d4137c9e9">kPrefillPackets</a> = 2</td></tr>
+<tr class="memitem:acec4203ffc856fb55d11fd0d4137c9e9" id="r_acec4203ffc856fb55d11fd0d4137c9e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#acec4203ffc856fb55d11fd0d4137c9e9">kPrefillPackets</a> = 2</td></tr>
 <tr class="separator:acec4203ffc856fb55d11fd0d4137c9e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a968c9310c531ed932681df60672baead" id="r_a968c9310c531ed932681df60672baead"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a968c9310c531ed932681df60672baead">kMaxExtra</a> = 3</td></tr>
+<tr class="memitem:a968c9310c531ed932681df60672baead" id="r_a968c9310c531ed932681df60672baead"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a968c9310c531ed932681df60672baead">kMaxExtra</a> = 3</td></tr>
 <tr class="separator:a968c9310c531ed932681df60672baead"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c51e1160d693d6dbab963b4fefa7ffa" id="r_a7c51e1160d693d6dbab963b4fefa7ffa"><td class="memItemLeft" align="right" valign="top">static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a7c51e1160d693d6dbab963b4fefa7ffa">kMaxCatchUpMs</a> = 40</td></tr>
+<tr class="memitem:a7c51e1160d693d6dbab963b4fefa7ffa" id="r_a7c51e1160d693d6dbab963b4fefa7ffa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipJitterBuffer.html#a7c51e1160d693d6dbab963b4fefa7ffa">kMaxCatchUpMs</a> = 40</td></tr>
 <tr class="separator:a7c51e1160d693d6dbab963b4fefa7ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -165,7 +165,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t tinysip::SipJitterBuffer::count </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipJitterBuffer::count </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -194,7 +194,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t tinysip::SipJitterBuffer::dropped </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::dropped </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -223,7 +223,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::SipJitterBuffer::isPlaying </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipJitterBuffer::isPlaying </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -252,7 +252,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t tinysip::SipJitterBuffer::late </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::late </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -281,7 +281,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t tinysip::SipJitterBuffer::lost </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::lost </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -306,21 +306,21 @@ Static Public Attributes</h2></td></tr>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Out &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">Out</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::SipJitterBuffer::playout </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipJitterBuffer::playout </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>nowMs</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Out&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">Out</a>&#160;</td>
           <td class="paramname"><em>out</em>&#160;</td>
         </tr>
         <tr>
@@ -352,27 +352,27 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::SipJitterBuffer::push </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipJitterBuffer::push </td>
           <td>(</td>
-          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint16_t</a>&#160;</td>
           <td class="paramname"><em>seq</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint8_t</a> *&#160;</td>
           <td class="paramname"><em>data</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td>
           <td class="paramname"><em>len</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>nowMs</em>&#160;</td>
         </tr>
         <tr>
@@ -404,7 +404,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void tinysip::SipJitterBuffer::reset </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a> tinysip::SipJitterBuffer::reset </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -434,7 +434,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr uint32_t tinysip::SipJitterBuffer::kBytesPerMs = 8</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::kBytesPerMs = 8</td>
         </tr>
       </table>
   </td>
@@ -458,7 +458,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr uint32_t tinysip::SipJitterBuffer::kMaxCatchUpMs = 40</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::kMaxCatchUpMs = 40</td>
         </tr>
       </table>
   </td>
@@ -482,7 +482,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t tinysip::SipJitterBuffer::kMaxExtra = 3</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipJitterBuffer::kMaxExtra = 3</td>
         </tr>
       </table>
   </td>
@@ -506,7 +506,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr uint32_t tinysip::SipJitterBuffer::kPrefillMs = 40</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipJitterBuffer::kPrefillMs = 40</td>
         </tr>
       </table>
   </td>
@@ -530,7 +530,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t tinysip::SipJitterBuffer::kPrefillPackets = 2</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipJitterBuffer::kPrefillPackets = 2</td>
         </tr>
       </table>
   </td>
@@ -554,7 +554,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t tinysip::SipJitterBuffer::kSlotBytes = 480</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipJitterBuffer::kSlotBytes = 480</td>
         </tr>
       </table>
   </td>
@@ -578,7 +578,7 @@ template&lt;typename Out &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr size_t tinysip::SipJitterBuffer::kSlots = 16</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">constexpr</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipJitterBuffer::kSlots = 16</td>
         </tr>
       </table>
   </td>

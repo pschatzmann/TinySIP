@@ -39,6 +39,7 @@ var classtinysip_1_1Telephone =
     [ "setEchoCancellation", "classtinysip_1_1Telephone.html#a3fde8017a6b825be85f2906c97758b8d", null ],
     [ "setListener", "classtinysip_1_1Telephone.html#aabd5392696cbcc527bb64983383b6520", null ],
     [ "setMessagesActive", "classtinysip_1_1Telephone.html#a19f81850d1f7841b108481bbf576acd5", null ],
+    [ "setStorage", "classtinysip_1_1Telephone.html#a7791c84219d26969442f6374bb4a3833", null ],
     [ "setStorageFolder", "classtinysip_1_1Telephone.html#adba8e335dba4a19a906f63a59f2b733f", null ],
     [ "setTelephoneActive", "classtinysip_1_1Telephone.html#a83deb456d13e93408bd682e0565ef212", null ],
     [ "setUnread", "classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77", null ],

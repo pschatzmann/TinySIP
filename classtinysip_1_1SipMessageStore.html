@@ -108,31 +108,29 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipMessageStore.html',
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
 <div class="center"><img src="classtinysip_1_1SipMessageStore__inherit__graph.png" border="0" usemap="#atinysip_1_1SipMessageStore_inherit__map" alt="Inheritance graph"/></div>
 <map name="atinysip_1_1SipMessageStore_inherit__map" id="atinysip_1_1SipMessageStore_inherit__map">
-<area shape="rect" title="The text messages the server keeps for users that are offline." alt="" coords="5,83,191,111"/>
-<area shape="rect" href="classtinysip_1_1SipFileMessageStore.html" title=" " alt="" coords="242,5,450,50"/>
-<area shape="poly" title=" " alt="" coords="164,76,266,49,261,52,166,81"/>
-<area shape="rect" href="classtinysip_1_1SipFileMessageStore.html" title="The text messages in a JSON file: they survive a restart of the server." alt="" coords="242,75,450,119"/>
-<area shape="poly" title=" " alt="" coords="206,94,244,96,239,98,207,100"/>
-<area shape="rect" href="classtinysip_1_1SipRamMessageStore.html" title="The text messages in RAM: lost at a restart." alt="" coords="239,143,454,171"/>
-<area shape="poly" title=" " alt="" coords="172,112,239,129,286,142,281,143,238,134,171,118"/>
+<area shape="rect" title="The text messages the server keeps for users that are offline." alt="" coords="134,5,320,33"/>
+<area shape="rect" href="classtinysip_1_1SipFileMessageStore.html" title="The text messages in a JSON file: they survive a restart of the server." alt="" coords="5,81,214,126"/>
+<area shape="poly" title=" " alt="" coords="198,41,142,83,139,78,193,43"/>
+<area shape="rect" href="classtinysip_1_1SipRamMessageStore.html" title="The text messages in RAM: lost at a restart." alt="" coords="238,90,453,117"/>
+<area shape="poly" title=" " alt="" coords="259,40,329,89,324,89,258,45"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a23633076467978c72d184df5df4dbea7" id="r_a23633076467978c72d184df5df4dbea7"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a23633076467978c72d184df5df4dbea7">add</a> (const String &amp;user, const String &amp;from, const String &amp;text)=0</td></tr>
+<tr class="memitem:a23633076467978c72d184df5df4dbea7" id="r_a23633076467978c72d184df5df4dbea7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a23633076467978c72d184df5df4dbea7">add</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;from, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;text)=0</td></tr>
 <tr class="memdesc:a23633076467978c72d184df5df4dbea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a message; false when the store is full or cannot be written.  <br /></td></tr>
 <tr class="separator:a23633076467978c72d184df5df4dbea7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f961c8e334bc5bbc5dd979c9bbe2de9" id="r_a0f961c8e334bc5bbc5dd979c9bbe2de9"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a0f961c8e334bc5bbc5dd979c9bbe2de9">next</a> (const String &amp;user, uint32_t after, <a class="el" href="structtinysip_1_1SipStoredMessage.html">SipStoredMessage</a> &amp;out)=0</td></tr>
+<tr class="memitem:a0f961c8e334bc5bbc5dd979c9bbe2de9" id="r_a0f961c8e334bc5bbc5dd979c9bbe2de9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a0f961c8e334bc5bbc5dd979c9bbe2de9">next</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">after</a>, <a class="el" href="structtinysip_1_1SipStoredMessage.html">SipStoredMessage</a> &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">out</a>)=0</td></tr>
 <tr class="memdesc:a0f961c8e334bc5bbc5dd979c9bbe2de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first message of user (case is ignored) with an id above after; false when there is none.  <br /></td></tr>
 <tr class="separator:a0f961c8e334bc5bbc5dd979c9bbe2de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a92829a1544460136919bf68c3ff64c16" id="r_a92829a1544460136919bf68c3ff64c16"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a92829a1544460136919bf68c3ff64c16">remove</a> (uint32_t id)=0</td></tr>
+<tr class="memitem:a92829a1544460136919bf68c3ff64c16" id="r_a92829a1544460136919bf68c3ff64c16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a92829a1544460136919bf68c3ff64c16">remove</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> id)=0</td></tr>
 <tr class="memdesc:a92829a1544460136919bf68c3ff64c16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes one message (delivered, or refused for good)  <br /></td></tr>
 <tr class="separator:a92829a1544460136919bf68c3ff64c16"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47203868fdf8a45ed1d1a3cf5fcaaf49" id="r_a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49">removeUser</a> (const String &amp;user)=0</td></tr>
+<tr class="memitem:a47203868fdf8a45ed1d1a3cf5fcaaf49" id="r_a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a47203868fdf8a45ed1d1a3cf5fcaaf49">removeUser</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user)=0</td></tr>
 <tr class="memdesc:a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages of user (the account was deleted); returns how many.  <br /></td></tr>
 <tr class="separator:a47203868fdf8a45ed1d1a3cf5fcaaf49"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f2c45e49cb142011110d94cb088b197" id="r_a6f2c45e49cb142011110d94cb088b197"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197">count</a> () const =0</td></tr>
+<tr class="memitem:a6f2c45e49cb142011110d94cb088b197" id="r_a6f2c45e49cb142011110d94cb088b197"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageStore.html#a6f2c45e49cb142011110d94cb088b197">count</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> =0</td></tr>
 <tr class="memdesc:a6f2c45e49cb142011110d94cb088b197"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of messages kept.  <br /></td></tr>
 <tr class="separator:a6f2c45e49cb142011110d94cb088b197"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -152,21 +150,21 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool tinysip::SipMessageStore::add </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageStore::add </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>from</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>text</em>&#160;</td>
         </tr>
         <tr>
@@ -184,7 +182,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Keeps a message; false when the store is full or cannot be written. </p>
 
-<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a5fb12964af6ab302452fb3a1e88398bb">tinysip::SipRamMessageStore</a>, <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49">tinysip::SipFileMessageStore&lt; decltype(SD_MMC)&gt;</a>.</p>
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a5fb12964af6ab302452fb3a1e88398bb">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
 </div>
 </div>
@@ -198,7 +196,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual size_t tinysip::SipMessageStore::count </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipMessageStore::count </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -213,7 +211,7 @@ Public Member Functions</h2></td></tr>
 
 <p>The number of messages kept. </p>
 
-<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a2c8c6b4c62b99b51565f96d10aa38685">tinysip::SipRamMessageStore</a>, <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">tinysip::SipFileMessageStore&lt; decltype(SD_MMC)&gt;</a>.</p>
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a2c8c6b4c62b99b51565f96d10aa38685">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServer_8h_source.html#l01784">tinysip::SipServer::storedMessageCount()</a>.</p>
 
@@ -229,15 +227,15 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool tinysip::SipMessageStore::next </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageStore::next </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>after</em>, </td>
         </tr>
         <tr>
@@ -261,7 +259,7 @@ Public Member Functions</h2></td></tr>
 
 <p>The first message of user (case is ignored) with an id above after; false when there is none. </p>
 
-<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#afcb373e739d7c66271ec0c2fff845641">tinysip::SipRamMessageStore</a>, <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd">tinysip::SipFileMessageStore&lt; decltype(SD_MMC)&gt;</a>.</p>
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#afcb373e739d7c66271ec0c2fff845641">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
 </div>
 </div>
@@ -275,9 +273,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool tinysip::SipMessageStore::remove </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageStore::remove </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -291,7 +289,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Removes one message (delivered, or refused for good) </p>
 
-<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a3c08382120c59451c4c78179afd842b4">tinysip::SipRamMessageStore</a>, <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">tinysip::SipFileMessageStore&lt; decltype(SD_MMC)&gt;</a>.</p>
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a3c08382120c59451c4c78179afd842b4">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
 </div>
 </div>
@@ -305,9 +303,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual size_t tinysip::SipMessageStore::removeUser </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipMessageStore::removeUser </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em></td><td>)</td>
           <td></td>
         </tr>
@@ -321,7 +319,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Removes the messages of user (the account was deleted); returns how many. </p>
 
-<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a0ebe050925786ed0cd8c44299b523b07">tinysip::SipRamMessageStore</a>, <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">tinysip::SipFileMessageStore&lt; decltype(SD_MMC)&gt;</a>.</p>
+<p>Implemented in <a class="el" href="classtinysip_1_1SipRamMessageStore.html#a0ebe050925786ed0cd8c44299b523b07">tinysip::SipRamMessageStore</a>, and <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">tinysip::SipFileMessageStore&lt; FS_T &gt;</a>.</p>
 
 </div>
 </div>

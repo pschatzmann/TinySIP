@@ -121,6 +121,7 @@ Documentation</h1>
 <li>mDNS discovery</li>
 <li>Server status GUI</li>
 <li>JSON storage (TinyJSON)</li>
+<li>Storage of the files (SD_MMC, SD, SMB, FTP)</li>
 <li>Presence (SUBSCRIBE and NOTIFY)</li>
 <li>Text messages (MESSAGE)</li>
 <li>Text messages on the telephone screen</li>
@@ -157,6 +158,7 @@ Dependencies</h2>
 <li><a href="https://github.com/pschatzmann/esp32-fft">esp32-fft</a>: the FFT of the echo canceller in the TelephoneGUI example (<code>AudioESP32FFT</code>), see Echo cancellation. The desktop build needs it.</li>
 <li><a href="https://github.com/pschatzmann/codec-helix">codec-helix</a>: decodes the WAV, MP3 and AAC recordings of the auto reply. Without it the recordings cannot be decoded.</li>
 <li><a href="https://github.com/pschatzmann/TinyMaterialDesign">TinyMaterialDesign</a>: the <code>TelephoneGUI</code> and <code>SipServerGUI</code> screens, see Telephone GUI and Server status GUI.</li>
+<li><a href="https://github.com/pschatzmann/TinySMB">TinySMB</a> and <a href="https://github.com/pschatzmann/TinyFTP">TinyFTP</a>: optional, to keep the files on a Windows share (<code>SipSMBStorage</code>) or a FTP server (<code>SipFTPStorage</code>), see Storage of the files.</li>
 <li><a href="https://github.com/pschatzmann/TinyGPU">TinyGPU</a>: the display and touch drivers of the boards, used by TinyMaterialDesign.</li>
 <li><a href="https://github.com/pschatzmann/TinyFonts">TinyFonts</a>: the fonts of the GUI screens.</li>
 </ul>

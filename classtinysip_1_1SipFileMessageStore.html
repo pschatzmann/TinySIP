@@ -128,39 +128,40 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipFileMessageStore.ht
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a871eec9d99701e961cb6a06e5b7f6ed5" id="r_a871eec9d99701e961cb6a06e5b7f6ed5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a871eec9d99701e961cb6a06e5b7f6ed5">SipFileMessageStore</a> (FS_T &amp;fs, const char *<a class="el" href="classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9">path</a>=&quot;/server-messages.json&quot;, size_t maxMessages=TINYSIP_MAX_STORED_MESSAGES)</td></tr>
+<tr class="memitem:a871eec9d99701e961cb6a06e5b7f6ed5" id="r_a871eec9d99701e961cb6a06e5b7f6ed5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a871eec9d99701e961cb6a06e5b7f6ed5">SipFileMessageStore</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &amp;fs, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *<a class="el" href="classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9">path</a>=&quot;/server-messages.json&quot;, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">maxMessages</a>=TINYSIP_MAX_STORED_MESSAGES)</td></tr>
 <tr class="separator:a871eec9d99701e961cb6a06e5b7f6ed5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a42f34ba9516ce746cc0dbf18474fa75e" id="r_a42f34ba9516ce746cc0dbf18474fa75e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a42f34ba9516ce746cc0dbf18474fa75e">begin</a> ()</td></tr>
+<tr class="memitem:a42f34ba9516ce746cc0dbf18474fa75e" id="r_a42f34ba9516ce746cc0dbf18474fa75e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a42f34ba9516ce746cc0dbf18474fa75e">begin</a> ()</td></tr>
 <tr class="memdesc:a42f34ba9516ce746cc0dbf18474fa75e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the file: the number of messages and the last id.  <br /></td></tr>
 <tr class="separator:a42f34ba9516ce746cc0dbf18474fa75e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af884da0cfe97c4a3538e25a68bfdde49" id="r_af884da0cfe97c4a3538e25a68bfdde49"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49">add</a> (const String &amp;user, const String &amp;from, const String &amp;text) override</td></tr>
+<tr class="memitem:af884da0cfe97c4a3538e25a68bfdde49" id="r_af884da0cfe97c4a3538e25a68bfdde49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#af884da0cfe97c4a3538e25a68bfdde49">add</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;from, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;text) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:af884da0cfe97c4a3538e25a68bfdde49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a message; false when the store is full or cannot be written.  <br /></td></tr>
 <tr class="separator:af884da0cfe97c4a3538e25a68bfdde49"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6c7d7bd0119be4cd87b0c7290bd09cd" id="r_af6c7d7bd0119be4cd87b0c7290bd09cd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd">next</a> (const String &amp;user, uint32_t after, <a class="el" href="structtinysip_1_1SipStoredMessage.html">SipStoredMessage</a> &amp;out) override</td></tr>
+<tr class="memitem:af6c7d7bd0119be4cd87b0c7290bd09cd" id="r_af6c7d7bd0119be4cd87b0c7290bd09cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#af6c7d7bd0119be4cd87b0c7290bd09cd">next</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">after</a>, <a class="el" href="structtinysip_1_1SipStoredMessage.html">SipStoredMessage</a> &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">out</a>) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:af6c7d7bd0119be4cd87b0c7290bd09cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first message of user (case is ignored) with an id above after; false when there is none.  <br /></td></tr>
 <tr class="separator:af6c7d7bd0119be4cd87b0c7290bd09cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a81fff17ee2e4e44db605674cd861fa9c" id="r_a81fff17ee2e4e44db605674cd861fa9c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">remove</a> (uint32_t id) override</td></tr>
+<tr class="memitem:a81fff17ee2e4e44db605674cd861fa9c" id="r_a81fff17ee2e4e44db605674cd861fa9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a81fff17ee2e4e44db605674cd861fa9c">remove</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> id) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a81fff17ee2e4e44db605674cd861fa9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes one message (delivered, or refused for good)  <br /></td></tr>
 <tr class="separator:a81fff17ee2e4e44db605674cd861fa9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a772a227b8e1f80c81a6d5d3c4bc1e679" id="r_a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">removeUser</a> (const String &amp;user) override</td></tr>
+<tr class="memitem:a772a227b8e1f80c81a6d5d3c4bc1e679" id="r_a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a772a227b8e1f80c81a6d5d3c4bc1e679">removeUser</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;user) <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages of user (the account was deleted); returns how many.  <br /></td></tr>
 <tr class="separator:a772a227b8e1f80c81a6d5d3c4bc1e679"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a059eafcd42906b18975af10ce26b6f5b" id="r_a059eafcd42906b18975af10ce26b6f5b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">count</a> () const override</td></tr>
+<tr class="memitem:a059eafcd42906b18975af10ce26b6f5b" id="r_a059eafcd42906b18975af10ce26b6f5b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#a059eafcd42906b18975af10ce26b6f5b">count</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">override</a></td></tr>
 <tr class="memdesc:a059eafcd42906b18975af10ce26b6f5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of messages kept.  <br /></td></tr>
 <tr class="separator:a059eafcd42906b18975af10ce26b6f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa1345caf14a92644ad6d3221b6191ef9" id="r_aa1345caf14a92644ad6d3221b6191ef9"><td class="memItemLeft" align="right" valign="top">const String &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9">path</a> () const</td></tr>
+<tr class="memitem:aa1345caf14a92644ad6d3221b6191ef9" id="r_aa1345caf14a92644ad6d3221b6191ef9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipFileMessageStore.html#aa1345caf14a92644ad6d3221b6191ef9">path</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:aa1345caf14a92644ad6d3221b6191ef9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The path of the file.  <br /></td></tr>
 <tr class="separator:aa1345caf14a92644ad6d3221b6191ef9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename FS_T&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a>&gt;<br />
 class tinysip::SipFileMessageStore&lt; FS_T &gt;</div><p>The text messages in a JSON file: they survive a restart of the server. </p>
 <p>FS_T is the file system: SD_MMC, SD or LittleFS on the ESP32 (fs::FS), or the directory of the Arduino emulator on the desktop. In RAM are only the count, the last id and, while the file is read, one message. Call <a class="el" href="classtinysip_1_1SipFileMessageStore.html#a42f34ba9516ce746cc0dbf18474fa75e" title="Reads the file: the number of messages and the last id.">begin()</a> once the file system is mounted.</p>
-<div class="fragment"><div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageStore.html">SipFileMessageStore&lt;fs::SDMMCFS&gt;</a> messages(SD_MMC, <span class="stringliteral">&quot;/server-messages.json&quot;</span>);</div>
-<div class="line">SD_MMC.begin();</div>
-<div class="line">messages.begin();</div>
-<div class="line">server.setMessageStore(messages);</div>
-<div class="ttc" id="aclasstinysip_1_1SipFileMessageStore_html"><div class="ttname"><a href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a></div><div class="ttdoc">The text messages in a JSON file: they survive a restart of the server.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageStore_8h_source.html#l00127">SipMessageStore.h:127</a></div></div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">SipFileMessageStore&lt;fs::SDMMCFS&gt;</a> <a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">messages</a>(<a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>, <span class="stringliteral">&quot;/server-messages.json&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">SD_MMC</a>.<a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>();</div>
+<div class="line"><a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">messages</a>.<a class="code hl_function" href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">begin</a>();</div>
+<div class="line">server.setMessageStore(<a class="code hl_class" href="classtinysip_1_1SipFileMessageHistory.html">messages</a>);</div>
+<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html">tinysip::SipFileMessageHistory</a></div><div class="ttdoc">The messages of the phone in a JSON file: they survive a restart.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00175">SipMessageHistory.h:175</a></div></div>
+<div class="ttc" id="aclasstinysip_1_1SipFileMessageHistory_html_af867a3a6a1e7a2cdf260c786fa6cb6bb"><div class="ttname"><a href="classtinysip_1_1SipFileMessageHistory.html#af867a3a6a1e7a2cdf260c786fa6cb6bb">tinysip::SipFileMessageHistory::begin</a></div><div class="ttdeci">bool begin()</div><div class="ttdoc">Reads the file: the last id.</div><div class="ttdef"><b>Definition</b> <a href="SipMessageHistory_8h_source.html#l00182">SipMessageHistory.h:182</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00127">127</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -170,27 +171,27 @@ class tinysip::SipFileMessageStore&lt; FS_T &gt;</div><p>The text messages in a 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::SipFileMessageStore </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::SipFileMessageStore </td>
           <td>(</td>
-          <td class="paramtype">FS_T &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &amp;&#160;</td>
           <td class="paramname"><em>fs</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">char</a> *&#160;</td>
           <td class="paramname"><em>path</em> = <code>&quot;/server-messages.json&quot;</code>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td>
           <td class="paramname"><em>maxMessages</em> = <code>TINYSIP_MAX_STORED_MESSAGES</code>&#160;</td>
         </tr>
         <tr>
@@ -217,27 +218,27 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::add </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::add </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>from</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>text</em>&#160;</td>
         </tr>
         <tr>
@@ -267,13 +268,13 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::begin </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::begin </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -291,8 +292,6 @@ template&lt;typename FS_T &gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="SipMessageStore_8h_source.html#l00135">135</a> of file <a class="el" href="SipMessageStore_8h_source.html">SipMessageStore.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00381">tinysip::SipServerGUI&lt; RGB_T &gt;::loadStorage()</a>.</p>
-
 </div>
 </div>
 <a id="a059eafcd42906b18975af10ce26b6f5b" name="a059eafcd42906b18975af10ce26b6f5b"></a>
@@ -301,13 +300,13 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::count </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::count </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -334,21 +333,21 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::next </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::next </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>after</em>, </td>
         </tr>
         <tr>
@@ -384,13 +383,13 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const String &amp; <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::path </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp; <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::path </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -415,15 +414,15 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::remove </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::remove </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -449,15 +448,15 @@ template&lt;typename FS_T &gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename FS_T &gt; </div>
+template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">typename</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; FS_T &gt;::removeUser </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageStore.html">tinysip::SipFileMessageStore</a>&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">FS_T</a> &gt;::removeUser </td>
           <td>(</td>
-          <td class="paramtype">const String &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">String</a> &amp;&#160;</td>
           <td class="paramname"><em>user</em></td><td>)</td>
           <td></td>
         </tr>

@@ -123,52 +123,52 @@ $(document).ready(function(){initNavTree('classtinysip_1_1SipMessageHistory.html
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a4d1ef26bb8a0f3089f2636ba0b7d00dc" id="r_a4d1ef26bb8a0f3089f2636ba0b7d00dc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> = std::function&lt; bool(const <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> &amp;)&gt;</td></tr>
+<tr class="memitem:a4d1ef26bb8a0f3089f2636ba0b7d00dc" id="r_a4d1ef26bb8a0f3089f2636ba0b7d00dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> = std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> &amp;)&gt;</td></tr>
 <tr class="memdesc:a4d1ef26bb8a0f3089f2636ba0b7d00dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits a message; false stops the visit.  <br /></td></tr>
 <tr class="separator:a4d1ef26bb8a0f3089f2636ba0b7d00dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa52e6e19893818201dbc7eb1ac7c6d4a" id="r_aa52e6e19893818201dbc7eb1ac7c6d4a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#aa52e6e19893818201dbc7eb1ac7c6d4a">SipMessageHistory</a> (size_t maxPerPeer, size_t maxPeers)</td></tr>
+<tr class="memitem:aa52e6e19893818201dbc7eb1ac7c6d4a" id="r_aa52e6e19893818201dbc7eb1ac7c6d4a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#aa52e6e19893818201dbc7eb1ac7c6d4a">SipMessageHistory</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">maxPerPeer</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">maxPeers</a>)</td></tr>
 <tr class="separator:aa52e6e19893818201dbc7eb1ac7c6d4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae989911193112e26148201034dff1958" id="r_ae989911193112e26148201034dff1958"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#ae989911193112e26148201034dff1958">forEach</a> (const <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> &amp;visit)=0</td></tr>
+<tr class="memitem:ae989911193112e26148201034dff1958" id="r_ae989911193112e26148201034dff1958"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#ae989911193112e26148201034dff1958">forEach</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">visit</a>)=0</td></tr>
 <tr class="memdesc:ae989911193112e26148201034dff1958"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visits the messages, the oldest first, until visit returns false; false when they cannot be read.  <br /></td></tr>
 <tr class="separator:ae989911193112e26148201034dff1958"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abafa37eddb5be5ede9119ddc65ff8c52" id="r_abafa37eddb5be5ede9119ddc65ff8c52"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#abafa37eddb5be5ede9119ddc65ff8c52">add</a> (<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> m)</td></tr>
+<tr class="memitem:abafa37eddb5be5ede9119ddc65ff8c52" id="r_abafa37eddb5be5ede9119ddc65ff8c52"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#abafa37eddb5be5ede9119ddc65ff8c52">add</a> (<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">m</a>)</td></tr>
 <tr class="memdesc:abafa37eddb5be5ede9119ddc65ff8c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a message (its id is given here); 0 when it cannot be kept.  <br /></td></tr>
 <tr class="separator:abafa37eddb5be5ede9119ddc65ff8c52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a270524c4ed441024755f116b8c47e0b6" id="r_a270524c4ed441024755f116b8c47e0b6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a270524c4ed441024755f116b8c47e0b6">setCode</a> (uint32_t id, int code)</td></tr>
+<tr class="memitem:a270524c4ed441024755f116b8c47e0b6" id="r_a270524c4ed441024755f116b8c47e0b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a270524c4ed441024755f116b8c47e0b6">setCode</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> id, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a> code)</td></tr>
 <tr class="memdesc:a270524c4ed441024755f116b8c47e0b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the answer to an outgoing message; false when there is no such message.  <br /></td></tr>
 <tr class="separator:a270524c4ed441024755f116b8c47e0b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca8e5be2eb5239441cebcf7ae936504f" id="r_aca8e5be2eb5239441cebcf7ae936504f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#aca8e5be2eb5239441cebcf7ae936504f">removePeer</a> (const std::string &amp;peer)</td></tr>
+<tr class="memitem:aca8e5be2eb5239441cebcf7ae936504f" id="r_aca8e5be2eb5239441cebcf7ae936504f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#aca8e5be2eb5239441cebcf7ae936504f">removePeer</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;peer)</td></tr>
 <tr class="memdesc:aca8e5be2eb5239441cebcf7ae936504f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the messages of a conversation.  <br /></td></tr>
 <tr class="separator:aca8e5be2eb5239441cebcf7ae936504f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a7b396ff27e57b0b9047e5f76d19d5635" id="r_a7b396ff27e57b0b9047e5f76d19d5635"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a7b396ff27e57b0b9047e5f76d19d5635">samePeer</a> (const std::string &amp;a, const std::string &amp;b)</td></tr>
+<tr class="memitem:a7b396ff27e57b0b9047e5f76d19d5635" id="r_a7b396ff27e57b0b9047e5f76d19d5635"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a7b396ff27e57b0b9047e5f76d19d5635">samePeer</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">a</a>, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">b</a>)</td></tr>
 <tr class="memdesc:a7b396ff27e57b0b9047e5f76d19d5635"><td class="mdescLeft">&#160;</td><td class="mdescRight">Names are compared without case.  <br /></td></tr>
 <tr class="separator:a7b396ff27e57b0b9047e5f76d19d5635"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-types" name="pro-types"></a>
 Protected Types</h2></td></tr>
-<tr class="memitem:a63216241469c1a07cea773e359c04a5d" id="r_a63216241469c1a07cea773e359c04a5d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> = std::function&lt; bool(<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> &amp;)&gt;</td></tr>
+<tr class="memitem:a63216241469c1a07cea773e359c04a5d" id="r_a63216241469c1a07cea773e359c04a5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> = std::function&lt; <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> &amp;)&gt;</td></tr>
 <tr class="memdesc:a63216241469c1a07cea773e359c04a5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes a message (false removes it)  <br /></td></tr>
 <tr class="separator:a63216241469c1a07cea773e359c04a5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a4882126db3decbd99495c134ae138714" id="r_a4882126db3decbd99495c134ae138714"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a4882126db3decbd99495c134ae138714">rewrite</a> (const <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> &amp;edit, const <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> *extra)=0</td></tr>
+<tr class="memitem:a4882126db3decbd99495c134ae138714" id="r_a4882126db3decbd99495c134ae138714"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a4882126db3decbd99495c134ae138714">rewrite</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> &amp;edit, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> *<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">extra</a>)=0</td></tr>
 <tr class="memdesc:a4882126db3decbd99495c134ae138714"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies edit to each message and appends extra (when given); false when it cannot be written.  <br /></td></tr>
 <tr class="separator:a4882126db3decbd99495c134ae138714"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:a6d577e7a3b2a96d6862bc02696df040d" id="r_a6d577e7a3b2a96d6862bc02696df040d"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a6d577e7a3b2a96d6862bc02696df040d">maxPerPeer_</a></td></tr>
+<tr class="memitem:a6d577e7a3b2a96d6862bc02696df040d" id="r_a6d577e7a3b2a96d6862bc02696df040d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a6d577e7a3b2a96d6862bc02696df040d">maxPerPeer_</a></td></tr>
 <tr class="separator:a6d577e7a3b2a96d6862bc02696df040d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9e83a522cd0d6b21c7c0045f85147288" id="r_a9e83a522cd0d6b21c7c0045f85147288"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a9e83a522cd0d6b21c7c0045f85147288">maxPeers_</a></td></tr>
+<tr class="memitem:a9e83a522cd0d6b21c7c0045f85147288" id="r_a9e83a522cd0d6b21c7c0045f85147288"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#a9e83a522cd0d6b21c7c0045f85147288">maxPeers_</a></td></tr>
 <tr class="separator:a9e83a522cd0d6b21c7c0045f85147288"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae619dbb59074118e467be9fd291df2df" id="r_ae619dbb59074118e467be9fd291df2df"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#ae619dbb59074118e467be9fd291df2df">lastId_</a> = 0</td></tr>
+<tr class="memitem:ae619dbb59074118e467be9fd291df2df" id="r_ae619dbb59074118e467be9fd291df2df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipMessageHistory.html#ae619dbb59074118e467be9fd291df2df">lastId_</a> = 0</td></tr>
 <tr class="separator:ae619dbb59074118e467be9fd291df2df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -187,7 +187,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">tinysip::SipMessageHistory::Editor</a> =  std::function&lt;bool(<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a>&amp;)&gt;</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">using</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">tinysip::SipMessageHistory::Editor</a> =  std::function&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a>&amp;)&gt;</td>
         </tr>
       </table>
   </td>
@@ -210,7 +210,7 @@ Protected Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">tinysip::SipMessageHistory::Visitor</a> =  std::function&lt;bool(const <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a>&amp;)&gt;</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">using</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">tinysip::SipMessageHistory::Visitor</a> =  std::function&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>(<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a>&amp;)&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -234,13 +234,13 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="memname">tinysip::SipMessageHistory::SipMessageHistory </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td>
           <td class="paramname"><em>maxPerPeer</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td>
           <td class="paramname"><em>maxPeers</em>&#160;</td>
         </tr>
         <tr>
@@ -271,7 +271,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t tinysip::SipMessageHistory::add </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipMessageHistory::add </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a>&#160;</td>
           <td class="paramname"><em>m</em></td><td>)</td>
@@ -292,6 +292,8 @@ Protected Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="classtinysip_1_1SipMessageHistory.html#ae989911193112e26148201034dff1958">forEach()</a>, <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4882126db3decbd99495c134ae138714">rewrite()</a>, and <a class="el" href="SipMessageHistory_8h_source.html#l00118">samePeer()</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="LogPage_8h_source.html#l00036">tinysip::LogPage&lt; RGB_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>, and <a class="el" href="PhonePage_8h_source.html#l00043">tinysip::PhonePage&lt; RGB_T &gt;::begin()</a>.</p>
+
 </div>
 </div>
 <a id="ae989911193112e26148201034dff1958" name="ae989911193112e26148201034dff1958"></a>
@@ -304,9 +306,9 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool tinysip::SipMessageHistory::forEach </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageHistory::forEach </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a4d1ef26bb8a0f3089f2636ba0b7d00dc">Visitor</a> &amp;&#160;</td>
           <td class="paramname"><em>visit</em></td><td>)</td>
           <td></td>
         </tr>
@@ -336,9 +338,9 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::SipMessageHistory::removePeer </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageHistory::removePeer </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>peer</em></td><td>)</td>
           <td></td>
         </tr>
@@ -368,15 +370,15 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool tinysip::SipMessageHistory::rewrite </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">virtual</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageHistory::rewrite </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="classtinysip_1_1SipMessageHistory.html#a63216241469c1a07cea773e359c04a5d">Editor</a> &amp;&#160;</td>
           <td class="paramname"><em>edit</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> <a class="el" href="structtinysip_1_1SipChatMessage.html">SipChatMessage</a> *&#160;</td>
           <td class="paramname"><em>extra</em>&#160;</td>
         </tr>
         <tr>
@@ -410,15 +412,15 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool tinysip::SipMessageHistory::samePeer </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">static</a> <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageHistory::samePeer </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>a</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::string &amp;&#160;</td>
           <td class="paramname"><em>b</em>&#160;</td>
         </tr>
         <tr>
@@ -452,15 +454,15 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool tinysip::SipMessageHistory::setCode </td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipMessageHistory::setCode </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td>
           <td class="paramname"><em>id</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">int</a>&#160;</td>
           <td class="paramname"><em>code</em>&#160;</td>
         </tr>
         <tr>
@@ -497,7 +499,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t tinysip::SipMessageHistory::lastId_ = 0</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipMessageHistory::lastId_ = 0</td>
         </tr>
       </table>
   </td>
@@ -521,7 +523,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t tinysip::SipMessageHistory::maxPeers_</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipMessageHistory::maxPeers_</td>
         </tr>
       </table>
   </td>
@@ -545,7 +547,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t tinysip::SipMessageHistory::maxPerPeer_</td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> tinysip::SipMessageHistory::maxPerPeer_</td>
         </tr>
       </table>
   </td>
