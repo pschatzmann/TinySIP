@@ -134,13 +134,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af524bdde841d7e5c61b5efb38e218d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the storage and reads the settings and the accounts.  <br /></td></tr>
 <tr class="separator:af524bdde841d7e5c61b5efb38e218d63"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac10c630f75a21f25d7f3a94e4d4cb31a" id="r_ac10c630f75a21f25d7f3a94e4d4cb31a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#ac10c630f75a21f25d7f3a94e4d4cb31a">saveChanges</a> ()</td></tr>
-<tr class="memdesc:ac10c630f75a21f25d7f3a94e4d4cb31a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves what changed since the last save: the switches when they change, the accounts when they change (also the ones of self-registration), and the registrations when one comes, leaves or expires.  <br /></td></tr>
+<tr class="memdesc:ac10c630f75a21f25d7f3a94e4d4cb31a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves what changed since the last save: the settings when they change, the accounts when they change (also the ones of self-registration), and the registrations when one comes, leaves or expires.  <br /></td></tr>
 <tr class="separator:ac10c630f75a21f25d7f3a94e4d4cb31a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2e5c505415458c685c31c33ea8c22fc4" id="r_a2e5c505415458c685c31c33ea8c22fc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#a2e5c505415458c685c31c33ea8c22fc4">isOpen</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:a2e5c505415458c685c31c33ea8c22fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the storage is open.  <br /></td></tr>
 <tr class="separator:a2e5c505415458c685c31c33ea8c22fc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88d9cd7b5ee4065eb7c54872281ebcfb" id="r_a88d9cd7b5ee4065eb7c54872281ebcfb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#a88d9cd7b5ee4065eb7c54872281ebcfb">saveSettings</a> ()</td></tr>
-<tr class="memdesc:a88d9cd7b5ee4065eb7c54872281ebcfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the settings file (the switches authRequired and selfRegistration)  <br /></td></tr>
+<tr class="memdesc:a88d9cd7b5ee4065eb7c54872281ebcfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the settings file (<a class="el" href="classtinysip_1_1SipServer.html#a44b797cf7a8275f27039df091c1b72b5" title="Writes the settings: the switches, the trunk, the extensions and the file of the recording,...">SipServer::saveSettings()</a>: the switches, the trunk, the extensions and the file of the recording)  <br /></td></tr>
 <tr class="separator:a88d9cd7b5ee4065eb7c54872281ebcfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1e9afa06cb86d84acfa6fd44a4499a2a" id="r_a1e9afa06cb86d84acfa6fd44a4499a2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#a1e9afa06cb86d84acfa6fd44a4499a2a">saveAccounts</a> ()</td></tr>
 <tr class="memdesc:a1e9afa06cb86d84acfa6fd44a4499a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the users file (the digests of the passwords, not the passwords)  <br /></td></tr>
@@ -179,10 +179,8 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:ad2d30864fc405a92aa6ea9424eeddee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84b992f19d17689d01219ed5777e55ff" id="r_a84b992f19d17689d01219ed5777e55ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#a84b992f19d17689d01219ed5777e55ff">storageOpen_</a> = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td></tr>
 <tr class="separator:a84b992f19d17689d01219ed5777e55ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae89e58b0260dc610337490ac26dfcfcc" id="r_ae89e58b0260dc610337490ac26dfcfcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#ae89e58b0260dc610337490ac26dfcfcc">savedAuthRequired_</a> = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td></tr>
-<tr class="separator:ae89e58b0260dc610337490ac26dfcfcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa75ddea64f7603de991361de8ee57ef4" id="r_aa75ddea64f7603de991361de8ee57ef4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#aa75ddea64f7603de991361de8ee57ef4">savedSelfRegistration_</a> = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td></tr>
-<tr class="separator:aa75ddea64f7603de991361de8ee57ef4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafebe38f509a6a5caa25065eda6e9e62" id="r_aafebe38f509a6a5caa25065eda6e9e62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#aafebe38f509a6a5caa25065eda6e9e62">savedSettingsVersion_</a> = 0</td></tr>
+<tr class="separator:aafebe38f509a6a5caa25065eda6e9e62"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2668d2a6929b5fe9e6d91228c5866928" id="r_a2668d2a6929b5fe9e6d91228c5866928"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#a2668d2a6929b5fe9e6d91228c5866928">savedUserVersion_</a> = 0</td></tr>
 <tr class="separator:a2668d2a6929b5fe9e6d91228c5866928"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab3380412ff2de35468aacc76c65258cb" id="r_ab3380412ff2de35468aacc76c65258cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1SipServerFiles.html#ab3380412ff2de35468aacc76c65258cb">savedRegistrationVersion_</a> = 0</td></tr>
@@ -193,7 +191,7 @@ Protected Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The settings, the accounts, the registrations and the stored text messages of a <a class="el" href="classtinysip_1_1SipServer.html" title="SIP registrar and proxy (RFC 3261).">SipServer</a> in the files of a <a class="el" href="classtinysip_1_1SipStorage.html" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage or any file sys...">SipStorage</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00044">44</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00045">45</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a60f54cc27e291e09f8f493ad455e32bd" name="a60f54cc27e291e09f8f493ad455e32bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a60f54cc27e291e09f8f493ad455e32bd">&#9670;&#160;</a></span>SipServerFiles() <span class="overload">[1/2]</span></h2>
@@ -221,7 +219,7 @@ Protected Attributes</h2></td></tr>
 
 <p>The files of server: the storage is set with <a class="el" href="classtinysip_1_1SipServerFiles.html#a68ccbb0d8601f6c70e919bb5d21f9b3c" title="Where the files are kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage....">setStorage()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00052">52</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00053">53</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -261,7 +259,7 @@ Protected Attributes</h2></td></tr>
 
 <p>The files of server in storage. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00054">54</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00055">55</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -303,9 +301,9 @@ Protected Attributes</h2></td></tr>
 <p>Opens the storage and reads the settings and the accounts. </p>
 <p>Without a users file, the accounts come from defaultUsers (a JSON document, see <a class="el" href="classtinysip_1_1SipServer.html#a861169cd3f9ce9eceb55eba22e40e04e" title="Adds the accounts of a document written by saveUsers(): {&quot;realm&quot;, &quot;users&quot;:[{&quot;name&quot;,...">SipServer::loadUsers</a>) and that document is written. The stored text messages are given to the server. Call once, after the server began; a storage on the network needs the Wi-Fi. False when the storage is not available. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00064">64</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00065">65</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00631">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00252">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00260">tinysip::SipServer::isSelfRegistration()</a>, <a class="el" href="SipServer_8h_source.html#l00295">tinysip::SipServer::loadUsers()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00118">saveAccounts()</a>, <a class="el" href="SipServer_8h_source.html#l01781">tinysip::SipServer::setMessageStore()</a>, and <a class="el" href="SipServer_8h_source.html#l00634">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00728">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00302">tinysip::SipServer::loadUsers()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00116">saveAccounts()</a>, <a class="el" href="SipServer_8h_source.html#l01913">tinysip::SipServer::setMessageStore()</a>, <a class="el" href="SipServer_8h_source.html#l00536">tinysip::SipServer::settingsVersionNumber()</a>, and <a class="el" href="SipServer_8h_source.html#l00731">tinysip::SipServer::userVersionNumber()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00391">tinysip::SipServerGUI&lt; RGB_T &gt;::loadStorage()</a>.</p>
 
@@ -336,7 +334,7 @@ Protected Attributes</h2></td></tr>
 
 <p>True when the storage is open. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00108">108</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00106">106</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -363,7 +361,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00163">163</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00160">160</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -390,7 +388,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00139">139</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00136">136</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -428,7 +426,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00150">150</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00147">147</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -457,11 +455,11 @@ Protected Attributes</h2></td></tr>
 
 <p>Writes the users file (the digests of the passwords, not the passwords) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00118">118</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00116">116</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00269">tinysip::SipServer::saveUsers()</a>, and <a class="el" href="SipServer_8h_source.html#l00634">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00276">tinysip::SipServer::saveUsers()</a>, and <a class="el" href="SipServer_8h_source.html#l00731">tinysip::SipServer::userVersionNumber()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00064">begin()</a>, and <a class="el" href="SipServerFiles_8h_source.html#l00099">saveChanges()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00065">begin()</a>, and <a class="el" href="SipServerFiles_8h_source.html#l00099">saveChanges()</a>.</p>
 
 </div>
 </div>
@@ -488,12 +486,12 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Saves what changed since the last save: the switches when they change, the accounts when they change (also the ones of self-registration), and the registrations when one comes, leaves or expires. </p>
+<p>Saves what changed since the last save: the settings when they change, the accounts when they change (also the ones of self-registration), and the registrations when one comes, leaves or expires. </p>
 <p>The stored text messages are written by their store each time they change. Call from loop(). </p>
 
 <p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00099">99</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00631">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServer_8h_source.html#l00252">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00260">tinysip::SipServer::isSelfRegistration()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00118">saveAccounts()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00124">saveRegistrations()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00111">saveSettings()</a>, and <a class="el" href="SipServer_8h_source.html#l00634">tinysip::SipServer::userVersionNumber()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00728">tinysip::SipServer::directoryVersionNumber()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00116">saveAccounts()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00122">saveRegistrations()</a>, <a class="el" href="SipServerFiles_8h_source.html#l00110">saveSettings()</a>, <a class="el" href="SipServer_8h_source.html#l00536">tinysip::SipServer::settingsVersionNumber()</a>, and <a class="el" href="SipServer_8h_source.html#l00731">tinysip::SipServer::userVersionNumber()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00394">tinysip::SipServerGUI&lt; RGB_T &gt;::saveChanges()</a>.</p>
 
@@ -524,9 +522,9 @@ Protected Attributes</h2></td></tr>
 
 <p>Writes the registrations file (for reference: it is not read at start) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00124">124</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00122">122</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00631">tinysip::SipServer::directoryVersionNumber()</a>, and <a class="el" href="SipServer_8h_source.html#l00418">tinysip::SipServer::saveBindings()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00728">tinysip::SipServer::directoryVersionNumber()</a>, and <a class="el" href="SipServer_8h_source.html#l00425">tinysip::SipServer::saveBindings()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00099">saveChanges()</a>.</p>
 
@@ -555,11 +553,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Writes the settings file (the switches authRequired and selfRegistration) </p>
+<p>Writes the settings file (<a class="el" href="classtinysip_1_1SipServer.html#a44b797cf7a8275f27039df091c1b72b5" title="Writes the settings: the switches, the trunk, the extensions and the file of the recording,...">SipServer::saveSettings()</a>: the switches, the trunk, the extensions and the file of the recording) </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00111">111</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00110">110</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00252">tinysip::SipServer::isAuthRequired()</a>, <a class="el" href="SipServer_8h_source.html#l00260">tinysip::SipServer::isSelfRegistration()</a>, and <a class="el" href="SipServer_8h_source.html#l00440">tinysip::SipServer::saveSettings()</a>.</p>
+<p class="reference">References <a class="el" href="SipServer_8h_source.html#l00451">tinysip::SipServer::saveSettings()</a>, and <a class="el" href="SipServer_8h_source.html#l00536">tinysip::SipServer::settingsVersionNumber()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerFiles_8h_source.html#l00099">saveChanges()</a>.</p>
 
@@ -592,7 +590,7 @@ Protected Attributes</h2></td></tr>
 <p>Where the files are kept: <a class="el" href="classtinysip_1_1SipSDMMCStorage.html" title="SipStorage on the SD card of the SD_MMC interface.">SipSDMMCStorage</a>, <a class="el" href="classtinysip_1_1SipSDStorage.html" title="SipStorage on an SD card on SPI.">SipSDStorage</a>, <a class="el" href="classtinysip_1_1SipSMBStorage.html" title="SipStorage on a share of a SMB server (TinySMB&#39;s SMBClient)">SipSMBStorage</a>, <a class="el" href="classtinysip_1_1SipFTPStorage.html" title="SipStorage on a FTP server (TinyFTP&#39;s FTPClient)">SipFTPStorage</a>... There is no default: without a storage nothing is saved. </p>
 <p>Call before <a class="el" href="classtinysip_1_1SipServerFiles.html#af524bdde841d7e5c61b5efb38e218d63" title="Opens the storage and reads the settings and the accounts.">begin()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00058">58</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00059">59</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SipServerGUI_8h_source.html#l00386">tinysip::SipServerGUI&lt; RGB_T &gt;::setStorage()</a>.</p>
 
@@ -632,7 +630,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00157">157</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00154">154</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -657,7 +655,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00137">137</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00134">134</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -681,7 +679,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00049">49</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00050">50</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -705,31 +703,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00048">48</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
-
-</div>
-</div>
-<a id="ae89e58b0260dc610337490ac26dfcfcc" name="ae89e58b0260dc610337490ac26dfcfcc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae89e58b0260dc610337490ac26dfcfcc">&#9670;&#160;</a></span>savedAuthRequired_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipServerFiles::savedAuthRequired_ = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00133">133</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00049">49</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -753,12 +727,12 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00136">136</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00133">133</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
-<a id="aa75ddea64f7603de991361de8ee57ef4" name="aa75ddea64f7603de991361de8ee57ef4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa75ddea64f7603de991361de8ee57ef4">&#9670;&#160;</a></span>savedSelfRegistration_</h2>
+<a id="aafebe38f509a6a5caa25065eda6e9e62" name="aafebe38f509a6a5caa25065eda6e9e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafebe38f509a6a5caa25065eda6e9e62">&#9670;&#160;</a></span>savedSettingsVersion_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -767,7 +741,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">bool</a> tinysip::SipServerFiles::savedSelfRegistration_ = <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">false</a></td>
+          <td class="memname"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">uint32_t</a> tinysip::SipServerFiles::savedSettingsVersion_ = 0</td>
         </tr>
       </table>
   </td>
@@ -777,7 +751,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00134">134</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00131">131</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -801,7 +775,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00135">135</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00132">132</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -825,7 +799,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00130">130</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00128">128</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -849,7 +823,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00046">46</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00047">47</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -873,7 +847,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00131">131</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00129">129</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -897,7 +871,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00132">132</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00130">130</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>
@@ -921,7 +895,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00047">47</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SipServerFiles_8h_source.html#l00048">48</a> of file <a class="el" href="SipServerFiles_8h_source.html">SipServerFiles.h</a>.</p>
 
 </div>
 </div>

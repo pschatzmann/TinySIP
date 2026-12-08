@@ -160,7 +160,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a1394182fbd92e5cc23b7b56406bd40a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread counts of each conversation (by name): given to the telephone when the screen goes.  <br /></td></tr>
 <tr class="separator:a1394182fbd92e5cc23b7b56406bd40a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05871e17024a16330173a570967bee5f" id="r_a05871e17024a16330173a570967bee5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a05871e17024a16330173a570967bee5f">addUnread</a> (<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::vector&lt; std::pair&lt; std::string, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> &gt; &gt; &amp;<a class="el" href="classtinysip_1_1MessagesPage.html#a362b58ee5d2a62e348a17eb0c469a77a">unread</a>)</td></tr>
-<tr class="memdesc:a05871e17024a16330173a570967bee5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the messages that came in while no screen counted them (see <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a>)  <br /></td></tr>
+<tr class="memdesc:a05871e17024a16330173a570967bee5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds unread messages that the history does not mark (the ones of <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a> are in the history: <a class="el" href="classtinysip_1_1MessagesPage.html#a328c43e3f49d4dec6f595ebc6987f76f" title="Where the messages are kept (default: in RAM).">setHistory()</a> counts them)  <br /></td></tr>
 <tr class="separator:a05871e17024a16330173a570967bee5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41d80ebaf789aa2b94d4c48db1b62575" id="r_a41d80ebaf789aa2b94d4c48db1b62575"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1MessagesPage.html#a41d80ebaf789aa2b94d4c48db1b62575">shown</a> ()</td></tr>
 <tr class="memdesc:a41d80ebaf789aa2b94d4c48db1b62575"><td class="mdescLeft">&#160;</td><td class="mdescRight">The page is shown: the open conversation is read.  <br /></td></tr>
@@ -249,7 +249,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Creates the page on the telephone's context. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00065">65</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00066">66</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -280,11 +280,11 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 </table>
 </div><div class="memdoc">
 
-<p>Adds the messages that came in while no screen counted them (see <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a>) </p>
+<p>Adds unread messages that the history does not mark (the ones of <a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">Telephone::takeUnread()</a> are in the history: <a class="el" href="classtinysip_1_1MessagesPage.html#a328c43e3f49d4dec6f595ebc6987f76f" title="Where the messages are kept (default: in RAM).">setHistory()</a> counts them) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00260">260</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00263">263</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00118">tinysip::SipMessageHistory::samePeer()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00244">tinysip::MessagesPage&lt; RGB_T &gt;::unread()</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00171">tinysip::SipMessageHistory::samePeer()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00246">tinysip::MessagesPage&lt; RGB_T &gt;::unread()</a>.</p>
 
 </div>
 </div>
@@ -316,9 +316,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Builds the page in pages. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00075">75</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00076">76</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00061">tinysip::SipMessageHistory::add()</a>, <a class="el" href="SipMessageHistory_8h_source.html#l00182">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00185">tinysip::MessagesPage&lt; RGB_T &gt;::compose()</a>, <a class="el" href="MessagesPage_8h_source.html#l00177">tinysip::MessagesPage&lt; RGB_T &gt;::open()</a>, <a class="el" href="MessagesPage_8h_source.html#l00206">tinysip::MessagesPage&lt; RGB_T &gt;::send()</a>, <a class="el" href="MessagesPage_8h_source.html#l00195">tinysip::MessagesPage&lt; RGB_T &gt;::showList()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00113">tinysip::SipMessageHistory::add()</a>, <a class="el" href="SipMessageHistory_8h_source.html#l00241">tinysip::SipFileMessageHistory&lt; FS_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00187">tinysip::MessagesPage&lt; RGB_T &gt;::compose()</a>, <a class="el" href="MessagesPage_8h_source.html#l00179">tinysip::MessagesPage&lt; RGB_T &gt;::open()</a>, <a class="el" href="MessagesPage_8h_source.html#l00208">tinysip::MessagesPage&lt; RGB_T &gt;::send()</a>, <a class="el" href="MessagesPage_8h_source.html#l00197">tinysip::MessagesPage&lt; RGB_T &gt;::showList()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
 
 </div>
 </div>
@@ -349,9 +349,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Starts a new conversation: the To field instead of the name. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00185">185</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00187">187</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00076">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -382,7 +382,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The rows of the list, in the order the conversations were started. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00279">279</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00282">282</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -413,7 +413,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Hides the on-screen keyboard (when another page is shown) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00285">285</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00288">288</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -444,7 +444,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>True while one conversation (or a new one) is shown instead of the list. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00276">276</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00279">279</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -476,9 +476,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Opens the conversation of row i of the list. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00177">177</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00179">179</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00076">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -509,7 +509,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The messages of the open conversation (empty with the list); the others are in the history. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00282">282</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00285">285</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -551,9 +551,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>A message came in: added to the conversation with its sender (a new one on top of the list) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00138">138</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00139">139</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00171">tinysip::SipMessageHistory::samePeer()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
 
 </div>
 </div>
@@ -595,9 +595,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The answer to a message sent to target: the oldest of its messages that is still sending. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00149">149</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00151">151</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00098">tinysip::SipMessageHistory::setCode()</a>.</p>
+<p class="reference">References <a class="el" href="SipMessageHistory_8h_source.html#l00151">tinysip::SipMessageHistory::setCode()</a>.</p>
 
 </div>
 </div>
@@ -628,9 +628,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Sends the text to the open conversation (or to the address of To); false when there is no address or no text, or the client refused it (the message is then listed as Not sent) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00206">206</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00208">208</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00076">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -663,7 +663,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 <p>Where the messages are kept (default: in RAM). </p>
 <p>The list is read from it again. The history must live as long as the page. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00069">69</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00070">70</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -695,7 +695,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Sets the text of the message being written (used by the screenshot driver) </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00239">239</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00241">241</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -726,9 +726,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Back to the list of conversations. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00195">195</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00197">197</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00076">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -759,7 +759,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The page is shown: the open conversation is read. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00270">270</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00273">273</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -791,7 +791,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Call from update(): the text field follows the keyboard, the times in the list are updated. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00291">291</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00294">294</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="MessagesPage_8h_source.html#l00044">tinysip::MessagesPage&lt; RGB_T &gt;::view</a>.</p>
 
@@ -824,9 +824,9 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Messages not read yet, in all conversations. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00244">244</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00246">246</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00260">tinysip::MessagesPage&lt; RGB_T &gt;::addUnread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00263">tinysip::MessagesPage&lt; RGB_T &gt;::addUnread()</a>.</p>
 
 </div>
 </div>
@@ -857,7 +857,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>The unread counts of each conversation (by name): given to the telephone when the screen goes. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00251">251</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00253">253</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -889,7 +889,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p>Opens the conversation with target (e.g. a contact), a new one when there is none. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00167">167</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00169">169</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
 </div>
 </div>
@@ -964,7 +964,7 @@ template&lt;<a class="el" href="classtinysip_1_1SipFileMessageHistory.html">type
 
 <p class="definition">Definition at line <a class="el" href="MessagesPage_8h_source.html#l00044">44</a> of file <a class="el" href="MessagesPage_8h_source.html">MessagesPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00075">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00138">tinysip::MessagesPage&lt; RGB_T &gt;::received()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00291">tinysip::MessagesPage&lt; RGB_T &gt;::tick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessagesPage_8h_source.html#l00076">tinysip::MessagesPage&lt; RGB_T &gt;::begin()</a>, <a class="el" href="MessagesPage_8h_source.html#l00139">tinysip::MessagesPage&lt; RGB_T &gt;::received()</a>, and <a class="el" href="MessagesPage_8h_source.html#l00294">tinysip::MessagesPage&lt; RGB_T &gt;::tick()</a>.</p>
 
 </div>
 </div>

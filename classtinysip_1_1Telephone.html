@@ -233,7 +233,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac105bd25b8e5657703a6096290dc91c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The messages sent that have no answer yet: the id in the history and the address.  <br /></td></tr>
 <tr class="separator:ac105bd25b8e5657703a6096290dc91c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4435f9f2aba2e33db9e55cf4d65072f4" id="r_a4435f9f2aba2e33db9e55cf4d65072f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a> std::vector&lt; std::pair&lt; std::string, <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a4435f9f2aba2e33db9e55cf4d65072f4">unreadMessages</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
-<tr class="memdesc:a4435f9f2aba2e33db9e55cf4d65072f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>)  <br /></td></tr>
+<tr class="memdesc:a4435f9f2aba2e33db9e55cf4d65072f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>).  <br /></td></tr>
 <tr class="separator:a4435f9f2aba2e33db9e55cf4d65072f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a58470e651548743d990a25147e1e5414" id="r_a58470e651548743d990a25147e1e5414"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinysip_1_1SipFileMessageHistory.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinysip_1_1Telephone.html#a58470e651548743d990a25147e1e5414">unreadCount</a> () <a class="el" href="classtinysip_1_1SipFileMessageHistory.html">const</a></td></tr>
 <tr class="memdesc:a58470e651548743d990a25147e1e5414"><td class="mdescLeft">&#160;</td><td class="mdescRight">All the unread messages (also the ones a view counts while it is attached: see <a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>)  <br /></td></tr>
@@ -468,7 +468,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00252">252</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00069">tinysip::PhoneConfig::contactsOnly</a>, <a class="el" href="SipContacts_8h_source.html#l00386">tinysip::ContactList::isKnownCaller()</a>, <a class="el" href="SipStorage_8h_source.html#l00166">tinysip::SipStorage::needsNetwork()</a>, <a class="el" href="SipClient_8h_source.html#l00181">tinysip::SipClient::onCallState()</a>, <a class="el" href="SipClient_8h_source.html#l00449">tinysip::SipClient::onDirectory()</a>, <a class="el" href="SipClient_8h_source.html#l00453">tinysip::SipClient::onDirectoryUnsupported()</a>, <a class="el" href="SipClient_8h_source.html#l00183">tinysip::SipClient::onMessage()</a>, <a class="el" href="SipClient_8h_source.html#l00185">tinysip::SipClient::onMessageResult()</a>, <a class="el" href="SipClient_8h_source.html#l00476">tinysip::SipClient::onPresence()</a>, <a class="el" href="SipClient_8h_source.html#l00228">tinysip::SipClient::onRegistration()</a>, <a class="el" href="Telephone_8h_source.html#l00579">setContactsEditable()</a>, and <a class="el" href="SipClient_8h_source.html#l00226">tinysip::SipClient::setIncomingFilter()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00069">tinysip::PhoneConfig::contactsOnly</a>, <a class="el" href="SipContacts_8h_source.html#l00386">tinysip::ContactList::isKnownCaller()</a>, <a class="el" href="SipStorage_8h_source.html#l00166">tinysip::SipStorage::needsNetwork()</a>, <a class="el" href="SipClient_8h_source.html#l00194">tinysip::SipClient::onCallState()</a>, <a class="el" href="SipClient_8h_source.html#l00462">tinysip::SipClient::onDirectory()</a>, <a class="el" href="SipClient_8h_source.html#l00466">tinysip::SipClient::onDirectoryUnsupported()</a>, <a class="el" href="SipClient_8h_source.html#l00196">tinysip::SipClient::onMessage()</a>, <a class="el" href="SipClient_8h_source.html#l00198">tinysip::SipClient::onMessageResult()</a>, <a class="el" href="SipClient_8h_source.html#l00489">tinysip::SipClient::onPresence()</a>, <a class="el" href="SipClient_8h_source.html#l00241">tinysip::SipClient::onRegistration()</a>, <a class="el" href="Telephone_8h_source.html#l00579">setContactsEditable()</a>, and <a class="el" href="SipClient_8h_source.html#l00239">tinysip::SipClient::setIncomingFilter()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00215">tinysip::TelephoneGUI&lt; RGB_T &gt;::begin()</a>.</p>
 
@@ -716,7 +716,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00555">555</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00315">tinysip::ContactList::dropNonManual()</a>, and <a class="el" href="SipClient_8h_source.html#l00468">tinysip::SipClient::refreshDirectory()</a>.</p>
+<p class="reference">References <a class="el" href="SipContacts_8h_source.html#l00315">tinysip::ContactList::dropNonManual()</a>, and <a class="el" href="SipClient_8h_source.html#l00481">tinysip::SipClient::refreshDirectory()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TelephoneGUI_8h_source.html#l00121">tinysip::TelephoneGUI&lt; RGB_T &gt;::TelephoneGUI()</a>.</p>
 
@@ -1312,7 +1312,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00313">313</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00400">tinysip::SipClient::hasServerAnswered()</a>, <a class="el" href="SipClient_8h_source.html#l00421">tinysip::SipClient::loop()</a>, and <a class="el" href="SipContacts_8h_source.html#l00409">tinysip::ContactList::takeChanged()</a>.</p>
+<p class="reference">References <a class="el" href="SipClient_8h_source.html#l00413">tinysip::SipClient::hasServerAnswered()</a>, <a class="el" href="SipClient_8h_source.html#l00434">tinysip::SipClient::loop()</a>, and <a class="el" href="SipContacts_8h_source.html#l00409">tinysip::ContactList::takeChanged()</a>.</p>
 
 </div>
 </div>
@@ -1766,7 +1766,7 @@ Static Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00579">579</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
-<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00160">tinysip::TelephoneListener::contactsModeChanged()</a>, and <a class="el" href="SipClient_8h_source.html#l00459">tinysip::SipClient::subscribeDirectory()</a>.</p>
+<p class="reference">References <a class="el" href="Telephone_8h_source.html#l00160">tinysip::TelephoneListener::contactsModeChanged()</a>, and <a class="el" href="SipClient_8h_source.html#l00472">tinysip::SipClient::subscribeDirectory()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="Telephone_8h_source.html#l00252">begin()</a>, <a class="el" href="TelephoneGUI_8h_source.html#l00356">tinysip::TelephoneGUI&lt; RGB_T &gt;::setContactsEditable()</a>, and <a class="el" href="Telephone_8h_source.html#l00592">setDirectMode()</a>.</p>
 
@@ -2260,7 +2260,8 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>) </p>
+<p>The unread messages of each conversation (by the other side's name), while no view counts them: a view takes them when it is attached (<a class="el" href="classtinysip_1_1Telephone.html#a3d9d9da9c8c5399fc448117b95aad65e" title="The counts of unread messages, which the view counts from now on.">takeUnread()</a>) and gives its counts back when it goes (<a class="el" href="classtinysip_1_1Telephone.html#a821dcd2977dd6fc4fa260d38bd40cf77" title="The unread counts of a view that is detached: the telephone counts on.">setUnread()</a>). </p>
+<p>They are marked in the history too, so a file history has them after a restart. </p>
 
 <p class="definition">Definition at line <a class="el" href="Telephone_8h_source.html#l00754">754</a> of file <a class="el" href="Telephone_8h_source.html">Telephone.h</a>.</p>
 
