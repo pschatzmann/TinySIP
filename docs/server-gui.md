@@ -81,18 +81,24 @@ App<RGB565> app(board, guiTheme<RGB565>());  // board: the include of boards/
 WiFiUDP udp;
 SipServer server;
 SipServerGUI<RGB565> gui(server);
+SipSDMMCStorage storage;  // TinySIP/storage/SipSDMMCStorage.h: where the data is kept
 
 void setup() {
   app.begin();
   server.begin(udp, 5060, "192.168.1.10");
-  server.loadUsers(USERS_JSON, sizeof(USERS_JSON) - 1);   // see json-storage.md
+  gui.setStorage(storage);
+  gui.loadStorage(USERS_JSON, sizeof(USERS_JSON) - 1);   // the settings and accounts (SipServerFiles)
   gui.begin(app.screen(), Bounds(0, 0, app.width(), app.height()));
 }
 void loop() {
   server.loop();
+  gui.update(millis());  // also saves what changed
   app.update();
 }
 ```
+
+The data is kept in the storage (see [Storage of the files](storage.md)); without one nothing is
+saved.
 
 The example starts with no accounts (`USERS_JSON` is an empty list).
 

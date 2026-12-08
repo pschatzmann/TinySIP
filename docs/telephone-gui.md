@@ -173,8 +173,10 @@ The settings are saved as JSON,
 time they are applied (the screen saves them through `phone.saveConfig(print)`). At the next start
 `phone.loadConfig(text, length)` shows them again, and the client starts at once when the user and
 the password are present (`phone.loadConfig` itself does not start the client). The example keeps the
-file `/config.json` on the board's SD card (SD_MMC, ESP32), or in the SD_MMC directory of the emulator
-on the desktop (the working directory unless `LITTLEFS_ROOT` is set). The text messages are kept next
+file `/config.json` in the storage it assigns with `telephone.setStorage()`: the board's SD card
+(`SipSDMMCStorage`), or the SD_MMC directory of the emulator on the desktop (the working directory unless
+`SD_MMC_ROOT` is set). An SD card on SPI, a Windows share or a FTP server work too (see
+[Storage of the files](storage.md)); without a storage nothing is saved. The text messages are kept next
 to it in `/messages.json` (see [Text messages on the telephone screen](text-messages-gui.md#limits)).
 **The password is stored as plain text** in that file, so anyone with access to the board's storage
 can read it. Passwords longer than 63 bytes are not loaded (`TINYSIP_JSON_TEXT_MAX`).
@@ -235,8 +237,7 @@ While the contacts are editable:
   "number":"bob-mobile"}]}]}` (`numbers` only when the name is not dialed), after
   Add, Edit or Delete, through `phone.saveContacts(print)`. At the
   next start `phone.loadContacts(text, length)` adds them again. The example keeps the file
-  `/contacts.json` on the board's SD card (SD_MMC, ESP32), or in the SD_MMC directory of the emulator
-  on the desktop.
+  `/contacts.json` in the storage, next to `/config.json`.
   The server's users and the phones found on the network are listed with them, as described in
   [One address list](#one-address-list). Their name and extension (or address) come from the server, so
   they are not edited. Their **Edit** icon opens the dialog for the numbers: a number added there is kept with the

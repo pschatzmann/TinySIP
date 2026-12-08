@@ -22,6 +22,7 @@
 #include "TinySIP/client/SipPhones.h"
 #include "TinySIP/client/SipContacts.h"
 #include "TinySIP/server/SipServer.h"
+#include "TinySIP/server/SipServerFiles.h"
 
 // Unless NO_TINYSIP_NAMESPACE is defined, the names of the library are visible without the
 // tinysip:: prefix (define it to keep the prefix, e.g. when a name clashes)

@@ -3,16 +3,19 @@
 // TinyOS, where only the app on the screen exists): the SIP client, the settings and the contacts of the
 // phone, the start of the client (the server of the settings, else the one found by mDNS, else direct
 // calls), the call state and the ringtone, the presence of the contacts, the text messages, the phones
-// found on the network (PhoneDiscovery) and the files (SD_MMC: the SD card of the ESP32, a directory of
-// the computer in the emulator). The microphone and the speaker are the AudioStreams the sketch passes.
+// found on the network (PhoneDiscovery) and the files (the SipStorage the sketch assigns: the SD card,
+// a Windows share or a FTP server). The microphone and the speaker are the AudioStreams the sketch passes.
 //
 // TelephoneGUI is a view of it: it attaches itself as the listener and can be created and destroyed at
 // any time, the telephone goes on.
 //
 //   tinysip::Telephone telephone(audio, audio);   // SIP client, discovery, files, audio
+//   tinysip::SipSDMMCStorage storage;              // where the files are kept (SipStorage.h)
 //   tinysip::TelephoneGUI<RGB565> gui(telephone);  // the screen (optional)
-//   void setup() { gui.begin(screen, area); }      // begins the telephone too; without a screen:
-//                                                  // telephone.begin()
+//   void setup() {
+//     telephone.setStorage(storage);
+//     gui.begin(screen, area);                     // begins the telephone too; without a screen:
+//   }                                              // telephone.begin()
 //   void loop() {
 //     telephone.setWifiConnected(WiFi.status() == WL_CONNECTED);  // gui.setWifiConnected() with a screen
 //     telephone.loop();
@@ -23,7 +26,6 @@
 #include <stddef.h>
 #include <math.h>
 #include <stdint.h>
-#include <SD_MMC.h>
 #include <WiFi.h>
 #include <WiFiUdp.h>
 
@@ -45,6 +47,7 @@
 #include "TinySIP/client/SipContacts.h"
 #include "TinySIP/client/SipMessageHistory.h"
 #include "TinySIP/client/SipPhones.h"
+#include "TinySIP/storage/SipStorage.h"
 
 namespace tinysip {
 
@@ -275,20 +278,13 @@ class Telephone {
 #if defined(TINYSIP_HAS_PHONE_DISCOVERY)
     attachDiscovery(&discovery_);  // the phones on the network are listed as contacts
 #endif
-    loadSettings();  // the settings and the addresses added by hand of the last run
-    loadContactsFile();
-    // the text messages are kept in their file (else in RAM, and lost at a restart)
-    if (messagesActive_ && hasStorage()) {
-      messagesPath_ = filePath(MESSAGES_FILE);
-      fileHistory_.reset(new SipFileMessageHistory<decltype(SD_MMC)>(SD_MMC, messagesPath_.c_str(), kMaxMessages,
-                                                                     kMaxConversations));
-      if (fileHistory_->begin()) {
-        history_ = fileHistory_.get();
-      } else {
-        fileHistory_.reset();
-      }
+    if (storage_ == nullptr) SIP_LOG_WARN("Telephone", "no storage (setStorage()): settings and contacts are not saved");
+    // a storage on the network is read once the Wi-Fi is connected (setWifiConnected())
+    if (storage_ != nullptr && storage_->needsNetwork()) {
+      filesPending_ = true;
+    } else {
+      loadFiles();
     }
-    if (state_.config.isComplete() && state_.config.server.empty()) startServerWait();
   }
 
   bool isBegun() const { return begun_; }
@@ -301,6 +297,13 @@ class Telephone {
   /// settings are complete.
   void setWifiConnected(bool connected) {
     state_.wifi = connected;
+    if (connected && filesPending_) {
+      filesPending_ = false;
+      loadFiles();
+      configChanged();
+      contactsChanged();
+      phoneChanged();
+    }
     if (connected && state_.waitingServer) tryStartFromDiscovery();
     if (connected && begun_ && !state_.clientStarted && state_.config.isComplete()) startClient();
   }
@@ -773,6 +776,12 @@ class Telephone {
   /// True while the ringtone (or its preview) plays
   bool isRinging() const { return ringing_; }
 
+  /// Where the files of the telephone are kept (settings, contacts, messages): SipSDMMCStorage,
+  /// SipSDStorage, SipSMBStorage, SipFTPStorage... There is no default: without a storage they are kept
+  /// in RAM only. Call before begin().
+  void setStorage(SipStorage& storage) { storage_ = &storage; }
+  SipStorage* storage() { return storage_; }
+
   /// The folder of the files of the telephone (settings, contacts, messages) in the storage; default the
   /// root ("/config.json", ...). It is created when a file is written. Call before begin().
   void setStorageFolder(const char* folder) {
@@ -812,7 +821,7 @@ class Telephone {
 
   /// The phone discovery.
   PhoneDiscovery& discovery() { return discovery_; }
-  /// True when the storage (the SD card) can be used; it is opened on the first call
+  /// True when the storage can be used; it is opened on the first call
   bool hasStorage() {
     openStorage();
     return storageOpen_;
@@ -820,30 +829,15 @@ class Telephone {
 
   /// Reads a whole file of the storage into text; false when the file does not exist
   bool readFile(const char* path, std::string& text) {
-    openStorage();
-    if (!SD_MMC.exists(path)) return false;
-    File file = SD_MMC.open(path, "r");
-    if (!file) return false;
-    text.assign(file.size(), '\0');
-    text.resize(file.readBytes(&text[0], text.size()));
-    file.close();
-    return true;
+    if (!hasStorage()) return false;
+    return storage_->readFile(path, text);
   }
 
-  /// Writes what save() prints to the file of the storage at path
+  /// Writes what save() prints to the file of the storage at path (its folder is made)
   void writeFile(const char* path, const std::function<void(Print&)>& save) {
-    openStorage();
+    if (!hasStorage()) return;
     SIP_LOG_INFO("Telephone", "writing file " + String(path));
-    // the folder and its parents (mkdir() makes one level)
-    for (size_t end = 1; !folder_.empty() && end <= folder_.size(); end++) {
-      if (end < folder_.size() && folder_[end] != '/') continue;
-      const std::string part = folder_.substr(0, end);
-      if (!SD_MMC.exists(part.c_str())) SD_MMC.mkdir(part.c_str());
-    }
-    File file = SD_MMC.open(path, "w");
-    if (!file) return;
-    save(file);
-    file.close();
+    storage_->writeFile(path, save);
   }
 
  private:
@@ -1140,6 +1134,24 @@ class Telephone {
 
   // ---- files: the settings and the addresses added by hand are kept in the files of the telephone
 
+  /// Reads the settings, the contacts and the text messages of the last run
+  void loadFiles() {
+    loadSettings();  // the settings and the addresses added by hand of the last run
+    loadContactsFile();
+    // the text messages are kept in their file (else in RAM, and lost at a restart)
+    if (messagesActive_ && hasStorage()) {
+      messagesPath_ = filePath(MESSAGES_FILE);
+      fileHistory_.reset(
+          new SipFileMessageHistory<SipStorage>(*storage_, messagesPath_.c_str(), kMaxMessages, kMaxConversations));
+      if (fileHistory_->begin()) {
+        history_ = fileHistory_.get();
+      } else {
+        fileHistory_.reset();
+      }
+    }
+    if (state_.config.isComplete() && state_.config.server.empty()) startServerWait();
+  }
+
   void loadSettings() {
     std::string text;
     if (readFile(filePath(CONFIG_FILE).c_str(), text)) loadConfig(text.c_str(), text.size());
@@ -1163,7 +1175,7 @@ class Telephone {
   TelephoneListener* listener_ = nullptr;
   // the text messages: in the file of the storage, else in RAM
   SipRamMessageHistory ramHistory_{kMaxMessages, kMaxConversations};
-  std::unique_ptr<SipFileMessageHistory<decltype(SD_MMC)>> fileHistory_;
+  std::unique_ptr<SipFileMessageHistory<SipStorage>> fileHistory_;
   std::string messagesPath_;
   SipMessageHistory* history_ = &ramHistory_;
   std::vector<std::pair<uint32_t, std::string>> pending_;  // the messages sending: id and address
@@ -1268,11 +1280,12 @@ class Telephone {
     return true;
   }
 
-  /// Opens the SD card once. The settings and contacts are read before the telephone starts.
+  /// Opens the storage once (a storage on the network once the Wi-Fi is connected)
   void openStorage() {
-    if (storageOpen_) return;
-    storageOpen_ =   SD_MMC.begin("/sdcard", true);
-    if (!storageOpen_) SIP_LOG_WARN("Telephone", "SD card not available: settings and contacts are not saved");
+    if (storageOpen_ || storage_ == nullptr) return;
+    if (storage_->needsNetwork() && !state_.wifi) return;
+    storageOpen_ = storage_->begin();
+    if (!storageOpen_) SIP_LOG_WARN("Telephone", "storage not available: settings and contacts are not saved");
   }
 
   /// Starts the SIP client with cfg (see begin()). The client is restarted when it runs already.
@@ -1486,7 +1499,9 @@ class Telephone {
   bool ringtoneReady_ = false;
   bool audioOpen_ = false;
   bool audioStarted_ = false;  // setAudioStarted(): the host has begun the audio
+  SipStorage* storage_ = nullptr;  // setStorage()
   bool storageOpen_ = false;
+  bool filesPending_ = false;  // the files of a storage on the network are read when the Wi-Fi is up
   std::string folder_;         // setStorageFolder(): "" is the root
   bool ringing_ = false;
   int ringtone_ = 0;     // the tone of the incoming calls (setRingtone)

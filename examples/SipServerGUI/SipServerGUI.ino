@@ -1,13 +1,15 @@
 // SIP server (registrar + proxy) with a status screen, drawn with TinyMaterialDesign.
 // The same code runs on the ESP32 touch display and on the desktop (SDL window).
 // The server is advertised by mDNS as "tinysip", so the telephone GUIs find it.
-// The data is kept by the GUI on the SD card (SD_MMC; a directory of the computer on the desktop), as
+// The data is kept by the GUI in the storage (here the SD card: SipSDMMCStorage, a directory of the
+// computer on the desktop; SipSDStorage, SipSMBStorage and SipFTPStorage are the others), as
 // four JSON documents: the settings, the accounts, the registrations and the text messages kept for
 // users that are offline (see SipServerGUI::saveChanges()).
 // The accounts are read by the server (see examples/SipServer for the documents).
 
 #include <TinySIP.h>
 #include <TinySIP/gui/GUI.h>
+#include <TinySIP/storage/SipSDMMCStorage.h>
 #ifdef IS_DESKTOP
 #include <TinySIP/boards/Desktop.h>
 #else
@@ -35,6 +37,7 @@ WiFiUDP udp;
 WiFiUDP mdnsUdp;
 SipServer server;
 SipServerGUI<RGB565> gui(server);
+SipSDMMCStorage storage;  // where the data is kept: the SD card
 
 void setup() {
   Serial.begin(115200);
@@ -46,6 +49,7 @@ void setup() {
   if (!server.begin(udp, TINYSIP_DEFAULT_PORT, address)) SIP_LOG_ERROR("SipServerGUI", "cannot open the SIP port");
   if (!server.advertise(mdnsUdp, "tinysip")) SIP_LOG_ERROR("SipServerGUI", "mDNS advertising failed");
   server.setAuthRequired(true);  // the default; the settings file may change it
+  gui.setStorage(storage);
   gui.loadStorage(USERS_JSON, sizeof(USERS_JSON) - 1);
 
   if (!server.setAutoAttendant(autoReplyA, AUTO_REPLY_PORT_A, autoReplyB, AUTO_REPLY_PORT_B, nullptr, 0)) {

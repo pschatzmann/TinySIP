@@ -15,6 +15,7 @@
 #endif
 #include <TinySIP.h>
 #include <AudioTools/FFT/AudioESP32FFT.h>  // esp32-fft: the FFT of the echo canceller
+#include <TinySIP/storage/SipSDMMCStorage.h>  // where the settings, contacts and messages are kept
 #include <TinySIP/gui/GUI.h>  // the screen; it uses Telephone (the logic)
 #ifdef IS_DESKTOP
 #include <TinySIP/boards/Desktop.h>
@@ -38,10 +39,14 @@ TelephoneGUI<RGB565> gui(telephone);     // the phone screen
 // the echo canceller of the calls: MDF with the FFT of esp32-fft (the fastest on an ESP32)
 audio_tools::AudioESP32FFT echoFFT;
 SipEchoCanceller echoCanceller(echoFFT);
+// the files of the phone (settings, contacts, messages): the SD card. Others: SipSDStorage (SD on SPI),
+// SipSMBStorage (a Windows share, TinySMB), SipFTPStorage (a FTP server, TinyFTP)
+SipSDMMCStorage storage;
 
 void setup() {
   Serial.begin(115200);
   app.begin();
+  telephone.setStorage(storage);
   telephone.setEchoCanceller(echoCanceller);  // used when the Echo cancel setting is on
   gui.setTelephoneActive(TELEPHONE_ACTIVE);
   gui.setMessagesActive(MESSAGES_ACTIVE);

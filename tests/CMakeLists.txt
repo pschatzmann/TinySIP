@@ -15,6 +15,29 @@ target_compile_options(tinysip_tests PRIVATE -Wall -Wextra -Wno-unused-parameter
 
 add_test(NAME tinysip COMMAND tinysip_tests)
 
+# The storages of the files (SipStorage): SD_MMC, SD, SMB (TinySMB) and FTP (TinyFTP). The SMB and FTP
+# servers run in a thread, reached through the in-memory network of the TinyFTP tests. Needs the
+# sibling folders ../TinySMB and ../TinyFTP (or TINYSMB_DIR and TINYFTP_DIR).
+set(TINYSMB_DIR "$ENV{TINYSMB_DIR}" CACHE PATH "Local clone of pschatzmann/TinySMB")
+set(TINYFTP_DIR "$ENV{TINYFTP_DIR}" CACHE PATH "Local clone of pschatzmann/TinyFTP")
+if(NOT TINYSMB_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinySMB/src/SMB.h)
+  set(TINYSMB_DIR ${CMAKE_SOURCE_DIR}/../TinySMB)
+endif()
+if(NOT TINYFTP_DIR AND EXISTS ${CMAKE_SOURCE_DIR}/../TinyFTP/src/TinyFTP.h)
+  set(TINYFTP_DIR ${CMAKE_SOURCE_DIR}/../TinyFTP)
+endif()
+if(TINYSMB_DIR AND TINYFTP_DIR AND EXISTS ${TINYFTP_DIR}/tests/LoopNetwork.h)
+  add_executable(tinysip_storage_test test_main.cpp test_storage.cpp)
+  target_include_directories(tinysip_storage_test PRIVATE ${TINYSMB_DIR}/src ${TINYFTP_DIR}/src ${TINYFTP_DIR}/tests)
+  target_link_libraries(tinysip_storage_test PRIVATE tinysip_arduino)
+  if(TARGET tinysip_desktop_audio)
+    target_link_libraries(tinysip_storage_test PRIVATE tinysip_desktop_audio)
+  endif()
+  add_test(NAME tinysip_storage COMMAND tinysip_storage_test)
+else()
+  message(STATUS "TinySIP: TinySMB or TinyFTP not found: the storage test is not built")
+endif()
+
 # The fuzz tests alone, with AddressSanitizer and UBSan, for long runs (not run by ctest):
 #   FUZZ_ITERATIONS=200000 FUZZ_SEED=1 build/tests/tinysip_fuzz
 add_executable(tinysip_fuzz test_main.cpp test_fuzz.cpp)

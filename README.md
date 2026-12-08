@@ -42,6 +42,7 @@ Include `TinySIP.h` and nothing else.
 - [mDNS discovery](docs/mdns-discovery.md)
 - [Server status GUI](docs/server-gui.md)
 - [JSON storage (TinyJSON)](docs/json-storage.md)
+- [Storage of the files (SD_MMC, SD, SMB, FTP)](docs/storage.md)
 - [Presence (SUBSCRIBE and NOTIFY)](docs/presence.md)
 - [Text messages (MESSAGE)](docs/text-messages.md)
 - [Text messages on the telephone screen](docs/text-messages-gui.md)
@@ -84,6 +85,7 @@ Optional, each only for its own feature:
 - [esp32-fft](https://github.com/pschatzmann/esp32-fft): the FFT of the echo canceller in the TelephoneGUI example (`AudioESP32FFT`), see [Echo cancellation](docs/echo-cancellation.md). The desktop build needs it.
 - [codec-helix](https://github.com/pschatzmann/codec-helix): decodes the WAV, MP3 and AAC recordings of the auto reply. Without it the recordings cannot be decoded.
 - [TinyMaterialDesign](https://github.com/pschatzmann/TinyMaterialDesign): the `TelephoneGUI` and `SipServerGUI` screens, see [Telephone GUI](docs/telephone-gui.md) and [Server status GUI](docs/server-gui.md).
+- [TinySMB](https://github.com/pschatzmann/TinySMB) and [TinyFTP](https://github.com/pschatzmann/TinyFTP): optional, to keep the files on a Windows share (`SipSMBStorage`) or a FTP server (`SipFTPStorage`), see [Storage of the files](docs/storage.md).
 - [TinyGPU](https://github.com/pschatzmann/TinyGPU): the display and touch drivers of the boards, used by TinyMaterialDesign.
 - [TinyFonts](https://github.com/pschatzmann/TinyFonts): the fonts of the GUI screens.
 

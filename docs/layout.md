@@ -28,6 +28,13 @@ src/tinysip/
     SipIvr.h             auto reply media: recording, key input and audio relay (AudioTools, optional)
     SipDtmf.h            DTMF key detection, Goertzel filters of AudioTools (optional)
     SipRecording.h       decodes the recording file (WAV, MP3, AAC) with the Helix decoder (optional)
+    SipServerFiles.h     the server's settings, accounts, registrations and messages in a SipStorage
+  storage/               where the files are kept (see storage.md)
+    SipStorage.h         SipStorage, SipFile, SipFSStorage (any Arduino FS)
+    SipSDMMCStorage.h    the SD card on the SD_MMC pins
+    SipSDStorage.h       an SD card on SPI
+    SipSMBStorage.h      a Windows share (TinySMB)
+    SipFTPStorage.h      a FTP server (TinyFTP)
   guiclient/             the telephone screens (TinyMaterialDesign, optional)
     TelephoneGUI.h       phone screen
     TelephoneContext.h, TelephoneWidgets.h, SipTheme.h, *Page.h, *Dialog.h, ContactMenu.h

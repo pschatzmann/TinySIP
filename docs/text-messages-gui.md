@@ -78,8 +78,8 @@ A conversation is the other side's **name** (case is ignored):
 
 ## Limits
 
-- The messages are kept in `/messages.json` on the board's SD card (SD_MMC), or in the working
-  directory on the desktop (`SipFileMessageHistory`, `src/TinySIP/client/SipMessageHistory.h`). Only
+- The messages are kept in `/messages.json` in the storage of the telephone (`setStorage()`, see
+  [Storage of the files](storage.md)): the SD card in the example, the working directory on the desktop (`SipFileMessageHistory`, `src/TinySIP/client/SipMessageHistory.h`). Only
   the list of conversations and the open conversation are in RAM. Without storage they are kept in RAM
   (`SipRamMessageHistory`) and a restart loses them.
 - The file keeps the last 30 messages of each conversation and the last 10 conversations

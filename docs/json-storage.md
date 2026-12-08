@@ -44,19 +44,24 @@ gives the order of delivery, `from` is the sender's From header as it is sent wi
 ```
 
 ```cpp
-SipFileMessageStore<decltype(SD_MMC)> messages(SD_MMC, "/server-messages.json");
+SipSDMMCStorage storage;  // see Storage of the files
+SipFileMessageStore<SipStorage> messages(storage, "/server-messages.json");
 
 void setup() {
-  SD_MMC.begin();
+  storage.begin();
   if (messages.begin()) server.setMessageStore(messages);  // otherwise the messages are kept in RAM
 }
 ```
+
+`SipServerFiles` does this, and reads and saves the other files of the server, for a sketch (see
+[Storage of the files](storage.md#the-server)).
 
 The store reads the file as a stream, one message at a time, so the RAM it needs does not grow with the
 number of messages: the count, the last id, and the one message being read or delivered. Each change
 (a message kept, delivered or dropped) writes the file again: to `path.tmp`, which then replaces the
 file, so a power cut leaves the old or the new file, never half of one. `begin()` refuses a file that is
-not a messages file; it is then left as it is and new messages get 480. `FS_T` is any file system with
+not a messages file; it is then left as it is and new messages get 480. `FS_T` is a `SipStorage` (SD_MMC,
+SD, a SMB share or a FTP server, see [Storage of the files](storage.md)) or any file system with
 `open`, `exists`, `remove` and `rename` (SD_MMC, SD or LittleFS on the ESP32, the directory of the
 emulator on the desktop).
 

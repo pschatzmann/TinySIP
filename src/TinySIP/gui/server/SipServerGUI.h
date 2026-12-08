@@ -17,9 +17,12 @@
 //   App<RGB565> app(board, guiTheme<RGB565>());
 //   tinysip::SipServer server;
 //   tinysip::SipServerGUI<RGB565> gui(server);
+//   tinysip::SipSDMMCStorage storage;  // where the server's data is kept (SipStorage.h)
 //   void setup() {
 //     app.begin();
 //     server.begin(udp, 5060, domain);
+//     gui.setStorage(storage);
+//     gui.loadStorage(users, length);
 //     gui.begin(app.screen(), Bounds(0, 0, app.width(), app.height()));
 //   }
 //   void loop() {
@@ -39,7 +42,6 @@
 #include <Wire.h>  // touch (TinyGPU)
 #include <WiFi.h>
 #include <WiFiUdp.h>
-#include <SD_MMC.h>  // the storage of the server's data (the board's SD card)
 
 #include <TinyJSON.h>  // the Arduino build finds the library through this include
 #include <TinyMaterialDesign.h>
@@ -50,6 +52,7 @@
 #include <stdio.h>
 
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -57,6 +60,8 @@
 #include "TinySIP/SipLogger.h"
 #include "TinySIP/server/SipServer.h"
 #include "TinySIP/server/SipRecording.h"
+#include "TinySIP/server/SipServerFiles.h"
+#include "TinySIP/storage/SipStorage.h"
 
 // On the desktop we can define the default directory
 #if __has_include(<dirent.h>)
@@ -375,43 +380,21 @@ class SipServerGUI {
     saveChanges();
   }
 
-  /// Reads the settings and the accounts from the SD card at start. Without a users file, the accounts
-  /// come from defaultUsers (a JSON document, see SipServer::loadUsers) and that document is written.
-  /// Call once, after the server began and before the GUI shows its data.
-  void loadStorage(const char* defaultUsers, size_t defaultLength) {
-    openStorage();
-    loadSettings();
-    String users;
-    if (readStorageFile(USERS_FILE, users)) {
-      if (!server_.loadUsers(users)) {
-        SIP_LOG_ERROR("SipServerGUI", "bad users file");
-      } else if (users.indexOf("\"password\"") >= 0) {
-        saveAccounts();  // a file written by hand (or by an older version): the passwords become digests
-      }
-    } else {
-      if (!server_.loadUsers(defaultUsers, defaultLength)) SIP_LOG_ERROR("SipServerGUI", "bad user document");
-      saveAccounts();
-    }
-    savedAuthRequired_ = server_.isAuthRequired();
-    savedSelfRegistration_ = server_.isSelfRegistration();
-    savedUserCount_ = server_.userCount();
-    savedUserVersion_ = server_.userVersionNumber();
-    savedRegistrationVersion_ = server_.directoryVersionNumber();
-    // the text messages for users that are offline are kept in their file only (they survive a restart)
-    if (storageOpen_ && messages_.begin()) server_.setMessageStore(messages_);
-  }
+  /// Where the server's data is kept: SipSDMMCStorage, SipSDStorage, SipSMBStorage, SipFTPStorage...
+  /// There is no default: without a storage nothing is saved. Call before loadStorage(); a storage on
+  /// the network needs the Wi-Fi.
+  void setStorage(SipStorage& storage) { files_.setStorage(storage); }
 
-  /// Saves what changed since the last save: the switches when they change, the accounts when their
-  /// number changes (also the ones of self-registration), and the registrations when one comes, leaves
-  /// or expires. The registrations are written for reference; loadStorage() does not restore them.
-  /// The stored text messages are written by their store (SipFileMessageStore) each time they change.
-  void saveChanges() {
-    if (server_.isAuthRequired() != savedAuthRequired_ || server_.isSelfRegistration() != savedSelfRegistration_) {
-      saveSettings();
-    }
-    if (server_.userVersionNumber() != savedUserVersion_) saveAccounts();
-    if (server_.directoryVersionNumber() != savedRegistrationVersion_) saveRegistrations();
-  }
+  /// Reads the settings and the accounts at start (see SipServerFiles::begin()). Without a users file,
+  /// the accounts come from defaultUsers. Call once, after the server began and before the GUI shows
+  /// its data.
+  void loadStorage(const char* defaultUsers, size_t defaultLength) { files_.begin(defaultUsers, defaultLength); }
+
+  /// Saves what changed since the last save (see SipServerFiles::saveChanges())
+  void saveChanges() { files_.saveChanges(); }
+
+  /// The files of the server's data
+  SipServerFiles& files() { return files_; }
 
   /// Shows one page: 0 users, 1 settings, 2 info, 3 log
   void showPage(int index) {
@@ -778,75 +761,8 @@ class SipServerGUI {
     if (p_screen_) p_screen_->invalidate();
   }
 
-  // ---- storage: the four JSON files of the server's data (see the server example)
-
-  static constexpr const char* SETTINGS_FILE = "/server-settings.json";
-  static constexpr const char* USERS_FILE = "/server-users.json";
-  static constexpr const char* REGISTRATIONS_FILE = "/server-registrations.json";
-  static constexpr const char* MESSAGES_FILE = "/server-messages.json";
-
-  void openStorage() {
-    if (storageOpen_) return;
-    storageOpen_ =   SD_MMC.begin("/sdcard", true);
-    if (!storageOpen_) SIP_LOG_ERROR("SipServerGUI", "SD card not available: the data is not saved");
-  }
-
-  // the whole file as text; false when it does not exist
-  bool readStorageFile(const char* path, String& text) {
-    if (!SD_MMC.exists(path)) return false;
-    File file = SD_MMC.open(path, "r");
-    if (!file) return false;
-    text = file.readString();
-    file.close();
-    return true;
-  }
-
-  void loadSettings() {
-    String text;
-    if (!readStorageFile(SETTINGS_FILE, text)) {
-      saveSettings();
-      return;
-    }
-    if (!server_.loadSettings(text.c_str(), text.length())) {
-      SIP_LOG_ERROR("SipServerGUI", "settings file malformed: the defaults of the sketch are used");
-    }
-  }
-
-  void saveSettings() {
-    File file = SD_MMC.open(SETTINGS_FILE, "w");
-    if (!file) return;
-    server_.saveSettings(file);
-    savedAuthRequired_ = server_.isAuthRequired();
-    savedSelfRegistration_ = server_.isSelfRegistration();
-    file.close();
-  }
-
-  void saveAccounts() {
-    File file = SD_MMC.open(USERS_FILE, "w");
-    if (!file) return;
-    server_.saveUsers(file);
-    savedUserCount_ = server_.userCount();
-    savedUserVersion_ = server_.userVersionNumber();
-    file.close();
-  }
-
-  void saveRegistrations() {
-    File file = SD_MMC.open(REGISTRATIONS_FILE, "w");
-    if (!file) return;
-    server_.saveBindings(file);
-    savedRegistrationVersion_ = server_.directoryVersionNumber();
-    file.close();
-  }
-
-  bool storageOpen_ = false;
-  bool savedAuthRequired_ = false;  // the values at the last save
-  bool savedSelfRegistration_ = false;
-  size_t savedUserCount_ = 0;
-  uint32_t savedUserVersion_ = 0;
-  SipFileMessageStore<decltype(SD_MMC)> messages_{SD_MMC, MESSAGES_FILE};  // the stored text messages
-  uint32_t savedRegistrationVersion_ = 0;
-
   SipServer& server_;
+  SipServerFiles files_{server_};  // the settings, accounts, registrations and messages in the storage
   tinymd::Screen<RGB_T>* p_screen_ = nullptr;
   uint32_t lastRefreshMs_ = 0;
 

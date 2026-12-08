@@ -74,7 +74,7 @@ messages at the same time; the others get them at their next registration.
 
 - Where the messages are kept is the server's `SipMessageStore`. By default (`SipRamMessageStore`)
   they are in RAM and a restart loses them. The server examples use a `SipFileMessageStore`: the
-  messages are only in the JSON file `/server-messages.json` on the SD card, survive a restart, and
+  messages are only in the JSON file `/server-messages.json` in the storage of the server (see [Storage of the files](storage.md)), survive a restart, and
   need RAM only for the message being delivered (see [JSON storage](json-storage.md)). There is no
   expiry; a message waits until its user registers or the account is deleted.
 - A message is stored only when the server knows the user is offline. If the phone went away while its
